@@ -152,12 +152,12 @@ def _kml_coords(text: str) -> list[Point]:
     return pts
 
 
-def _kml_geometries(el, name: str, desc: str, m: Map, line: Line | None = None) -> None:
+def _kml_geometries(el, name: str, desc: str, m: Map, point_time: str, line: Line | None = None) -> None:
     for g in el:
         tag = _local(g.tag)
         if tag == "Point":
             for p in _kml_coords(_text(g, "coordinates"))[:1]:
-                p.name, p.desc = name, desc
+                p.name, p.desc, p.time = name, desc, point_time
                 m.points.append(p)
         elif tag in ("LineString", "LinearRing", "Polygon", "Track"):
             if line is None:
@@ -185,7 +185,7 @@ def _kml_geometries(el, name: str, desc: str, m: Map, line: Line | None = None) 
                                          whens[i] if i < len(whens) else ""))
                 line.segments.append(pts)
         elif tag in ("MultiGeometry", "MultiTrack"):
-            _kml_geometries(g, name, desc, m, line)
+            _kml_geometries(g, name, desc, m, point_time, line)
 
 
 def read_kml(data: bytes) -> Map:
@@ -195,7 +195,12 @@ def read_kml(data: bytes) -> Map:
     doc = next((e for e in root.iter() if _local(e.tag) in ("Document", "Folder")), root)
     m = Map(_text(doc, "name"))
     for pm in (e for e in root.iter() if _local(e.tag) == "Placemark"):
-        _kml_geometries(pm, _text(pm, "name"), _text(pm, "description"), m)
+        stamp = _child(pm, "TimeStamp")
+        span = _child(pm, "TimeSpan")
+        point_time = _text(stamp, "when") if stamp is not None else ""
+        if not point_time and span is not None:
+            point_time = _text(span, "begin")
+        _kml_geometries(pm, _text(pm, "name"), _text(pm, "description"), m, point_time)
     m.lines = [line for line in m.lines if any(line.segments)]
     return m
 
@@ -212,6 +217,17 @@ def write_kml(m: Map) -> bytes:
 
     def coords(pts: list[Point]) -> str:
         return " ".join(f"{p.lon:.7f},{p.lat:.7f}" + (f",{p.ele:g}" if p.ele is not None else "") for p in pts)
+
+    def timed_track(parent, pts: list[Point]) -> None:
+        root.set("xmlns:gx", "http://www.google.com/kml/ext/2.2")
+        track = ET.SubElement(parent, "gx:Track")
+        for p in pts:
+            ET.SubElement(track, "when").text = p.time
+        for p in pts:
+            coord = f"{p.lon:.7f} {p.lat:.7f}"
+            if p.ele is not None:
+                coord += f" {p.ele:g}"
+            ET.SubElement(track, "gx:coord").text = coord
 
     def placemark(name: str, desc: str):
         pm = ET.SubElement(doc, "Placemark")
@@ -230,9 +246,14 @@ def write_kml(m: Map) -> bytes:
         pm = placemark(line.name, line.desc)
         ET.SubElement(pm, "styleUrl").text = "#line"
         segs = [s for s in line.segments if s]
-        parent = ET.SubElement(pm, "MultiGeometry") if len(segs) > 1 else pm
-        for seg in segs:
-            if line.kind == "area":
+        timed = [line.kind == "track" and all(p.time for p in seg) for seg in segs]
+        parent = pm
+        if len(segs) > 1:
+            parent = ET.SubElement(pm, "gx:MultiTrack" if all(timed) else "MultiGeometry")
+        for seg, is_timed in zip(segs, timed):
+            if is_timed:
+                timed_track(parent, seg)
+            elif line.kind == "area":
                 ring = ET.SubElement(ET.SubElement(ET.SubElement(parent, "Polygon"), "outerBoundaryIs"), "LinearRing")
                 ET.SubElement(ring, "coordinates").text = coords(seg + seg[:1] if seg[0] != seg[-1] else seg)
             else:
