@@ -4,7 +4,11 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
-- **Fixed: KML and KMZ lost GPS times**. Waypoint timestamps are read back, and track segments with a timestamp at every point keep their times when written.
+- **Fixed: KML and KMZ lost GPS times**. Waypoint timestamps are read back, and track segments with a timestamp at every point keep their times when written. Contributed by [@maoji-y](https://github.com/maoji-y) in [#16](https://github.com/puretechteam/Latheport/pull/16).
+
+## 2026-12-05: Latheport 1.5.3, updates keep coming after the move to Crisp Tech, two contributed fixes
+
+- **Updates keep coming after Latheport moves to [github.com/crisptech](https://github.com/crisptech)**: the daily update check now asks the new home first and the old one (github.com/puretechteam) after it, and takes a release and its download from either. Copies older than 1.5.3 keep finding updates too, as long as GitHub forwards the old address.
 - **Fixed: calendar tables with day-first dates** (`05/10/2026` as 5 October) were read as month-first or silently left out. The date order is now decided from the whole table, mixed tables are rejected, and rows without a readable date are counted in a note. Contributed by [@bfs2021](https://github.com/bfs2021) in [#14](https://github.com/puretechteam/Latheport/pull/14).
 - **Fixed: turning a folder into a comic (CBZ, CBR, CB7, CBT) packed every file in it**, Thumbs.db, desktop.ini, .DS_Store, __MACOSX and text files included. Only the pages (the pictures a folder turned into a PDF uses, in their subfolders) and ComicInfo.xml go in now, and the conversion says how many files were left out. Contributed by [@Aadithya-kl](https://github.com/Aadithya-kl) in [#12](https://github.com/puretechteam/Latheport/pull/12).
 

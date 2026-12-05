@@ -43,6 +43,7 @@ class Server:
     def __init__(self, zip_bytes: bytes = APP_ZIP, served: bytes | None = None, digest: str | None = None,
                  url: str | None = None, version: str = "9.0.0"):
         self.zip, self.served, self.version = zip_bytes, zip_bytes if served is None else served, version
+        self.repo = "https://github.com/puretechteam/Latheport"
         outer = self
 
         class H(BaseHTTPRequestHandler):
@@ -69,7 +70,7 @@ class Server:
 
     def answer(self) -> dict:
         v = self.version
-        return {"tag_name": f"v{v}", "html_url": f"https://github.com/puretechteam/Latheport/releases/tag/v{v}",
+        return {"tag_name": f"v{v}", "html_url": f"{self.repo}/releases/tag/v{v}",
                 "assets": [{"name": f"Latheport-{v}-windows.zip", "size": len(self.zip), "digest": self.digest,
                             "browser_download_url": self.url}]}
 
@@ -117,8 +118,51 @@ def test_a_zip_without_a_checksum_or_from_elsewhere_isnt_offered(monkeypatch, di
 
 def test_the_real_downloads_are_accepted_from_github_only():
     assert updates._download_ok("https://github.com/puretechteam/Latheport/releases/download/v1.5.0/x.zip", updates.URL)
+    assert updates._download_ok("https://github.com/crisptech/Latheport/releases/download/v1.5.3/x.zip", updates.URL)
     assert not updates._download_ok("https://github.com/puretechteam/Latheport.evil/releases/download/x.zip", updates.URL)
+    assert not updates._download_ok("https://github.com/crisptech/Latheport.evil/releases/download/x.zip", updates.URL)
+    assert not updates._download_ok("https://github.com/someone/Latheport/releases/download/v9/x.zip", updates.URL)
     assert not updates._download_ok("http://127.0.0.1:9/x.zip", updates.URL)  # a local server only in the tests
+
+
+# ---- the move from puretechteam to crisptech
+
+def test_the_new_home_is_asked_first_and_the_old_one_after_it():
+    assert updates.URLS == ("https://api.github.com/repos/crisptech/Latheport/releases/latest",
+                            "https://api.github.com/repos/puretechteam/Latheport/releases/latest")
+
+
+@pytest.mark.parametrize("repo, offered", [("https://github.com/crisptech/Latheport", True),
+                                           ("https://github.com/puretechteam/Latheport", True),
+                                           ("https://github.com/someone/Latheport", False),
+                                           ("https://github.com/crisptech.evil/Latheport", False)])
+def test_a_release_from_either_owner_is_taken_and_no_other(monkeypatch, repo, offered):
+    s = Server()
+    s.repo = repo
+    monkeypatch.setenv("LATHEPORT_UPDATE_URL", s.base + "/latest")
+    try:
+        r = updates.release()
+        assert (r is not None and r.page == f"{repo}/releases/tag/v9.0.0") == offered
+    finally:
+        s.close()
+
+
+def test_when_the_new_home_isnt_there_the_old_one_answers(monkeypatch):
+    # before the move, crisptech/Latheport answers 404 (and a refused connection likewise): the next one is asked
+    old, new = Server(version="9.0.0"), Server(version="9.1.0")
+    monkeypatch.delenv("LATHEPORT_UPDATE_URL", raising=False)
+    try:
+        monkeypatch.setattr(updates, "URLS", (new.base + "/gone", "http://127.0.0.1:9/latest", old.base + "/latest"))
+        assert updates.release().version == "9.0.0"
+        # after the move the new home answers first, and the old one isn't asked
+        monkeypatch.setattr(updates, "URLS", (new.base + "/latest", old.base + "/latest"))
+        assert updates.release().version == "9.1.0"
+        # neither there: no release, no error
+        monkeypatch.setattr(updates, "URLS", (new.base + "/gone", old.base + "/gone"))
+        assert updates.release() is None
+    finally:
+        old.close()
+        new.close()
 
 
 # ---- download and unpack
