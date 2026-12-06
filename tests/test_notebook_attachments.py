@@ -77,3 +77,19 @@ def test_multiline_svg_and_prefix_collision(tmp_path):
     assert "![longer](attachment:image.png.extra)" in md
     assert f"![lower](data:image/png;base64,{PNG})" in md
     assert f"![upper](data:image/png;base64,{PNG})" in md
+
+
+def test_quoted_html_src_attachments_with_spaces_and_parens(tmp_path):
+    src = _notebook(tmp_path, {"cell_type": "markdown", "metadata": {}, "attachments": {
+        "my chart.png": {"image/png": PNG},
+        "plot(1).png": {"image/png": PNG},
+        "missing": {"image/png": PNG},
+    }, "source": [
+        '<img src="attachment:my chart.png">\n',
+        "<img src='attachment:plot(1).png'>\n",
+        '<img src="attachment:missing file.png">\n',
+    ]})
+    md = notebooks.notebook_markdown(src)
+    assert f'<img src="data:image/png;base64,{PNG}">' in md
+    assert f"<img src='data:image/png;base64,{PNG}'>" in md
+    assert '<img src="attachment:missing file.png">' in md

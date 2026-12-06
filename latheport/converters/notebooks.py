@@ -78,9 +78,18 @@ def _with_attachments(cell: dict, source: str) -> str:
         uris[name] = uri
     if not uris:
         return source
+
+    def _replace(match: re.Match[str]) -> str:
+        if match.group("quoted") is not None:
+            ref = match.group("quoted")
+            uri = uris.get(ref) or uris.get(unquote(ref))
+            return f'{match.group("attr")}{match.group("q")}{uri}{match.group("q")}' if uri else match.group(0)
+        ref = match.group("bare")
+        return uris.get(ref) or uris.get(unquote(ref)) or match.group(0)
+
     return re.sub(
-        r"attachment:([^\s)\"'>]+)",
-        lambda m: uris.get(m.group(1)) or uris.get(unquote(m.group(1))) or m.group(0),
+        r'(?P<attr>(?i:\bsrc\s*=\s*))(?P<q>["\'])attachment:(?P<quoted>[^"\']+)\2|attachment:(?P<bare>[^\s)"\'>]+)',
+        _replace,
         source,
     )
 
