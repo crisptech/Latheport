@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: pictures pasted into a notebook's Markdown cells** no longer come out as broken images. Their `attachment:` references now become the data URIs the cell already holds, in Markdown and in HTML, including names with spaces and `<img src=` references.
 - **Fixed: KML and KMZ lost GPS times**. Waypoint timestamps are read back, and track segments with a timestamp at every point keep their times when written. Contributed by [@maoji-y](https://github.com/maoji-y) in [#16](https://github.com/puretechteam/Latheport/pull/16).
 
 ## 2026-12-05: Latheport 1.5.3, updates keep coming after the move to Crisp Tech, two contributed fixes
