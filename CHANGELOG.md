@@ -4,7 +4,8 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
-- **Fixed: GeoJSON dropped the map's name**. A top-level name (for example a GPX `<metadata><name>`) is now written on the FeatureCollection, so converting to GeoJSON and back keeps it.
+- **Fixed: notebook outputs with triple backticks and Markdown outputs in HTML**. Notebook outputs or code cells containing `` ``` `` now use a longer code fence in Markdown instead of ending the block early, and `text/markdown` cell outputs render as formatted HTML in `.html` conversions. Contributed by [@helmipradita](https://github.com/helmipradita) in [#54](https://github.com/crisptech/Latheport/pull/54).
+- **Fixed: GeoJSON dropped the map's name**. A top-level name (for example a GPX `<metadata><name>`) is now written on the FeatureCollection, so converting to GeoJSON and back keeps it. Contributed by [@victorvlr](https://github.com/victorvlr) in [#53](https://github.com/crisptech/Latheport/pull/53).
 - **Fixed: pictures pasted into a notebook's Markdown cells** no longer come out as broken images. Their `attachment:` references now become the data URIs the cell already holds, in Markdown and in HTML, including names with spaces and `<img src=` references. Contributed by [@helmipradita](https://github.com/helmipradita) in [#15](https://github.com/crisptech/Latheport/pull/15).
 - **Fixed: KML and KMZ lost GPS times**. Waypoint timestamps are read back, and track segments with a timestamp at every point keep their times when written. Contributed by [@maoji-y](https://github.com/maoji-y) in [#16](https://github.com/puretechteam/Latheport/pull/16).
 
