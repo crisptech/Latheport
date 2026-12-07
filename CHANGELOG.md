@@ -4,6 +4,8 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: structured data to XML** keeps empty lists as empty elements and reports renamed keys or characters removed to produce well-formed XML.
+
 - **Fixed: KML and KMZ files with spaces around commas in `<coordinates>`** (such as `-122.0, 37.0, 10`) no longer drop points or fail with "No places or tracks found in this file". Contributed by [@AbuzaidXA](https://github.com/AbuzaidXA) in [#52](https://github.com/crisptech/Latheport/pull/52).
 - **Fixed: notebook outputs with triple backticks and Markdown outputs in HTML**. Notebook outputs or code cells containing `` ``` `` now use a longer code fence in Markdown instead of ending the block early, and `text/markdown` cell outputs render as formatted HTML in `.html` conversions. Contributed by [@helmipradita](https://github.com/helmipradita) in [#54](https://github.com/crisptech/Latheport/pull/54).
 - **Fixed: GeoJSON dropped the map's name**. A top-level name (for example a GPX `<metadata><name>`) is now written on the FeatureCollection, so converting to GeoJSON and back keeps it. Contributed by [@victorvlr](https://github.com/victorvlr) in [#53](https://github.com/crisptech/Latheport/pull/53).

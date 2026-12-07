@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..errors import ConversionError
 from ..losses import loss
-from ..registry import converter
+from ..registry import converter, note
 from ..textfile import read_text
 
 TREE = {"json", "jsonl", "yaml", "toml", "xml", "ini", "plist"}
@@ -45,6 +45,8 @@ def _xml_to_obj(el: ET.Element):
 
 def _obj_to_xml(parent: ET.Element, tag: str, val) -> None:
     if isinstance(val, list):
+        if not val:
+            ET.SubElement(parent, _safe_tag(tag))
         for item in val:
             _obj_to_xml(parent, tag, item)
         return
@@ -52,18 +54,34 @@ def _obj_to_xml(parent: ET.Element, tag: str, val) -> None:
     if isinstance(val, dict):
         for k, v in val.items():
             if k.startswith("@"):
-                el.set(k[1:], _scalar(v))
+                el.set(k[1:], _xml_scalar(v))
             elif k == "#text":
-                el.text = _scalar(v)
+                el.text = _xml_scalar(v)
             else:
                 _obj_to_xml(el, k, v)
     elif val is not None:
-        el.text = _scalar(val)
+        el.text = _xml_scalar(val)
 
 
 def _safe_tag(tag) -> str:
-    tag = "".join(c if c.isalnum() or c in "-_." else "_" for c in str(tag))
-    return tag if tag and (tag[0].isalpha() or tag[0] == "_") else f"_{tag}"
+    original = str(tag)
+    name = "".join(c if c.isalnum() or c in "-_." else "_" for c in original)
+    if not name or not (name[0].isalpha() or name[0] == "_"):
+        name = f"_{name}"
+    if name != original:
+        note("Keys that are not XML element names were renamed")
+    return name
+
+
+_XML_INVALID_CHAR = re.compile(r"[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+
+def _xml_scalar(v) -> str:
+    text = _scalar(v)
+    cleaned = _XML_INVALID_CHAR.sub("", text)
+    if cleaned != text:
+        note("Characters that XML 1.0 does not allow were removed")
+    return cleaned
 
 
 def _scalar(v) -> str:
