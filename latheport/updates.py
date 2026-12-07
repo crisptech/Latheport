@@ -11,8 +11,13 @@ from dataclasses import dataclass
 
 from . import __version__
 
-URL = "https://api.github.com/repos/puretechteam/Latheport/releases/latest"
-DOWNLOADS = "https://github.com/puretechteam/Latheport/releases/download/"
+# the repo is moving from puretechteam to crisptech: the new home is asked first and the old one (which GitHub
+# redirects once the repo has moved) after it, and a release or download from either is taken
+OWNERS = ("crisptech", "puretechteam")
+URLS = tuple(f"https://api.github.com/repos/{owner}/Latheport/releases/latest" for owner in OWNERS)
+URL = URLS[0]
+PAGES = tuple(f"https://github.com/{owner}/" for owner in OWNERS)
+DOWNLOADS = tuple(f"https://github.com/{owner}/Latheport/releases/download/" for owner in OWNERS)
 ZIP = "Latheport-{version}-windows.zip"
 EVERY_S = 24 * 3600
 
@@ -55,20 +60,23 @@ def release(timeout: float = 5.0) -> Release | None:
     import http.client
     import urllib.request
 
-    api = url = os.environ.get("LATHEPORT_UPDATE_URL", URL)  # tests point it at a local server
-    if not url.startswith(("https://", "http://127.0.0.1", "http://localhost")):
-        return None
-    req = urllib.request.Request(url, headers={"User-Agent": f"Latheport/{__version__}",
-                                               "Accept": "application/vnd.github+json"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = json.loads(resp.read(256 * 1024))
-    except (OSError, ValueError, http.client.HTTPException):  # a captive portal or a broken proxy answers oddly
-        return None
+    test = os.environ.get("LATHEPORT_UPDATE_URL")  # tests point it at a local server
+    data, api = None, ""
+    for api in (test,) if test else URLS:
+        if not api.startswith(("https://", "http://127.0.0.1", "http://localhost")):
+            return None
+        req = urllib.request.Request(api, headers={"User-Agent": f"Latheport/{__version__}",
+                                                   "Accept": "application/vnd.github+json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read(256 * 1024))
+            break
+        except (OSError, ValueError, http.client.HTTPException):  # not there (yet), a captive portal, a bad proxy
+            data = None
     if not isinstance(data, dict) or data.get("draft") or data.get("prerelease"):
         return None
     tag, page = str(data.get("tag_name", "")), str(data.get("html_url", ""))
-    if not re.fullmatch(r"v?\d+(\.\d+){1,2}", tag) or not page.startswith("https://github.com/puretechteam/"):
+    if not re.fullmatch(r"v?\d+(\.\d+){1,2}", tag) or not page.startswith(PAGES):
         return None
     version = tag.lstrip("v")
     want = ZIP.format(version=version)

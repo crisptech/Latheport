@@ -4,7 +4,9 @@ cells as code blocks, and their saved outputs (text, tables, pictures) below the
 import base64
 import html
 import json
+import re
 from pathlib import Path
+from urllib.parse import unquote
 
 from ..errors import ConversionError
 from ..registry import converter
@@ -14,6 +16,13 @@ from .markup import page
 
 def _text(value) -> str:
     return "".join(value) if isinstance(value, list) else str(value or "")
+
+
+def _fence(text: str, info: str = "") -> str:
+    """Wrap text in a backtick fence longer than any backtick run inside it."""
+    runs = re.findall(r"`+", text)
+    ticks = "`" * max(3, max((len(r) for r in runs), default=0) + 1)
+    return f"{ticks}{info}\n{text}\n{ticks}"
 
 
 def _load(src: Path) -> tuple[list[dict], str]:
@@ -40,7 +49,7 @@ def _outputs(cell: dict, as_html: bool) -> list[str]:
         else:
             text = None
         if text is not None:
-            parts.append(f"<pre>{html.escape(text)}</pre>" if as_html else f"```\n{text.rstrip()}\n```")
+            parts.append(f"<pre>{html.escape(text)}</pre>" if as_html else _fence(text.rstrip()))
             continue
         image = next((m for m in ("image/png", "image/jpeg", "image/gif") if m in data), None)
         if image:
@@ -54,11 +63,48 @@ def _outputs(cell: dict, as_html: bool) -> list[str]:
         elif as_html and "text/html" in data:
             parts.append(_text(data["text/html"]))  # pandas tables and the like
         elif "text/markdown" in data:
-            parts.append(_text(data["text/markdown"]))
+            md_text = _text(data["text/markdown"])
+            if as_html:
+                import markdown
+
+                parts.append(markdown.markdown(md_text, extensions=["extra", "sane_lists"]))
+            else:
+                parts.append(md_text)
         elif "text/plain" in data:
             text = _text(data["text/plain"])
-            parts.append(f"<pre>{html.escape(text)}</pre>" if as_html else f"```\n{text.rstrip()}\n```")
+            parts.append(f"<pre>{html.escape(text)}</pre>" if as_html else _fence(text.rstrip()))
     return parts
+
+
+def _with_attachments(cell: dict, source: str) -> str:
+    """Turn a Markdown cell's attachment: references into the pictures' data URIs."""
+    uris: dict[str, str] = {}
+    for name, data in (cell.get("attachments") or {}).items():
+        image = next((m for m in ("image/png", "image/jpeg", "image/gif", "image/svg+xml") if m in data), None)
+        if image is None:
+            continue
+        raw = _text(data[image])
+        if image == "image/svg+xml":
+            uri = "data:image/svg+xml;base64," + base64.b64encode(raw.encode()).decode()
+        else:
+            uri = f"data:{image};base64,{raw.replace(chr(10), '')}"
+        uris[name] = uri
+    if not uris:
+        return source
+
+    def _replace(match: re.Match[str]) -> str:
+        if match.group("quoted") is not None:
+            ref = match.group("quoted")
+            uri = uris.get(ref) or uris.get(unquote(ref))
+            return f'{match.group("attr")}{match.group("q")}{uri}{match.group("q")}' if uri else match.group(0)
+        ref = match.group("bare")
+        return uris.get(ref) or uris.get(unquote(ref)) or match.group(0)
+
+    return re.sub(
+        r'(?P<attr>(?i:\bsrc\s*=\s*))(?P<q>["\'])attachment:(?P<quoted>[^"\']+)\2|attachment:(?P<bare>[^\s)"\'>]+)',
+        _replace,
+        source,
+    )
 
 
 def notebook_markdown(src: Path) -> str:
@@ -68,10 +114,10 @@ def notebook_markdown(src: Path) -> str:
         source = _text(cell.get("source", cell.get("input", ""))).rstrip()
         kind = cell.get("cell_type")
         if kind == "markdown":
-            blocks.append(source)
+            blocks.append(_with_attachments(cell, source))
         elif kind == "code":
             if source:
-                blocks.append(f"```{lang}\n{source}\n```")
+                blocks.append(_fence(source, lang))
             blocks += _outputs(cell, as_html=False)
         elif source:  # raw cells
             blocks.append(source)
@@ -92,11 +138,15 @@ def ipynb_to_html(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
         source = _text(cell.get("source", cell.get("input", ""))).rstrip()
         kind = cell.get("cell_type")
         if kind == "markdown":
-            body.append(markdown.markdown(source, extensions=["extra", "sane_lists"]))
+            body.append(markdown.markdown(_with_attachments(cell, source), extensions=["extra", "sane_lists"]))
         elif kind == "code":
             if source:
                 body.append(f'<pre><code class="language-{lang}">{html.escape(source)}</code></pre>')
             body += _outputs(cell, as_html=True)
         elif source:
             body.append(f"<pre>{html.escape(source)}</pre>")
-    dst.write_text(page(src.stem, "\n".join(body)), encoding="utf-8")
+    # a notebook can come from anyone: the HTML its outputs and Markdown cells carry may not run or reach out
+    # when the page is opened (scripts, handlers, frames, pictures from the web; email.clean_fragment). Each
+    # piece is cleaned on its own: a cleaned piece is whole, so pieces can't join into a tag
+    from .email import clean_fragment
+    dst.write_text(page(src.stem, "\n".join(clean_fragment(b) for b in body)), encoding="utf-8")

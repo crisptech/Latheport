@@ -4,7 +4,20 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
-- **Fixed: map conversions.** GeoJSON areas no longer gain a duplicate corner on every conversion, GPX routes keep their description, and the CSV export fills in the description of tracks and routes.
+- **Fixed: notebook outputs with triple backticks and Markdown outputs in HTML**. Notebook outputs or code cells containing `` ``` `` now use a longer code fence in Markdown instead of ending the block early, and `text/markdown` cell outputs render as formatted HTML in `.html` conversions. Contributed by [@helmipradita](https://github.com/helmipradita) in [#54](https://github.com/crisptech/Latheport/pull/54).
+- **Fixed: pictures pasted into a notebook's Markdown cells** no longer come out as broken images. Their `attachment:` references now become the data URIs the cell already holds, in Markdown and in HTML, including names with spaces and `<img src=` references. Contributed by [@helmipradita](https://github.com/helmipradita) in [#15](https://github.com/crisptech/Latheport/pull/15).
+- **Fixed: map conversions.** GeoJSON areas no longer gain a duplicate corner on every conversion, GPX routes keep their description, and the CSV export fills in the description of tracks and routes. Contributed by [@susheelg1197](https://github.com/susheelg1197) in [#11](https://github.com/crisptech/Latheport/pull/11).
+- **Fixed: KML and KMZ lost GPS times**. Waypoint timestamps are read back, and track segments with a timestamp at every point keep their times when written. Contributed by [@maoji-y](https://github.com/maoji-y) in [#16](https://github.com/puretechteam/Latheport/pull/16).
+
+## 2026-12-05: Latheport 1.5.3, updates keep coming after the move to Crisp Tech, two contributed fixes
+
+- **Updates keep coming after Latheport moves to [github.com/crisptech](https://github.com/crisptech)**: the daily update check now asks the new home first and the old one (github.com/puretechteam) after it, and takes a release and its download from either. Copies older than 1.5.3 only take a release from the old home, so after the move their banner stays quiet: download 1.5.3 by hand once, from [the releases page](https://github.com/crisptech/Latheport/releases), and updates come by themselves again from there.
+- **Fixed: calendar tables with day-first dates** (`05/10/2026` as 5 October) were read as month-first or silently left out. The date order is now decided from the whole table, mixed tables are rejected, and rows without a readable date are counted in a note. Contributed by [@bfs2021](https://github.com/bfs2021) in [#14](https://github.com/puretechteam/Latheport/pull/14).
+- **Fixed: turning a folder into a comic (CBZ, CBR, CB7, CBT) packed every file in it**, Thumbs.db, desktop.ini, .DS_Store, __MACOSX and text files included. Only the pages (the pictures a folder turned into a PDF uses, in their subfolders) and ComicInfo.xml go in now, and the conversion says how many files were left out. Contributed by [@Aadithya-kl](https://github.com/Aadithya-kl) in [#12](https://github.com/puretechteam/Latheport/pull/12).
+
+## 2026-11-26: Latheport 1.5.2, safer pages from notebooks and saved web pages
+
+- **Safer pages from notebooks and saved web pages**: a Jupyter notebook or an .mht web archive turned into HTML (or PDF) now loses its scripts, event handlers, frames, plugins, refreshes and pictures or styles from the web, as mail already did, so opening the result runs nothing and contacts no server. Tables, text, the file's own pictures and its own styles stay. A 400-cell notebook converts in 0.20 s instead of 0.16 s; a saved page of 2,000 paragraphs in 0.21 s instead of 0.02 s.
 
 ## 2026-11-12: Latheport 1.5.1, faster 7z, Open with Latheport, fixes for the move from ConvertAll
 
