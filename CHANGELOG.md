@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: GeoJSON dropped the map's name**. A top-level name (for example a GPX `<metadata><name>`) is now written on the FeatureCollection, so converting to GeoJSON and back keeps it.
 - **Fixed: pictures pasted into a notebook's Markdown cells** no longer come out as broken images. Their `attachment:` references now become the data URIs the cell already holds, in Markdown and in HTML, including names with spaces and `<img src=` references. Contributed by [@helmipradita](https://github.com/helmipradita) in [#15](https://github.com/crisptech/Latheport/pull/15).
 - **Fixed: KML and KMZ lost GPS times**. Waypoint timestamps are read back, and track segments with a timestamp at every point keep their times when written. Contributed by [@maoji-y](https://github.com/maoji-y) in [#16](https://github.com/puretechteam/Latheport/pull/16).
 

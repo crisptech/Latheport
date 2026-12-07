@@ -359,8 +359,11 @@ def write_geojson(m: Map) -> bytes:
             if any(p.time for s in segs for p in s):
                 props["coordTimes"] = [[p.time for p in s] for s in segs]
         features.append({"type": "Feature", "properties": props, "geometry": geom})
-    return (json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, indent=1)
-            + "\n").encode("utf-8")
+    fc: dict = {"type": "FeatureCollection"}
+    if m.name:
+        fc["name"] = m.name
+    fc["features"] = features
+    return (json.dumps(fc, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
 
 
 # ---- table of points
