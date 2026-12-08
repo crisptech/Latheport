@@ -164,7 +164,8 @@ def read_vcards(text: str) -> list[dict]:
                 _add(rec, "Email", _unescape(value))
             elif name == "TEL":
                 kinds = _types(params)
-                label = next((_TEL[t] for t in kinds if t in _TEL), "Phone")
+                # fax wins over the place: Outlook writes TEL;WORK;FAX, and the order of the types must not matter
+                label = "Fax" if "fax" in kinds else next((_TEL[t] for t in kinds if t in _TEL), "Phone")
                 _add(rec, label, _unescape(value).removeprefix("tel:"))
             elif name == "ADR":
                 parts = [_unescape(p) for p in _split(value, ";")]
