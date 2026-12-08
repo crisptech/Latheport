@@ -13,7 +13,7 @@ from pathlib import Path
 
 from ..errors import ConversionError
 from ..losses import loss
-from ..registry import converter
+from ..registry import converter, note
 from ..safety import read_capped
 from ..textfile import decode
 
@@ -292,12 +292,33 @@ def read_kmz(src: Path) -> Map:
 
 # ---- GeoJSON
 
+def _gj_text(value) -> str:
+    """A GeoJSON property as text: null reads as absent, and a list or object as its JSON."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False)
+    return str(value)
+
+
+# the properties the map model holds itself; the rest are reported as left out
+_GJ_HELD = frozenset({"name", "desc", "description", "time", "coordTimes", "times"})
+
+
+def _gj_left_out_note(keys: set[str]) -> str:
+    shown = sorted(keys)
+    rest = f" and {len(shown) - 5} more" if len(shown) > 5 else ""
+    return "GeoJSON properties other than name, description and time are left out: " + ", ".join(shown[:5]) + rest
+
+
 def _gj_points(coords, times=None) -> list[Point]:
     pts = []
     for i, c in enumerate(coords or []):
         if isinstance(c, (list, tuple)) and len(c) >= 2:
             pts.append(Point(float(c[1]), float(c[0]), _float(c[2]) if len(c) > 2 else None,
-                             str(times[i]) if times and i < len(times) else ""))
+                             _gj_text(times[i]) if times and i < len(times) else ""))
     return pts
 
 
@@ -313,14 +334,16 @@ def read_geojson(data: bytes) -> Map:
 
 
 def _geojson_map(obj) -> Map:
-    m = Map(obj.get("name", "") if isinstance(obj, dict) else "")
+    m = Map(_gj_text(obj.get("name")) if isinstance(obj, dict) else "")
     features = obj.get("features", []) if obj.get("type") == "FeatureCollection" else [obj]
+    left_out: set[str] = set()
     for f in features:
         if not isinstance(f, dict):
             continue
         props = (f.get("properties") or {}) if f.get("type") == "Feature" else {}
         geom = f.get("geometry") if f.get("type") == "Feature" else f
-        name, desc = str(props.get("name", "")), str(props.get("desc", props.get("description", "")))
+        name, desc = _gj_text(props.get("name")), _gj_text(props.get("desc")) or _gj_text(props.get("description"))
+        left_out |= {k for k in props if k not in _GJ_HELD}
         times = props.get("coordTimes") or props.get("times")
         geoms = geom.get("geometries", []) if geom and geom.get("type") == "GeometryCollection" else [geom]
         line = None
@@ -328,7 +351,7 @@ def _geojson_map(obj) -> Map:
             kind, c = g.get("type"), g.get("coordinates")
             if kind in ("Point", "MultiPoint"):
                 for p in _gj_points([c] if kind == "Point" else c):
-                    p.name, p.desc, p.time = name, desc, str(props.get("time", ""))
+                    p.name, p.desc, p.time = name, desc, _gj_text(props.get("time"))
                     m.points.append(p)
                 continue
             if line is None:
@@ -346,6 +369,8 @@ def _geojson_map(obj) -> Map:
                     if poly:
                         line.segments.append(_gj_points(poly[0]))  # the outer ring
     m.lines = [line for line in m.lines if any(line.segments)]
+    if left_out:
+        note(_gj_left_out_note(left_out))
     return m
 
 
