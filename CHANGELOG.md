@@ -5,7 +5,7 @@ Newest first. Each entry is dated by when it landed.
 ## Unreleased
 
 - **Fixed: XML with namespaces** keeps the prefixes the document wrote (`feed`, `atom:title`, `@xml:lang`) and carries its `xmlns` declarations, so a namespaced feed converts to JSON with readable keys and back to XML that parses to the same namespaced names instead of `_http___www.w3.org_2005_Atom_feed`. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#57](https://github.com/crisptech/Latheport/pull/57).
-
+- **Fixed: JSON Lines** keeps Unicode line separators inside strings when converting to and from JSON.
 - **Fixed: structured data to XML** keeps empty lists as empty elements and reports renamed keys or characters removed to produce well-formed XML. Contributed by [@AyushPaul26](https://github.com/AyushPaul26) in [#55](https://github.com/crisptech/Latheport/pull/55).
 - **Fixed: KML and KMZ files with spaces around commas in `<coordinates>`** (such as `-122.0, 37.0, 10`) no longer drop points or fail with "No places or tracks found in this file". Contributed by [@AbuzaidXA](https://github.com/AbuzaidXA) in [#52](https://github.com/crisptech/Latheport/pull/52).
 - **Fixed: notebook outputs with triple backticks and Markdown outputs in HTML**. Notebook outputs or code cells containing `` ``` `` now use a longer code fence in Markdown instead of ending the block early, and `text/markdown` cell outputs render as formatted HTML in `.html` conversions. Contributed by [@helmipradita](https://github.com/helmipradita) in [#54](https://github.com/crisptech/Latheport/pull/54).
