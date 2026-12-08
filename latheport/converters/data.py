@@ -97,7 +97,8 @@ def load(path: Path, fmt: str):
     if fmt == "json":
         return json.loads(text())
     if fmt == "jsonl":
-        return [json.loads(line) for line in text().splitlines() if line.strip()]
+        # JSON Lines uses LF (or CRLF), not Unicode separators inside strings.
+        return [json.loads(line) for line in text().split("\n") if line.strip()]
     if fmt == "plist":
         with path.open("rb") as f:
             return plistlib.load(f)  # XML or binary
