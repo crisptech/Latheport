@@ -123,9 +123,25 @@ def load(path: Path, fmt: str):
         body = text()  # Excel's "CSV" is often Windows-1252, its "Unicode text" UTF-16
         delim = "\t" if fmt == "tsv" else _sniff_delim(body[:4096])
         rows = csv.DictReader(io.StringIO(body, newline=""), delimiter=delim)
-        if rows.fieldnames:
-            rows.fieldnames = _unique(rows.fieldnames)  # name,value,value: both values kept
-        return list(rows)
+        header = rows.fieldnames = _unique(rows.fieldnames or [])
+        records = list(rows)
+        # DictReader puts cells past the header under its default restkey, None.
+        overflow_rows = [record for record in records if None in record]
+        if overflow_rows:
+            max_extra = max(len(record[None]) for record in overflow_rows)
+            extra_names = [
+                f"column{i}"
+                for i in range(len(header) + 1, len(header) + max_extra + 1)
+            ]
+            extra_names = _unique([*header, *extra_names])[len(header) :]
+            for record in overflow_rows:
+                record.update(zip(extra_names, record.pop(None)))
+            row_word = "row" if len(overflow_rows) == 1 else "rows"
+            note(
+                f"Added extra columns for {len(overflow_rows)} {fmt.upper()} {row_word} "
+                "with more cells than the header"
+            )
+        return records
     if fmt == "xlsx":
         from openpyxl import load_workbook
         wb = load_workbook(path, read_only=True, data_only=True)
