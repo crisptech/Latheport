@@ -23,16 +23,73 @@ TABLE = {"csv", "tsv", "xlsx", "sqlite"}
 
 # ---- XML <-> dict (attributes as "@name", text as "#text") ----
 
-def _xml_to_obj(el: ET.Element):
-    obj: dict = {f"@{k}": v for k, v in el.attrib.items()}
-    for child in el:
-        val = _xml_to_obj(child)
-        if child.tag in obj:
-            if not isinstance(obj[child.tag], list):
-                obj[child.tag] = [obj[child.tag]]
-            obj[child.tag].append(val)
+XML_NAMESPACE = "http://www.w3.org/XML/1998/namespace"
+_XML_LOCAL_RE = re.compile(r"[A-Za-z_][\w.\-]*\Z")
+
+
+def _xml_parse(text):
+    """Return the root and the namespace declarations each element makes.
+
+    A ``{uri}local`` tag loses the prefix the document wrote if the declarations
+    stay behind, so each element keeps the declarations it makes itself
+    (``<feed xmlns="...">`` and ``<feed xmlns:atom="...">``) rather than one
+    document-wide map: a declaration written on an inner element would otherwise
+    be attributed to the root.
+    """
+    declarations: dict[int, tuple] = {}
+    pending: list = []
+    root = None
+    for event, item in ET.iterparse(io.StringIO(text), events=("start-ns", "start", "end")):
+        if event == "start-ns":
+            pending.append(item)
+        elif event == "start":
+            if pending:
+                declarations[id(item)] = tuple(pending)
+                pending.clear()
         else:
-            obj[child.tag] = val
+            root = item
+    return root, declarations
+
+
+def _xml_prefixes(declarations) -> dict:
+    """Map each namespace URI to the prefix the document wrote for it first."""
+    prefixes = {}
+    for made in declarations.values():
+        for prefix, uri in made:
+            prefixes.setdefault(uri, prefix)
+    return prefixes
+
+
+def _xml_name(name, prefixes) -> str:
+    """Turn ``{uri}local`` into the document's own ``prefix:local``, or ``local`` for the default namespace."""
+    if not isinstance(name, str) or not name.startswith("{"):
+        return name
+    uri, _, local = name[1:].partition("}")
+    if uri == XML_NAMESPACE:  # xml: is bound by definition and never declared
+        return f"xml:{local}"
+    prefix = prefixes.get(uri, "")
+    return f"{prefix}:{local}" if prefix else local
+
+
+def _xml_to_obj(el: ET.Element, prefixes=None, declarations=None):
+    prefixes = prefixes or {}
+    declarations = declarations or {}
+    obj: dict = {}
+    for prefix, uri in declarations.get(id(el), ()):
+        # `@xmlns` / `@xmlns:atom`: the prefixed names below cannot be mapped
+        # back to their namespace on the way out without them.
+        obj["@xmlns" if not prefix else f"@xmlns:{prefix}"] = uri
+    for k, v in el.attrib.items():
+        obj[f"@{_xml_name(k, prefixes)}"] = v
+    for child in el:
+        name = _xml_name(child.tag, prefixes)
+        val = _xml_to_obj(child, prefixes, declarations)
+        if name in obj:
+            if not isinstance(obj[name], list):
+                obj[name] = [obj[name]]
+            obj[name].append(val)
+        else:
+            obj[name] = val
     # mixed content (<p>Hello <b>world</b> again</p>): the text after each child is kept with the element's own
     parts = [(el.text or "").strip()] + [(child.tail or "").strip() for child in el]
     text = " ".join(t for t in parts if t)
@@ -43,24 +100,56 @@ def _xml_to_obj(el: ET.Element):
     return obj
 
 
-def _obj_to_xml(parent: ET.Element, tag: str, val) -> None:
+def _xml_scope(val, scope) -> dict:
+    """Add the declarations a dict carries to the prefixes already in scope."""
+    scope = dict(scope or {})
+    if isinstance(val, dict):
+        for key, uri in val.items():
+            if key == "@xmlns":
+                scope[""] = _scalar(uri)
+            elif key.startswith("@xmlns:"):
+                scope[key[len("@xmlns:"):]] = _scalar(uri)
+    return scope
+
+
+def _xml_prefixed(name: str, scope) -> bool:
+    """Whether `name` is a prefix:local pair this element has a declaration for."""
+    prefix, colon, local = name.partition(":")
+    return bool(colon and local and prefix and (prefix == "xml" or prefix in scope)
+                and _XML_LOCAL_RE.match(local))
+
+
+def _xml_element_name(tag, scope) -> str:
+    name = str(tag)
+    return name if _xml_prefixed(name, scope) else _safe_tag(name)
+
+
+def _xml_attribute_name(name, scope) -> str:
+    return name if _xml_prefixed(name, scope) else _safe_tag(name)
+
+
+def _obj_to_xml(parent: ET.Element, tag: str, val, scope=None) -> None:
+    scope = _xml_scope(val, scope)
     if isinstance(val, list):
         if not val:
-            ET.SubElement(parent, _safe_tag(tag))
+            ET.SubElement(parent, _xml_element_name(tag, scope))
         for item in val:
-            _obj_to_xml(parent, tag, item)
+            _obj_to_xml(parent, tag, item, scope)
         return
-    el = ET.SubElement(parent, _safe_tag(tag))
+    el = ET.SubElement(parent, _xml_element_name(tag, scope))
     if isinstance(val, dict):
         for k, v in val.items():
-            if k.startswith("@"):
+            if k == "@xmlns" or k.startswith("@xmlns:"):
                 el.set(k[1:], _xml_scalar(v))
+            elif k.startswith("@"):
+                el.set(_xml_attribute_name(k[1:], scope), _xml_scalar(v))
             elif k == "#text":
                 el.text = _xml_scalar(v)
             else:
-                _obj_to_xml(el, k, v)
+                _obj_to_xml(el, k, v, scope)
     elif val is not None:
         el.text = _xml_scalar(val)
+
 
 
 def _safe_tag(tag) -> str:
@@ -97,7 +186,8 @@ def load(path: Path, fmt: str):
     if fmt == "json":
         return json.loads(text())
     if fmt == "jsonl":
-        return [json.loads(line) for line in text().splitlines() if line.strip()]
+        # JSON Lines uses LF (or CRLF), not Unicode separators inside strings.
+        return [json.loads(line) for line in text().split("\n") if line.strip()]
     if fmt == "plist":
         with path.open("rb") as f:
             return plistlib.load(f)  # XML or binary
@@ -108,8 +198,9 @@ def load(path: Path, fmt: str):
     if fmt == "toml":
         return tomllib.loads(text())
     if fmt == "xml":
-        root = ET.fromstring(text())
-        return {root.tag: _xml_to_obj(root)}
+        root, declarations = _xml_parse(text())
+        prefixes = _xml_prefixes(declarations)
+        return {_xml_name(root.tag, prefixes): _xml_to_obj(root, prefixes, declarations)}
     if fmt == "ini":
         # no default-section magic: [DEFAULT] is kept as written instead of copied into every section
         cp = configparser.ConfigParser(interpolation=None, default_section="\0", strict=False)
