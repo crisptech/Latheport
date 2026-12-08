@@ -105,7 +105,7 @@ def _pdf_notes(src: str, dst: str, opts: dict) -> list:
         out.append(loss("Scanned pages' text read by a smart tool (OCR) and laid over them unseen, so it can be searched "
                         "and copied: in Latin letters, and a word now and then can come out wrong", weight=0))
     if opts.get("pages") or opts.get("split") or opts.get("compress") or opts.get("searchable"):
-        out.append(loss("Page labels and accessibility tags aren't kept (bookmarks, links, form fields and the "
+        out.append(loss("Accessibility tags aren't kept (page labels, bookmarks, links, form fields and the "
                         "document's details are)", weight=0))
     else:
         out.append(loss("Saved as it is: set Pages, Split into, Compress or Make searchable to change it", weight=0))
