@@ -288,6 +288,27 @@ def _drop_none(v):
     return v
 
 
+def _too_big(v, low: int, high: int) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool) and not low <= v <= high
+
+
+def _fields(names) -> str:
+    names = list(dict.fromkeys(names))
+    return ", ".join(names[:5]) + (f" and {len(names) - 5} more" if len(names) > 5 else "")
+
+
+def _plist_ints(v, key: str, found: list):
+    """A property list holds whole numbers from -2**63 to 2**64 - 1: larger ones become text."""
+    if isinstance(v, dict):
+        return {k: _plist_ints(x, f"{key}.{k}" if key else str(k), found) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_plist_ints(x, key, found) for x in v]
+    if _too_big(v, -(1 << 63), (1 << 64) - 1):
+        found.append(key or "value")
+        return str(v)
+    return v
+
+
 def dump(data, path: Path, fmt: str) -> None:
     if fmt == "json":
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
@@ -299,8 +320,12 @@ def dump(data, path: Path, fmt: str) -> None:
         path.write_text("".join(json.dumps(i, ensure_ascii=False, default=str) + "\n" for i in items),
                         encoding="utf-8")
     elif fmt == "plist":
+        big: list[str] = []
+        tree = _plist_ints(_drop_none(json.loads(json.dumps(data, default=str))), "", big)
+        if big:
+            note(f"Whole numbers too large for a property list were stored as text: {_fields(big)}")
         with path.open("wb") as f:
-            plistlib.dump(_drop_none(json.loads(json.dumps(data, default=str))), f, sort_keys=False)
+            plistlib.dump(tree, f, sort_keys=False)
     elif fmt == "yaml":
         import yaml
         path.write_text(yaml.safe_dump(json.loads(json.dumps(data, default=str)), sort_keys=False,
@@ -382,10 +407,17 @@ def _dump_sqlite(data, path: Path) -> None:
             recs = _records(rows)
             cols = list(dict.fromkeys(k for r in recs for k in r)) or ["value"]
             quote = lambda s: '"{}"'.format(str(s).replace('"', '""'))
-            defs = ", ".join(f"{quote(c)} {_sql_type(r.get(c) for r in recs)}" for c in cols)
+            # SQLite holds whole numbers from -2**63 to 2**63 - 1. A column with a larger one is
+            # TEXT, so its digits come back unchanged (an INTEGER or REAL column would round them)
+            big = [c for c in cols if any(_too_big(r.get(c), -(1 << 63), (1 << 63) - 1) for r in recs)]
+            if big:
+                note(f"Whole numbers too large for SQLite were stored as text: {_fields(big)}")
+            defs = ", ".join(f"{quote(c)} {'TEXT' if c in big else _sql_type(r.get(c) for r in recs)}"
+                             for c in cols)
             con.execute(f"CREATE TABLE {quote(name)} ({defs})")
             con.executemany(f"INSERT INTO {quote(name)} VALUES ({', '.join('?' * len(cols))})",
-                            [[r.get(c) for c in cols] for r in recs])
+                            [[str(r[c]) if c in big and _too_big(r.get(c), -(1 << 63), (1 << 63) - 1)
+                              else r.get(c) for c in cols] for r in recs])
         con.commit()
     finally:
         con.close()
