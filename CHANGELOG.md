@@ -4,7 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
-- **Fixed: vCard numbers written `TEL;WORK;FAX` or `TEL;HOME;FAX`** are labelled "Fax" like `TEL;FAX;WORK`, so the label no longer depends on the order of the types.
+- **Fixed: vCard numbers written `TEL;WORK;FAX` or `TEL;HOME;FAX`** are labelled "Fax" like `TEL;FAX;WORK`, so the label no longer depends on the order of the types. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#58](https://github.com/crisptech/Latheport/pull/58).
 - **Fixed: structured data to XML** keeps empty lists as empty elements and reports renamed keys or characters removed to produce well-formed XML. Contributed by [@AyushPaul26](https://github.com/AyushPaul26) in [#55](https://github.com/crisptech/Latheport/pull/55).
 - **Fixed: KML and KMZ files with spaces around commas in `<coordinates>`** (such as `-122.0, 37.0, 10`) no longer drop points or fail with "No places or tracks found in this file". Contributed by [@AbuzaidXA](https://github.com/AbuzaidXA) in [#52](https://github.com/crisptech/Latheport/pull/52).
 - **Fixed: notebook outputs with triple backticks and Markdown outputs in HTML**. Notebook outputs or code cells containing `` ``` `` now use a longer code fence in Markdown instead of ending the block early, and `text/markdown` cell outputs render as formatted HTML in `.html` conversions. Contributed by [@helmipradita](https://github.com/helmipradita) in [#54](https://github.com/crisptech/Latheport/pull/54).
