@@ -16,6 +16,7 @@ from ..errors import ConversionError
 from ..losses import loss
 from ..registry import converter, note
 from ..textfile import read_text
+from .excel import sheet_names
 
 TREE = {"json", "jsonl", "yaml", "toml", "xml", "ini", "plist"}
 TABLE = {"csv", "tsv", "xlsx", "sqlite"}
@@ -349,8 +350,8 @@ def dump(data, path: Path, fmt: str) -> None:
         sheets = data if isinstance(data, dict) and data and all(isinstance(v, list) for v in data.values()) \
             and len(data) > 1 else {"Sheet1": data}
         wb.remove(wb.active)
-        for name, rows in sheets.items():
-            ws = wb.create_sheet(str(name)[:31])
+        for name, rows in zip(sheet_names(sheets), sheets.values()):
+            ws = wb.create_sheet(name)
             recs = _records(rows)
             fields = list(dict.fromkeys(k for r in recs for k in r))
             ws.append(fields)
