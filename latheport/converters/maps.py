@@ -29,6 +29,9 @@ class Point:
     time: str = ""  # ISO 8601, as the file had it
     name: str = ""
     desc: str = ""
+    sym: str = ""  # GPX <sym>
+    hr: str = ""   # GPX heart rate, from the Garmin TrackPoint extension
+    cad: str = ""  # GPX cadence: the point's own, else its segment's
 
 
 @dataclass
@@ -93,11 +96,64 @@ def _parse_xml(data: bytes):
 
 # ---- GPX
 
-def _gpx_point(el) -> Point | None:
+# The Garmin TrackPoint extension. Exporters vary the prefix (gpxtpx:, gpxx:, a default one), never the URI,
+# so heart rate and cadence are found by the namespace they are in, not by the name they are written with.
+GPX_TPX = "http://www.garmin.com/xmlschemas/TrackPointExtension/v1"
+_TPX_TAG = "{http://www.garmin.com/xmlschemas/TrackPointExtension/"
+_TPX_HELD = ("hr", "cad")
+_GPX_HELD = "coordinates, elevation, name, description, time, symbol, heart rate and cadence"
+
+
+def _all_points(m: Map):
+    yield from m.points
+    for line in m.lines:
+        for seg in line.segments:
+            yield from seg
+
+
+def _tpx_values(el) -> dict[str, str]:
+    """The heart rate and cadence in this element's <extensions> (a track point's or a segment's)."""
+    ext = _child(el, "extensions")
+    if ext is None:
+        return {}
+    return {_local(e.tag): (e.text or "").strip() for e in ext.iter()
+            if e.tag.startswith(_TPX_TAG) and _local(e.tag) in _TPX_HELD and (e.text or "").strip()}
+
+
+def _gpx_left_out(skipped: dict[str, int], el) -> None:
+    """Count the extension elements the model can't hold, so one note can name them for the whole file."""
+    ext = _child(el, "extensions")
+    if ext is None:
+        return
+    for e in ext.iter():
+        name = _local(e.tag)
+        if e is ext or len(e) or name == "TrackPointExtension":
+            continue
+        if name in _TPX_HELD and e.tag.startswith(_TPX_TAG):
+            continue
+        skipped[name] = skipped.get(name, 0) + 1
+
+
+def _gpx_left_out_note(counts: dict[str, int]) -> str:
+    shown = sorted(counts)
+    rest = f" and {len(shown) - 5} more" if len(shown) > 5 else ""
+    named = ", ".join(f"{name} ({counts[name]})" for name in shown[:5])
+    return f"GPX elements other than {_GPX_HELD} are left out: {named}{rest}"
+
+
+def _gpx_point(el, skipped: dict[str, int], cad: str = "") -> Point | None:
     lat, lon = _float(el.get("lat")), _float(el.get("lon"))
     if lat is None or lon is None:
         return None
-    return Point(lat, lon, _float(_text(el, "ele")), _text(el, "time"), _text(el, "name"), _text(el, "desc"))
+    desc, cmt = _text(el, "desc"), _text(el, "cmt")
+    if cmt and desc:  # <cmt> is the description only when there is no <desc>
+        skipped["cmt"] = skipped.get("cmt", 0) + 1
+    if _text(el, "type"):
+        skipped["type"] = skipped.get("type", 0) + 1
+    tpx = _tpx_values(el)
+    _gpx_left_out(skipped, el)
+    return Point(lat, lon, _float(_text(el, "ele")), _text(el, "time"), _text(el, "name"),
+                 desc or cmt, _text(el, "sym"), tpx.get("hr", ""), tpx.get("cad") or cad)
 
 
 def read_gpx(data: bytes) -> Map:
@@ -106,13 +162,20 @@ def read_gpx(data: bytes) -> Map:
         raise ConversionError("Not a GPX file")
     meta = _child(root, "metadata")
     m = Map(_text(meta, "name") if meta is not None else "")
-    m.points = [p for p in map(_gpx_point, _children(root, "wpt")) if p]
+    skipped: dict[str, int] = {}
+    m.points = [p for p in (_gpx_point(el, skipped) for el in _children(root, "wpt")) if p]
     for rte in _children(root, "rte"):
-        pts = [p for p in map(_gpx_point, _children(rte, "rtept")) if p]
+        pts = [p for p in (_gpx_point(el, skipped) for el in _children(rte, "rtept")) if p]
         m.lines.append(Line(_text(rte, "name"), "route", [pts], _text(rte, "desc")))
     for trk in _children(root, "trk"):
-        segs = [[p for p in map(_gpx_point, _children(seg, "trkpt")) if p] for seg in _children(trk, "trkseg")]
+        segs = []
+        for seg in _children(trk, "trkseg"):
+            seg_cad = _tpx_values(seg).get("cad", "")  # a point's own cadence wins over its segment's
+            _gpx_left_out(skipped, seg)
+            segs.append([p for p in (_gpx_point(el, skipped, seg_cad) for el in _children(seg, "trkpt")) if p])
         m.lines.append(Line(_text(trk, "name"), "track", [s for s in segs if s], _text(trk, "desc")))
+    if skipped:
+        note(_gpx_left_out_note(skipped))
     return m
 
 
@@ -131,6 +194,8 @@ def _ring(seg: list[Point]) -> list[Point]:
 def write_gpx(m: Map) -> bytes:
     ns = "http://www.topografix.com/GPX/1/1"
     root = ET.Element("gpx", {"version": "1.1", "creator": "Latheport", "xmlns": ns})
+    if any(p.hr or p.cad for p in _all_points(m)):
+        root.set("xmlns:gpxtpx", GPX_TPX)
     if m.name:
         ET.SubElement(ET.SubElement(root, "metadata"), "name").text = m.name
 
@@ -144,6 +209,15 @@ def write_gpx(m: Map) -> bytes:
             ET.SubElement(el, "name").text = p.name
         if p.desc:
             ET.SubElement(el, "desc").text = p.desc
+        if p.sym:
+            ET.SubElement(el, "sym").text = p.sym
+        if p.hr or p.cad:
+            ext = ET.SubElement(el, "extensions")
+            tpx = ET.SubElement(ext, "gpxtpx:TrackPointExtension")
+            if p.hr:
+                ET.SubElement(tpx, "gpxtpx:hr").text = p.hr
+            if p.cad:
+                ET.SubElement(tpx, "gpxtpx:cad").text = p.cad
 
     for p in m.points:
         point(root, "wpt", p)
@@ -427,14 +501,22 @@ def write_geojson(m: Map) -> bytes:
 def write_csv(m: Map) -> bytes:
     out = io.StringIO()
     w = csv.writer(out, lineterminator="\n")
-    w.writerow(["type", "name", "segment", "latitude", "longitude", "elevation", "time", "description"])
+    pts = list(_all_points(m))
+    extra = [(label, attr) for label, attr in (("symbol", "sym"), ("heart_rate", "hr"), ("cadence", "cad"))
+             if any(getattr(p, attr) for p in pts)]
+    w.writerow(["type", "name", "segment", "latitude", "longitude", "elevation", "time", "description"]
+               + [label for label, _ in extra])
+
+    def row(kind: str, name: str, segment, p: Point, desc: str) -> list:
+        head = [kind, name, segment, p.lat, p.lon, "" if p.ele is None else p.ele, p.time, desc]
+        return head + [getattr(p, attr) for _, attr in extra]
+
     for p in m.points:
-        w.writerow(["waypoint", p.name, "", p.lat, p.lon, "" if p.ele is None else p.ele, p.time, p.desc])
+        w.writerow(row("waypoint", p.name, "", p, p.desc))
     for line in m.lines:
         for i, seg in enumerate(line.segments, 1):
             for p in seg:
-                w.writerow([line.kind, line.name, i, p.lat, p.lon, "" if p.ele is None else p.ele, p.time,
-                            line.desc])
+                w.writerow(row(line.kind, line.name, i, p, line.desc))
     return out.getvalue().encode("utf-8")
 
 
