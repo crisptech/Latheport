@@ -247,36 +247,44 @@ YAML_GROWTH, YAML_FREE = 20, 100_000  # nodes aliases may expand to: 20 times th
 
 
 def _load_yaml(text: str):
-    """safe_load, but an "alias bomb" is refused: a few hundred bytes whose aliases nest (each naming the one
+    """safe_load, but every document is read: one document comes back as it always has, several as a list
+    of documents. An "alias bomb" is refused: a few hundred bytes whose aliases nest (each naming the one
     before ten times) expand to gigabytes once written out, though they load as shared objects."""
     import yaml
     loader = yaml.SafeLoader(text)
     try:
-        node = loader.get_single_node()
-        if node is None:
+        docs = []
+        while loader.check_node():
+            docs.append(_yaml_document(loader, loader.get_node()))
+        if not docs:
             return None
-        own, done, expanded = set(), {}, 0
-        stack: list = [(node, False)]
-        while stack:  # each node's expanded size, children first, without recursion
-            n, ready = stack.pop()
-            if ready:
-                kids = _yaml_kids(n)
-                done[id(n)] = 1 + sum(done[id(k)] for k in kids)
-                continue
-            if id(n) in done:
-                continue
-            if id(n) in own:
-                raise ConversionError("This YAML file refers to itself (an alias inside its own anchor)")
-            own.add(id(n))
-            stack.append((n, True))
-            stack.extend((k, False) for k in _yaml_kids(n) if id(k) not in done)
-        expanded = done[id(node)]
-        if expanded > YAML_GROWTH * len(own) + YAML_FREE:
-            raise ConversionError(f"This YAML file's aliases expand to {expanded:,} values (from {len(own):,} "
-                                  "written): too many to convert")
-        return loader.construct_document(node)
+        return docs[0] if len(docs) == 1 else docs
     finally:
         loader.dispose()
+
+
+def _yaml_document(loader, node):
+    """One document's value, after refusing aliases that expand beyond what the file wrote."""
+    own, done, expanded = set(), {}, 0
+    stack: list = [(node, False)]
+    while stack:  # each node's expanded size, children first, without recursion
+        n, ready = stack.pop()
+        if ready:
+            kids = _yaml_kids(n)
+            done[id(n)] = 1 + sum(done[id(k)] for k in kids)
+            continue
+        if id(n) in done:
+            continue
+        if id(n) in own:
+            raise ConversionError("This YAML file refers to itself (an alias inside its own anchor)")
+        own.add(id(n))
+        stack.append((n, True))
+        stack.extend((k, False) for k in _yaml_kids(n) if id(k) not in done)
+    expanded = done[id(node)]
+    if expanded > YAML_GROWTH * len(own) + YAML_FREE:
+        raise ConversionError(f"This YAML file's aliases expand to {expanded:,} values (from {len(own):,} "
+                              "written): too many to convert")
+    return loader.construct_document(node)
 
 
 def _yaml_kids(node) -> list:
