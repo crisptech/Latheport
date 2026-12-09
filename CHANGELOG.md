@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: elevations in GPX and KML keep every digit and are never written with an exponent.** `1234.567` came out as `1234.57`, `123456.5` as `123456`, and `0.00001234` as `1.234e-05`, which isn't a valid elevation; both writers now write plain decimals, and every value reads back as it went in. Contributed by [@minlee95333](https://github.com/minlee95333).
 - **Fixed: common calendar date formats in CSV files** (`10/25/26`, `Oct 25 2026`, `25-Oct-2026`, and `25 October 2026`) now produce calendar events. Contributed by [@SamDevlab](https://github.com/SamDevlab) in [#65](https://github.com/crisptech/Latheport/pull/65).
 - **Fixed: CSV and TSV rows wider than the header** keep extra cells in named columns and report how many rows needed them. Contributed by [@shubhamm1210](https://github.com/shubhamm1210) in [#64](https://github.com/crisptech/Latheport/pull/64).
 - **Fixed: whole numbers beyond 64 bits to PLIST and SQLite** (such as `123456789012345678901234567890` in a JSON file) no longer stop the conversion with "didn't work" or "Python int too large to convert to SQLite INTEGER". They are stored as text with the same digits, and a note names the fields. Contributed by [@dongheun89](https://github.com/dongheun89) in [#63](https://github.com/crisptech/Latheport/pull/63).

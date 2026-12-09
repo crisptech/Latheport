@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 import zlib
 from dataclasses import dataclass, field
+from decimal import Decimal
 from pathlib import Path
 
 from ..errors import ConversionError
@@ -69,6 +70,20 @@ def _float(s) -> float | None:
         return None
 
 
+def _decimal(value: float) -> str:
+    """A number as plain decimal digits: no exponent, and no digit dropped or invented.
+
+    `:g` kept six significant digits, so an elevation of 1234.567 was written as 1234.57 and 0.00001234
+    as 1.234e-05, which GPX and KML readers needn't accept. repr() gives the shortest text that reads
+    back as the same number, except that it turns to an exponent where that is shorter; Decimal spells
+    those out in full.
+    """
+    text = repr(float(value))
+    if "e" in text:
+        text = format(Decimal(text), "f")
+    return text.removesuffix(".0")
+
+
 def _parse_xml(data: bytes):
     try:
         return ET.fromstring(data)
@@ -122,7 +137,7 @@ def write_gpx(m: Map) -> bytes:
     def point(parent, tag: str, p: Point) -> None:
         el = ET.SubElement(parent, tag, {"lat": f"{p.lat:.7f}", "lon": f"{p.lon:.7f}"})
         if p.ele is not None:
-            ET.SubElement(el, "ele").text = f"{p.ele:g}"
+            ET.SubElement(el, "ele").text = _decimal(p.ele)
         if p.time:
             ET.SubElement(el, "time").text = p.time
         if p.name:
@@ -231,7 +246,8 @@ def write_kml(m: Map) -> bytes:
     ET.SubElement(ET.SubElement(style, "PolyStyle"), "color").text = "400000ff"
 
     def coords(pts: list[Point]) -> str:
-        return " ".join(f"{p.lon:.7f},{p.lat:.7f}" + (f",{p.ele:g}" if p.ele is not None else "") for p in pts)
+        return " ".join(f"{p.lon:.7f},{p.lat:.7f}" + (f",{_decimal(p.ele)}" if p.ele is not None else "")
+                        for p in pts)
 
     def timed_track(parent, pts: list[Point]) -> None:
         root.set("xmlns:gx", "http://www.google.com/kml/ext/2.2")
@@ -241,7 +257,7 @@ def write_kml(m: Map) -> bytes:
         for p in pts:
             coord = f"{p.lon:.7f} {p.lat:.7f}"
             if p.ele is not None:
-                coord += f" {p.ele:g}"
+                coord += f" {_decimal(p.ele)}"
             ET.SubElement(track, "gx:coord").text = coord
 
     def placemark(name: str, desc: str):
