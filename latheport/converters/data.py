@@ -82,17 +82,24 @@ def _xml_to_obj(el: ET.Element, prefixes=None, declarations=None):
         obj["@xmlns" if not prefix else f"@xmlns:{prefix}"] = uri
     for k, v in el.attrib.items():
         obj[f"@{_xml_name(k, prefixes)}"] = v
+    previous = None
     for child in el:
         name = _xml_name(child.tag, prefixes)
         val = _xml_to_obj(child, prefixes, declarations)
         if name in obj:
+            if name != previous:
+                note("Interleaved XML children were grouped by name; their order was not kept")
             if not isinstance(obj[name], list):
                 obj[name] = [obj[name]]
             obj[name].append(val)
         else:
             obj[name] = val
+        previous = name
     # mixed content (<p>Hello <b>world</b> again</p>): the text after each child is kept with the element's own
-    parts = [(el.text or "").strip()] + [(child.tail or "").strip() for child in el]
+    tails = [(child.tail or "").strip() for child in el]
+    if any(tails):
+        note("Text after XML children was moved into the element's text")
+    parts = [(el.text or "").strip(), *tails]
     text = " ".join(t for t in parts if t)
     if not obj:
         return text or None
