@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: JSON to Excel with a whole number longer than 15 digits** (such as `12345678901234567`) no longer stores it as a rounded number: it is written as text, so the digits survive, and a note names the fields.
 - **Fixed: dotted keys that collide with nested keys** when converting structured data to tables now keep both values in numbered columns, with consistent column names across rows. Contributed by [@SamDevlab](https://github.com/SamDevlab) in [#67](https://github.com/crisptech/Latheport/pull/67).
 - **Fixed: elevations in GPX and KML keep every digit and are never written with an exponent.** `1234.567` came out as `1234.57`, `123456.5` as `123456`, and `0.00001234` as `1.234e-05`, which isn't a valid elevation; both writers now write plain decimals, and every value reads back as it went in. Contributed by [@minlee95333](https://github.com/minlee95333) in [#66](https://github.com/crisptech/Latheport/pull/66).
 - **Fixed: common calendar date formats in CSV files** (`10/25/26`, `Oct 25 2026`, `25-Oct-2026`, and `25 October 2026`) now produce calendar events. Contributed by [@SamDevlab](https://github.com/SamDevlab) in [#65](https://github.com/crisptech/Latheport/pull/65).
