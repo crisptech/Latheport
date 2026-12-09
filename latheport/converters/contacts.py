@@ -164,7 +164,8 @@ def read_vcards(text: str) -> list[dict]:
                 _add(rec, "Email", _unescape(value))
             elif name == "TEL":
                 kinds = _types(params)
-                label = next((_TEL[t] for t in kinds if t in _TEL), "Phone")
+                # fax wins over the place: Outlook writes TEL;WORK;FAX, and the order of the types must not matter
+                label = "Fax" if "fax" in kinds else next((_TEL[t] for t in kinds if t in _TEL), "Phone")
                 _add(rec, label, _unescape(value).removeprefix("tel:"))
             elif name == "ADR":
                 parts = [_unescape(p) for p in _split(value, ";")]
@@ -333,26 +334,35 @@ def read_events(text: str) -> list[dict]:
     return events
 
 
-_DATE_FORMATS = ("%Y-%m-%d", "%m/%d/%Y", "%m-%d-%Y", "%d.%m.%Y", "%Y/%m/%d", "%d %b %Y", "%b %d, %Y")
-_DAY_FIRST_FORMATS = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%Y/%m/%d", "%d %b %Y", "%b %d, %Y")
-_DAY_FIRST_HINT = re.compile(r"^\s*(\d{1,2})[/-](\d{1,2})[/-]\d{4}(?!\d)")  # whole numeric d/m/yyyy or m/d/yyyy at the start of the cell, not ISO
+_DATE_FORMATS = (
+    "%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%m-%d-%Y", "%d.%m.%Y", "%Y/%m/%d",
+    "%d %b %Y", "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%d-%b-%Y", "%d %B %Y",
+)
+_DAY_FIRST_FORMATS = (
+    "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%Y/%m/%d",
+    "%d %b %Y", "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%d-%b-%Y", "%d %B %Y",
+)
+_DAY_FIRST_HINT = re.compile(r"^\s*(\d{1,2})([/-])(\d{1,2})\2(\d{2}|\d{4})(?!\d)")  # Supported numeric date-order evidence; not ISO.
 _TIME_FORMATS = ("%H:%M", "%H:%M:%S", "%I:%M %p", "%I:%M:%S %p", "%I:%M%p")
 
 
 def _day_order(values: list[str]) -> tuple[bool, str | None, tuple[str, str] | None]:
-    """Decide day-first from every numeric date cell in a table.
+    """Decide day-first from supported numeric date cells in a table.
 
     A first number over 12 (and a valid month second) means day first; a second over 12
-    (with a valid month first) means month first. A malformed pair such as 99/99/2026
-    cannot decide the table. Returns (day_first, month_cell, ambiguous) -- the cells to
-    quote when reporting a month-first default or a table that holds both orders.
+    (with a valid month first) means month first. Two-digit years count only for the
+    month-first format currently parsed. A malformed pair such as 99/99/2026 cannot
+    decide the table. Returns (day_first, month_cell, ambiguous) -- the cells to quote
+    when reporting a month-first default or a table that holds both orders.
     """
     day, month, day_cell, month_cell, ambiguous = False, False, None, None, None
     for value in values:
         m = _DAY_FIRST_HINT.search(str(value))
         if not m:
             continue
-        a, b = int(m[1]), int(m[2])
+        a, b = int(m[1]), int(m[3])
+        if len(m[4]) == 2 and not (m[2] == "/" and 1 <= a <= 12 and 12 < b <= 31):
+            continue  # Only month-first two-digit years with slashes are currently parsed.
         if 12 < a <= 31 and 1 <= b <= 12:
             day, day_cell = True, str(value)
             if month and ambiguous is None:
