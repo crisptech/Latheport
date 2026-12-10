@@ -294,7 +294,21 @@ def _shift(when: str, delta: dt.timedelta) -> str:
     return (t + delta).isoformat() + ("Z" if z else "")
 
 
+def _counted(count: int, singular: str, plural: str) -> str:
+    return f"{count} {singular if count == 1 else plural}"
+
+
 def read_events(text: str) -> list[dict]:
+    tasks = len(_components(text, "VTODO"))
+    journals = len(_components(text, "VJOURNAL"))
+    if tasks or journals:
+        left = []
+        if tasks:
+            left.append(_counted(tasks, "task", "tasks"))
+        if journals:
+            left.append(_counted(journals, "journal entry", "journal entries"))
+        note(f"{' and '.join(left)} {'was' if tasks + journals == 1 else 'were'} left out: "
+             "tables hold events only")
     events = []
     for lines in _components(text, "VEVENT"):
         rec: dict = {}
