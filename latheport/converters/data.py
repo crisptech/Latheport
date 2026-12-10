@@ -82,17 +82,24 @@ def _xml_to_obj(el: ET.Element, prefixes=None, declarations=None):
         obj["@xmlns" if not prefix else f"@xmlns:{prefix}"] = uri
     for k, v in el.attrib.items():
         obj[f"@{_xml_name(k, prefixes)}"] = v
+    previous = None
     for child in el:
         name = _xml_name(child.tag, prefixes)
         val = _xml_to_obj(child, prefixes, declarations)
         if name in obj:
+            if name != previous:
+                note("Interleaved XML children were grouped by name; their order was not kept")
             if not isinstance(obj[name], list):
                 obj[name] = [obj[name]]
             obj[name].append(val)
         else:
             obj[name] = val
+        previous = name
     # mixed content (<p>Hello <b>world</b> again</p>): the text after each child is kept with the element's own
-    parts = [(el.text or "").strip()] + [(child.tail or "").strip() for child in el]
+    tails = [(child.tail or "").strip() for child in el]
+    if any(tails):
+        note("Text after XML children was moved into the element's text")
+    parts = [(el.text or "").strip(), *tails]
     text = " ".join(t for t in parts if t)
     if not obj:
         return text or None
@@ -426,6 +433,13 @@ def _too_big(v, low: int, high: int) -> bool:
     return isinstance(v, int) and not isinstance(v, bool) and not low <= v <= high
 
 
+_EXCEL_EXACT = 10 ** 15  # a double keeps 15 significant digits: a longer whole number is rounded
+
+
+def _rounds_in_excel(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool) and abs(v) >= _EXCEL_EXACT
+
+
 def _fields(names) -> str:
     names = list(dict.fromkeys(names))
     return ", ".join(names[:5]) + (f" and {len(names) - 5} more" if len(names) > 5 else "")
@@ -512,9 +526,13 @@ def dump(data, path: Path, fmt: str) -> None:
             ws = wb.create_sheet(name)
             recs = _records(rows)
             fields = list(dict.fromkeys(k for r in recs for k in r))
+            wide = [k for k in fields if any(_rounds_in_excel(r.get(k)) for r in recs)]
+            if wide:
+                note(f"Whole numbers too large for Excel were stored as text: {_fields(wide)}")
             ws.append(fields)
             for r in recs:
-                ws.append([r.get(k) for k in fields])
+                ws.append([str(r.get(k)) if k in wide and _rounds_in_excel(r.get(k)) else r.get(k)
+                           for k in fields])
         wb.save(path)
     elif fmt == "sqlite":
         _dump_sqlite(data, path)
