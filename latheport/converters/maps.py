@@ -399,11 +399,11 @@ def _geojson_map(obj) -> Map:
                 line = Line(name, "track", [], desc)
                 m.lines.append(line)
             if kind == "LineString":
-                line.segments.append(_gj_points(c, times))
+                _add_ring(line, _gj_points(c, times))
             elif kind == "MultiLineString":
                 for i, seg in enumerate(c or []):
                     seg_times = times[i] if times and i < len(times) and isinstance(times[i], list) else None
-                    line.segments.append(_gj_points(seg, seg_times))
+                    _add_ring(line, _gj_points(seg, seg_times))
             elif kind in ("Polygon", "MultiPolygon"):
                 line.kind = "area"
                 for poly in ([c] if kind == "Polygon" else c or []):
