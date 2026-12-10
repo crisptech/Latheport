@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: Excel formulas with no saved result** (a workbook written by a script, rather than saved by Excel) became empty cells. The cell now reads as its formula text (`=A2+B2`), and the note says how many formulas had no saved result; a workbook whose formulas do have saved results reads exactly as before. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#27](https://github.com/crisptech/Latheport/issues/27).
 - **XML conversions** now say when interleaved children are regrouped by name or text after a child is moved. Contributed by [@friedman-max](https://github.com/friedman-max) in [#77](https://github.com/crisptech/Latheport/pull/77).
 - **Fixed: tasks (`VTODO`) and journal entries (`VJOURNAL`) in a calendar** were dropped without a word when converting to CSV or JSON; the conversion now says how many were left out, and a calendar without them gains no note. Reading tasks as rows is still to come. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#74](https://github.com/crisptech/Latheport/pull/74).
 - **Fixed: JSON to Excel with a whole number longer than 15 digits** (such as `12345678901234567`) no longer stores it as a rounded number: it is written as text, so the digits survive, and a note names the fields. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#69](https://github.com/crisptech/Latheport/pull/69).
