@@ -23,10 +23,26 @@ TABLE = {"csv", "tsv", "xlsx", "sqlite"}
 
 # ---- XML <-> dict (attributes as "@name", text as "#text") ----
 
-def _xml_to_obj(el: ET.Element):
+def _xml_interleaved(el: ET.Element) -> bool:
+    """A tag that comes back after another one (a, b, a): grouping its children by name moves it."""
+    done: set[str] = set()
+    last = None
+    for child in el:
+        if child.tag == last:
+            continue
+        if child.tag in done:
+            return True
+        if last is not None:
+            done.add(last)
+        last = child.tag
+    return False
+
+
+def _xml_to_obj(el: ET.Element, lost: dict[str, int] | None = None):
+    lost = {} if lost is None else lost
     obj: dict = {f"@{k}": v for k, v in el.attrib.items()}
     for child in el:
-        val = _xml_to_obj(child)
+        val = _xml_to_obj(child, lost)
         if child.tag in obj:
             if not isinstance(obj[child.tag], list):
                 obj[child.tag] = [obj[child.tag]]
@@ -36,6 +52,13 @@ def _xml_to_obj(el: ET.Element):
     # mixed content (<p>Hello <b>world</b> again</p>): the text after each child is kept with the element's own
     parts = [(el.text or "").strip()] + [(child.tail or "").strip() for child in el]
     text = " ".join(t for t in parts if t)
+    if len(el):
+        # a tail that isn't whitespace is text after a child, which comes back before that child;
+        # leading whitespace and the indentation ET.indent adds are not text the user wrote
+        if any((child.tail or "").strip() for child in el):
+            lost["text"] = lost.get("text", 0) + 1
+        if _xml_interleaved(el):
+            lost["order"] = lost.get("order", 0) + 1
     if not obj:
         return text or None
     if text:
@@ -109,7 +132,17 @@ def load(path: Path, fmt: str):
         return tomllib.loads(text())
     if fmt == "xml":
         root = ET.fromstring(text())
-        return {root.tag: _xml_to_obj(root)}
+        lost: dict[str, int] = {}
+        data = {root.tag: _xml_to_obj(root, lost)}
+        if lost.get("order"):
+            n = lost["order"]
+            note(f"{n} element{'s' if n != 1 else ''} had a tag come back after another one: "
+                 "JSON groups same-named children, so their order is lost")
+        if lost.get("text"):
+            n = lost["text"]
+            note(f"{n} element{'s' if n != 1 else ''} had text between or after its children: "
+                 "JSON joins it into the element's text, so where it sat is lost")
+        return data
     if fmt == "ini":
         # no default-section magic: [DEFAULT] is kept as written instead of copied into every section
         cp = configparser.ConfigParser(interpolation=None, default_section="\0", strict=False)
