@@ -36,12 +36,28 @@ def _load(src: Path) -> tuple[list[dict], str]:
     return cells, lang
 
 
+# nbformat 3 keeps an output's forms on the output itself, under short names (nbformat 4: "data", by MIME type)
+_V3_FORMS = {"text": "text/plain", "html": "text/html", "png": "image/png", "jpeg": "image/jpeg",
+             "svg": "image/svg+xml", "markdown": "text/markdown"}
+_V3_KINDS = {"pyout": "execute_result", "pyerr": "error"}
+
+
+def _heading(cell: dict, source: str) -> str:
+    """An nbformat 3 heading cell as a Markdown heading: its level as # marks, on one line."""
+    level = cell.get("level")
+    level = min(max(level, 1), 6) if isinstance(level, int) and not isinstance(level, bool) else 1
+    title = " ".join(source.split())
+    return f"{'#' * level} {title}" if title else ""
+
+
 def _outputs(cell: dict, as_html: bool) -> list[str]:
     """Each saved output as a Markdown (or HTML) snippet, richest form first."""
     parts = []
     for out in cell.get("outputs", []):
-        kind = out.get("output_type")
-        data = out.get("data", {})
+        kind = _V3_KINDS.get(out.get("output_type"), out.get("output_type"))
+        data = out.get("data")
+        if not isinstance(data, dict):
+            data = {} if kind == "stream" else {mime: out[name] for name, mime in _V3_FORMS.items() if name in out}
         if kind == "stream":
             text = _text(out.get("text"))
         elif kind == "error":
@@ -115,6 +131,8 @@ def notebook_markdown(src: Path) -> str:
         kind = cell.get("cell_type")
         if kind == "markdown":
             blocks.append(_with_attachments(cell, source))
+        elif kind == "heading":  # nbformat 3
+            blocks.append(_heading(cell, source))
         elif kind == "code":
             if source:
                 blocks.append(_fence(source, lang))
@@ -139,6 +157,8 @@ def ipynb_to_html(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
         kind = cell.get("cell_type")
         if kind == "markdown":
             body.append(markdown.markdown(_with_attachments(cell, source), extensions=["extra", "sane_lists"]))
+        elif kind == "heading":  # nbformat 3
+            body.append(markdown.markdown(_heading(cell, source), extensions=["extra", "sane_lists"]))
         elif kind == "code":
             if source:
                 body.append(f'<pre><code class="language-{lang}">{html.escape(source)}</code></pre>')
