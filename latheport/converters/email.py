@@ -52,11 +52,23 @@ def _read_eml(src: Path) -> Mail:
         # An attached email is multipart too. walk() will visit its own attachments.
         if part.get_content_type() == "message/rfc822" and part.is_multipart():
             for inner in part.iter_parts():
+                if part.get("Content-Transfer-Encoding", "").lower() == "base64":
+                    try:
+                        raw = base64.b64decode(inner.get_payload(decode=True) or b"")
+                    except ValueError:
+                        pass
+                    else:
+                        decoded = email.message_from_bytes(raw, policy=policy.default)
+                        if decoded.keys():
+                            inner = decoded
                 subject = str(inner.get("Subject") or part.get_filename() or "(no subject)")
                 body = inner.get_body(preferencelist=("plain", "html"))
                 text = ""
                 if body is not None:
-                    text = body.get_content()
+                    try:
+                        text = body.get_content()
+                    except (LookupError, UnicodeError):
+                        text = decode(body.get_payload(decode=True) or b"")
                     if body.get_content_type() == "text/html":
                         from bs4 import BeautifulSoup
                         text = BeautifulSoup(text, "html.parser").get_text("\n")

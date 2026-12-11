@@ -38,3 +38,24 @@ def test_html_only_forward_uses_filename_and_plain_text(tmp_path):
     assert "invite.eml" in result
     assert "Lunch tomorrow" in result
     assert "<script>" not in result
+
+
+@pytest.mark.parametrize("charset", ["unknown-8bit", "undefined", "x-unknown", "x-bogus"])
+@pytest.mark.parametrize("encoded", [False, True])
+def test_forward_with_invalid_charset(tmp_path, charset, encoded):
+    import base64
+
+    inner = (f"Subject: Inner subject\nContent-Type: text/plain; charset={charset}\n\n"
+             .encode() + b"Caf\xe9 INNER")
+    if encoded:
+        inner = b"Content-Transfer-Encoding: base64\n\n" + base64.b64encode(inner)
+    else:
+        inner = b"\n" + inner
+    src, dst = tmp_path / "mail.eml", tmp_path / "mail.txt"
+    src.write_bytes(b"Content-Type: multipart/mixed; boundary=OUT\n\n--OUT\n"
+                    b"Content-Type: text/plain\n\nCover\n--OUT\n"
+                    b"Content-Type: message/rfc822\n" + inner + b"\n--OUT--\n")
+    mail_convert(src, dst, "eml", "txt")
+    output = dst.read_text(encoding="utf-8")
+    assert "Inner subject" in output
+    assert "Café INNER" in output
