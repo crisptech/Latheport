@@ -1,5 +1,6 @@
 """Structured data: JSON, JSON Lines, YAML, TOML, XML, INI, plist, and tables (CSV, TSV, XLSX, SQLite)."""
 
+import base64
 import configparser
 import csv
 import datetime as dt
@@ -437,6 +438,20 @@ def _fields(names) -> str:
     return ", ".join(names[:5]) + (f" and {len(names) - 5} more" if len(names) > 5 else "")
 
 
+def _bytes_to_base64(v, key: str, found: list):
+    """A property list's <data> value is bytes, and every other target here is text (JSON, YAML, TOML,
+    XML, INI, CSV, Excel), so bytes are written as base64 text, which keeps them exactly; the note names
+    the fields. plistlib turns those bytes into a string like "b'\\x00\\x01'" when str() reaches them."""
+    if isinstance(v, dict):
+        return {k: _bytes_to_base64(x, f"{key}.{k}" if key else str(k), found) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_bytes_to_base64(x, key, found) for x in v]
+    if isinstance(v, (bytes, bytearray)):
+        found.append(key or "value")
+        return base64.b64encode(bytes(v)).decode("ascii")
+    return v
+
+
 def _plist_ints(v, key: str, found: list):
     """A property list holds whole numbers from -2**63 to 2**64 - 1: larger ones become text."""
     if isinstance(v, dict):
@@ -450,6 +465,11 @@ def _plist_ints(v, key: str, found: list):
 
 
 def dump(data, path: Path, fmt: str) -> None:
+    if fmt != "plist":  # a property list holds bytes in <data>; the other targets carry text only
+        binary: list[str] = []
+        data = _bytes_to_base64(data, "", binary)
+        if binary:
+            note(f"Binary data was written as base64 text: {_fields(binary)}")
     if fmt == "json":
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     elif fmt == "jsonl":
