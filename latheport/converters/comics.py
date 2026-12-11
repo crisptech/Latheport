@@ -3,15 +3,17 @@
 import io
 import re
 import shutil
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image, ImageOps
 
-from .. import cancel
+from .. import cancel, pdfium
 from ..detect import COMICS
 from ..errors import ConversionError
 from ..losses import loss
 from ..registry import converter, note, option
+from ..safety import Refused, read_capped
 from .archives import compress, extract_to
 from .images import READ as PIL_READ
 from .images import enable_heif, prepare
@@ -19,6 +21,8 @@ from .pdf import PDF_DPI
 
 PAGE_EXT = {f".{e}" for e in PIL_READ} | {".jpeg", ".jpe", ".jfif", ".tif", ".heif"}
 WRITABLE = COMICS  # CBR too: stored RAR via packport (or WinRAR when installed)
+INFO = "comicinfo.xml"
+INFO_LIMIT = 4 << 20  # a ComicInfo.xml is a few kilobytes: more than this isn't one
 
 
 def _natural(p: Path) -> list:
@@ -60,6 +64,34 @@ def images_to_pdf(pages: list[Path], dst: Path) -> None:
     pdfium.images_to_pdf(data, dst, PDF_DPI)
 
 
+def _comic_details(work: Path) -> dict[str, str]:
+    """The details a comic's ComicInfo.xml gives its PDF — Title, the writer as Author, the series as Subject —
+    and nothing at all for a comic without one: its PDF has no title, as it never had."""
+    found = sorted((p for p in work.rglob("*") if p.is_file() and p.name.lower() == INFO), key=_natural)
+    if not found:
+        return {}
+    try:
+        with found[0].open("rb") as f:
+            root = ET.fromstring(read_capped(f, found[0].name, INFO_LIMIT))
+    except (OSError, Refused, ET.ParseError) as exc:
+        note(f"{found[0].name} couldn't be read ({exc}): the PDF has no title")
+        return {}
+
+    def text(tag: str) -> str:
+        el = root.find(tag)
+        return " ".join(el.text.split()) if el is not None and el.text else ""
+
+    title, series, number, writer = text("Title"), text("Series"), text("Number"), text("Writer")
+    details = {}
+    if title or series:  # no title of its own: "Night Watch 3", the way the comic reads as an ebook
+        details["Title"] = title or series + (f" {number}" if number else "")
+    if writer:
+        details["Author"] = writer
+    if series:
+        details["Subject"] = series
+    return details
+
+
 @converter(inputs=COMICS, outputs={"pdf"}, terminal=True)
 def comic_to_pdf(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     work = dst.parent / "_pages"
@@ -71,6 +103,9 @@ def comic_to_pdf(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     if not pages:
         raise ConversionError("No page images found in this comic")
     images_to_pdf(pages, dst)
+    details = _comic_details(work)
+    if details and not pdfium.set_details(dst, details):
+        note("The comic's details couldn't be added to the PDF")
 
 
 @converter(inputs={"folder"}, outputs={"pdf"}, terminal=True)

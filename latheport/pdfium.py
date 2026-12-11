@@ -12,6 +12,7 @@ import contextlib
 import ctypes
 import io
 import math
+import re
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -99,6 +100,45 @@ def images_to_pdf(pages: list[tuple[bytes, tuple[int, int]]], dst: Path, dpi: in
             doc.save(str(dst))
         finally:
             doc.close()
+
+
+def _text(s: str) -> bytes:
+    """s as a PDF text string: plain when it's ASCII, else UTF-16 with a byte order mark (as hexadecimal)."""
+    if all(32 <= ord(c) < 127 for c in s):
+        return b"(" + s.encode("ascii").replace(b"\\", b"\\\\").replace(b"(", b"\\(").replace(b")", b"\\)") + b")"
+    return b"<FEFF" + s.encode("utf-16-be").hex().upper().encode("ascii") + b">"
+
+
+def set_details(dst: Path, details: dict[str, str]) -> bool:
+    """The PDF at dst (one written here) gets these details of its own (Title, Author, Subject), along with the
+    ones it has already. PDFium reads a PDF's Info dictionary but has no way to write one, so they go in the way
+    a PDF takes anything added to it after it was written: an incremental update, one more cross-reference
+    section and trailer after the file with a new Info object, so the pages and every byte before them stay as
+    they are. False, and the file untouched, if dst doesn't end the way a PDF written here does."""
+    with opened(dst) as doc:
+        info = {**{k: v for k, v in doc.get_metadata_dict().items() if v}, **{k: v for k, v in details.items() if v}}
+    data = dst.read_bytes()
+    anchor = data.rfind(b"startxref")
+    trailer_at = data.rfind(b"trailer", 0, anchor) if anchor > 0 else -1
+    if trailer_at < 0:
+        return False
+    trailer = data[trailer_at:anchor]
+    size = re.search(rb"/Size\s+(\d+)", trailer)
+    root = re.search(rb"/Root\s+(\d+)\s+(\d+)\s+R", trailer)
+    previous = re.search(rb"startxref\s+(\d+)", data[anchor:])
+    if not (size and root and previous):
+        return False
+    number = int(size.group(1))  # the file's objects are 1 to Size - 1: the new one comes after them
+    body = b"".join(b"/" + k.encode("ascii") + b" " + _text(v) + b"\n" for k, v in info.items())
+    obj = b"%d 0 obj\n<<\n" % number + body + b">>\nendobj\n"
+    start = len(data)
+    xref_at = start + len(obj)
+    dst.write_bytes(data + obj +
+                    b"xref\n0 1\n0000000000 65535 f \n%d 1\n%010d 00000 n \ntrailer\n<<\n/Size %d\n"
+                    b"/Root %s %s R\n/Info %d 0 R\n/Prev %d\n>>\nstartxref\n%d\n%%%%EOF\n"
+                    % (number, start, number + 1, root.group(1), root.group(2), number,
+                       int(previous.group(1)), xref_at))
+    return True
 
 
 def stored_picture(page) -> tuple[bytes, str] | None:
