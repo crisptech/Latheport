@@ -3,6 +3,7 @@ with olefile) become a readable HTML page or plain text, and .mht web archives o
 HTML file (pictures inlined). PDF comes from the HTML (pdf.py)."""
 
 import base64
+import codecs
 import datetime as dt
 import email
 import email.utils
@@ -37,6 +38,14 @@ class Mail:
 
 # ---- reading
 
+def _part_text(part, default: str = "ascii") -> str:
+    data = part.get_payload(decode=True) or b""
+    try:
+        return data.decode(part.get_content_charset() or default, "replace")
+    except LookupError:
+        return decode(data)
+
+
 def _read_eml(src: Path) -> Mail:
     with src.open("rb") as f:
         msg = email.message_from_binary_file(f, policy=policy.default)
@@ -46,7 +55,7 @@ def _read_eml(src: Path) -> Mail:
     for kind in ("html", "plain"):
         body = msg.get_body(preferencelist=(kind,))
         if body is not None:
-            setattr(mail, "html" if kind == "html" else "text", body.get_content())
+            setattr(mail, "html" if kind == "html" else "text", _part_text(body))
     for part in msg.walk():
         if part.is_multipart() or part.get_content_maintype() == "text" and not part.get_filename():
             continue
@@ -60,7 +69,21 @@ def _read_eml(src: Path) -> Mail:
 _MSG_PROPS = {"Subject": "0037", "From": "0C1A", "To": "0E04", "Cc": "0E03"}
 
 
-def _msg_prop(ole, pid: str, prefix: str = ""):
+def _code_page(number: int) -> str:
+    names = {65001: "utf-8", 20127: "ascii", 51932: "euc_jp", 936: "gbk", 54936: "gb18030"}
+    if 28591 <= number <= 28605:
+        name = f"iso8859-{number - 28590}"
+    elif 50220 <= number <= 50222:
+        name = "iso2022_jp"
+    else:
+        name = names.get(number, f"cp{number}")
+    try:
+        return codecs.lookup(name).name
+    except LookupError:
+        return "cp1252"
+
+
+def _msg_prop(ole, pid: str, prefix: str = "", *, encoding: str = "cp1252"):
     for typ in ("001F", "001E", "0102"):
         name = f"{prefix}__substg1.0_{pid}{typ}"
         if ole.exists(name):
@@ -68,21 +91,26 @@ def _msg_prop(ole, pid: str, prefix: str = ""):
             if typ == "001F":
                 return data.decode("utf-16-le", "replace").rstrip("\x00")
             if typ == "001E":
-                return data.decode("cp1252", "replace").rstrip("\x00")
+                return data.decode(encoding, "replace").rstrip("\x00")
             return data
     return None
 
 
-def _msg_date(ole) -> str:
-    """Sent (or else received) time from the fixed-size property table."""
-    if not ole.exists("__properties_version1.0"):
-        return ""
-    data = ole.openstream("__properties_version1.0").read()
+def _fixed_properties(ole) -> dict[int, int]:
     found = {}
+    if not ole.exists("__properties_version1.0"):
+        return found
+    data = ole.openstream("__properties_version1.0").read()
     for off in range(32, len(data) - 15, 16):
         tag, = struct.unpack_from("<I", data, off)
         if tag & 0xFFFF == 0x0040:  # PT_SYSTIME
             found[tag >> 16] = struct.unpack_from("<Q", data, off + 8)[0]
+        elif tag in (0x3FFD0003, 0x3FDE0003):  # Message and Internet code pages (PT_LONG)
+            found[tag >> 16] = struct.unpack_from("<I", data, off + 8)[0]
+    return found
+
+
+def _msg_date(found: dict[int, int]) -> str:
     ticks = found.get(0x0039) or found.get(0x0E06)
     if not ticks:
         return ""
@@ -95,33 +123,40 @@ def _read_msg(src: Path) -> Mail:
     if not olefile.isOleFile(str(src)):
         raise ConversionError("Not an Outlook message")
     with olefile.OleFileIO(str(src)) as ole:
+        fixed = _fixed_properties(ole)
+        encoding = _code_page(fixed.get(0x3FFD, 1252))
+
+        def prop(pid: str, prefix: str = ""):
+            return _msg_prop(ole, pid, prefix, encoding=encoding)
+
         mail = Mail()
         for key, pid in _MSG_PROPS.items():
-            value = _msg_prop(ole, pid)
+            value = prop(pid)
             if isinstance(value, str) and value:
                 mail.headers[key] = value
-        sender = _msg_prop(ole, "5D01") or _msg_prop(ole, "0C1F")  # SMTP address
+        sender = prop("5D01") or prop("0C1F")  # SMTP address
         if isinstance(sender, str) and sender and sender not in mail.headers.get("From", ""):
             mail.headers["From"] = f"{mail.headers.get('From', '')} <{sender}>".strip()
-        date = _msg_date(ole)
+        date = _msg_date(fixed)
         if date:
             mail.headers["Date"] = date
-        body = _msg_prop(ole, "1000")
+        body = prop("1000")
         mail.text = body if isinstance(body, str) else ""
-        raw_html = _msg_prop(ole, "1013")
+        raw_html = prop("1013")
         if isinstance(raw_html, bytes):
-            mail.html = decode(raw_html)
+            page = fixed.get(0x3FDE) or fixed.get(0x3FFD)
+            mail.html = raw_html.decode(_code_page(page), "replace") if page else decode(raw_html)
         elif isinstance(raw_html, str):
             mail.html = raw_html
         for storage in sorted({e[0] for e in ole.listdir() if e[0].startswith("__attach_version1.0_#")}):
             prefix = f"{storage}/"
-            data = _msg_prop(ole, "3701", prefix)
+            data = prop("3701", prefix)
             if not isinstance(data, bytes):
                 continue  # an attached Outlook item, not a file
-            name = next((n for n in (_msg_prop(ole, p, prefix) for p in ("3707", "3704", "3001"))
+            name = next((n for n in (prop(p, prefix) for p in ("3707", "3704", "3001"))
                          if isinstance(n, str) and n), "attachment")
-            mime = _msg_prop(ole, "370E", prefix)
-            cid = _msg_prop(ole, "3712", prefix)
+            mime = prop("370E", prefix)
+            cid = prop("3712", prefix)
             mail.attachments.append(Attachment(name, data, mime if isinstance(mime, str) and mime else
                                                "application/octet-stream", cid if isinstance(cid, str) else ""))
     if not (mail.headers or mail.text or mail.html):
@@ -297,14 +332,14 @@ def mht_to_html(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     root = next((p for p in parts if p.get_content_type() == "text/html"), None)
     if root is None:
         raise ConversionError("No web page found in this archive")
-    page_html = root.get_content()
+    page_html = _part_text(root)
     # every part as a data URI, stylesheets last: the pictures they load (url(...)) go into them first
     others = sorted((p for p in parts if p is not root), key=lambda p: p.get_content_type() == "text/css")
     uris: dict[str, str] = {}
     for part in others:
         data = part.get_payload(decode=True) or b""
         if part.get_content_type() == "text/css":
-            data = _swap_refs(data.decode(part.get_content_charset() or "utf-8", "replace"), uris).encode("utf-8")
+            data = _swap_refs(_part_text(part, "utf-8"), uris).encode("utf-8")
         uri = _data_uri(part.get_content_type(), data)
         for ref in (part["Content-Location"], part["Content-ID"] and "cid:" + part["Content-ID"].strip("<> ")):
             if ref:

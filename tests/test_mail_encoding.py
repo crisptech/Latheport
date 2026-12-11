@@ -1,0 +1,50 @@
+import io
+import struct
+from contextlib import nullcontext
+from unittest.mock import Mock
+
+import olefile
+import pytest
+
+from latheport.converters.email import _read_eml, _read_msg, mht_to_html
+
+
+def test_unknown_charset(tmp_path):
+    src = tmp_path / "subject.eml"
+    src.write_bytes(b"Content-Type: text/plain; charset=unknown-8bit\r\n\r\nCaf\xe9")
+    assert _read_eml(src).text == "Café"
+
+
+def test_unknown_page_and_stylesheet_charsets(tmp_path):
+    src, dst = tmp_path / "page.mht", tmp_path / "page.html"
+    src.write_bytes(
+        b'Content-Type: multipart/related; boundary=b\r\n\r\n'
+        b'--b\r\nContent-Type: text/html; charset=x-bogus\r\n\r\n'
+        b'<link rel="stylesheet" href="page.css"><p>Caf\xe9</p>\r\n'
+        b'--b\r\nContent-Type: text/css; charset=x-bogus\r\nContent-Location: page.css\r\n\r\n'
+        b'p { color: red }\r\n--b--\r\n'
+    )
+    mht_to_html(src, dst, "mht", "html")
+    page = dst.read_text(encoding="utf-8")
+    assert "Café" in page and "color: red" in page
+
+
+@pytest.mark.parametrize("cp", [1251, 0, 99999])
+def test_outlook_code_pages(monkeypatch, tmp_path, cp):
+    subject = "Привет" if cp == 1251 else "Café"
+    properties = bytes(32) + struct.pack("<IIII", 0x3FFD0003, 0, cp, 0)
+    properties += struct.pack("<IIII", 0x3FDE0003, 0, 65001, 0)
+    streams = {
+        "__properties_version1.0": properties,
+        "__substg1.0_0037001E": subject.encode("cp1251" if cp == 1251 else "cp1252"),
+        "__substg1.0_10130102": "<p>東京</p>".encode(),
+    }
+    ole = Mock()
+    ole.exists.side_effect = streams.__contains__
+    ole.openstream.side_effect = lambda name: io.BytesIO(streams[name])
+    ole.listdir.return_value = []
+    monkeypatch.setattr(olefile, "isOleFile", lambda path: True)
+    monkeypatch.setattr(olefile, "OleFileIO", lambda path: nullcontext(ole))
+    mail = _read_msg(tmp_path / "test.msg")
+    assert mail.headers["Subject"] == subject
+    assert mail.html == "<p>東京</p>"
