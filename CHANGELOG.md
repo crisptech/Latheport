@@ -5,6 +5,8 @@ Newest first. Each entry is dated by when it landed.
 ## Unreleased
 
 - **Fixed: DICOM pictures that use a colour table** (`PALETTE COLOR`, common in ultrasound and screen captures) come out in their colours. The table was never applied, so the picture was a grey image of the table positions: a green area could come out white.
+- **Fixed: old Jupyter notebooks (nbformat 3)** keep their headings and their saved results. A heading cell came out as plain text and is now a Markdown heading at its level (`## Section Title`); a code cell's result, pictures and errors (`pyout`, `display_data`, `pyerr`) were left out and are now read like a newer notebook's.
+- 2026-12-11: Text conversions now recognize UTF-32 files with a byte-order mark in either byte order.
 - **XML conversions** now say when interleaved children are regrouped by name or text after a child is moved. Contributed by [@friedman-max](https://github.com/friedman-max) in [#77](https://github.com/crisptech/Latheport/pull/77).
 - **Fixed: tasks (`VTODO`) and journal entries (`VJOURNAL`) in a calendar** were dropped without a word when converting to CSV or JSON; the conversion now says how many were left out, and a calendar without them gains no note. Reading tasks as rows is still to come. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#74](https://github.com/crisptech/Latheport/pull/74).
 - **Fixed: JSON to Excel with a whole number longer than 15 digits** (such as `12345678901234567`) no longer stores it as a rounded number: it is written as text, so the digits survive, and a note names the fields. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#69](https://github.com/crisptech/Latheport/pull/69).
