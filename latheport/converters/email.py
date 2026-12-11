@@ -75,7 +75,7 @@ def _html_text(data: bytes, page: int | None) -> str:
     if not page or data.startswith((codecs.BOM_UTF8, codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE,
                                     codecs.BOM_UTF32_BE)) or _utf16_without_bom(data):
         return decode(data)
-    if page in (1200, 1201, 50225, 52936) or 50220 <= page <= 50222:
+    if page in (50225, 52936) or 50220 <= page <= 50222:
         return data.decode(_code_page(page), "replace")
     try:
         return data.decode("utf-8")
@@ -86,7 +86,8 @@ def _html_text(data: bytes, page: int | None) -> str:
 
 def _code_page(number: int) -> str:
     names = {65001: "utf-8", 20127: "ascii", 51932: "euc_jp", 936: "gbk", 54936: "gb18030"}
-    names.update({1200: "utf-16-le", 1201: "utf-16-be", 20866: "koi8_r", 21866: "koi8_u",
+    # Unicode streams are detected separately from the 8-bit code page.
+    names.update({1200: "cp1252", 1201: "cp1252", 20866: "koi8_r", 21866: "koi8_u",
                   10000: "mac_roman", 51949: "euc_kr", 50225: "iso2022_kr", 52936: "hz"})
     if 28591 <= number <= 28605:
         name = f"iso8859-{number - 28590}"

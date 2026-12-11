@@ -78,3 +78,27 @@ def test_logical_hebrew(tmp_path):
     src = tmp_path / "hebrew.eml"
     src.write_bytes(b"Content-Type: text/plain; charset=iso-8859-8-i\n\n" + "שלום".encode("iso8859-8"))
     assert _read_eml(src).text == "שלום"
+
+
+@pytest.mark.parametrize("page", [1200, 1201])
+def test_outlook_unicode_code_page_preserves_8_bit_streams(monkeypatch, tmp_path, page):
+    attachment = "__attach_version1.0_#00000000"
+    streams = {
+        "__properties_version1.0": bytes(32) + struct.pack("<IIII", 0x3FFD0003, 0, page, 0),
+        "__substg1.0_0037001E": b"Plain",
+        "__substg1.0_10130102": "<p>Café</p>".encode(),
+        f"{attachment}/__substg1.0_3704001E": b"REPORT~1.PDF",
+        f"{attachment}/__substg1.0_37010102": b"attachment",
+    }
+    ole = Mock()
+    ole.exists.side_effect = streams.__contains__
+    ole.openstream.side_effect = lambda name: io.BytesIO(streams[name])
+    ole.listdir.return_value = [[attachment, "__substg1.0_37010102"]]
+    monkeypatch.setattr(olefile, "isOleFile", lambda path: True)
+    monkeypatch.setattr(olefile, "OleFileIO", lambda path: nullcontext(ole))
+
+    mail = _read_msg(tmp_path / "test.msg")
+
+    assert (mail.headers["Subject"], mail.attachments[0].name, mail.html) == (
+        "Plain", "REPORT~1.PDF", "<p>Café</p>",
+    )
