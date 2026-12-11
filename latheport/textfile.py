@@ -1,5 +1,6 @@
 """Reading text files whose encoding nobody wrote down."""
 
+from codecs import BOM_UTF32_BE, BOM_UTF32_LE
 from pathlib import Path
 
 
@@ -19,8 +20,11 @@ def _utf16_without_bom(data: bytes) -> str | None:
 
 
 def decode(data: bytes) -> str:
-    """UTF-8 (with or without a BOM) or UTF-16 (with a BOM, or plainly so without one), else Windows-1252,
+    """UTF-32 (with a BOM), UTF-8 (with or without a BOM) or UTF-16 (with a BOM, or plainly so without one), else Windows-1252,
     which is what older files saved on Windows (subtitles, CSV exports, web pages) usually are. Never fails."""
+    # The little-endian UTF-32 BOM starts with the entire UTF-16 LE BOM.
+    if data.startswith((BOM_UTF32_LE, BOM_UTF32_BE)):
+        return data.decode("utf-32", "replace")
     if data.startswith((b"\xff\xfe", b"\xfe\xff")):
         return data.decode("utf-16", "replace")
     if wide := _utf16_without_bom(data):
