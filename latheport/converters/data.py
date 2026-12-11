@@ -332,10 +332,16 @@ _NUMBER = re.compile(r"-?(?:0|[1-9]\d{0,14})(?:\.\d+)?")
 
 
 def _numbers(data):
-    """CSV cells are all text; give Excel real numbers ('007' and long IDs stay text)."""
+    """CSV cells are all text; give Excel real numbers ('007' and long IDs stay text).
+
+    A number only replaces the text when it reads back the same: `3.10` and
+    `10.50` keep their trailing zero as text, because turning them into 3.1 and
+    10.5 changes what the cell says (#28).
+    """
     def conv(v):
         if isinstance(v, str) and _NUMBER.fullmatch(v):
-            return float(v) if "." in v else int(v)
+            number = float(v) if "." in v else int(v)
+            return number if _scalar(number) == v else v
         return v
     if isinstance(data, list):
         return [{k: conv(v) for k, v in r.items()} if isinstance(r, dict) else r for r in data]
