@@ -117,10 +117,11 @@ OCR_PIXELS = 40e6  # but no bigger than this (a poster)
 STAMP = 16         # characters: text this short over a full-page picture is a scanner app's mark, not the page's
 
 
-def scanned(page) -> bool:
+def scanned(page, text: str | None = None) -> bool:
     """A page to read: it has no text of its own, or only a scanner app's stamp over a picture filling it.
-    A page with real text stays as it is: its text would be there twice."""
-    text = pdfium.text(page).strip()
+    A page with real text stays as it is: its text would be there twice. Pass text already read with
+    pdfium.text to avoid reading the page twice."""
+    text = (pdfium.text(page) if text is None else text).strip()
     return not text or (len(text) < STAMP and pdfium.picture_share(page) > 0.8)
 
 
@@ -211,12 +212,26 @@ def pdf_to_pdf(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> Path:
 
 @converter(inputs={"pdf"}, outputs={"txt"}, terminal=True)  # ebooks: bookport (ebooks.py)
 def to_text(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
-    pages = []
+    pages, scanned_pages = [], 0
     with pdfium.opened(src) as doc:
-        for i in range(len(doc)):
+        total = len(doc)
+        for i in range(total):
             cancel.check()
-            pages.append(pdfium.text(doc[i]).replace("\r\n", "\n").strip())
+            raw = pdfium.text(doc[i])
+            if scanned(doc[i], raw):
+                scanned_pages += 1
+            pages.append(raw.replace("\r\n", "\n").strip())
     dst.write_text("\n\n".join(pages), encoding="utf-8")
+    if scanned_pages == total:  # a scan: the file is empty and that must not look like a page with nothing on it
+        if total == 1:
+            note("This page is a picture with no text of its own, so the text file is empty: "
+                 "use Make searchable to read it (OCR)")
+        else:
+            note(f"All {total} pages are pictures with no text of their own, so the text file is empty: "
+                 "use Make searchable to read them (OCR)")
+    elif scanned_pages:
+        note(f"{scanned_pages} of {total} pages are pictures with no text of their own and are blank here: "
+             "use Make searchable to read them (OCR)")
 
 
 @converter(inputs={"html", "txt"}, outputs={"pdf"}, cost=2, options=("page_size", "text_size"),
