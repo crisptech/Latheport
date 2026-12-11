@@ -4,6 +4,8 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- 2026-12-10: Text and HTML conversions of EML files now show the subject and body of attached emails.
+
 - **Fixed: DICOM pictures that use a colour table** (`PALETTE COLOR`, common in ultrasound and screen captures) come out in their colours. The table was never applied, so the picture was a grey image of the table positions: a green area could come out white.
 - **Fixed: old Jupyter notebooks (nbformat 3)** keep their headings and their saved results. A heading cell came out as plain text and is now a Markdown heading at its level (`## Section Title`); a code cell's result, pictures and errors (`pyout`, `display_data`, `pyerr`) were left out and are now read like a newer notebook's.
 - 2026-12-11: Text conversions now recognize UTF-32 files with a byte-order mark in either byte order.

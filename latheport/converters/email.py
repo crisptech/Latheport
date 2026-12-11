@@ -33,6 +33,7 @@ class Mail:
     html: str = ""
     text: str = ""
     attachments: list[Attachment] = field(default_factory=list)
+    forwarded: list[str] = field(default_factory=list)
 
 
 # ---- reading
@@ -48,6 +49,19 @@ def _read_eml(src: Path) -> Mail:
         if body is not None:
             setattr(mail, "html" if kind == "html" else "text", body.get_content())
     for part in msg.walk():
+        # An attached email is multipart too. walk() will visit its own attachments.
+        if part.get_content_type() == "message/rfc822" and part.is_multipart():
+            for inner in part.iter_parts():
+                subject = str(inner.get("Subject") or part.get_filename() or "(no subject)")
+                body = inner.get_body(preferencelist=("plain", "html"))
+                text = ""
+                if body is not None:
+                    text = body.get_content()
+                    if body.get_content_type() == "text/html":
+                        from bs4 import BeautifulSoup
+                        text = BeautifulSoup(text, "html.parser").get_text("\n")
+                mail.forwarded.append(f"{subject}\n{text.strip()}")
+            continue
         if part.is_multipart() or part.get_content_maintype() == "text" and not part.get_filename():
             continue
         data = part.get_payload(decode=True) or b""
@@ -253,6 +267,8 @@ def mail_html(mail: Mail, title: str) -> str:
     head = (f"<h2>{subject}</h2><table class='mail-head'>{rows}</table><hr>"
             "<style>.mail-head th{text-align:left;padding-right:1em;color:#555;vertical-align:top}"
             ".mail-head td,.mail-head th{border:none}</style>")
+    for message in mail.forwarded:
+        listed += f"<hr><p><b>Attached message</b></p><pre>{html.escape(message)}</pre>"
     return page(title, styles + head + body + listed)
 
 
@@ -265,6 +281,8 @@ def mail_text(mail: Mail) -> str:
         text = re.sub(r"\n{3,}", "\n\n", text)
     files = [a.name for a in mail.attachments if a.name]
     tail = ("\n\nAttachments:\n" + "\n".join(f"  {n}" for n in files)) if files else ""
+    for message in mail.forwarded:
+        tail += f"\n\nAttached message: {message}"
     return f"{head}\n\n{text.strip()}{tail}\n"
 
 
