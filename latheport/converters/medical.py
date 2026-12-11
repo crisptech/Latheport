@@ -18,10 +18,23 @@ SERIES_IN_ONE_FILE = {"gif", "webp", "tiff", "pdf"}
 
 def _read(src: Path):
     import pydicom
+    with src.open("rb") as f:
+        head = f.read(132)
+    if head[128:132] != b"DICM" and b"\x00" not in head:
+        raise ConversionError("This is not a DICOM file")
     try:
-        return pydicom.dcmread(str(src), force=True)
+        ds = pydicom.dcmread(str(src), force=True)
     except Exception as exc:
         raise ConversionError(f"Couldn't read this DICOM file: {exc}") from exc
+    if not getattr(ds, "preamble", None) and not any(
+        el.keyword in (
+            "SOPClassUID", "SOPInstanceUID", "StudyInstanceUID", "SeriesInstanceUID",
+            "Modality", "Rows", "Columns", "PixelData", "TransferSyntaxUID",
+        )
+        for el in ds
+    ):
+        raise ConversionError("This is not a DICOM file")
+    return ds
 
 
 def _frames(ds) -> list[Image.Image]:
@@ -40,6 +53,17 @@ def _frames(ds) -> list[Image.Image]:
     frames = int(ds.get("NumberOfFrames", 1) or 1)
     if frames == 1:
         arr = arr[None]
+    if int(ds.get("SamplesPerPixel", 1)) == 1 and ds.get("PhotometricInterpretation") == "PALETTE COLOR":
+        # the stored values are positions in the file's colour tables, not brightness
+        from pydicom.pixels import apply_color_lut
+        try:
+            colours = np.asarray(apply_color_lut(arr, ds))
+        except Exception as exc:
+            raise ConversionError(f"Couldn't read the colour table in this DICOM file: {exc}") from exc
+        if colours.dtype.itemsize > 1:  # 16-bit table entries: keep the high byte
+            colours = colours >> (8 * (colours.dtype.itemsize - 1))
+        mode = "RGBA" if colours.shape[-1] == 4 else "RGB"
+        return [Image.fromarray(np.ascontiguousarray(f).astype(np.uint8), mode) for f in colours]
     if int(ds.get("SamplesPerPixel", 1)) == 1:
         # stored values -> real units (e.g. Hounsfield) -> the window the scanner chose for viewing
         arr = apply_modality_lut(arr, ds)
