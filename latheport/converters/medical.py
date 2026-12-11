@@ -53,6 +53,17 @@ def _frames(ds) -> list[Image.Image]:
     frames = int(ds.get("NumberOfFrames", 1) or 1)
     if frames == 1:
         arr = arr[None]
+    if int(ds.get("SamplesPerPixel", 1)) == 1 and ds.get("PhotometricInterpretation") == "PALETTE COLOR":
+        # the stored values are positions in the file's colour tables, not brightness
+        from pydicom.pixels import apply_color_lut
+        try:
+            colours = np.asarray(apply_color_lut(arr, ds))
+        except Exception as exc:
+            raise ConversionError(f"Couldn't read the colour table in this DICOM file: {exc}") from exc
+        if colours.dtype.itemsize > 1:  # 16-bit table entries: keep the high byte
+            colours = colours >> (8 * (colours.dtype.itemsize - 1))
+        mode = "RGBA" if colours.shape[-1] == 4 else "RGB"
+        return [Image.fromarray(np.ascontiguousarray(f).astype(np.uint8), mode) for f in colours]
     if int(ds.get("SamplesPerPixel", 1)) == 1:
         # stored values -> real units (e.g. Hounsfield) -> the window the scanner chose for viewing
         arr = apply_modality_lut(arr, ds)
