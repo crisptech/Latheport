@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: mail and saved pages** with unknown character sets open again. Outlook messages respect Unicode signatures and recorded code pages.
 - **Fixed: DICOM pictures that use a colour table** (`PALETTE COLOR`, common in ultrasound and screen captures) come out in their colours. The table was never applied, so the picture was a grey image of the table positions: a green area could come out white.
 - **Fixed: old Jupyter notebooks (nbformat 3)** keep their headings and their saved results. A heading cell came out as plain text and is now a Markdown heading at its level (`## Section Title`); a code cell's result, pictures and errors (`pyout`, `display_data`, `pyerr`) were left out and are now read like a newer notebook's.
 - 2026-12-11: Text conversions now recognize UTF-32 files with a byte-order mark in either byte order.
@@ -28,7 +29,6 @@ Newest first. Each entry is dated by when it landed.
 - **Fixed: pictures pasted into a notebook's Markdown cells** no longer come out as broken images. Their `attachment:` references now become the data URIs the cell already holds, in Markdown and in HTML, including names with spaces and `<img src=` references. Contributed by [@helmipradita](https://github.com/helmipradita) in [#15](https://github.com/crisptech/Latheport/pull/15).
 - **Fixed: map conversions.** GeoJSON areas no longer gain a duplicate corner on every conversion, GPX routes keep their description, and the CSV export fills in the description of tracks and routes. Contributed by [@susheelg1197](https://github.com/susheelg1197) in [#11](https://github.com/crisptech/Latheport/pull/11).
 - **Fixed: KML and KMZ lost GPS times**. Waypoint timestamps are read back, and track segments with a timestamp at every point keep their times when written. Contributed by [@maoji-y](https://github.com/maoji-y) in [#16](https://github.com/puretechteam/Latheport/pull/16).
-- 2026-12-10: Mail and saved pages with unknown character sets open again, and Outlook messages use their recorded code pages.
 
 ## 2026-12-05: Latheport 1.5.3, updates keep coming after the move to Crisp Tech, two contributed fixes
 

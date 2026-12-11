@@ -48,3 +48,33 @@ def test_outlook_code_pages(monkeypatch, tmp_path, cp):
     mail = _read_msg(tmp_path / "test.msg")
     assert mail.headers["Subject"] == subject
     assert mail.html == "<p>東京</p>"
+
+
+@pytest.mark.parametrize("page,encoding", [
+    (1252, "utf-8"), (1252, "utf-8-sig"), (28591, "cp1252"),
+    (20127, "cp1252"), (1200, "utf-16-le"), (1201, "utf-16-be"),
+    (1252, "utf-16"), (1252, "utf-16-le"),
+])
+def test_html_encoding(page, encoding):
+    from latheport.converters.email import _html_text
+
+    text = "<p>Don’t – café €</p>"
+    assert _html_text(text.encode(encoding), page) == text
+
+
+@pytest.mark.parametrize("page,codec", [
+    (20866, "koi8_r"), (21866, "koi8_u"), (10000, "mac_roman"),
+    (51949, "euc_kr"), (50225, "iso2022_kr"), (52936, "hz"),
+])
+def test_additional_code_pages(page, codec):
+    import codecs
+
+    from latheport.converters.email import _code_page
+
+    assert _code_page(page) == codecs.lookup(codec).name
+
+
+def test_logical_hebrew(tmp_path):
+    src = tmp_path / "hebrew.eml"
+    src.write_bytes(b"Content-Type: text/plain; charset=iso-8859-8-i\n\n" + "שלום".encode("iso8859-8"))
+    assert _read_eml(src).text == "שלום"

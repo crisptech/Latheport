@@ -16,7 +16,7 @@ from pathlib import Path
 
 from ..errors import ConversionError
 from ..registry import converter
-from ..textfile import decode
+from ..textfile import _utf16_without_bom, decode
 from .markup import page
 
 
@@ -41,7 +41,8 @@ class Mail:
 def _part_text(part, default: str = "ascii") -> str:
     data = part.get_payload(decode=True) or b""
     try:
-        return data.decode(part.get_content_charset() or default, "replace")
+        charset = part.get_content_charset() or default
+        return data.decode("iso-8859-8" if charset == "iso-8859-8-i" else charset, "replace")
     except LookupError:
         return decode(data)
 
@@ -69,8 +70,24 @@ def _read_eml(src: Path) -> Mail:
 _MSG_PROPS = {"Subject": "0037", "From": "0C1A", "To": "0E04", "Cc": "0E03"}
 
 
+def _html_text(data: bytes, page: int | None) -> str:
+    """Prefer Unicode signatures over the message’s often generic Windows code page."""
+    if not page or data.startswith((codecs.BOM_UTF8, codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE,
+                                    codecs.BOM_UTF32_BE)) or _utf16_without_bom(data):
+        return decode(data)
+    if page in (1200, 1201, 50225, 52936) or 50220 <= page <= 50222:
+        return data.decode(_code_page(page), "replace")
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        encoding = "cp1252" if page in (28591, 20127) else _code_page(page)
+        return data.decode(encoding, "replace")
+
+
 def _code_page(number: int) -> str:
     names = {65001: "utf-8", 20127: "ascii", 51932: "euc_jp", 936: "gbk", 54936: "gb18030"}
+    names.update({1200: "utf-16-le", 1201: "utf-16-be", 20866: "koi8_r", 21866: "koi8_u",
+                  10000: "mac_roman", 51949: "euc_kr", 50225: "iso2022_kr", 52936: "hz"})
     if 28591 <= number <= 28605:
         name = f"iso8859-{number - 28590}"
     elif 50220 <= number <= 50222:
@@ -145,7 +162,7 @@ def _read_msg(src: Path) -> Mail:
         raw_html = prop("1013")
         if isinstance(raw_html, bytes):
             page = fixed.get(0x3FDE) or fixed.get(0x3FFD)
-            mail.html = raw_html.decode(_code_page(page), "replace") if page else decode(raw_html)
+            mail.html = _html_text(raw_html, page)
         elif isinstance(raw_html, str):
             mail.html = raw_html
         for storage in sorted({e[0] for e in ole.listdir() if e[0].startswith("__attach_version1.0_#")}):
