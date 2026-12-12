@@ -9,6 +9,7 @@ import datetime as dt
 import quopri
 import re
 import uuid
+from email.utils import quote, unquote
 from pathlib import Path
 
 from ..errors import ConversionError
@@ -51,7 +52,7 @@ def _parse_line(line: str) -> tuple[str, dict[str, str], str]:
     if not m:
         return "", {}, ""
     head, value = m[1], m[2]
-    name, *params = head.split(";")
+    name, *params = re.findall(r'(?:[^;"]|"[^"]*")+', head) or [""]
     name = name.rsplit(".", 1)[-1].upper()
     found: dict[str, str] = {}
     for p in params:
@@ -298,6 +299,39 @@ def _counted(count: int, singular: str, plural: str) -> str:
     return f"{count} {singular if count == 1 else plural}"
 
 
+def _calendar_person(params: dict, value: str) -> str:
+    address = re.sub(r"^mailto:", "", value, flags=re.IGNORECASE)
+    name = re.sub(r"\^([\^'nN])", lambda m: {"^": "^", "'": '"', "n": "\n"}[m[1].lower()],
+                  params.get("CN", ""))
+    if not name:
+        return f"<{address}>" if ";" in address else address
+    if any(c in name for c in ',;:"<>\\'):
+        name = f'"{quote(name)}"'
+    return f"{name} <{address}>"
+
+
+def _calendar_people_lines(prop: str, people: str) -> list[str]:
+    lines = []
+    # A semicolon separates people unless it belongs to a quoted name or an address.
+    for entry in re.findall(r'(?:[^";<]|"(?:\\.|[^"\\])*"|<[^>]*>)+', people):
+        entry = entry.strip()
+        name, bracket, address = entry.rpartition("<")
+        name = unquote(name.strip()) if bracket else ""
+        address = address.removesuffix(">").strip()
+        if not address or "\n" in address or "\r" in address:
+            continue
+        if not re.match(r"^[a-z][a-z0-9+.-]*:", address, re.IGNORECASE):
+            if "@" not in address:
+                continue  # Older tables may contain just a display name.
+            address = f"mailto:{address}"
+        param = ""
+        if name:
+            name = name.replace("^", "^^").replace('"', "^'").replace("\r\n", "\n").replace("\r", "\n").replace("\n", "^n")
+            param = f';CN="{name}"' if any(c in name for c in ",;:") else f";CN={name}"
+        lines.append(f"{prop}{param}:{address}")
+    return lines
+
+
 def read_events(text: str) -> list[dict]:
     tasks = len(_components(text, "VTODO"))
     journals = len(_components(text, "VJOURNAL"))
@@ -313,11 +347,19 @@ def read_events(text: str) -> list[dict]:
     for lines in _components(text, "VEVENT"):
         rec: dict = {}
         props = {}
+        attendees, categories, exclusions = [], [], []
         for name, params, value in lines:
             props.setdefault(name, (params, value))
             if name == "ATTENDEE":
-                who = params.get("CN") or value.removeprefix("mailto:").removeprefix("MAILTO:")
-                rec["Attendees"] = "; ".join(filter(None, [rec.get("Attendees", ""), who]))
+                attendees.append(_calendar_person(params, value))
+            elif name == "CATEGORIES":
+                categories.append(value)  # Keep escaped commas inside a category.
+            elif name == "EXDATE":
+                exclusions.extend((_ics_when(item, params)[0], params.get("TZID")) for item in value.split(","))
+        if attendees:
+            rec["Attendees"] = "; ".join(attendees)
+        if categories:
+            rec["Categories"] = ",".join(categories)
         if "SUMMARY" in props:
             rec["Subject"] = _unescape(props["SUMMARY"][1])
         all_day = False
@@ -326,6 +368,16 @@ def read_events(text: str) -> list[dict]:
             rec["Start"], all_day = _ics_when(value, params)
             if params.get("TZID"):
                 rec["Time zone"] = params["TZID"]
+        if exclusions:
+            dates, floating = [], []
+            event_zone = rec.get("Time zone")
+            for date, zone in exclusions:
+                if event_zone and not zone and "T" in date and not date.endswith("Z"):
+                    floating.append(date)
+                else:
+                    dates.append(f"{date}[{zone}]" if zone and zone != event_zone else date)
+            rec["Excluded dates"] = ", ".join(dates)
+            rec["Floating excluded dates"] = ", ".join(floating)
         if "DTEND" in props:
             end, _ = _ics_when(props["DTEND"][1], props["DTEND"][0])
         elif "DURATION" in props and "Start" in rec and _duration(props["DURATION"][1]):
@@ -343,7 +395,7 @@ def read_events(text: str) -> list[dict]:
                 rec[col] = _unescape(props[prop][1]) if prop not in ("RRULE",) else props[prop][1]
         if "ORGANIZER" in props:
             params, value = props["ORGANIZER"]
-            rec["Organizer"] = params.get("CN") or value.removeprefix("mailto:").removeprefix("MAILTO:")
+            rec["Organizer"] = _calendar_person(params, value)
         events.append({k: v for k, v in rec.items() if v != ""} | {"All day": rec["All day"]})
     return events
 
@@ -424,11 +476,33 @@ def _try(text: str, fmt: str) -> bool:
         return False
 
 
-def _ics_value(v, utc: bool) -> tuple[str, str]:
-    """(params, value) for DTSTART/DTEND."""
+def _ics_value(v, utc: bool, zone: str = "") -> tuple[str, str]:
+    """(params, value) for a date or a local/UTC date-time."""
     if isinstance(v, dt.datetime):
-        return "", v.strftime("%Y%m%dT%H%M%S") + ("Z" if utc else "")
+        params = ""
+        if zone and not utc:
+            if any(c in zone for c in '\r\n"'):
+                raise ConversionError("Invalid time zone in the calendar table")
+            params = f';TZID="{zone}"' if any(c in zone for c in ",;:") else f";TZID={zone}"
+        return params, v.strftime("%Y%m%dT%H%M%S") + ("Z" if utc else "")
     return ";VALUE=DATE", v.strftime("%Y%m%d")
+
+
+def _excluded_dates(cell: str) -> list[str]:
+    """Split the date list, keeping commas inside a bracketed time zone name."""
+    dates = []
+    start = 0
+    in_zone = False
+    for i, char in enumerate(cell):
+        if char == "[":
+            in_zone = True
+        elif char == "]":
+            in_zone = False
+        elif char == "," and not in_zone:
+            dates.append(cell[start:i])
+            start = i + 1
+    dates.append(cell[start:])
+    return dates
 
 
 def write_events(records: list[dict]) -> str:
@@ -474,9 +548,7 @@ def write_events(records: list[dict]) -> str:
         for prop, value, is_utc in (("DTSTART", start, utc), ("DTEND", end, end_utc)):
             if value is None:
                 continue
-            params, text = _ics_value(value, is_utc)
-            if tz and not params and not is_utc:
-                params = f";TZID={tz}"
+            params, text = _ics_value(value, is_utc, tz)
             lines.append(f"{prop}{params}:{text}")
         for col, prop in (("subject", "SUMMARY"), ("location", "LOCATION"), ("description", "DESCRIPTION"),
                           ("status", "STATUS")):
@@ -486,6 +558,23 @@ def write_events(records: list[dict]) -> str:
         repeat = pick("repeat", "rrule")
         if repeat.upper().startswith("FREQ="):
             lines.append(f"RRULE:{repeat}")
+        lines.extend(_calendar_people_lines("ORGANIZER", pick("organizer")))
+        lines.extend(_calendar_people_lines("ATTENDEE", pick("attendees")))
+        if categories := pick("categories"):
+            categories = re.sub(r"\r\n?|\n", lambda _: r"\n", categories)
+            lines.append(f"CATEGORIES:{categories}")
+        for dates, default_zone in ((pick("excluded dates", "exdate"), tz), (pick("floating excluded dates"), "")):
+            for entry in _excluded_dates(dates):
+                entry = entry.strip()
+                if not entry:
+                    continue
+                date, bracket, zone = entry.partition("[")
+                value, is_utc = _parse_when(date, formats=formats)
+                if value is None or (bracket and not zone.endswith("]")):
+                    raise ConversionError(f"Could not read excluded date {entry!r}")
+                zone = zone.removesuffix("]") if bracket else default_zone
+                params, text = _ics_value(value, is_utc, zone)
+                lines.append(f"EXDATE{params}:{text}")
         lines.append("END:VEVENT")
         count += 1
     if not count:
