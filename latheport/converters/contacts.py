@@ -488,6 +488,23 @@ def _ics_value(v, utc: bool, zone: str = "") -> tuple[str, str]:
     return ";VALUE=DATE", v.strftime("%Y%m%d")
 
 
+def _excluded_dates(cell: str) -> list[str]:
+    """Split the date list, keeping commas inside a bracketed time zone name."""
+    dates = []
+    start = 0
+    in_zone = False
+    for i, char in enumerate(cell):
+        if char == "[":
+            in_zone = True
+        elif char == "]":
+            in_zone = False
+        elif char == "," and not in_zone:
+            dates.append(cell[start:i])
+            start = i + 1
+    dates.append(cell[start:])
+    return dates
+
+
 def write_events(records: list[dict]) -> str:
     now = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pure Tech//Latheport//EN", "CALSCALE:GREGORIAN"]
@@ -547,7 +564,7 @@ def write_events(records: list[dict]) -> str:
             categories = re.sub(r"\r\n?|\n", lambda _: r"\n", categories)
             lines.append(f"CATEGORIES:{categories}")
         for dates, default_zone in ((pick("excluded dates", "exdate"), tz), (pick("floating excluded dates"), "")):
-            for entry in dates.split(","):
+            for entry in _excluded_dates(dates):
                 entry = entry.strip()
                 if not entry:
                     continue

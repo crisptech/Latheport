@@ -20,6 +20,8 @@ CATEGORIES:Research\, East
 EXDATE;TZID=Europe/London:20260608T100000,20260615T100000
 EXDATE:20260622T090000Z
 EXDATE;TZID=Europe/Paris:20260629T110000
+EXDATE;TZID="(UTC+01:00) Amsterdam, Berlin, Rome":20261217T100000
+EXDATE;TZID=Europe/London:20261224T090000
 EXDATE:20260706T100000
 END:VEVENT
 END:VCALENDAR
@@ -49,6 +51,8 @@ def test_calendar_file_round_trip(tmp_path, fmt):
     assert "20260615T100000" in out
     assert "EXDATE:20260622T090000Z" in out
     assert "EXDATE;TZID=Europe/Paris:20260629T110000" in out
+    assert 'EXDATE;TZID="(UTC+01:00) Amsterdam, Berlin, Rome":20261217T100000' in out
+    assert "EXDATE;TZID=Europe/London:20261224T090000" in out
     assert "EXDATE:20260706T100000" in out
 
 
