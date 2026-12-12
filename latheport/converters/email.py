@@ -44,7 +44,7 @@ def _part_text(part, default: str = "ascii") -> str:
     try:
         charset = part.get_content_charset() or default
         return data.decode("iso-8859-8" if charset == "iso-8859-8-i" else charset, "replace")
-    except LookupError:
+    except (LookupError, UnicodeError):
         return decode(data)
 
 

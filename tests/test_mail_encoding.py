@@ -9,9 +9,10 @@ import pytest
 from latheport.converters.email import _read_eml, _read_msg, mht_to_html
 
 
-def test_unknown_charset(tmp_path):
+@pytest.mark.parametrize("charset", ["unknown-8bit", "undefined", "idna"])
+def test_unknown_charset(tmp_path, charset):
     src = tmp_path / "subject.eml"
-    src.write_bytes(b"Content-Type: text/plain; charset=unknown-8bit\r\n\r\nCaf\xe9")
+    src.write_bytes(f"Content-Type: text/plain; charset={charset}\r\n\r\n".encode("ascii") + b"Caf\xe9")
     assert _read_eml(src).text == "Café"
 
 
