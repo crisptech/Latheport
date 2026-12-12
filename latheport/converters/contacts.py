@@ -121,6 +121,9 @@ def _norm(header: str) -> str:
 _TEL = {"cell": "Mobile", "mobile": "Mobile", "iphone": "Mobile", "work": "Work phone", "home": "Home phone",
         "fax": "Fax"}
 _ADR = {"work": "Work address", "home": "Home address"}
+_EMAIL = {"work": "Work email", "home": "Home email"}
+# properties that carry no contact data: the version and serialization bookkeeping a writer adds
+_VCARD_META = frozenset({"VERSION", "PRODID", "REV", "UID", "KIND", "XML"})
 
 
 def _types(params: dict) -> list[str]:
@@ -139,10 +142,12 @@ def _add(rec: dict, key: str, value: str) -> None:
 
 def read_vcards(text: str) -> list[dict]:
     cards = []
+    left_out: dict[str, int] = {}
     for lines in _components(text, "VCARD"):
         rec: dict = {}
         for name, params, value in lines:
             if params.get("ENCODING", "").upper() in ("B", "BASE64"):
+                left_out[name] = left_out.get(name, 0) + 1
                 continue  # photos and keys
             if name == "FN":
                 rec["Name"] = _unescape(value)
@@ -151,9 +156,9 @@ def read_vcards(text: str) -> list[dict]:
                 for key, v in zip(("Last name", "First name", "Middle name", "Prefix", "Suffix"), parts):
                     if v:
                         rec[key] = v
-            elif name in ("NICKNAME", "TITLE", "BDAY", "NOTE", "CATEGORIES"):
-                key = {"NICKNAME": "Nickname", "TITLE": "Title", "BDAY": "Birthday", "NOTE": "Note",
-                       "CATEGORIES": "Categories"}[name]
+            elif name in ("NICKNAME", "TITLE", "ROLE", "BDAY", "ANNIVERSARY", "NOTE", "CATEGORIES"):
+                key = {"NICKNAME": "Nickname", "TITLE": "Title", "ROLE": "Role", "BDAY": "Birthday",
+                       "ANNIVERSARY": "Anniversary", "NOTE": "Note", "CATEGORIES": "Categories"}[name]
                 _add(rec, key, _unescape(value))
             elif name == "ORG":
                 parts = [_unescape(p) for p in _split(value, ";")]
@@ -161,7 +166,8 @@ def read_vcards(text: str) -> list[dict]:
                 if len(parts) > 1:
                     _add(rec, "Department", parts[1])
             elif name == "EMAIL":
-                _add(rec, "Email", _unescape(value))
+                label = next((_EMAIL[t] for t in _types(params) if t in _EMAIL), "Email")
+                _add(rec, label, _unescape(value))
             elif name == "TEL":
                 kinds = _types(params)
                 # fax wins over the place: Outlook writes TEL;WORK;FAX, and the order of the types must not matter
@@ -173,12 +179,18 @@ def read_vcards(text: str) -> list[dict]:
                 _add(rec, label, ", ".join(p.strip().replace("\n", ", ") for p in parts if p.strip()))
             elif name == "URL":
                 _add(rec, "Website", _unescape(value))
+            elif name and name not in _VCARD_META:
+                left_out[name] = left_out.get(name, 0) + 1
         if "Name" not in rec:
             full = " ".join(rec.get(k, "") for k in ("First name", "Last name")).strip()
             if full or rec.get("Organization"):
                 rec = {"Name": full or rec["Organization"], **rec}
         if rec:
             cards.append(rec)
+    if left_out:
+        total = sum(left_out.values())
+        counts = ", ".join(f"{name} ({left_out[name]})" for name in sorted(left_out))
+        note(f"{total} vCard {'property was' if total == 1 else 'properties were'} left out: {counts}")
     return cards
 
 
@@ -195,8 +207,10 @@ _CONTACT_HEADERS = {
     "cell": "Mobile", "cell phone": "Mobile", "phone": "Phone", "telephone": "Phone", "primary phone": "Phone",
     "work phone": "Work phone", "business phone": "Work phone", "home phone": "Home phone", "fax": "Fax",
     "business fax": "Fax", "address": "Address", "home address": "Home address", "work address": "Work address",
-    "business address": "Work address", "birthday": "Birthday", "website": "Website", "web page": "Website",
-    "url": "Website", "note": "Note", "notes": "Note", "categories": "Categories", "group membership": "Categories",
+    "business address": "Work address", "birthday": "Birthday", "anniversary": "Anniversary", "role": "Role",
+    "job role": "Role", "work email": "Work email", "business email": "Work email", "home email": "Home email",
+    "website": "Website", "web page": "Website", "url": "Website", "note": "Note", "notes": "Note",
+    "categories": "Categories", "group membership": "Categories",
 }
 
 
@@ -239,8 +253,9 @@ def write_vcards(records: list[dict]) -> str:
         for col, v in card.items():
             base = re.sub(r" \d+$", "", col)
             v = _escape(v)
-            if base == "Email":
-                lines.append(f"EMAIL;TYPE=INTERNET:{v}")
+            if base in ("Email", "Work email", "Home email"):
+                kind = {"Work email": "WORK", "Home email": "HOME"}.get(base, "INTERNET")
+                lines.append(f"EMAIL;TYPE={kind}:{v}")
             elif base in ("Mobile", "Phone", "Work phone", "Home phone", "Fax"):
                 kind = {"Mobile": "CELL", "Work phone": "WORK", "Home phone": "HOME", "Fax": "FAX"}.get(base, "VOICE")
                 lines.append(f"TEL;TYPE={kind}:{v}")
@@ -250,9 +265,10 @@ def write_vcards(records: list[dict]) -> str:
             elif base == "Organization":
                 dept = _escape(card.get("Department", ""))
                 lines.append(f"ORG:{v}" + (f";{dept}" if dept else ""))
-            elif base in ("Nickname", "Title", "Birthday", "Note", "Categories", "Website"):
-                prop = {"Nickname": "NICKNAME", "Title": "TITLE", "Birthday": "BDAY", "Note": "NOTE",
-                        "Categories": "CATEGORIES", "Website": "URL"}[base]
+            elif base in ("Nickname", "Title", "Role", "Birthday", "Anniversary", "Note", "Categories", "Website"):
+                prop = {"Nickname": "NICKNAME", "Title": "TITLE", "Role": "ROLE", "Birthday": "BDAY",
+                        "Anniversary": "ANNIVERSARY", "Note": "NOTE", "Categories": "CATEGORIES",
+                        "Website": "URL"}[base]
                 lines.append(f"{prop}:{v.replace(chr(92) + ',', ',') if prop == 'CATEGORIES' else v}")
         lines.append("END:VCARD")
         out.append("\r\n".join(_fold(line) for line in lines))
