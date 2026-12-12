@@ -247,10 +247,10 @@ MOST_LEAN = 20  # degrees: past this it's not a page that leans, and it's read a
 
 
 def read(img: Image.Image) -> list[Line]:
-    """Every line of text in the picture, top to bottom, each row left to right; boxes on the picture as it
+    """Every line in reading order, one column at a time; boxes on the picture as it
     is, even when it was read levelled."""
     found, back = _rows(img)
-    out = [line for row in found for line in row]
+    out = [line for block in blocks(found) for row in block for line in row]
     if back:
         for line in out:
             line.box = back(line.box)
@@ -275,9 +275,70 @@ def rows(lines: list[Line]) -> list[list[Line]]:
     return [sorted(row, key=lambda ln: ln.box[0]) for row in out]
 
 
-def text(img: Image.Image) -> str:
-    """The picture's text as plain text: a line for each row, a blank line where a gap says a new paragraph."""
-    found = _rows(img)[0]
+def _columns(band: list[list[Line]], x: float, height: float):
+    """Split rows at a clear gutter only when both sides look like columns of text."""
+    left, right = [], []
+    for row in band:
+        if before := [ln for ln in row if ln.box[0] < x]:
+            left.append(before)
+        if after := [ln for ln in row if ln.box[0] >= x]:
+            right.append(after)
+    if len(left) < 3 or len(right) < 3:
+        return None
+    top = max(left[0][0].box[1], right[0][0].box[1])
+    bottom = min(left[-1][0].box[3], right[-1][0].box[3])
+    if bottom - top < 2 * height:
+        return None
+    for column in (left, right):
+        lines = [ln for row in column for ln in row]
+        long = sum(ln.box[2] - ln.box[0] >= 5 * height or len(ln.text.split()) >= 4 for ln in lines)
+        if 2 * long <= len(lines):
+            return None
+    return left, right
+
+
+def blocks(page: list[list[Line]]) -> list[list[list[Line]]]:
+    """Read columns left to right between headings that span the gutter.
+
+    A gutter must be at least 1.5 line heights wide. Each side needs three rows
+    over a common vertical span, with a majority of long lines (at least five
+    heights wide or four words). Short table cells therefore stay side by side.
+    """
+    if len(page) < 3:
+        return [page] if page else []
+    lines = [line for row in page for line in row]
+    height = float(np.median([line.box[3] - line.box[1] for line in lines]))
+    gap = 1.5 * height
+
+    # Try gaps between left margins, widest first. A title crossing the gap
+    # separates the groups of rows above and below it.
+    starts = sorted({line.box[0] for line in lines})
+    gutters = [(b - a, b) for a, b in itertools.pairwise(starts) if b - a >= gap]
+    for _, x in sorted(gutters, reverse=True):
+        def crosses(row, x=x):
+            return any(ln.box[0] < x and ln.box[2] > x - gap for ln in row)
+
+        result = []
+        pending = []
+        for spanning, group in itertools.groupby(page, crosses):
+            band = list(group)
+            columns = None if spanning else _columns(band, x, height)
+            if not columns:
+                pending.extend(band)
+                continue
+            if pending:
+                result.append(pending)
+                pending = []
+            for column in columns:
+                result.extend(blocks(column))
+        if result:
+            if pending:
+                result.append(pending)
+            return result
+    return [page]
+
+
+def _block_text(found: list[list[Line]]) -> str:
     spans = [(min(ln.box[1] for ln in row), max(ln.box[3] for ln in row)) for row in found]
     gaps = [b[0] - a[1] for a, b in itertools.pairwise(spans)]
     usual = float(np.median(gaps)) if gaps else 0.0  # the page's own line spacing
@@ -289,3 +350,8 @@ def text(img: Image.Image) -> str:
                 out.append("")
         out.append(" ".join(ln.text for ln in row))
     return "\n".join(out)
+
+
+def text(img: Image.Image) -> str:
+    """Join rows within a column, keeping a blank line between columns and paragraphs."""
+    return "\n\n".join(_block_text(block) for block in blocks(_rows(img)[0]))
