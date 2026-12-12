@@ -37,6 +37,15 @@ class Line:
     kind: str = "track"  # track, route, or area (a closed outline)
     segments: list[list[Point]] = field(default_factory=list)
     desc: str = ""
+    # Per segment, the rings cut out of it: an area's first ring is its outline and these sit inside.
+    # One entry per segment, in the same order, so the two lists can't drift apart.
+    holes: list[list[list[Point]]] = field(default_factory=list)
+
+
+def _add_ring(line: Line, pts: list[Point], holes: list[list[Point]] | None = None) -> None:
+    """Append a ring and the rings inside it, keeping Line.holes lined up with Line.segments."""
+    line.segments.append(pts)
+    line.holes.append(list(holes or ()))
 
 
 @dataclass
@@ -128,6 +137,13 @@ def _ring(seg: list[Point]) -> list[Point]:
     return seg if _closed(seg) else seg + seg[:1]
 
 
+def _polygons(line: Line) -> list[tuple[list[Point], list[list[Point]]]]:
+    """Each segment that has points, with the holes inside it. An area's segments are polygons:
+    the segment is the outline and its holes are the rings cut out of it. Other kinds have none."""
+    return [(seg, line.holes[i] if i < len(line.holes) else [])
+            for i, seg in enumerate(line.segments) if seg]
+
+
 def write_gpx(m: Map) -> bytes:
     ns = "http://www.topografix.com/GPX/1/1"
     root = ET.Element("gpx", {"version": "1.1", "creator": "Latheport", "xmlns": ns})
@@ -194,16 +210,21 @@ def _kml_geometries(el, name: str, desc: str, m: Map, point_time: str, line: Lin
                 line = Line(name, "track", [], desc)
                 m.lines.append(line)
             if tag == "LineString":
-                line.segments.append(_kml_coords(_text(g, "coordinates")))
+                _add_ring(line, _kml_coords(_text(g, "coordinates")))
             elif tag == "LinearRing":
                 line.kind = "area"
-                line.segments.append(_kml_coords(_text(g, "coordinates")))
+                _add_ring(line, _kml_coords(_text(g, "coordinates")))
             elif tag == "Polygon":
                 line.kind = "area"
                 outer = _child(g, "outerBoundaryIs")
                 ring = _child(outer, "LinearRing") if outer is not None else None
                 if ring is not None:
-                    line.segments.append(_kml_coords(_text(ring, "coordinates")))
+                    holes = []
+                    for inner in _children(g, "innerBoundaryIs"):
+                        inner_ring = _child(inner, "LinearRing")
+                        if inner_ring is not None:
+                            holes.append(_kml_coords(_text(inner_ring, "coordinates")))
+                    _add_ring(line, _kml_coords(_text(ring, "coordinates")), holes)
             else:  # gx:Track: <when> times and <gx:coord> "lon lat alt" in step
                 whens = [(w.text or "").strip() for w in _children(g, "when")]
                 pts = []
@@ -213,7 +234,7 @@ def _kml_geometries(el, name: str, desc: str, m: Map, point_time: str, line: Lin
                         pts.append(Point(float(parts[1]), float(parts[0]),
                                          _float(parts[2]) if len(parts) > 2 else None,
                                          whens[i] if i < len(whens) else ""))
-                line.segments.append(pts)
+                _add_ring(line, pts)
         elif tag in ("MultiGeometry", "MultiTrack"):
             _kml_geometries(g, name, desc, m, point_time, line)
 
@@ -276,17 +297,21 @@ def write_kml(m: Map) -> bytes:
     for line in m.lines:
         pm = placemark(line.name, line.desc)
         ET.SubElement(pm, "styleUrl").text = "#line"
-        segs = [s for s in line.segments if s]
-        timed = [line.kind == "track" and all(p.time for p in seg) for seg in segs]
+        polys = _polygons(line)
+        timed = [line.kind == "track" and all(p.time for p in seg) for seg, _ in polys]
         parent = pm
-        if len(segs) > 1:
+        if len(polys) > 1:
             parent = ET.SubElement(pm, "gx:MultiTrack" if all(timed) else "MultiGeometry")
-        for seg, is_timed in zip(segs, timed):
+        for (seg, holes), is_timed in zip(polys, timed):
             if is_timed:
                 timed_track(parent, seg)
             elif line.kind == "area":
-                ring = ET.SubElement(ET.SubElement(ET.SubElement(parent, "Polygon"), "outerBoundaryIs"), "LinearRing")
+                polygon = ET.SubElement(parent, "Polygon")
+                ring = ET.SubElement(ET.SubElement(polygon, "outerBoundaryIs"), "LinearRing")
                 ET.SubElement(ring, "coordinates").text = coords(_ring(seg))
+                for hole in holes:
+                    inner = ET.SubElement(ET.SubElement(polygon, "innerBoundaryIs"), "LinearRing")
+                    ET.SubElement(inner, "coordinates").text = coords(_ring(hole))
             else:
                 ET.SubElement(ET.SubElement(parent, "LineString"), "coordinates").text = coords(seg)
     ET.indent(root)
@@ -374,16 +399,17 @@ def _geojson_map(obj) -> Map:
                 line = Line(name, "track", [], desc)
                 m.lines.append(line)
             if kind == "LineString":
-                line.segments.append(_gj_points(c, times))
+                _add_ring(line, _gj_points(c, times))
             elif kind == "MultiLineString":
                 for i, seg in enumerate(c or []):
                     seg_times = times[i] if times and i < len(times) and isinstance(times[i], list) else None
-                    line.segments.append(_gj_points(seg, seg_times))
+                    _add_ring(line, _gj_points(seg, seg_times))
             elif kind in ("Polygon", "MultiPolygon"):
                 line.kind = "area"
                 for poly in ([c] if kind == "Polygon" else c or []):
                     if poly:
-                        line.segments.append(_gj_points(poly[0]))  # the outer ring
+                        _add_ring(line, _gj_points(poly[0]),
+                                  [_gj_points(h) for h in poly[1:] if h])
     m.lines = [line for line in m.lines if any(line.segments)]
     if left_out:
         note(_gj_left_out_note(left_out))
@@ -399,13 +425,16 @@ def write_geojson(m: Map) -> bytes:
         props = {k: v for k, v in (("name", p.name), ("desc", p.desc), ("time", p.time)) if v}
         features.append({"type": "Feature", "properties": props, "geometry": {"type": "Point", "coordinates": pos(p)}})
     for line in m.lines:
-        segs = [s for s in line.segments if s]
+        polys = _polygons(line)
         props = {k: v for k, v in (("name", line.name), ("desc", line.desc)) if v}
         props["kind"] = line.kind
+        segs = [seg for seg, _ in polys]
         if line.kind == "area":
-            geom = {"type": "MultiPolygon" if len(segs) > 1 else "Polygon",
-                    "coordinates": [[[pos(p) for p in _ring(s)]] for s in segs] if len(segs) > 1
-                    else [[pos(p) for p in _ring(segs[0])]]}
+            coordinates = [[[pos(p) for p in _ring(seg)],
+                            *([pos(p) for p in _ring(hole)] for hole in holes)]
+                           for seg, holes in polys]
+            geom = {"type": "MultiPolygon" if len(polys) > 1 else "Polygon",
+                    "coordinates": coordinates if len(polys) > 1 else (coordinates[0] if coordinates else [])}
         elif len(segs) == 1:
             geom = {"type": "LineString", "coordinates": [pos(p) for p in segs[0]]}
             if any(p.time for p in segs[0]):
