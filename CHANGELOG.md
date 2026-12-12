@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: mail and saved pages** with unknown character sets open again. Outlook messages respect Unicode signatures and recorded code pages.
 - Calendar CSV and JSON conversions now keep meeting organizers and attendees with their addresses, categories, and excluded dates from recurring events.
 - **Comic to PDF: the comic's `ComicInfo.xml`** now names the PDF's document details. Its `Title` becomes the PDF's title, its `Writer` the author and its `Series` the subject, so a reader's window and library show the comic's own name; a comic without `ComicInfo.xml` gets a PDF with no title, as before. Contributed by [@dongheun89](https://github.com/dongheun89). Contributed by [@dongheun89](https://github.com/dongheun89) in [#86](https://github.com/crisptech/Latheport/pull/86).
 - **Fixed: forwarded emails** now show the attached message’s subject and body in text, HTML and PDF conversions. Contributed by [@mikeyerke](https://github.com/mikeyerke) in [#84](https://github.com/crisptech/Latheport/pull/84).
