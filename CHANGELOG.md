@@ -5,6 +5,7 @@ Newest first. Each entry is dated by when it landed.
 ## Unreleased
 
 - **Fixed: mail and saved pages** with unknown character sets open again. Outlook messages respect Unicode signatures and recorded code pages.
+- **Fixed: forwarded emails** now show the attached message’s subject and body in text, HTML and PDF conversions. Contributed by [@mikeyerke](https://github.com/mikeyerke) in [#84](https://github.com/crisptech/Latheport/pull/84).
 - **Fixed: DICOM pictures that use a colour table** (`PALETTE COLOR`, common in ultrasound and screen captures) come out in their colours. The table was never applied, so the picture was a grey image of the table positions: a green area could come out white. Contributed by [@dongheun89](https://github.com/dongheun89) in [#83](https://github.com/crisptech/Latheport/pull/83).
 - **Fixed: old Jupyter notebooks (nbformat 3)** keep their headings and their saved results. A heading cell came out as plain text and is now a Markdown heading at its level (`## Section Title`); a code cell's result, pictures and errors (`pyout`, `display_data`, `pyerr`) were left out and are now read like a newer notebook's. Contributed by [@dongheun89](https://github.com/dongheun89) in [#82](https://github.com/crisptech/Latheport/pull/82).
 - **Fixed: text files with a UTF-32 byte order mark** are read as UTF-32. They were read as UTF-16, since the UTF-32 mark starts with the UTF-16 one, and the text came out garbled. Contributed by [@TanmayKanani](https://github.com/TanmayKanani) in [#81](https://github.com/crisptech/Latheport/pull/81).
