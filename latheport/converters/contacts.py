@@ -197,7 +197,48 @@ _CONTACT_HEADERS = {
     "business fax": "Fax", "address": "Address", "home address": "Home address", "work address": "Work address",
     "business address": "Work address", "birthday": "Birthday", "website": "Website", "web page": "Website",
     "url": "Website", "note": "Note", "notes": "Note", "categories": "Categories", "group membership": "Categories",
+    # the newer Google export names the organization's parts and its groups this way
+    "organization name": "Organization", "organization title": "Title", "organization department": "Department",
 }
+
+# Google and Outlook spread a phone's kind and an address's parts over several columns; a row is read as a
+# whole so that those columns become the TEL type and the ADR parts instead of a note.
+_PHONE_KINDS = {"cell": "Mobile", "mobile": "Mobile", "iphone": "Mobile", "work": "Work phone",
+                "home": "Home phone", "fax": "Fax"}
+# an address's parts in vCard 3.0's order (RFC 2426, 3.2.1)
+_ADDRESS_SLOTS = ("pobox", "extended", "street", "locality", "region", "postal", "country")
+_ADDRESS_HEADERS = {"po box": "pobox", "p o box": "pobox", "extended address": "extended", "street": "street",
+                    "street 2": "street", "street 3": "street",
+                    "city": "locality", "locality": "locality", "region": "region", "state": "region",
+                    "postal code": "postal", "zip code": "postal", "country": "country",
+                    "country region": "country"}
+# Outlook's place prefix: Business Street, Home City, Other Postal Code
+_ADDRESS_PLACES = {"business": "WORK", "home": "HOME", "other": ""}
+
+
+def _address_column(header: str) -> tuple[str, str, str] | None:
+    """(the group it belongs to, which part of ADR it is, its type) for a Google or Outlook address
+    column: 'Address 1 - City' -> ('address 1', 'locality', ''), 'Business Street' -> ('business',
+    'street', 'WORK'). None when the column is not part of an address."""
+    h = _norm(header)
+    place, _, tail = h.partition(" ")
+    tail = tail.replace("address po box", "po box")  # Outlook's "Business Address PO Box"
+    if place in _ADDRESS_PLACES and tail in _ADDRESS_HEADERS:
+        return place, _ADDRESS_HEADERS[tail], _ADDRESS_PLACES[place]
+    m = re.fullmatch(r"address (\d+) ([a-z ]+)", h)
+    if not m:
+        return None
+    part = {"type": "type", "label": "type", "formatted": "formatted"}.get(m[2], _ADDRESS_HEADERS.get(m[2]))
+    return (f"address {m[1]}", part, "") if part else None
+
+
+def _type_column(header: str) -> tuple[str, int] | None:
+    """('phone' | 'email', the number) for a Google column that names a value's kind: 'Phone 1 - Type'."""
+    found = re.fullmatch(r"(e mail|email|phone) (\d+) (?:type|label)", _norm(header))
+    if found:
+        return ("email" if found[1] != "phone" else "phone"), int(found[2])
+    plain = re.fullmatch(r"(e mail|email) (?:type|label)", _norm(header))  # Outlook's unnumbered pair
+    return ("email", 1) if plain else None
 
 
 def _contact_column(header: str) -> str | None:
@@ -213,19 +254,71 @@ def _contact_column(header: str) -> str | None:
     return None
 
 
+def _contact_row(rec: dict) -> tuple[dict[str, str], list[tuple[str, list[str]]]]:
+    """One table row as our columns, and its addresses as ADR parts.
+
+    The row is read as a whole: Google's 'Phone 1 - Type' names the kind of 'Phone 1 - Value', its
+    'Address 1 - Street', '- City' and so on are the parts of one address, and Labels are categories.
+    Nothing of that reaches the note."""
+    card: dict[str, str] = {}
+    extra: list[str] = []
+    addresses: dict[str, dict] = {}
+    kinds: dict[int, str] = {}
+    # first the columns that only say how another column is to be read
+    for key, value in rec.items():
+        header, text = str(key), str(value)
+        address = _address_column(header)
+        if address:
+            group, part, place = address
+            found = addresses.setdefault(group, {"parts": {}, "type": place, "formatted": ""})
+            if part == "type":  # Google's 'Address 1 - Type': Work or Home, in any case
+                found["type"] = {"work": "WORK", "home": "HOME"}.get(text.strip().lower(), "")
+            elif part == "formatted":
+                found["formatted"] = text.strip()
+            elif text.strip():
+                # a street written over several columns keeps its own lines
+                found["parts"][part] = "\n".join(filter(None, [found["parts"].get(part), text.strip()]))
+            continue
+        named = _type_column(header)
+        if named and named[0] == "phone":
+            kinds[named[1]] = text.strip()  # an e-mail's kind has no column of ours, and is no note
+    # then the values themselves
+    for key, value in rec.items():
+        header, text = str(key), str(value)
+        if _address_column(header) or _type_column(header):
+            continue
+        if _norm(header) in ("labels", "group membership"):  # 'Work ::: Friends'
+            labels = [part.strip() for part in text.split(":::") if part.strip()]
+            if labels:
+                card["Categories"] = ",".join(labels)
+            continue
+        column = _contact_column(header)
+        if column is None:
+            if text.strip():
+                extra.append(f"{header}: {value}")
+            continue
+        if column.startswith("Phone") and kinds:  # 'Phone 1' with TYPE Mobile is our Mobile column
+            number = int(column.split(" ")[1]) if " " in column else 1
+            kind = _PHONE_KINDS.get(kinds.get(number, "").removeprefix("*").strip().lower())
+            if kind:
+                column = kind + ("" if number == 1 else f" {number}")
+        card[column] = text
+    if extra:
+        card["Note"] = "\n".join(filter(None, [card.get("Note", "")] + extra))
+    parts_out = []
+    for found in addresses.values():
+        parts = [found["parts"].get(slot, "") for slot in _ADDRESS_SLOTS]
+        if not any(parts):
+            parts[2] = found["formatted"]  # 'Address 1 - Formatted' is all there is
+        if any(parts):
+            parts_out.append((found["type"], parts))
+    return card, parts_out
+
+
 def write_vcards(records: list[dict]) -> str:
     out = []
     for rec in records:
-        card: dict[str, str] = {}
-        extra = []
-        for k, v in rec.items():
-            col = _contact_column(k)
-            if col:
-                card[col] = str(v)
-            elif str(v).strip():
-                extra.append(f"{k}: {v}")
-        if extra:
-            card["Note"] = "\n".join(filter(None, [card.get("Note", "")] + extra))
+        card, addresses = _contact_row(rec)
         full = card.get("Name") or " ".join(card.get(k, "") for k in ("First name", "Last name")).strip()
         full = full or card.get("Organization") or card.get("Email") or card.get("Phone") or card.get("Mobile")
         if not full:
@@ -254,6 +347,8 @@ def write_vcards(records: list[dict]) -> str:
                 prop = {"Nickname": "NICKNAME", "Title": "TITLE", "Birthday": "BDAY", "Note": "NOTE",
                         "Categories": "CATEGORIES", "Website": "URL"}[base]
                 lines.append(f"{prop}:{v.replace(chr(92) + ',', ',') if prop == 'CATEGORIES' else v}")
+        for kind, parts in addresses:  # one ADR per address, its parts in RFC 2426's order
+            lines.append("ADR" + (f";TYPE={kind}" if kind else "") + ":" + ";".join(_escape(p) for p in parts))
         lines.append("END:VCARD")
         out.append("\r\n".join(_fold(line) for line in lines))
     if not out:
