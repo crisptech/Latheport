@@ -435,3 +435,23 @@ def test_a_huge_pdf_page_is_drawn_at_a_size_that_fits(tmp_path, dst, monkeypatch
     else:
         with zipfile.ZipFile(out) as z, Image.open(io.BytesIO(z.read(z.namelist()[0]))) as img:
             assert img.width * img.height <= PAGE_PIXELS
+
+
+def test_text_file_named_dcm_is_rejected_and_headerless_dicom_reads(tmp_path):
+    from pydicom.dataset import Dataset
+    from pydicom.uid import ImplicitVRLittleEndian
+
+    fake = tmp_path / "notes.dcm"
+    fake.write_text("hello world this is plain text, not a dicom file\n", encoding="utf-8")
+    with pytest.raises(ConversionError, match="not a DICOM file"):
+        pipeline.convert(fake, "json", out_dir=tmp_path / "out")
+
+    ds = Dataset()
+    ds.Modality = "CT"
+    ds.SOPInstanceUID = "1.2.3.4"
+    ds.file_meta = Dataset()
+    ds.file_meta.TransferSyntaxUID = ImplicitVRLittleEndian
+    real = tmp_path / "no_preamble.dcm"
+    ds.save_as(str(real), enforce_file_format=False, implicit_vr=True, little_endian=True)
+    out = pipeline.convert(real, "json", out_dir=tmp_path / "out2")
+    assert '"Modality": "CT"' in out.read_text(encoding="utf-8")
