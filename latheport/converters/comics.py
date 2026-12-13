@@ -13,6 +13,7 @@ from ..detect import COMICS
 from ..errors import ConversionError
 from ..losses import loss
 from ..registry import converter, note, option
+from ..safety import Refused, read_capped
 from .archives import compress, extract_to
 from .images import READ as PIL_READ
 from .images import enable_heif, prepare
@@ -34,28 +35,37 @@ def _pages(root: Path) -> list[Path]:
 
 
 COMIC_INFO = "comicinfo.xml"
+COMIC_INFO_LIMIT = 4 << 20  # a ComicInfo.xml is a few kilobytes: more than this isn't one
 # ComicInfo.xml's fields and the PDF's document details they become (the schema's own names first)
 DETAILS = (("Title", "Title"), ("Writer", "Author"), ("Series", "Subject"))
 
 
 def _comic_details(root: Path) -> dict[str, str]:
-    """The document details a comic's ComicInfo.xml names: the title, the writer as the author,
-    the series as the subject. Empty when the comic has no ComicInfo.xml."""
+    """The document details a comic's ComicInfo.xml names: the title (its own, or the series and
+    number when it has none), the writer as the author, the series as the subject. Empty when the
+    comic has no ComicInfo.xml."""
     info = next((p for p in root.rglob("*") if p.is_file() and p.name.lower() == COMIC_INFO), None)
     if info is None:
         return {}
     try:
-        tree = ET.parse(info)
+        with info.open("rb") as f:
+            tree = ET.fromstring(read_capped(f, info.name, COMIC_INFO_LIMIT))
+    except Refused:  # a few kilobytes is all one ever holds: the rest is a file made to fill memory
+        note(f"{info.name} is over 4 MB, so the PDF has no title or author")
+        return {}
     except (ET.ParseError, OSError) as exc:
         note(f"{info.name} couldn't be read ({exc}), so the PDF has no title or author")
         return {}
-    values: dict[str, str] = {}
-    for element in tree.getroot().iter():  # ComicInfo.xml sometimes carries a namespace
+    fields: dict[str, str] = {}
+    for element in tree.iter():  # ComicInfo.xml sometimes carries a namespace
         name = element.tag.rsplit("}", 1)[-1]
         text = (element.text or "").strip()
-        field = dict(DETAILS).get(name)
-        if field and text and field not in values:
-            values[field] = text
+        if text and name not in fields:
+            fields[name] = text
+    values = {field: fields[name] for name, field in DETAILS if name in fields}
+    if "Title" not in values and "Series" in fields:
+        # a comic with a series and no title of its own reads as "Night Watch 3", as it does as an ebook
+        values["Title"] = fields["Series"] + (f" {fields['Number']}" if "Number" in fields else "")
     return values
 
 

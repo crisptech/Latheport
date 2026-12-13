@@ -1,6 +1,7 @@
-"""A comic's ComicInfo.xml reaches the PDF's document details: its title, the writer as the author and
-the series as the subject. A comic without one gives a PDF without a title. The details are read back
-with PyMuPDF and with PDFium, readers of their own, so the claim can't drift from what the writer does."""
+"""A comic's ComicInfo.xml reaches the PDF's document details: its title — or the series and number it
+has instead — the writer as the author and the series as the subject. A comic without one gives a PDF
+without a title, and a ComicInfo.xml over 4 MB is left unread. The details are read back with PyMuPDF
+and with PDFium, readers of their own, so the claim can't drift from what the writer does."""
 
 from __future__ import annotations
 
@@ -17,6 +18,10 @@ INFO = ("<ComicInfo><Title>The Long Night</Title><Series>Night Watch</Series>"
 KOREAN = "<ComicInfo><Title>밤의 긴 여정</Title><Writer>김 작가</Writer></ComicInfo>"
 NAMESPACED = ('<ComicInfo xmlns="http://comicrack.cyolito.com/ComicInfo"><Title>The Long Night</Title>'
               "<Writer>A. Writer</Writer></ComicInfo>")
+SERIES_ONLY = ("<ComicInfo><Series>Night Watch</Series><Number>3</Number>"
+               "<Writer>A. Writer</Writer></ComicInfo>")
+# a ComicInfo.xml past the 4 MB one may be
+BIG = "<ComicInfo><Title>The Long Night</Title><Summary>" + "x" * (4 << 20) + "</Summary></ComicInfo>"
 
 
 def _comic(folder: Path, info: str | None, name: str = "c.cbz") -> Path:
@@ -88,6 +93,28 @@ def test_a_title_outside_ascii_survives(tmp_path):
 def test_a_namespaced_comic_info_is_read(tmp_path):
     pdf = _as_pdf(_comic(tmp_path, NAMESPACED), tmp_path)
     assert _pdfium_details(pdf, "Title") == "The Long Night"
+
+
+def test_a_series_and_number_name_a_pdf_without_a_title(tmp_path):
+    """A comic with no title of its own is named after its series, as bookport reads the same comic."""
+    pdf = _as_pdf(_comic(tmp_path, SERIES_ONLY), tmp_path)
+    assert _mupdf_details(pdf)["title"] == "Night Watch 3"
+    assert _pdfium_details(pdf, "Title") == "Night Watch 3"
+    assert _pdfium_details(pdf, "Subject") == "Night Watch"
+    assert _pdfium_details(pdf, "Author") == "A. Writer"
+
+
+def test_a_series_without_a_number_names_the_pdf_after_the_series(tmp_path):
+    pdf = _as_pdf(_comic(tmp_path, "<ComicInfo><Series>Night Watch</Series></ComicInfo>"), tmp_path)
+    assert _pdfium_details(pdf, "Title") == "Night Watch"
+
+
+def test_a_comic_info_over_4_mb_is_not_read(tmp_path):
+    """A ComicInfo.xml is a few kilobytes: a giant one is left unread, and the comic still converts."""
+    report = Report()
+    pdf = pipeline.convert(_comic(tmp_path, BIG), "pdf", out_dir=tmp_path / "out", report=report)
+    assert not _pdfium_details(pdf, "Title")
+    assert any("4 MB" in line for line in report.notes)
 
 
 def test_an_unreadable_comic_info_is_noted(tmp_path):
