@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Folder to comic** now hard-links page files instead of copying them when the drive allows, falling back to copying otherwise (300 MB / 300-page CBZ median improved from 22.6 s to 18.3 s, with zero extra temp disk usage). Contributed by [@AbuzaidXA](https://github.com/AbuzaidXA).
 - Text extraction and searchable PDFs now read multi-column pages one column at a time, keeping short table cells in rows. Contributed by [@cangen185-sudo](https://github.com/cangen185-sudo) in [#89](https://github.com/crisptech/Latheport/pull/89).
 - **Fixed: mail and saved pages** with unknown character sets open again. Outlook messages respect Unicode signatures and recorded code pages. Contributed by [@mikeyerke](https://github.com/mikeyerke) in [#85](https://github.com/crisptech/Latheport/pull/85).
 - Calendar CSV and JSON conversions now keep meeting organizers and attendees with their addresses, categories, and excluded dates from recurring events. Contributed by [@cangen185-sudo](https://github.com/cangen185-sudo) in [#78](https://github.com/crisptech/Latheport/pull/78).

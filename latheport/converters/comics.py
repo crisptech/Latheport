@@ -1,6 +1,7 @@
 """Comics (CBZ/CBR/CB7/CBT, i.e. archives of page images) <-> PDF, and folders of images -> PDF."""
 
 import io
+import os
 import re
 import shutil
 import xml.etree.ElementTree as ET
@@ -159,7 +160,11 @@ def folder_to_comic(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
         cancel.check()
         out = work / path.relative_to(src)
         out.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(path, out)
+        # Hard links share the source file: nothing may open a work file for writing (compress() only reads).
+        try:
+            os.link(path, out)
+        except OSError:
+            shutil.copy2(path, out)
     left = sum(p.is_file() for p in src.rglob("*")) - len(pages) - len(info)
     if left:
         note(f"{left} file that isn't a page was left out" if left == 1
