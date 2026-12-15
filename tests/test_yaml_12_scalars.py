@@ -2,11 +2,14 @@
 the word `yes` and a switch written `on` stay text instead of becoming true or false, and a number written
 with a leading zero (`010`) stays as written instead of turning into octal 8 or losing its zero. Each test
 here reads YAML the way the converter does (through `data.load`) or converts it (through `pipeline.convert`),
-so it fails if the YAML 1.1 rules come back."""
+so it fails if the YAML 1.1 rules come back. The round-trip tests at the end also check what the converter
+writes: YAML it makes has to read back as it went in, here and in a tool that still reads YAML 1.1."""
 
 from __future__ import annotations
 
 import json
+
+import yaml
 
 from latheport import pipeline
 from latheport.converters import data
@@ -67,7 +70,20 @@ def test_converting_to_json_keeps_the_country_and_the_code(tmp_path):
 
 
 def test_yaml_written_by_latheport_reads_back_as_it_went_in(tmp_path):
-    """A string that YAML 1.1 would read as a boolean is quoted on the way out, so anyone's YAML keeps it."""
+    """A string that YAML 1.1 or YAML 1.2 would read as something else is quoted on the way out, so anyone's
+    YAML keeps it: 1.1 alone quoted only NO and 010, and the 1.2 reader took 1e3 for 1000.0 and 0o10 for 8."""
+    vals = {"a": "1e3", "b": "0o10", "c": "1.5e3", "d": "1E5", "k": "-1e-3", "f": "NO", "g": "010"}
+    src = tmp_path / "in.json"
+    src.write_text(json.dumps(vals), encoding="utf-8")
+    out = pipeline.convert(src, "yaml", out_dir=tmp_path / "out")
+    back = data.load(out, "yaml")
+    assert {k: (v, back[k]) for k, v in vals.items() if back[k] != v} == {}
+    assert back == vals
+    # quoted for YAML 1.1 as well, so a tool that still reads 1.1 sees the same values
+    assert yaml.safe_load(out.read_text(encoding="utf-8")) == vals
+
+
+def test_yaml_written_by_latheport_keeps_a_boolean(tmp_path):
     src = tmp_path / "in.json"
     src.write_text(json.dumps({"country": "NO", "zip": "010", "flag": True}), encoding="utf-8")
     out = pipeline.convert(src, "yaml", out_dir=tmp_path / "out")
