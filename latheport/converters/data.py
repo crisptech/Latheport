@@ -252,12 +252,83 @@ def load(path: Path, fmt: str):
 
 YAML_GROWTH, YAML_FREE = 20, 100_000  # nodes aliases may expand to: 20 times the file's own, plus a margin
 
+# ---- YAML scalars, read as YAML 1.2 writes them ----
+# PyYAML reads YAML 1.1, where NO, yes, on and off are booleans and 010 is octal 8, so "country: NO" (Norway)
+# became false and a code written 010 became 8, with no note. So booleans, integers and floats are read with
+# YAML 1.2's core schema, the version in use today: only true and false are booleans, and octal is written
+# 0o10. One rule goes further than 1.2: its core schema reads 010 as the integer 10, while here a number with
+# a leading zero stays the text it was written as ("010" stays "010"), a deliberate choice on top of 1.2,
+# because writing the zero says the zero matters (a zip code, a room number).
+# Timestamps keep YAML 1.1's rules, which read a date as a date rather than text.
+_YAML_BOOL = "tag:yaml.org,2002:bool"
+_YAML_INT = "tag:yaml.org,2002:int"
+_YAML_FLOAT = "tag:yaml.org,2002:float"
+_YAML12_BOOL_RE = re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$")
+_YAML12_INT_RE = re.compile(r"^[-+]?(?:0|[1-9][0-9]*|0o[0-7]+|0x[0-9a-fA-F]+|0b[0-1]+)$")
+_YAML12_FLOAT_RE = re.compile(r"^(?:[-+]?(?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][-+]?[0-9]+)?|[0-9]+[eE][-+]?[0-9]+)"
+                              r"|[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN))$")
+_YAML12_LOADER = None
+_YAML12_DUMPER = None
+
+
+def _yaml_int(loader, node):
+    """An integer as YAML 1.2 writes it: 10, -10, 0o10 (8), 0x10 (16), 0b10 (2)."""
+    value = loader.construct_scalar(node)
+    sign = -1 if value.startswith("-") else 1
+    text = value.lstrip("+-")
+    for prefix, base in (("0o", 8), ("0O", 8), ("0x", 16), ("0X", 16), ("0b", 2), ("0B", 2)):
+        if text.startswith(prefix):
+            return sign * int(text[len(prefix):], base)
+    return sign * int(text)
+
+
+def _yaml12_loader():
+    """SafeLoader, with booleans, integers and floats read as YAML 1.2 writes them; made once."""
+    global _YAML12_LOADER
+    if _YAML12_LOADER is None:
+        import yaml
+
+        class Loader(yaml.SafeLoader):
+            pass
+
+        replaced = (_YAML_BOOL, _YAML_INT, _YAML_FLOAT)
+        Loader.yaml_implicit_resolvers = {
+            first: kept
+            for first, entries in yaml.SafeLoader.yaml_implicit_resolvers.items()
+            if (kept := [(tag, rx) for tag, rx in entries if tag not in replaced])
+        }
+        Loader.add_implicit_resolver(_YAML_BOOL, _YAML12_BOOL_RE, list("tTfF"))
+        Loader.add_implicit_resolver(_YAML_FLOAT, _YAML12_FLOAT_RE, list("-+0123456789."))
+        Loader.add_implicit_resolver(_YAML_INT, _YAML12_INT_RE, list("-+0123456789"))
+        Loader.add_constructor(_YAML_INT, _yaml_int)
+        _YAML12_LOADER = Loader
+    return _YAML12_LOADER
+
+
+def _yaml12_dumper():
+    """SafeDumper that quotes a string when either YAML would read it as something else: its own YAML 1.1
+    rules, so NO and 010 stay text in 1.1 tools, and YAML 1.2's, so a string only 1.2 reads as a number
+    (1e3, 1.5e3, 1E5, -1e-3, 0o10) is quoted too and does not come back as 1000.0 or 8; made once."""
+    global _YAML12_DUMPER
+    if _YAML12_DUMPER is None:
+        import yaml
+
+        class Dumper(yaml.SafeDumper):
+            pass
+
+        # the dumper's own 1.1 resolvers stay, so a string is quoted when either version reads it as a value
+        Dumper.add_implicit_resolver(_YAML_BOOL, _YAML12_BOOL_RE, list("tTfF"))
+        Dumper.add_implicit_resolver(_YAML_FLOAT, _YAML12_FLOAT_RE, list("-+0123456789."))
+        Dumper.add_implicit_resolver(_YAML_INT, _YAML12_INT_RE, list("-+0123456789"))
+        _YAML12_DUMPER = Dumper
+    return _YAML12_DUMPER
+
 
 def _load_yaml(text: str):
-    """safe_load, but an "alias bomb" is refused: a few hundred bytes whose aliases nest (each naming the one
-    before ten times) expand to gigabytes once written out, though they load as shared objects."""
-    import yaml
-    loader = yaml.SafeLoader(text)
+    """safe_load, but YAML 1.2's scalars, and an "alias bomb" is refused: a few hundred bytes whose aliases
+    nest (each naming the one before ten times) expand to gigabytes once written out, though they load as
+    shared objects."""
+    loader = _yaml12_loader()(text)
     try:
         node = loader.get_single_node()
         if node is None:
@@ -468,8 +539,9 @@ def dump(data, path: Path, fmt: str) -> None:
             plistlib.dump(tree, f, sort_keys=False)
     elif fmt == "yaml":
         import yaml
-        path.write_text(yaml.safe_dump(json.loads(json.dumps(data, default=str)), sort_keys=False,
-                                       allow_unicode=True), encoding="utf-8")
+        # quoted by YAML 1.1's rules and 1.2's together, so what it writes reads back as it went in
+        path.write_text(yaml.dump(json.loads(json.dumps(data, default=str)), Dumper=_yaml12_dumper(),
+                                  sort_keys=False, allow_unicode=True), encoding="utf-8")
     elif fmt == "toml":
         if not isinstance(data, dict):
             data = {"items": data}
