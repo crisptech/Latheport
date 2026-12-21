@@ -1,6 +1,7 @@
 """Comics (CBZ/CBR/CB7/CBT, i.e. archives of page images) <-> PDF, and folders of images -> PDF."""
 
 import io
+import os
 import re
 import shutil
 import xml.etree.ElementTree as ET
@@ -155,10 +156,22 @@ def folder_to_comic(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     info = [p for p in src.iterdir() if p.is_file() and p.name.lower() == "comicinfo.xml"][:1]
     work = dst.parent / "_pages"
     work.mkdir()
+    seen_inodes: set[tuple[int, int]] = set()
     for path in pages + info:
         cancel.check()
         out = work / path.relative_to(src)
         out.parent.mkdir(parents=True, exist_ok=True)
+        # Hard links share the source file: nothing may open a work file for writing (compress() only reads).
+        # Only link each (st_dev, st_ino) once so pre-linked source pages become regular files in tar/CBT.
+        st = path.stat()
+        key = (st.st_dev, st.st_ino)
+        if key not in seen_inodes:
+            seen_inodes.add(key)
+            try:
+                os.link(path, out)
+                continue
+            except OSError:
+                pass
         shutil.copy2(path, out)
     left = sum(p.is_file() for p in src.rglob("*")) - len(pages) - len(info)
     if left:
