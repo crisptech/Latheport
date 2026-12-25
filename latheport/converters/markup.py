@@ -1,6 +1,7 @@
 """Markdown and HTML, plus Word -> HTML. HTML -> Word/ODT/RTF is LibreOffice's job (documents.py)."""
 
 import html
+import re
 from pathlib import Path
 
 from ..losses import loss
@@ -8,7 +9,7 @@ from ..registry import converter
 from ..textfile import read_text
 
 _PAGE = """<!doctype html>
-<html><head><meta charset="utf-8"><title>{title}</title>
+<html><head><meta charset="utf-8"><title>{title}</title>{author}
 <style>body{{max-width:46em;margin:2em auto;padding:0 1em;font-family:system-ui,sans-serif;line-height:1.55}}
 pre{{background:#f4f4f4;padding:.8em;overflow:auto}}table{{border-collapse:collapse}}td,th{{border:1px solid #ccc;padding:.3em .6em}}
 img{{max-width:100%}}</style>
@@ -18,16 +19,34 @@ img{{max-width:100%}}</style>
 """
 
 
-def page(title: str, body: str) -> str:
-    return _PAGE.format(title=html.escape(title), body=body)
+def page(title: str, body: str, author: str = "") -> str:
+    meta = f'<meta name="author" content="{html.escape(author)}">' if author else ""
+    return _PAGE.format(title=html.escape(title), author=meta, body=body)
+
+
+def _front_matter(text: str) -> tuple[dict, str]:
+    """Only a leading, fenced YAML mapping is metadata. Keep Markdown rules intact."""
+    match = re.match(r"---[ \t]*\r?\n(.*?)^---[ \t]*(?:\r?\n|\Z)", text, re.MULTILINE | re.DOTALL)
+    if not match:
+        return {}, text
+    import yaml
+    try:
+        # Keep scalar values as text, including dates and titles like "Yes".
+        fields = yaml.load(match[1], Loader=yaml.BaseLoader)
+    except (yaml.YAMLError, RecursionError):
+        return {}, text
+    if not isinstance(fields, dict) or not fields:
+        return {}, text
+    return {k: v for k, v in fields.items() if isinstance(v, str)}, text[match.end():]
 
 
 @converter(inputs={"md"}, outputs={"html"})
 def markdown_to_html(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     import markdown
-    text = read_text(src)
+    fields, text = _front_matter(read_text(src))
     body = markdown.markdown(text, extensions=["extra", "sane_lists"])
-    dst.write_text(page(src.stem, body), encoding="utf-8")
+    title = fields.get("title") or src.stem
+    dst.write_text(page(title, body, fields.get("author", "")), encoding="utf-8")
 
 
 @converter(inputs={"html"}, outputs={"md"},

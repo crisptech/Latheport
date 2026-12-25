@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- Markdown to HTML uses the title and author from leading YAML front matter in the page header and leaves them out of the visible text.
 - **Fixed: `&` and `<` in SRT and WebVTT subtitles** come out as they should. A WebVTT line `Tom &amp; Jerry &lt;3` kept its codes in the SRT and is now `Tom & Jerry <3`; the other way round, a bare `&` or `<` is written as a code, so a player no longer drops the text after it. `<i>`, `<b>`, `<u>` and `<font>` stay tags. Contributed by [@ysfce](https://github.com/ysfce) in [#98](https://github.com/crisptech/Latheport/pull/98).
 - SQLite exports keep all the digits of 64-bit integers even when the same column also contains decimals. Contributed by [@cangen185-sudo](https://github.com/cangen185-sudo) in [#94](https://github.com/crisptech/Latheport/pull/94).
 - Text extraction and searchable PDFs now read multi-column pages one column at a time, keeping short table cells in rows. Contributed by [@cangen185-sudo](https://github.com/cangen185-sudo) in [#89](https://github.com/crisptech/Latheport/pull/89).
