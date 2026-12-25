@@ -533,11 +533,19 @@ def dump(data, path: Path, fmt: str) -> None:
 
 
 def _sql_type(values) -> str:
-    kinds = {type(v) for v in values if v is not None}
+    kinds = set()
+    needs_integer = False
+    for v in values:
+        if v is not None:
+            kinds.add(type(v))
+        # REAL converts even a bound integer to a double. NUMERIC lets SQLite
+        # keep its exact 64-bit value next to fractional readings.
+        if type(v) is int and float(v) != v:
+            needs_integer = True
     if kinds and kinds <= {int, bool}:
         return "INTEGER"
     if kinds and kinds <= {int, float, bool}:
-        return "REAL"
+        return "NUMERIC" if needs_integer else "REAL"
     return "TEXT"
 
 
