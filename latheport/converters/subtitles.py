@@ -1,6 +1,7 @@
 """Subtitles: SRT <-> WebVTT built in; ASS/SSA, MicroDVD and TTML via pysubs2, with our own YouTube
 SBV and SAMI writers; subtitle tracks pulled out of videos via FFmpeg."""
 
+import html
 import re
 from pathlib import Path
 
@@ -20,6 +21,7 @@ MICRODVD_FPS = 23.976  # .sub counts frames; files that don't say their frame ra
 
 _TIMING = re.compile(r"(?P<a>[\d:.,]+)\s*-->\s*(?P<b>[\d:.,]+)")
 _VTT_TAG = re.compile(r"</?(?:c|v|lang|ruby|rt)(?:[.\s][^>]*)?>|<\d[\d:.]*>")  # keeps <i> <b> <u>
+_NOT_TAG = re.compile(r"<(?!/?(?:[ibu]|font(?:\s[^<>]*)?)>)", re.IGNORECASE)  # a "<" that starts none of SRT's tags
 
 
 def _blocks(text: str) -> list[list[str]]:
@@ -51,14 +53,29 @@ def _cues(src: Path) -> list[tuple[str, str, list[str]]]:
     return cues
 
 
+def _vtt_text(line: str) -> str:
+    """A line of an SRT cue as WebVTT, which writes '&' and '<' as references. <font> isn't WebVTT:
+    players skip the tag and show the text inside, so it stays a tag."""
+    return _NOT_TAG.sub("&lt;", line.replace("&", "&amp;"))
+
+
+def _srt_text(line: str) -> str:
+    """A line of a WebVTT cue with its references read; one for a line break can't end the cue."""
+    return re.sub(r"[\r\n]+", " ", html.unescape(line))
+
+
 @converter(inputs=TEXT_SUBS, outputs=TEXT_SUBS)
 def srt_vtt(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     out = []
     for n, (a, b, lines) in enumerate(_cues(src), 1):
         if dst_fmt == "vtt":
+            if src_fmt == "srt":
+                lines = [_vtt_text(line) for line in lines]
             out.append(f"{_stamp(a, '.')} --> {_stamp(b, '.')}\n" + "\n".join(lines))
         else:
             lines = [_VTT_TAG.sub("", line) for line in lines]
+            if src_fmt == "vtt":
+                lines = [_srt_text(line) for line in lines]
             out.append(f"{n}\n{_stamp(a, ',')} --> {_stamp(b, ',')}\n" + "\n".join(lines))
     head = "WEBVTT\n\n" if dst_fmt == "vtt" else ""
     dst.write_text(head + "\n\n".join(out) + "\n", encoding="utf-8")
@@ -93,7 +110,6 @@ def _write_sbv(subs, dst: Path) -> None:
 
 def _write_sami(subs, dst: Path) -> None:
     """Microsoft SAMI (.smi): each line shown at its <SYNC Start>, cleared by an empty one at its end."""
-    import html
     out = ["<SAMI>", "<HEAD>", "<TITLE></TITLE>", '<STYLE TYPE="text/css"><!--',
            "P { margin-left: 8pt; margin-right: 8pt; text-align: center; font-family: sans-serif; }",
            ".ENCC { Name: English; lang: en-US; }", "--></STYLE>", "</HEAD>", "<BODY>"]
