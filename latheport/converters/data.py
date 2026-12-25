@@ -5,6 +5,7 @@ import csv
 import datetime as dt
 import io
 import json
+import math
 import plistlib
 import re
 import sqlite3
@@ -267,6 +268,7 @@ _YAML12_BOOL_RE = re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$")
 _YAML12_INT_RE = re.compile(r"^[-+]?(?:0|[1-9][0-9]*|0o[0-7]+|0x[0-9a-fA-F]+|0b[0-1]+)$")
 _YAML12_FLOAT_RE = re.compile(r"^(?:[-+]?(?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][-+]?[0-9]+)?|[0-9]+[eE][-+]?[0-9]+)"
                               r"|[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN))$")
+_YAML12_INF_RE = re.compile(r"^[-+]?\.(?:inf|Inf|INF)$")
 _YAML12_LOADER = None
 _YAML12_DUMPER = None
 
@@ -280,6 +282,22 @@ def _yaml_int(loader, node):
         if text.startswith(prefix):
             return sign * int(text[len(prefix):], base)
     return sign * int(text)
+
+
+def _yaml_float(loader, node):
+    """A float as YAML 1.2 writes it: 1.5, .5, 1., 1e3, -.inf, .nan. A number too big for a float (1e400,
+    9e99999) would become infinite and the value written is lost, so it stays the text it was written as;
+    a written infinity (.inf) is still a float."""
+    text = loader.construct_scalar(node)
+    plain = text.lstrip("+-").lower()
+    if plain == ".inf":
+        return -float("inf") if text.startswith("-") else float("inf")
+    if plain == ".nan":
+        return float("nan")
+    value = float(text)
+    if math.isinf(value) and not _YAML12_INF_RE.match(text):
+        return text
+    return value
 
 
 def _yaml12_loader():
@@ -301,6 +319,7 @@ def _yaml12_loader():
         Loader.add_implicit_resolver(_YAML_FLOAT, _YAML12_FLOAT_RE, list("-+0123456789."))
         Loader.add_implicit_resolver(_YAML_INT, _YAML12_INT_RE, list("-+0123456789"))
         Loader.add_constructor(_YAML_INT, _yaml_int)
+        Loader.add_constructor(_YAML_FLOAT, _yaml_float)
         _YAML12_LOADER = Loader
     return _YAML12_LOADER
 

@@ -8,6 +8,7 @@ writes: YAML it makes has to read back as it went in, here and in a tool that st
 from __future__ import annotations
 
 import json
+import math
 
 import yaml
 
@@ -55,6 +56,33 @@ def test_floats_are_read_with_or_without_a_dot_and_exponent(tmp_path):
     assert got == {"a": 1.5, "b": 0.5, "c": 1.0, "d": 1000.0, "e": -0.0012, "f": float("inf")}
 
 
+def test_a_number_too_big_for_a_float_stays_the_text_it_was_written_as(tmp_path):
+    """1e400 overflows a float to infinity and the value written is lost, so YAML 1.1 left it as text;
+    the 1.2 reader has to do the same, for negative and positive exponents alike."""
+    got = read(tmp_path, "code: 1e400\nsha: 9e99999\nneg: -1e400\nplus: +9e99999\ndotted: 1.0e400\n")
+    assert got == {"code": "1e400", "sha": "9e99999", "neg": "-1e400", "plus": "+9e99999",
+                   "dotted": "1.0e400"}
+
+
+def test_a_written_infinity_or_nan_is_still_a_float(tmp_path):
+    """Only a number that overflowed stays text; .inf and .nan were written as floats on purpose."""
+    got = read(tmp_path, "a: .inf\nb: +.Inf\nc: -.INF\nd: .nan\n")
+    assert math.isinf(got["a"]) and got["a"] > 0
+    assert math.isinf(got["b"]) and got["b"] > 0
+    assert math.isinf(got["c"]) and got["c"] < 0
+    assert math.isnan(got["d"])
+
+
+def test_converting_an_overflowing_number_to_json_keeps_the_text(tmp_path):
+    """The values stay JSON strings, so the JSON can be parsed and nothing becomes Infinity."""
+    src = tmp_path / "a.yaml"
+    src.write_text("code: 1e400\nsha: 9e99999\nneg: -1e400\n", encoding="utf-8")
+    out = pipeline.convert(src, "json", out_dir=tmp_path / "out")
+    text = out.read_text(encoding="utf-8-sig")
+    assert "Infinity" not in text
+    assert json.loads(text) == {"code": "1e400", "sha": "9e99999", "neg": "-1e400"}
+
+
 def test_quoted_values_read_the_same_as_before(tmp_path):
     """The control: quoting was the only way to keep NO and 010 before, and it still works."""
     got = read(tmp_path, "country: 'NO'\nzip: '010'\nflag: 'true'\n")
@@ -72,7 +100,8 @@ def test_converting_to_json_keeps_the_country_and_the_code(tmp_path):
 def test_yaml_written_by_latheport_reads_back_as_it_went_in(tmp_path):
     """A string that YAML 1.1 or YAML 1.2 would read as something else is quoted on the way out, so anyone's
     YAML keeps it: 1.1 alone quoted only NO and 010, and the 1.2 reader took 1e3 for 1000.0 and 0o10 for 8."""
-    vals = {"a": "1e3", "b": "0o10", "c": "1.5e3", "d": "1E5", "k": "-1e-3", "f": "NO", "g": "010"}
+    vals = {"a": "1e3", "b": "0o10", "c": "1.5e3", "d": "1E5", "k": "-1e-3", "f": "NO", "g": "010",
+            "m": "1e400", "n": "9e99999"}
     src = tmp_path / "in.json"
     src.write_text(json.dumps(vals), encoding="utf-8")
     out = pipeline.convert(src, "yaml", out_dir=tmp_path / "out")
