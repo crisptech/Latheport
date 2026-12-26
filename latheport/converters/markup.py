@@ -37,6 +37,11 @@ def _front_matter(text: str) -> tuple[dict, str]:
         return {}, text
     if not isinstance(fields, dict) or not fields:
         return {}, text
+    authors = fields.get("author")
+    if isinstance(authors, list):
+        fields["author"] = ", ".join(
+            name.strip() for name in authors if isinstance(name, str) and name.strip()
+        )
     return {k: v for k, v in fields.items() if isinstance(v, str)}, text[match.end():]
 
 

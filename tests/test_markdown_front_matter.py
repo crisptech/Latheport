@@ -20,6 +20,18 @@ def test_front_matter_sets_page_metadata_and_leaves_the_body_to_markdown(tmp_pat
     assert page.body.h1.string == "Hello"
 
 
+@pytest.mark.parametrize("authors", [
+    '["Ann & Co.", \'Bob "Lee"\']',
+    '\n  - Ann & Co.\n  - Bob "Lee"',
+])
+def test_author_list_becomes_one_escaped_meta_tag(tmp_path, authors):
+    page = _page(tmp_path, f"---\nauthor: {authors}\n---\n# Hello")
+
+    tags = page.head.find_all("meta", attrs={"name": "author"})
+    assert [tag["content"] for tag in tags] == ['Ann & Co., Bob "Lee"']
+    assert page.body.get_text(strip=True) == "Hello"
+
+
 def test_author_without_title_keeps_the_file_name(tmp_path):
     page = _page(tmp_path, "---\nauthor: Sam\n---\n# Hello")
 
