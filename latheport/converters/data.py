@@ -242,12 +242,55 @@ def load(path: Path, fmt: str):
             )
         return records
     if fmt == "xlsx":
-        from openpyxl import load_workbook
-        wb = load_workbook(path, read_only=True, data_only=True)
-        sheets = {ws.title: _rows_to_records(list(ws.iter_rows(values_only=True))) for ws in wb.worksheets}
-        wb.close()
-        return next(iter(sheets.values())) if len(sheets) == 1 else sheets
+        return _load_xlsx(path)
     raise ConversionError(f"Can't read {fmt}")
+
+
+def _load_xlsx(path: Path):
+    """The workbook's records, with a formula's own text where the file saved no result for it.
+
+    ``data_only`` reads what Excel last saved for a formula; a workbook written by a script has
+    saved nothing, so those cells come back empty. The workbook is read again without
+    ``data_only`` only when the first pass left an empty cell: that pass says which of them hold
+    a formula, and only those are filled (issue #27).
+    """
+    from openpyxl import load_workbook
+    wb = load_workbook(path, read_only=True, data_only=True)
+    try:
+        sheets = {ws.title: [list(row) for row in ws.iter_rows(values_only=True)] for ws in wb.worksheets}
+    finally:
+        wb.close()
+    if any(cell is None for rows in sheets.values() for row in rows for cell in row):
+        filled = _formula_text_where_empty(path, sheets)
+        if filled == 1:
+            note("1 formula had no saved result: its text is written instead")
+        elif filled:
+            note(f"{filled} formulas had no saved result: their text is written instead")
+    sheets = {title: _rows_to_records(rows) for title, rows in sheets.items()}
+    return next(iter(sheets.values())) if len(sheets) == 1 else sheets
+
+
+def _formula_text_where_empty(path: Path, sheets: dict) -> int:
+    """Put each formula's text in the cell the first pass left empty, and count how many there were."""
+    from openpyxl import load_workbook
+    wb = load_workbook(path, read_only=True, data_only=False)
+    filled = 0
+    try:
+        for ws in wb.worksheets:
+            rows = sheets.get(ws.title)
+            if rows is None:
+                continue
+            for r, row in enumerate(ws.iter_rows(values_only=True)):
+                if r >= len(rows):
+                    break
+                cells = rows[r]
+                for c, value in enumerate(row):
+                    if c < len(cells) and cells[c] is None and isinstance(value, str) and value.startswith("="):
+                        cells[c] = value
+                        filled += 1
+    finally:
+        wb.close()
+    return filled
 
 
 YAML_GROWTH, YAML_FREE = 20, 100_000  # nodes aliases may expand to: 20 times the file's own, plus a margin
