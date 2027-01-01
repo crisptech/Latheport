@@ -6,6 +6,7 @@ Newest first. Each entry is dated by when it landed.
 
 ### Fixed
 
+- Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
 - Markdown to HTML takes the page's title and author from YAML front matter and leaves the front matter out of the text. Contributed by [@manojLuffy](https://github.com/manojLuffy) in [#99](https://github.com/crisptech/Latheport/pull/99).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
