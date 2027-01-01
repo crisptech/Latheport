@@ -112,3 +112,28 @@ def test_the_simple_headers_read_as_before():
     vcf = contacts.write_vcards([{"Name": "Ann Lee", "Email": "ann@example.com", "Mobile": "010-1234-5678"}])
     assert vcf == ("BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Ann Lee\r\nN:Lee;Ann;;;\r\n"
                    "EMAIL;TYPE=INTERNET:ann@example.com\r\nTEL;TYPE=CELL:010-1234-5678\r\nEND:VCARD\r\n")
+
+
+def _card(row: dict) -> list[str]:
+    return _lines(contacts.write_vcards([row]))
+
+
+def test_a_typed_phone_beside_a_column_of_that_kind_keeps_both_numbers():
+    lines = _card({"Name": "Ada", "Phone 1 - Type": "Mobile", "Phone 1 - Value": "111", "Mobile": "222"})
+    assert [x for x in lines if x.startswith("TEL")] == ["TEL;TYPE=CELL:111", "TEL;TYPE=CELL:222"]
+
+
+def test_google_fax_kinds_are_faxes():
+    lines = _card({"Name": "Ada", "Phone 1 - Type": "Work Fax", "Phone 1 - Value": "111",
+                   "Phone 2 - Type": "* Home Fax", "Phone 2 - Value": "222"})
+    assert [x for x in lines if x.startswith("TEL")] == ["TEL;TYPE=FAX:111", "TEL;TYPE=FAX:222"]
+
+
+def test_labels_keep_their_commas_and_join_the_categories():
+    lines = _card({"Name": "Ada", "Labels": "Lyon, office ::: * friends ::: * myContacts", "Categories": "VIP"})
+    assert [x for x in lines if x.startswith("CATEGORIES")] == [r"CATEGORIES:VIP,Lyon\, office,friends"]
+
+
+def test_the_primary_mark_on_an_address_kind():
+    lines = _card({"Name": "Ada", "Address 1 - Type": "* Work", "Address 1 - City": "Lyon"})
+    assert [x for x in lines if x.startswith("ADR")] == ["ADR;TYPE=WORK:;;;Lyon;;;"]

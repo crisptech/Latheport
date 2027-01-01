@@ -206,6 +206,7 @@ _CONTACT_HEADERS = {
 # whole so that those columns become the TEL type and the ADR parts instead of a note.
 _PHONE_KINDS = {"cell": "Mobile", "mobile": "Mobile", "iphone": "Mobile", "work": "Work phone",
                 "home": "Home phone", "fax": "Fax"}
+_COMMA = "\x00"  # a comma inside a label, kept apart from those between labels until it is written
 # an address's parts in vCard 3.0's order (RFC 2426, 3.2.1)
 _ADDRESS_SLOTS = ("pobox", "extended", "street", "locality", "region", "postal", "country")
 _ADDRESS_HEADERS = {"po box": "pobox", "p o box": "pobox", "extended address": "extended", "street": "street",
@@ -255,6 +256,20 @@ def _contact_column(header: str) -> str | None:
     return None
 
 
+def _kind(text: str) -> str:
+    """A kind as Google writes it ('Work', or '* Work' for its own ones), to look up."""
+    return text.strip().removeprefix("*").strip().lower()
+
+
+def _free(card: dict, column: str) -> str:
+    """The column itself, or the next numbered one when the contact already has a value there."""
+    base, n, name = re.sub(r" \d+$", "", column), 1, column
+    while name in card:
+        n += 1
+        name = f"{base} {n}"
+    return name
+
+
 def _contact_row(rec: dict) -> tuple[dict[str, str], list[tuple[str, list[str]]]]:
     """One table row as our columns, and its addresses as ADR parts.
 
@@ -265,6 +280,7 @@ def _contact_row(rec: dict) -> tuple[dict[str, str], list[tuple[str, list[str]]]
     extra: list[str] = []
     addresses: dict[str, dict] = {}
     kinds: dict[int, str] = {}
+    categories: list[str] = []
     # first the columns that only say how another column is to be read
     for key, value in rec.items():
         header, text = str(key), str(value)
@@ -273,7 +289,7 @@ def _contact_row(rec: dict) -> tuple[dict[str, str], list[tuple[str, list[str]]]
             group, part, place = address
             found = addresses.setdefault(group, {"parts": {}, "type": place, "formatted": ""})
             if part == "type":  # Google's 'Address 1 - Type': Work or Home, in any case
-                found["type"] = {"work": "WORK", "home": "HOME"}.get(text.strip().lower(), "")
+                found["type"] = {"work": "WORK", "home": "HOME"}.get(_kind(text), "")
             elif part == "formatted":
                 found["formatted"] = text.strip()
             elif text.strip():
@@ -288,10 +304,11 @@ def _contact_row(rec: dict) -> tuple[dict[str, str], list[tuple[str, list[str]]]
         header, text = str(key), str(value)
         if _address_column(header) or _type_column(header):
             continue
-        if _norm(header) in ("labels", "group membership"):  # 'Work ::: Friends'
-            labels = [part.strip() for part in text.split(":::") if part.strip()]
-            if labels:
-                card["Categories"] = ",".join(labels)
+        if _norm(header) in ("labels", "group membership"):  # 'Work ::: Friends ::: * myContacts'
+            labels = [part.strip() for part in text.split(":::")]
+            # a star marks Google's own groups: * myContacts is every contact, the others read well without it
+            labels = [x.removeprefix("*").strip() for x in labels if _norm(x) != "mycontacts"]
+            categories += [x.replace(",", _COMMA) for x in labels if x]
             continue
         column = _contact_column(header)
         if column is None:
@@ -300,10 +317,17 @@ def _contact_row(rec: dict) -> tuple[dict[str, str], list[tuple[str, list[str]]]
             continue
         if column.startswith("Phone") and kinds:  # 'Phone 1' with TYPE Mobile is our Mobile column
             number = int(column.split(" ")[1]) if " " in column else 1
-            kind = _PHONE_KINDS.get(kinds.get(number, "").removeprefix("*").strip().lower())
+            kind = _kind(kinds.get(number, ""))
+            kind = "Fax" if kind.endswith(" fax") else _PHONE_KINDS.get(kind)  # Work Fax, Home Fax
             if kind:
                 column = kind + ("" if number == 1 else f" {number}")
+        if re.match(r"(Phone|Mobile|Work phone|Home phone|Fax|Email)\b", column):
+            if not text.strip():
+                continue
+            column = _free(card, column)  # Phone 1 of the kind Mobile, beside a Mobile column
         card[column] = text
+    if categories:
+        card["Categories"] = ",".join(filter(None, [card.get("Categories", ""), *categories]))
     if extra:
         card["Note"] = "\n".join(filter(None, [card.get("Note", "")] + extra))
     parts_out = []
@@ -347,7 +371,7 @@ def write_vcards(records: list[dict]) -> str:
             elif base in ("Nickname", "Title", "Birthday", "Note", "Categories", "Website"):
                 prop = {"Nickname": "NICKNAME", "Title": "TITLE", "Birthday": "BDAY", "Note": "NOTE",
                         "Categories": "CATEGORIES", "Website": "URL"}[base]
-                lines.append(f"{prop}:{v.replace(chr(92) + ',', ',') if prop == 'CATEGORIES' else v}")
+                lines.append(f"{prop}:{v.replace(chr(92) + ',', ',').replace(_COMMA, chr(92) + ',') if prop == 'CATEGORIES' else v}")
         for kind, parts in addresses:  # one ADR per address, its parts in RFC 2426's order
             lines.append("ADR" + (f";TYPE={kind}" if kind else "") + ":" + ";".join(_escape(p) for p in parts))
         lines.append("END:VCARD")
