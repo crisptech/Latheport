@@ -527,17 +527,26 @@ def _ics_value(v, utc: bool, zone: str = "") -> tuple[str, str]:
     return ";VALUE=DATE", v.strftime("%Y%m%d")
 
 
-def _excluded_dates(cell: str) -> list[str]:
+_NEXT_EXCLUSION = re.compile(r"[^,\[\]]+(?=,|\[|$)")
+
+
+def _excluded_dates(cell: str, formats: tuple[str, ...]) -> list[str]:
     """Split the date list, keeping commas inside a bracketed time zone name."""
     dates = []
     start = 0
-    in_zone = False
+    depth = 0
     for i, char in enumerate(cell):
         if char == "[":
-            in_zone = True
-        elif char == "]":
-            in_zone = False
-        elif char == "," and not in_zone:
+            depth += 1
+        elif char == "]" and depth:
+            depth -= 1
+        elif char == ",":
+            if depth:
+                # A literal unmatched '[' in a zone must not swallow the next date.
+                match = _NEXT_EXCLUSION.match(cell, i + 1) if cell[i - 1] == "]" else None
+                if not match or _parse_when(match[0], formats=formats)[0] is None:
+                    continue
+                depth = 0
             dates.append(cell[start:i])
             start = i + 1
     dates.append(cell[start:])
@@ -603,7 +612,7 @@ def write_events(records: list[dict]) -> str:
             categories = re.sub(r"\r\n?|\n", lambda _: r"\n", categories)
             lines.append(f"CATEGORIES:{categories}")
         for dates, default_zone in ((pick("excluded dates", "exdate"), tz), (pick("floating excluded dates"), "")):
-            for entry in _excluded_dates(dates):
+            for entry in _excluded_dates(dates, formats):
                 entry = entry.strip()
                 if not entry:
                     continue

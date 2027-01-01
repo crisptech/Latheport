@@ -8,7 +8,7 @@ from pathlib import Path
 from .. import subwrite
 from ..errors import ConversionError
 from ..losses import loss
-from ..registry import converter, option
+from ..registry import converter, note, option
 from ..textfile import decode
 from .media import VIDEO_IN, ffmpeg
 
@@ -75,6 +75,33 @@ def _vtt_text(line: str) -> str:
     return _NOT_TAG.sub("&lt;", line.replace("&", "&amp;"))
 
 
+_OVERRIDE = re.compile(r"\{\\([^{}]*)\}")
+
+
+def _vtt_cue(lines: list[str]) -> tuple[str, list[str]]:
+    """Translate SRT's ASS-style overrides into settings for the whole cue."""
+    position = None
+
+    def strip_override(match: re.Match) -> str:
+        nonlocal position
+        for code in match[1].split("\\"):
+            if re.fullmatch(r"an[1-9]", code) and position is None:
+                position = int(code[-1])
+            else:
+                note("Removed subtitle overrides that could not be represented in WebVTT")
+        return ""
+
+    # A line containing only overrides would leave a blank line, ending the cue.
+    text = [_vtt_text(clean) for line in lines if (clean := _OVERRIDE.sub(strip_override, line)).strip()]
+    if position is None:
+        return "", text
+    # ASS positions follow the numeric keypad, starting at the bottom left.
+    row, column = divmod(position - 1, 3)
+    line = ("line:-1", "line:50%,center", "line:0")[row]
+    align = (" align:start", "", " align:end")[column]
+    return f" {line}{align}", text
+
+
 def _srt_text(line: str) -> str:
     """A line of a WebVTT cue with its references read; one for a line break can't end the cue."""
     return re.sub(r"[\r\n]+", " ", html.unescape(line))
@@ -85,9 +112,10 @@ def srt_vtt(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     out = []
     for n, (a, b, lines) in enumerate(_cues(src), 1):
         if dst_fmt == "vtt":
+            settings = ""
             if src_fmt == "srt":
-                lines = [_vtt_text(line) for line in lines]
-            out.append(f"{_stamp(a, '.')} --> {_stamp(b, '.')}\n" + "\n".join(lines))
+                settings, lines = _vtt_cue(lines)
+            out.append(f"{_stamp(a, '.')} --> {_stamp(b, '.')}{settings}\n" + "\n".join(lines))
         else:
             lines = [_VTT_TAG.sub("", line) for line in lines]
             if src_fmt == "vtt":
