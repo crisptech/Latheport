@@ -2,6 +2,10 @@
 
 Newest first. Each entry is dated by when it landed.
 
+## Unreleased
+
+- **Fixed:** CSV data files with Excel's first-line `sep=` separator declaration use that separator (including a tab) and keep the following row as the header.
+
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 
 ### The big things
