@@ -10,6 +10,7 @@ import email.utils
 import html
 import re
 import struct
+import zlib
 from dataclasses import dataclass, field
 from email import policy
 from pathlib import Path
@@ -17,6 +18,7 @@ from pathlib import Path
 from .. import htmltree
 from ..errors import ConversionError
 from ..registry import converter
+from ..safety import INNER_LIMIT
 from ..textfile import _utf16_without_bom, decode
 from .markup import page
 
@@ -163,6 +165,190 @@ def _msg_date(found: dict[int, int]) -> str:
     return email.utils.format_datetime(when.astimezone())
 
 
+# ---- PR_RTF_COMPRESSED: the formatted body of an Outlook message, compressed (MS-OXRTFCP) ----
+
+# The 207 bytes the algorithm's dictionary starts with (MS-OXRTFCP 2.1.2.1); <CR><LF> sit in it as written.
+RTF_DICTIONARY = (b"{\\rtf1\\ansi\\mac\\deff0\\deftab720{\\fonttbl;}{\\f0\\fnil \\froman \\fswiss "
+                  b"\\fmodern \\fscript \\fdecor MS Sans SerifSymbolArialTimes New RomanCourier"
+                  b"{\\colortbl\\red0\\green0\\blue0\r\n\\par \\pard\\plain\\f0\\fs20\\b\\i\\u\\tab\\tx")
+
+
+def _rtf_crc(data: bytes) -> int:
+    """The CRC field's value (MS-OXRTFCP 2.1.3.2): the usual CRC-32, but started at zero and not inverted."""
+    return zlib.crc32(data, 0xFFFFFFFF) ^ 0xFFFFFFFF
+
+
+def _unpack_rtf(blob: bytes, limit: int = INNER_LIMIT) -> bytes | None:
+    """The RTF in a PR_RTF_COMPRESSED stream, or None when the stream is damaged or too big to build.
+
+    MS-OXRTFCP 2.2: a 16-byte header (compressed size, raw size, "LZFu" or "MELA", CRC), then runs of a
+    control byte and up to eight tokens, each a literal byte or a reference into a 4096-byte dictionary.
+    The caller falls back to the plain-text body when this gives None.
+    """
+    if len(blob) < 16:
+        return None
+    compsize, rawsize = struct.unpack_from("<II", blob)
+    kind, crc = blob[8:12], struct.unpack_from("<I", blob, 12)[0]
+    end = compsize + 4  # COMPTYPE counts the contents plus the 12 header bytes that follow it
+    if end > len(blob) or rawsize > limit:
+        return None
+    contents = blob[16:end]
+    if kind == b"MELA":  # stored, not compressed: 2.2.3.1 says the CRC field isn't checked
+        return contents
+    if kind != b"LZFu" or _rtf_crc(contents) != crc:
+        return None
+    dictionary = bytearray(4096)
+    dictionary[:len(RTF_DICTIONARY)] = RTF_DICTIONARY
+    written = len(RTF_DICTIONARY)
+    out = bytearray()
+    i = 0
+    while i < len(contents):
+        if len(out) >= rawsize:
+            return bytes(out)  # everything RAWSIZE promised has been built
+        control = contents[i]
+        i += 1
+        for bit in range(8):
+            if i >= len(contents) or len(out) >= rawsize:
+                break
+            if not (control >> bit) & 1:
+                out.append(contents[i])
+                dictionary[written % 4096] = contents[i]
+                written += 1
+                i += 1
+                continue
+            if i + 1 >= len(contents):
+                return None
+            reference = (contents[i] << 8) | contents[i + 1]
+            i += 2
+            start = reference >> 4
+            if start == written % 4096:  # the writer's "that is all" reference
+                return bytes(out)
+            read = start
+            for _ in range((reference & 0x0F) + 2):
+                byte = dictionary[read % 4096]
+                out.append(byte)
+                dictionary[written % 4096] = byte
+                written += 1
+                read += 1
+    return None  # the input ran out before the output was complete
+
+
+# ---- the HTML an RTF body can wrap (MS-OXRTFEX) ----
+
+# Groups that hold something other than the message's own text. Not \\field: a link's words are in its \\fldrslt.
+_RTF_SILENT = frozenset({
+    "colortbl", "stylesheet", "info", "pict", "object", "header", "footer", "headerl", "headerr", "headerf",
+    "footerl", "footerr", "footerf", "fldinst", "listtable", "listoverridetable", "revtbl", "rsidtbl", "generator",
+    "themedata", "colorschememapping", "datastore", "latentstyles", "xmlnstbl", "filetbl", "listtext", "pntext",
+    "pntxta", "pntxtb", "bkmkstart", "bkmkend", "shppict", "nonshppict", "footnote", "annotation", "atnid",
+    "atnauthor", "template", "docvar", "userprops", "xe", "tc",
+})
+_RTF_CHARACTERS = {"par": "\r\n", "line": "\r\n", "tab": "\t", "lquote": "\u2018", "rquote": "\u2019",
+                   "ldblquote": "\u201c", "rdblquote": "\u201d", "bullet": "\u2022", "endash": "\u2013",
+                   "emdash": "\u2014", "emspace": "\u2003", "enspace": "\u2002", "qmspace": "\u2005"}
+_RTF_SYMBOLS = {"~": "\xa0", "_": "\xad", "\r": "\r\n", "\n": "\r\n"}
+# a font's \\fcharset -> the code page its bytes are in; 1 is "the document's own"
+_RTF_CHARSETS = {0: 1252, 2: 1252, 77: 10000, 128: 932, 129: 949, 130: 1361, 134: 936, 136: 950, 161: 1253, 162: 1254,
+                 163: 1258, 177: 1255, 178: 1256, 186: 1257, 204: 1251, 222: 874, 238: 1250, 254: 437, 255: 850}
+_RTF_TOKEN = re.compile(r"\\([a-zA-Z]{1,32})(-?\d{1,10})? ?|\\'([0-9a-fA-F]{2})|\\(.)|([{}])|[\r\n]+|([^\\{}\r\n]+)",
+                        re.DOTALL)
+
+
+def _html_in_rtf(rtf: bytes) -> str | None:
+    """The HTML an RTF body wraps, or None when it wraps none (MS-OXRTFEX 2.2.3).
+
+    Outlook writes an HTML message as RTF: the original markup sits in {\\*\\htmltag ...} groups with the text in
+    between, and what is there only for RTF readers sits between \\htmlrtf and \\htmlrtf0. A body made from plain
+    text (\\fromtext) or written as RTF wraps no HTML: the caller keeps the plain text it has.
+    """
+    text = rtf.decode("latin-1")  # one byte, one character, until a code page says what the bytes mean
+    words, tokens, at = [], 0, 0
+    while tokens < 10 and (m := _RTF_TOKEN.match(text, at)):  # no further than the first ten tokens
+        at, tokens = m.end(), tokens + bool(m[1] or m[5])
+        words.append((m[1] or "").lower() + (m[2] or ""))
+    if not text.startswith("{\\rtf") or not {"fromhtml", "fromhtml1"} & set(words):
+        return None
+
+    out: list[str] = []
+    waiting, waiting_page = [], ""  # bytes of one code page: a Japanese character is two of them, \\'93\\'fa
+
+    def flush() -> None:
+        if waiting:
+            out.append("".join(waiting).encode("latin-1").decode(waiting_page, "replace"))
+            waiting.clear()
+
+    default, fonts = "cp1252", {}
+    stack: list[tuple] = []
+    # what a group inherits and its end puts back: is it silent, a tag, the font table, hidden by \\htmlrtf; the
+    # font, and how many characters stand in for a \\u
+    silent, tag, table, hidden, font, stand_in = False, False, False, False, None, 1
+    star, passing, at = False, 0, 0  # (passing: how many stand-in characters are still to be left out)
+    while m := _RTF_TOKEN.match(text, at):
+        at = m.end()
+        name, number, byte, symbol, brace, run = m.groups()
+        if brace == "{":
+            stack.append((silent, tag, table, hidden, font, stand_in))
+            star, passing = False, 0
+        elif brace:
+            if stack:
+                silent, tag, table, hidden, font, stand_in = stack.pop()
+            star, passing = False, 0
+        elif name:
+            name, value = name.lower(), None if number is None else int(number)
+            if name == "bin":  # that many bytes of something else
+                at += max(0, value or 0)
+            elif star:
+                star = False
+                if name == "htmltag":
+                    tag = True
+                else:
+                    silent = True
+            elif table and name == "f":
+                font = value
+            elif table and name == "fcharset" and value in _RTF_CHARSETS:
+                fonts[font] = _code_page(_RTF_CHARSETS[value])
+            elif name == "fonttbl":
+                silent = table = True
+            elif name in _RTF_SILENT and not tag:
+                silent = True
+            elif silent:
+                pass
+            elif name == "htmlrtf":
+                hidden = value != 0
+            elif name == "f" and not tag:  # counts where \\htmlrtf hides it too
+                font = value
+            elif name == "ansicpg" and value is not None:
+                default = _code_page(value)
+            elif name == "uc":
+                stand_in = max(0, 1 if value is None else value)
+            elif name == "u" and value is not None:
+                passing = stand_in
+                if not hidden:
+                    flush()
+                    out.append(chr(value & 0xFFFF))  # half of a character past U+FFFF at times: joined below
+            elif name in _RTF_CHARACTERS and not hidden:
+                flush()
+                out.append(_RTF_CHARACTERS[name])
+        elif symbol == "*":
+            star = True
+        elif symbol in _RTF_SYMBOLS:
+            if not silent and not hidden:
+                flush()
+                out.append(_RTF_SYMBOLS[symbol])
+        else:
+            piece = chr(int(byte, 16)) if byte else run if run is not None else symbol if symbol in tuple("\\{}") else ""
+            if passing and piece:
+                passing, piece = max(0, passing - len(piece)), piece[passing:]
+            if piece and not silent and not hidden:
+                page = default if tag else fonts.get(font, default)
+                if page != waiting_page:
+                    flush()
+                    waiting_page = page
+                waiting.append(piece)
+    flush()
+    return "".join(out).encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace") or None
+
+
 def _read_msg(src: Path) -> Mail:
     import packport
     from packport import cfb
@@ -201,6 +387,10 @@ def _read_msg_streams(src: Path, cfb) -> Mail:
             mail.html = _html_text(raw_html, page)
         elif isinstance(raw_html, str):
             mail.html = raw_html
+        if not mail.html:  # Outlook often keeps the formatted body here and nowhere else
+            packed = prop("1009")
+            rtf = _unpack_rtf(packed) if isinstance(packed, bytes) else None
+            mail.html = (_html_in_rtf(rtf) if rtf else None) or ""
         for storage in sorted({e[0] for e in ole.streams() if e[0].startswith("__attach_version1.0_#")}):
             prefix = f"{storage}/"
             data = prop("3701", prefix)
