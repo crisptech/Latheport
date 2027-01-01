@@ -1,7 +1,9 @@
 """A property list's <data> is bytes: the text targets write them as base64, with a note."""
 
+import contextlib
 import json
 import plistlib
+import sqlite3
 
 from latheport.assurance import Report
 from latheport.pipeline import convert
@@ -43,3 +45,13 @@ def test_plist_string_to_json_is_unchanged(tmp_path):
 
     assert json.loads(dst.read_text(encoding="utf-8-sig")) == {"name": "x"}
     assert _base64_notes(report) == []
+
+
+def test_sqlite_keeps_the_bytes_themselves(tmp_path):
+    dst, report = _convert(tmp_path, {"icon": BYTES, "name": "x", "parts": [BYTES]}, "sqlite")
+
+    with contextlib.closing(sqlite3.connect(dst)) as con:
+        assert con.execute("SELECT icon, name, parts FROM data").fetchall() == [(BYTES, "x", f'["{BASE64}"]')]
+        assert {row[1]: row[2] for row in con.execute("PRAGMA table_info(data)")}["icon"] == "BLOB"
+    notes = _base64_notes(report)
+    assert len(notes) == 1 and notes[0].endswith(": parts")

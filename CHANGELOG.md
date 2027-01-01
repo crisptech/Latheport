@@ -6,7 +6,7 @@ Newest first. Each entry is dated by when it landed.
 
 ### Fixed
 
-- A property list's binary data becomes base64 text in JSON, YAML and the other text formats, and a note names the fields. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#71](https://github.com/crisptech/Latheport/pull/71).
+- A property list's binary data becomes base64 text in JSON, YAML and the other text formats, with a note that names the fields, and stays binary in SQLite. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#71](https://github.com/crisptech/Latheport/pull/71).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 

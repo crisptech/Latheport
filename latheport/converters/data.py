@@ -525,15 +525,15 @@ def _fields(names) -> str:
     return ", ".join(names[:5]) + (f" and {len(names) - 5} more" if len(names) > 5 else "")
 
 
-def _bytes_to_base64(v, key: str, found: list):
-    """A property list's <data> value is bytes, and every other target here is text (JSON, YAML, TOML,
-    XML, INI, CSV, Excel), so bytes are written as base64 text, which keeps them exactly; the note names
-    the fields. plistlib turns those bytes into a string like "b'\\x00\\x01'" when str() reaches them."""
+def _bytes_to_base64(v, key: str, found: list, blobs: bool = False):
+    """A property list's <data> value is bytes, and the other targets here are text, so bytes are written as
+    base64 text, which keeps them exactly; the note names the fields. ``blobs``: SQLite holds bytes as they
+    are in a cell of their own, so only those inside a list, which becomes one cell of JSON text, change."""
     if isinstance(v, dict):
-        return {k: _bytes_to_base64(x, f"{key}.{k}" if key else str(k), found) for k, x in v.items()}
+        return {k: _bytes_to_base64(x, f"{key}.{k}" if key else str(k), found, blobs) for k, x in v.items()}
     if isinstance(v, list):
-        return [_bytes_to_base64(x, key, found) for x in v]
-    if isinstance(v, (bytes, bytearray)):
+        return [_bytes_to_base64(x, key, found, blobs and not key) for x in v]
+    if isinstance(v, (bytes, bytearray)) and not blobs:
         found.append(key or "value")
         return base64.b64encode(bytes(v)).decode("ascii")
     return v
@@ -552,9 +552,9 @@ def _plist_ints(v, key: str, found: list):
 
 
 def dump(data, path: Path, fmt: str) -> None:
-    if fmt != "plist":  # a property list holds bytes in <data>; the other targets carry text only
+    if fmt != "plist":  # a property list holds bytes in <data>
         binary: list[str] = []
-        data = _bytes_to_base64(data, "", binary)
+        data = _bytes_to_base64(data, "", binary, blobs=fmt == "sqlite")
         if binary:
             note(f"Binary data was written as base64 text: {_fields(binary)}")
     if fmt == "json":
@@ -752,6 +752,8 @@ def _sql_type(values) -> str:
             needs_integer = True
     if kinds and kinds <= {int, bool}:
         return "INTEGER"
+    if kinds == {bytes}:
+        return "BLOB"
     if kinds and kinds <= {int, float, bool}:
         return "NUMERIC" if needs_integer else "REAL"
     return "TEXT"
