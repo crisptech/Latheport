@@ -1,0 +1,3000 @@
+{
+ "scorecard": "M12 stage 12b: reelport through its FFmpeg fallback against VLC",
+ "date": "2026-11-29T03:02:59-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.61,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "settings": {
+  "runs": 3,
+  "seconds": 10,
+  "order": "players take turns, the order flipping each run, one untimed launch each first",
+  "ffmpeg_threads": [
+   1,
+   8
+  ],
+  "players": [
+   "vlc",
+   "reelport"
+  ]
+ },
+ "files": {
+  "mpeg1-vcd.mpg": {
+   "what": "VCD / old .mpg",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 1111.1
+      },
+      {
+       "ok": true,
+       "ms": 1111.7
+      },
+      {
+       "ok": true,
+       "ms": 1103.7
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 1181.3
+     },
+     "median_ms": 1111.1,
+     "p90_ms": 1111.7,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 380.4
+      },
+      {
+       "ok": true,
+       "ms": 352.5
+      },
+      {
+       "ok": true,
+       "ms": 355.8
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 389.5
+     },
+     "median_ms": 355.8,
+     "p90_ms": 380.4,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.04,
+     "cpu_pct_of_one_core": 4.21,
+     "cpu_pct_ticks_reference": 3.43,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 38.0,
+     "rss_mb": 119.0,
+     "ok": true,
+     "frames": {
+      "displayed": 296,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 95,
+       "lost": 0,
+       "decoded": 232,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 1071,
+        "input bitrate": 1390,
+        "demux bytes read": 850,
+        "demux bitrate": 1375,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 232,
+        "frames displayed": 95,
+        "frames lost": 0,
+        "audio decoded": 339,
+        "buffers played": 169,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 391,
+       "lost": 0,
+       "decoded": 824,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 2668,
+        "input bitrate": 1445,
+        "demux bytes read": 2439,
+        "demux bitrate": 1309,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 824,
+        "frames displayed": 391,
+        "frames lost": 0,
+        "audio decoded": 1093,
+        "buffers played": 546,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "FAIL"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 2.45,
+     "cpu_pct_ticks_reference": 2.5,
+     "processes_seen": 3,
+     "processes_at_end": 3,
+     "private_mb": 35.8,
+     "rss_mb": 108.9,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 89,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg1video decoder, 1 thread; decoded by FFmpeg MPEG-PS read by FFmpeg (mpeg1video to NV12), seeking starts FFmpeg again",
+        "sound": "MP2 (MPEG audio layer 2) decoded by FFmpeg, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 2.9478
+       }
+      },
+      "end": {
+       "displayed": 389,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 389,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg1video decoder, 1 thread; decoded by FFmpeg MPEG-PS read by FFmpeg (mpeg1video to NV12), seeking starts FFmpeg again",
+        "sound": "MP2 (MPEG audio layer 2) decoded by FFmpeg, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 12.9593
+       }
+      },
+      "control_count_matches_clock": "FAIL"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "mpeg2-dvd-576i.vob": {
+   "what": "DVD rip, interlaced PAL",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 535.4
+      },
+      {
+       "ok": true,
+       "ms": 544.7
+      },
+      {
+       "ok": true,
+       "ms": 548.6
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 550.1
+     },
+     "median_ms": 544.7,
+     "p90_ms": 548.6,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 326.5
+      },
+      {
+       "ok": true,
+       "ms": 326.4
+      },
+      {
+       "ok": true,
+       "ms": 328.8
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 329.6
+     },
+     "median_ms": 326.5,
+     "p90_ms": 328.8,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 3.71,
+     "cpu_pct_ticks_reference": 2.97,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 47.1,
+     "rss_mb": 102.8,
+     "ok": true,
+     "frames": {
+      "displayed": 250,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 75,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 75,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg MPEG-PS read by FFmpeg (mpeg2video to NV12, deinterlaced), seeking starts FFmpeg again",
+        "sound": "AC-3 in MPEG-PS, 48000 Hz, 2 channels",
+        "position": 2.9643
+       }
+      },
+      "end": {
+       "displayed": 325,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 325,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg MPEG-PS read by FFmpeg (mpeg2video to NV12, deinterlaced), seeking starts FFmpeg again",
+        "sound": "AC-3 in MPEG-PS, 48000 Hz, 2 channels",
+        "position": 12.9643
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 8.36,
+     "cpu_pct_ticks_reference": 8.88,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 57.0,
+     "rss_mb": 139.9,
+     "ok": true,
+     "frames": {
+      "displayed": 504,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 113,
+       "lost": 0,
+       "decoded": 150,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 2250,
+        "input bitrate": 4194,
+        "demux bytes read": 2013,
+        "demux bitrate": 4297,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 150,
+        "frames displayed": 113,
+        "frames lost": 0,
+        "audio decoded": 221,
+        "buffers played": 110,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 617,
+       "lost": 0,
+       "decoded": 654,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 7749,
+        "input bitrate": 4198,
+        "demux bytes read": 7448,
+        "demux bitrate": 4110,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 654,
+        "frames displayed": 617,
+        "frames lost": 0,
+        "audio decoded": 849,
+        "buffers played": 424,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "FAIL"
+     }
+    }
+   }
+  },
+  "mpeg2-dvd-480p.vob": {
+   "what": "DVD rip, progressive NTSC",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 538.5
+      },
+      {
+       "ok": true,
+       "ms": 1165.5
+      },
+      {
+       "ok": true,
+       "ms": 579.2
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 559.4
+     },
+     "median_ms": 579.2,
+     "p90_ms": 1165.5,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 324.5
+      },
+      {
+       "ok": true,
+       "ms": 332.9
+      },
+      {
+       "ok": true,
+       "ms": 332.7
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 333.3
+     },
+     "median_ms": 332.7,
+     "p90_ms": 332.9,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 5.33,
+     "cpu_pct_ticks_reference": 6.08,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 53.1,
+     "rss_mb": 135.0,
+     "ok": true,
+     "frames": {
+      "displayed": 240,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 60,
+       "lost": 0,
+       "decoded": 160,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 2026,
+        "input bitrate": 3659,
+        "demux bytes read": 1780,
+        "demux bitrate": 3504,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 160,
+        "frames displayed": 60,
+        "frames lost": 0,
+        "audio decoded": 315,
+        "buffers played": 157,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 300,
+       "lost": 0,
+       "decoded": 640,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 6363,
+        "input bitrate": 3290,
+        "demux bytes read": 6072,
+        "demux bitrate": 3301,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 640,
+        "frames displayed": 300,
+        "frames lost": 0,
+        "audio decoded": 1149,
+        "buffers played": 574,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 2.93,
+     "cpu_pct_ticks_reference": 1.25,
+     "processes_seen": 3,
+     "processes_at_end": 3,
+     "private_mb": 47.0,
+     "rss_mb": 120.1,
+     "ok": true,
+     "frames": {
+      "displayed": 240,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 71,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 71,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg MPEG-PS read by FFmpeg (mpeg2video to NV12), seeking starts FFmpeg again",
+        "sound": "MP2 (MPEG audio layer 2) decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 2.9295
+       }
+      },
+      "end": {
+       "displayed": 311,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 311,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg MPEG-PS read by FFmpeg (mpeg2video to NV12), seeking starts FFmpeg again",
+        "sound": "MP2 (MPEG audio layer 2) decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 12.9412
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "mpeg2-1080i.ts": {
+   "what": "broadcast TV recording",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 553.0
+      },
+      {
+       "ok": true,
+       "ms": 546.7
+      },
+      {
+       "ok": true,
+       "ms": 541.0
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 617.4
+     },
+     "median_ms": 546.7,
+     "p90_ms": 553.0,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 335.6
+      },
+      {
+       "ok": true,
+       "ms": 342.4
+      },
+      {
+       "ok": true,
+       "ms": 339.2
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 335.4
+     },
+     "median_ms": 339.2,
+     "p90_ms": 342.4,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 15.28,
+     "cpu_pct_ticks_reference": 16.4,
+     "processes_seen": 3,
+     "processes_at_end": 3,
+     "private_mb": 128.1,
+     "rss_mb": 201.5,
+     "ok": true,
+     "frames": {
+      "displayed": 299,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 89,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg MPEG-TS read by FFmpeg (mpeg2video to NV12, deinterlaced), seeking starts FFmpeg again",
+        "sound": "MP2 (MPEG audio layer 2) decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 2.9492
+       }
+      },
+      "end": {
+       "displayed": 388,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 388,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg MPEG-TS read by FFmpeg (mpeg2video to NV12, deinterlaced), seeking starts FFmpeg again",
+        "sound": "MP2 (MPEG audio layer 2) decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 12.9482
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 6.23,
+     "cpu_pct_ticks_reference": 6.39,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 60.6,
+     "rss_mb": 143.6,
+     "ok": true,
+     "frames": {
+      "displayed": 608,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 133,
+       "lost": 0,
+       "decoded": 170,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 7990,
+        "input bitrate": 15560,
+        "demux bytes read": 7566,
+        "demux bitrate": 14720,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 170,
+        "frames displayed": 133,
+        "frames lost": 0,
+        "audio decoded": 335,
+        "buffers played": 167,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 741,
+       "lost": 0,
+       "decoded": 778,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 27303,
+        "input bitrate": 15575,
+        "demux bytes read": 26394,
+        "demux bitrate": 15559,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 778,
+        "frames displayed": 741,
+        "frames lost": 0,
+        "audio decoded": 1181,
+        "buffers played": 590,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "FAIL"
+     }
+    }
+   }
+  },
+  "mpeg2-1080p.mkv": {
+   "what": "MPEG-2 HD, progressive",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 541.1
+      },
+      {
+       "ok": true,
+       "ms": 545.8
+      },
+      {
+       "ok": true,
+       "ms": 550.1
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 567.8
+     },
+     "median_ms": 545.8,
+     "p90_ms": 550.1,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 329.4
+      },
+      {
+       "ok": true,
+       "ms": 316.1
+      },
+      {
+       "ok": true,
+       "ms": 325.1
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 327.3
+     },
+     "median_ms": 325.1,
+     "p90_ms": 329.4,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 4.98,
+     "cpu_pct_ticks_reference": 5.3,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 55.6,
+     "rss_mb": 137.6,
+     "ok": true,
+     "frames": {
+      "displayed": 301,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 85,
+       "lost": 0,
+       "decoded": 209,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 7606,
+        "input bitrate": 19925,
+        "demux bytes read": 7461,
+        "demux bitrate": 15204,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 209,
+        "frames displayed": 85,
+        "frames lost": 0,
+        "audio decoded": 335,
+        "buffers played": 167,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 386,
+       "lost": 0,
+       "decoded": 811,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 27191,
+        "input bitrate": 15251,
+        "demux bytes read": 26124,
+        "demux bitrate": 15266,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 811,
+        "frames displayed": 386,
+        "frames lost": 0,
+        "audio decoded": 1169,
+        "buffers played": 584,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 12.26,
+     "cpu_pct_ticks_reference": 10.93,
+     "processes_seen": 3,
+     "processes_at_end": 3,
+     "private_mb": 116.6,
+     "rss_mb": 189.8,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 89,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg Matroska read by FFmpeg (mpeg2video to NV12), seeking starts FFmpeg again",
+        "sound": "MP2 (MPEG audio layer 2) decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 2.9346
+       }
+      },
+      "end": {
+       "displayed": 389,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 389,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg Matroska read by FFmpeg (mpeg2video to NV12), seeking starts FFmpeg again",
+        "sound": "MP2 (MPEG audio layer 2) decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 12.9342
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "mpeg2-422-1080p.mkv": {
+   "what": "MPEG-2 4:2:2 (camera and studio)",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 544.1
+      },
+      {
+       "ok": true,
+       "ms": 539.5
+      },
+      {
+       "ok": true,
+       "ms": 539.2
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 561.8
+     },
+     "median_ms": 539.5,
+     "p90_ms": 544.1,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 318.5
+      },
+      {
+       "ok": true,
+       "ms": 307.1
+      },
+      {
+       "ok": true,
+       "ms": 318.7
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 318.6
+     },
+     "median_ms": 318.5,
+     "p90_ms": 318.7,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 17.52,
+     "cpu_pct_ticks_reference": 18.28,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 117.1,
+     "rss_mb": 172.5,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg Matroska read by FFmpeg (mpeg2video to NV12), seeking starts FFmpeg again",
+        "sound": "none (no sound track)",
+        "position": 2.9683
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg2video decoder, 1 thread; decoded by FFmpeg Matroska read by FFmpeg (mpeg2video to NV12), seeking starts FFmpeg again",
+        "sound": "none (no sound track)",
+        "position": 12.9681
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.04,
+     "cpu_pct_of_one_core": 16.07,
+     "cpu_pct_ticks_reference": 15.26,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 123.1,
+     "rss_mb": 203.2,
+     "ok": true,
+     "frames": {
+      "displayed": 304,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 88,
+       "lost": 0,
+       "decoded": 209,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 16500,
+        "input bitrate": 39770,
+        "demux bytes read": 15106,
+        "demux bitrate": 29546,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 209,
+        "frames displayed": 88,
+        "frames lost": 0,
+        "audio decoded": 0,
+        "buffers played": 0,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 392,
+       "lost": 0,
+       "decoded": 817,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 53352,
+        "input bitrate": 25062,
+        "demux bytes read": 52195,
+        "demux bitrate": 30643,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 817,
+        "frames displayed": 392,
+        "frames lost": 0,
+        "audio decoded": 0,
+        "buffers played": 0,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   }
+  },
+  "mpeg4-xvid.avi": {
+   "what": "XviD .avi",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 672.3
+      },
+      {
+       "ok": true,
+       "ms": 666.7
+      },
+      {
+       "ok": true,
+       "ms": 672.4
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 692.6
+     },
+     "median_ms": 672.3,
+     "p90_ms": 672.4,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 319.1
+      },
+      {
+       "ok": true,
+       "ms": 313.5
+      },
+      {
+       "ok": true,
+       "ms": 317.6
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 325.5
+     },
+     "median_ms": 317.6,
+     "p90_ms": 319.1,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 4.53,
+     "cpu_pct_ticks_reference": 2.49,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 42.2,
+     "rss_mb": 123.0,
+     "ok": true,
+     "frames": {
+      "displayed": 298,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 1,
+       "decoded": 253,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 922,
+        "input bitrate": 1839,
+        "demux bytes read": 823,
+        "demux bitrate": 1694,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 253,
+        "frames displayed": 89,
+        "frames lost": 1,
+        "audio decoded": 355,
+        "buffers played": 177,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 387,
+       "lost": 1,
+       "decoded": 948,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 3064,
+        "input bitrate": 1692,
+        "demux bytes read": 2789,
+        "demux bitrate": 1588,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 948,
+        "frames displayed": 387,
+        "frames lost": 1,
+        "audio decoded": 1185,
+        "buffers played": 592,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 2.65,
+     "cpu_pct_ticks_reference": 2.81,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 37.2,
+     "rss_mb": 93.3,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg4 decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (mpeg4 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in AVI, 48000 Hz, 2 channels",
+        "position": 3.1001
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg4 decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (mpeg4 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in AVI, 48000 Hz, 2 channels",
+        "position": 13.1002
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "mpeg4-xvid-gmc-qpel.avi": {
+   "what": "XviD with quarter-pel and global motion",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 682.4
+      },
+      {
+       "ok": true,
+       "ms": 672.3
+      },
+      {
+       "ok": true,
+       "ms": 663.5
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 685.7
+     },
+     "median_ms": 672.3,
+     "p90_ms": 682.4,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 319.0
+      },
+      {
+       "ok": true,
+       "ms": 315.9
+      },
+      {
+       "ok": true,
+       "ms": 312.6
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 328.7
+     },
+     "median_ms": 315.9,
+     "p90_ms": 319.0,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 2.71,
+     "cpu_pct_ticks_reference": 1.56,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 38.5,
+     "rss_mb": 94.6,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg4 decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (mpeg4 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in AVI, 48000 Hz, 2 channels",
+        "position": 3.1
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg4 decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (mpeg4 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in AVI, 48000 Hz, 2 channels",
+        "position": 13.0996
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.02,
+     "cpu_pct_of_one_core": 4.51,
+     "cpu_pct_ticks_reference": 1.87,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 42.4,
+     "rss_mb": 123.2,
+     "ok": true,
+     "frames": {
+      "displayed": 302,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 1,
+       "decoded": 253,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 939,
+        "input bitrate": 1837,
+        "demux bytes read": 825,
+        "demux bitrate": 1694,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 253,
+        "frames displayed": 89,
+        "frames lost": 1,
+        "audio decoded": 357,
+        "buffers played": 178,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 391,
+       "lost": 1,
+       "decoded": 957,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 3079,
+        "input bitrate": 1789,
+        "demux bytes read": 2827,
+        "demux bitrate": 1495,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 957,
+        "frames displayed": 391,
+        "frames lost": 1,
+        "audio decoded": 1193,
+        "buffers played": 596,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   }
+  },
+  "mpeg4-divx-packed.avi": {
+   "what": "DivX .avi, B-frames packed",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 601.2
+      },
+      {
+       "ok": true,
+       "ms": 602.3
+      },
+      {
+       "ok": true,
+       "ms": 604.0
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 628.3
+     },
+     "median_ms": 602.3,
+     "p90_ms": 604.0,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 342.3
+      },
+      {
+       "ok": true,
+       "ms": 318.8
+      },
+      {
+       "ok": true,
+       "ms": 316.1
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 332.4
+     },
+     "median_ms": 318.8,
+     "p90_ms": 342.3,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.02,
+     "cpu_pct_of_one_core": 4.7,
+     "cpu_pct_ticks_reference": 8.89,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 47.2,
+     "rss_mb": 131.3,
+     "ok": true,
+     "frames": {
+      "displayed": 302,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "decoded": 217,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 1317,
+        "input bitrate": 2803,
+        "demux bytes read": 1134,
+        "demux bitrate": 2484,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 217,
+        "frames displayed": 90,
+        "frames lost": 0,
+        "audio decoded": 353,
+        "buffers played": 176,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 392,
+       "lost": 0,
+       "decoded": 821,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 4396,
+        "input bitrate": 2418,
+        "demux bytes read": 3924,
+        "demux bitrate": 2165,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 821,
+        "frames displayed": 392,
+        "frames lost": 0,
+        "audio decoded": 1189,
+        "buffers played": 594,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 3.03,
+     "cpu_pct_ticks_reference": 2.03,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 40.9,
+     "rss_mb": 97.0,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg4 decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (mpeg4 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in AVI, 48000 Hz, 2 channels",
+        "position": 3.0007
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg4 decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (mpeg4 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in AVI, 48000 Hz, 2 channels",
+        "position": 13.0007
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "mpeg4-1080p.mp4": {
+   "what": "MPEG-4 Part 2 HD in MP4",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 568.5
+      },
+      {
+       "ok": true,
+       "ms": 531.9
+      },
+      {
+       "ok": true,
+       "ms": 538.8
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 548.0
+     },
+     "median_ms": 538.8,
+     "p90_ms": 568.5,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 331.0
+      },
+      {
+       "ok": true,
+       "ms": 315.6
+      },
+      {
+       "ok": true,
+       "ms": 320.3
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 325.0
+     },
+     "median_ms": 320.3,
+     "p90_ms": 331.0,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 12.69,
+     "cpu_pct_ticks_reference": 11.72,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 116.3,
+     "rss_mb": 173.0,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg4 decoder, 1 thread; decoded by FFmpeg MP4 read by FFmpeg (mpeg4 to NV12), seeking starts FFmpeg again",
+        "sound": "AAC in MP4, 48000 Hz, 2 channels",
+        "position": 2.968
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mpeg4 decoder, 1 thread; decoded by FFmpeg MP4 read by FFmpeg (mpeg4 to NV12), seeking starts FFmpeg again",
+        "sound": "AAC in MP4, 48000 Hz, 2 channels",
+        "position": 12.9681
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 7.85,
+     "cpu_pct_ticks_reference": 16.05,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 99.8,
+     "rss_mb": 180.7,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 87,
+       "lost": 0,
+       "decoded": 209,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 8224,
+        "input bitrate": 14944,
+        "demux bytes read": 8145,
+        "demux bitrate": 14883,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 209,
+        "frames displayed": 87,
+        "frames lost": 0,
+        "audio decoded": 397,
+        "buffers played": 198,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 387,
+       "lost": 0,
+       "decoded": 809,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 27165,
+        "input bitrate": 13543,
+        "demux bytes read": 27085,
+        "demux bitrate": 13909,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 809,
+        "frames displayed": 387,
+        "frames lost": 0,
+        "audio decoded": 1335,
+        "buffers played": 667,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   }
+  },
+  "divx3-msmpeg4.avi": {
+   "what": "DivX 3 (Microsoft MPEG-4 v3)",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 595.4
+      },
+      {
+       "ok": true,
+       "ms": 620.3
+      },
+      {
+       "ok": true,
+       "ms": 605.9
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 625.7
+     },
+     "median_ms": 605.9,
+     "p90_ms": 620.3,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 323.8
+      },
+      {
+       "ok": true,
+       "ms": 316.4
+      },
+      {
+       "ok": true,
+       "ms": 327.3
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 323.9
+     },
+     "median_ms": 323.8,
+     "p90_ms": 327.3,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.02,
+     "cpu_pct_of_one_core": 4.49,
+     "cpu_pct_ticks_reference": 2.65,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 43.6,
+     "rss_mb": 124.4,
+     "ok": true,
+     "frames": {
+      "displayed": 296,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 92,
+       "lost": 0,
+       "decoded": 226,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 978,
+        "input bitrate": 1836,
+        "demux bytes read": 888,
+        "demux bitrate": 1787,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 226,
+        "frames displayed": 92,
+        "frames lost": 0,
+        "audio decoded": 355,
+        "buffers played": 177,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 388,
+       "lost": 0,
+       "decoded": 818,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 3277,
+        "input bitrate": 1862,
+        "demux bytes read": 3000,
+        "demux bitrate": 1592,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 818,
+        "frames displayed": 388,
+        "frames lost": 0,
+        "audio decoded": 1177,
+        "buffers played": 588,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 2.7,
+     "cpu_pct_ticks_reference": 3.28,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 36.7,
+     "rss_mb": 92.8,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 89,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's msmpeg4v3 decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (msmpeg4v3 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in AVI, 48000 Hz, 2 channels",
+        "position": 2.9667
+       }
+      },
+      "end": {
+       "displayed": 389,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 389,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's msmpeg4v3 decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (msmpeg4v3 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in AVI, 48000 Hz, 2 channels",
+        "position": 12.9666
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "vp8-1080p.webm": {
+   "what": "VP8 WebM",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 557.8
+      },
+      {
+       "ok": true,
+       "ms": 539.8
+      },
+      {
+       "ok": true,
+       "ms": 541.5
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 551.2
+     },
+     "median_ms": 541.5,
+     "p90_ms": 557.8,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 333.3
+      },
+      {
+       "ok": true,
+       "ms": 313.0
+      },
+      {
+       "ok": true,
+       "ms": 319.9
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 339.4
+     },
+     "median_ms": 319.9,
+     "p90_ms": 333.3,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 16.06,
+     "cpu_pct_ticks_reference": 15.78,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 114.4,
+     "rss_mb": 169.9,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's vp8 decoder, 1 thread; decoded by FFmpeg Matroska read by FFmpeg (vp8 to NV12), seeking starts FFmpeg again",
+        "sound": "Vorbis in WebM, 48000 Hz, 2 channels",
+        "position": 2.9675
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's vp8 decoder, 1 thread; decoded by FFmpeg Matroska read by FFmpeg (vp8 to NV12), seeking starts FFmpeg again",
+        "sound": "Vorbis in WebM, 48000 Hz, 2 channels",
+        "position": 12.9675
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.04,
+     "cpu_pct_of_one_core": 13.05,
+     "cpu_pct_ticks_reference": 14.94,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 103.4,
+     "rss_mb": 184.5,
+     "ok": true,
+     "frames": {
+      "displayed": 304,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "decoded": 217,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 3167,
+        "input bitrate": 0,
+        "demux bytes read": 3060,
+        "demux bitrate": 6059,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 217,
+        "frames displayed": 89,
+        "frames lost": 0,
+        "audio decoded": 387,
+        "buffers played": 193,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 393,
+       "lost": 0,
+       "decoded": 825,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 12974,
+        "input bitrate": 7633,
+        "demux bytes read": 10672,
+        "demux bitrate": 6096,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 825,
+        "frames displayed": 393,
+        "frames lost": 0,
+        "audio decoded": 1337,
+        "buffers played": 668,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   }
+  },
+  "vp8-alpha.webm": {
+   "what": "VP8 with transparency",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 574.9
+      },
+      {
+       "ok": true,
+       "ms": 574.6
+      },
+      {
+       "ok": true,
+       "ms": 577.3
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 590.9
+     },
+     "median_ms": 574.9,
+     "p90_ms": 577.3,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 313.8
+      },
+      {
+       "ok": true,
+       "ms": 129.1
+      },
+      {
+       "ok": true,
+       "ms": 314.9
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 319.6
+     },
+     "median_ms": 313.8,
+     "p90_ms": 314.9,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 5.95,
+     "cpu_pct_ticks_reference": 4.05,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 44.3,
+     "rss_mb": 125.5,
+     "ok": true,
+     "frames": {
+      "displayed": 304,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 85,
+       "lost": 0,
+       "decoded": 211,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 965,
+        "input bitrate": 0,
+        "demux bytes read": 836,
+        "demux bitrate": 1779,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 211,
+        "frames displayed": 85,
+        "frames lost": 0,
+        "audio decoded": 402,
+        "buffers played": 201,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 389,
+       "lost": 0,
+       "decoded": 819,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 3948,
+        "input bitrate": 1838,
+        "demux bytes read": 2923,
+        "demux bitrate": 1544,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 819,
+        "frames displayed": 389,
+        "frames lost": 0,
+        "audio decoded": 1416,
+        "buffers played": 708,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 3.97,
+     "cpu_pct_ticks_reference": 1.87,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 37.5,
+     "rss_mb": 93.1,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's vp8 decoder, 1 thread; decoded by FFmpeg Matroska read by FFmpeg (vp8 to NV12), seeking starts FFmpeg again",
+        "sound": "Opus in WebM, 48000 Hz, 2 channels",
+        "position": 2.9664
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's vp8 decoder, 1 thread; decoded by FFmpeg Matroska read by FFmpeg (vp8 to NV12), seeking starts FFmpeg again",
+        "sound": "Opus in WebM, 48000 Hz, 2 channels",
+        "position": 12.9657
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "wmv2-720p.wmv": {
+   "what": "Windows Media Video 8",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 537.0
+      },
+      {
+       "ok": true,
+       "ms": 532.6
+      },
+      {
+       "ok": true,
+       "ms": 536.4
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 588.6
+     },
+     "median_ms": 536.4,
+     "p90_ms": 537.0,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 355.4
+      },
+      {
+       "ok": true,
+       "ms": 356.7
+      },
+      {
+       "ok": true,
+       "ms": 357.2
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 398.3
+     },
+     "median_ms": 356.7,
+     "p90_ms": 357.2,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 7.28,
+     "cpu_pct_ticks_reference": 8.12,
+     "processes_seen": 3,
+     "processes_at_end": 3,
+     "private_mb": 72.1,
+     "rss_mb": 145.4,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 89,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's wmv2 decoder, 1 thread; decoded by FFmpeg ASF read by FFmpeg (wmv2 to NV12), seeking starts FFmpeg again",
+        "sound": "Windows Media Audio 2 decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 2.975
+       }
+      },
+      "end": {
+       "displayed": 389,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 389,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's wmv2 decoder, 1 thread; decoded by FFmpeg ASF read by FFmpeg (wmv2 to NV12), seeking starts FFmpeg again",
+        "sound": "Windows Media Audio 2 decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 12.9751
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 5.9,
+     "cpu_pct_ticks_reference": 7.01,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 69.0,
+     "rss_mb": 149.8,
+     "ok": true,
+     "frames": {
+      "displayed": 305,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 83,
+       "lost": 0,
+       "decoded": 206,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 3731,
+        "input bitrate": 4265,
+        "demux bytes read": 2134,
+        "demux bitrate": 4015,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 206,
+        "frames displayed": 83,
+        "frames lost": 0,
+        "audio decoded": 182,
+        "buffers played": 90,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 388,
+       "lost": 0,
+       "decoded": 816,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 8957,
+        "input bitrate": 4155,
+        "demux bytes read": 7232,
+        "demux bitrate": 3940,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 816,
+        "frames displayed": 388,
+        "frames lost": 0,
+        "audio decoded": 660,
+        "buffers played": 329,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   }
+  },
+  "flv1-spark.flv": {
+   "what": "old Flash video (Sorenson Spark)",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 594.0
+      },
+      {
+       "ok": true,
+       "ms": 593.3
+      },
+      {
+       "ok": true,
+       "ms": 597.0
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 624.2
+     },
+     "median_ms": 594.0,
+     "p90_ms": 597.0,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 322.2
+      },
+      {
+       "ok": true,
+       "ms": 308.6
+      },
+      {
+       "ok": true,
+       "ms": 314.5
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 331.7
+     },
+     "median_ms": 314.5,
+     "p90_ms": 322.2,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 4.66,
+     "cpu_pct_ticks_reference": 4.36,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 45.0,
+     "rss_mb": 127.3,
+     "ok": true,
+     "frames": {
+      "displayed": 305,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 85,
+       "lost": 0,
+       "decoded": 212,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 869,
+        "input bitrate": 1374,
+        "demux bytes read": 845,
+        "demux bitrate": 1292,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 212,
+        "frames displayed": 85,
+        "frames lost": 0,
+        "audio decoded": 308,
+        "buffers played": 154,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "decoded": 822,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 2529,
+        "input bitrate": 1365,
+        "demux bytes read": 2493,
+        "demux bitrate": 1452,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 822,
+        "frames displayed": 390,
+        "frames lost": 0,
+        "audio decoded": 1088,
+        "buffers played": 544,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 2.8,
+     "cpu_pct_ticks_reference": 2.81,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 39.3,
+     "rss_mb": 95.3,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's flv1 decoder, 1 thread; decoded by FFmpeg FLV read by FFmpeg (flv1 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in FLV, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 2.9904
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's flv1 decoder, 1 thread; decoded by FFmpeg FLV read by FFmpeg (flv1 to NV12), seeking starts FFmpeg again",
+        "sound": "MP3 in FLV, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 12.9904
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "mjpeg-camera.avi": {
+   "what": "camera Motion JPEG",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 533.6
+      },
+      {
+       "ok": true,
+       "ms": 530.2
+      },
+      {
+       "ok": true,
+       "ms": 531.5
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 573.2
+     },
+     "median_ms": 531.5,
+     "p90_ms": 533.6,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 318.7
+      },
+      {
+       "ok": true,
+       "ms": 309.0
+      },
+      {
+       "ok": true,
+       "ms": 325.1
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 318.4
+     },
+     "median_ms": 318.7,
+     "p90_ms": 325.1,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 11.4,
+     "cpu_pct_ticks_reference": 9.06,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 69.3,
+     "rss_mb": 124.5,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mjpeg decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (mjpeg to NV12), seeking starts FFmpeg again",
+        "sound": "PCM in AVI, 48000 Hz, 2 channels, 16 bits",
+        "position": 2.9677
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's mjpeg decoder, 1 thread; decoded by FFmpeg AVI read by FFmpeg (mjpeg to NV12), seeking starts FFmpeg again",
+        "sound": "PCM in AVI, 48000 Hz, 2 channels, 16 bits",
+        "position": 12.9667
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 13.05,
+     "cpu_pct_ticks_reference": 14.02,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 84.0,
+     "rss_mb": 164.1,
+     "ok": true,
+     "frames": {
+      "displayed": 303,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 85,
+       "lost": 0,
+       "decoded": 204,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 11060,
+        "input bitrate": 22975,
+        "demux bytes read": 10741,
+        "demux bitrate": 22359,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 204,
+        "frames displayed": 85,
+        "frames lost": 0,
+        "audio decoded": 688,
+        "buffers played": 344,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 388,
+       "lost": 0,
+       "decoded": 810,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 39339,
+        "input bitrate": 21680,
+        "demux bytes read": 38363,
+        "demux bitrate": 21094,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 810,
+        "frames displayed": 388,
+        "frames lost": 0,
+        "audio decoded": 2430,
+        "buffers played": 1215,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   }
+  },
+  "theora.ogv": {
+   "what": "Theora Ogg",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 655.6
+      },
+      {
+       "ok": true,
+       "ms": 599.2
+      },
+      {
+       "ok": true,
+       "ms": 609.1
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 615.1
+     },
+     "median_ms": 609.1,
+     "p90_ms": 655.6,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 313.9
+      },
+      {
+       "ok": true,
+       "ms": 321.1
+      },
+      {
+       "ok": true,
+       "ms": 311.3
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 335.4
+     },
+     "median_ms": 313.9,
+     "p90_ms": 321.1,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 7.48,
+     "cpu_pct_ticks_reference": 7.79,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 69.6,
+     "rss_mb": 149.1,
+     "ok": true,
+     "frames": {
+      "displayed": 301,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 85,
+       "lost": 0,
+       "decoded": 208,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 2052,
+        "input bitrate": 4063,
+        "demux bytes read": 2000,
+        "demux bitrate": 3759,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 208,
+        "frames displayed": 85,
+        "frames lost": 0,
+        "audio decoded": 373,
+        "buffers played": 186,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 386,
+       "lost": 0,
+       "decoded": 810,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 7153,
+        "input bitrate": 3602,
+        "demux bytes read": 7075,
+        "demux bitrate": 3585,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 810,
+        "frames displayed": 386,
+        "frames lost": 0,
+        "audio decoded": 1305,
+        "buffers played": 652,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 7.84,
+     "cpu_pct_ticks_reference": 8.44,
+     "processes_seen": 2,
+     "processes_at_end": 2,
+     "private_mb": 69.9,
+     "rss_mb": 125.4,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 89,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's theora decoder, 1 thread; decoded by FFmpeg Ogg read by FFmpeg (theora to NV12), seeking starts FFmpeg again",
+        "sound": "Vorbis in Ogg, 48000 Hz, 2 channels",
+        "position": 2.9617
+       }
+      },
+      "end": {
+       "displayed": 389,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 389,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's theora decoder, 1 thread; decoded by FFmpeg Ogg read by FFmpeg (theora to NV12), seeking starts FFmpeg again",
+        "sound": "Vorbis in Ogg, 48000 Hz, 2 channels",
+        "position": 12.9616
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  },
+  "prores-1080p.mov": {
+   "what": "ProRes 422 (editing)",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 583.6
+      },
+      {
+       "ok": true,
+       "ms": 562.4
+      },
+      {
+       "ok": true,
+       "ms": 562.6
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 566.2
+     },
+     "median_ms": 562.6,
+     "p90_ms": 583.6,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 169.6
+      },
+      {
+       "ok": true,
+       "ms": 372.3
+      },
+      {
+       "ok": true,
+       "ms": 362.6
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 374.7
+     },
+     "median_ms": 362.6,
+     "p90_ms": 372.3,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 43.55,
+     "cpu_pct_ticks_reference": 36.71,
+     "processes_seen": 3,
+     "processes_at_end": 3,
+     "private_mb": 213.5,
+     "rss_mb": 286.5,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 89,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's prores decoder, 2 threads; decoded by FFmpeg MP4 read by FFmpeg (prores to P010), seeking starts FFmpeg again",
+        "sound": "PCM signed 24-bit little-endian decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 2.9332
+       }
+      },
+      "end": {
+       "displayed": 389,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 389,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's prores decoder, 2 threads; decoded by FFmpeg MP4 read by FFmpeg (prores to P010), seeking starts FFmpeg again",
+        "sound": "PCM signed 24-bit little-endian decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 12.9332
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    },
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 35.96,
+     "cpu_pct_ticks_reference": 33.96,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 194.9,
+     "rss_mb": 275.5,
+     "ok": true,
+     "frames": {
+      "displayed": 293,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 87,
+       "lost": 0,
+       "decoded": 205,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 36046,
+        "input bitrate": 78250,
+        "demux bytes read": 36029,
+        "demux bitrate": 80548,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 205,
+        "frames displayed": 87,
+        "frames lost": 0,
+        "audio decoded": 256,
+        "buffers played": 128,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 380,
+       "lost": 0,
+       "decoded": 791,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 118702,
+        "input bitrate": 70779,
+        "demux bytes read": 118675,
+        "demux bitrate": 70854,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 791,
+        "frames displayed": 380,
+        "frames lost": 0,
+        "audio decoded": 840,
+        "buffers played": 420,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   }
+  },
+  "dv-pal.dv": {
+   "what": "DV camcorder",
+   "first_frame": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 569.4
+      },
+      {
+       "ok": true,
+       "ms": 570.8
+      },
+      {
+       "ok": true,
+       "ms": 578.9
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 580.4
+     },
+     "median_ms": 570.8,
+     "p90_ms": 578.9,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 364.4
+      },
+      {
+       "ok": true,
+       "ms": 364.3
+      },
+      {
+       "ok": true,
+       "ms": 364.7
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 369.5
+     },
+     "median_ms": 364.4,
+     "p90_ms": 364.7,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 6.32,
+     "cpu_pct_ticks_reference": 4.99,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 52.1,
+     "rss_mb": 132.4,
+     "ok": true,
+     "frames": {
+      "displayed": 245,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 78,
+       "lost": 0,
+       "decoded": 201,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 15074,
+        "input bitrate": 28987,
+        "demux bytes read": 15849,
+        "demux bitrate": 30306,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 201,
+        "frames displayed": 78,
+        "frames lost": 0,
+        "audio decoded": 214,
+        "buffers played": 107,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 323,
+       "lost": 0,
+       "decoded": 691,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 49504,
+        "input bitrate": 28680,
+        "demux bytes read": 52140,
+        "demux bitrate": 30336,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 691,
+        "frames displayed": 323,
+        "frames lost": 0,
+        "audio decoded": 704,
+        "buffers played": 352,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 4.38,
+     "cpu_pct_ticks_reference": 4.22,
+     "processes_seen": 3,
+     "processes_at_end": 3,
+     "private_mb": 51.3,
+     "rss_mb": 124.1,
+     "ok": true,
+     "frames": {
+      "displayed": 250,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 74,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 74,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's dvvideo decoder, 1 thread; decoded by FFmpeg DV read by FFmpeg (dvvideo to NV12), seeking starts FFmpeg again",
+        "sound": "PCM signed 16-bit little-endian decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 2.9188
+       }
+      },
+      "end": {
+       "displayed": 324,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 324,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "FFmpeg's dvvideo decoder, 1 thread; decoded by FFmpeg DV read by FFmpeg (dvvideo to NV12), seeking starts FFmpeg again",
+        "sound": "PCM signed 16-bit little-endian decoded by FFmpeg, 48000 Hz, 2 channels",
+        "position": 12.9188
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "ffmpeg.exe",
+      "python.exe"
+     ]
+    }
+   }
+  }
+ },
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "99.93% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.1 MB above an idle process, want 190..215"
+  }
+ ],
+ "wall_seconds": 678
+}

@@ -88,11 +88,16 @@ def _video_frame(path: Path):
 
     from .. import engines
     from ..converters import media
+    from . import playback
     info = media.probe(path)
     at = min(1.0, (info.get("duration") or 0) / 2)
+    # the colours of the player that will show it (a video naming no matrix: BT.709 when it's HD, media.hd_colours,
+    # and reelport plays it), so the picture doesn't change when the first frame comes
+    colours = playback.colour_filters(playback.player_matrix(path, playback.engine_for(path)))
+    graph = ["-vf", ",".join(colours)] if colours else []
     png = subprocess.run([engines.require("ffmpeg"), "-hide_banner", "-loglevel", "error", "-nostdin",
                           "-protocol_whitelist", "file", "-ss", f"{at:.3f}", "-i", str(path), "-frames:v", "1",
-                          "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True, check=True, timeout=60,
+                          *graph, "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True, check=True, timeout=60,
                          creationflags=engines.NO_WINDOW, stdin=subprocess.DEVNULL).stdout
     img = Image.open(io.BytesIO(png))
     img.load()

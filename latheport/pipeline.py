@@ -86,7 +86,7 @@ def plan(src: str | Path, dst_fmt: str, options: dict | None = None) -> dict:
         raise ConversionError(str(exc)) from None
     facts = assurance.measure(path, fmt)
     held = assurance.features(facts, fmt)
-    route = pick_route(fmt, dst_fmt, held, settings)
+    route = pick_route(fmt, dst_fmt, held, settings)  # a format 2.0 does not build: find_route says so plainly
     relabel = mislabelled(path)
     notes = list(dict.fromkeys(([relabel] if relabel else []) + [n.text for n in route.explain(held, settings)]))
     return {"source": str(path), "source_format": fmt, "target": dst_fmt,

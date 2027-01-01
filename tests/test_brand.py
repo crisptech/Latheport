@@ -6,6 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 from latheport import gui
+from latheport import theme as palettes
 from latheport.editor import look
 
 ASSETS = Path(gui.__file__).parent / "assets"
@@ -29,12 +30,12 @@ def _copper(hex_colour: str) -> bool:
 
 
 def test_the_accent_is_the_icons_copper_and_readable():
-    for theme in (gui.LIGHT, gui.DARK, look.INK):
+    for theme in (palettes.LIGHT, palettes.DARK, look.INK):
         assert _copper(theme["accent"]), theme["accent"]
         assert contrast(theme["accent_text"], theme["accent"]) >= 4.5  # the words on a button (WCAG AA)
-    assert contrast(gui.LIGHT["accent"], gui.LIGHT["accent_soft"]) >= 4.5  # a picked preset's words
-    assert contrast(gui.LIGHT["accent"], gui.LIGHT["surface"]) >= 4.5
-    assert contrast(gui.DARK["accent"], gui.DARK["surface"]) >= 4.5
+    assert contrast(palettes.LIGHT["accent"], palettes.LIGHT["accent_soft"]) >= 4.5  # a picked preset's words
+    assert contrast(palettes.LIGHT["accent"], palettes.LIGHT["surface"]) >= 4.5
+    assert contrast(palettes.DARK["accent"], palettes.DARK["surface"]) >= 4.5
 
 
 def test_the_icon_has_every_size_and_is_copper():

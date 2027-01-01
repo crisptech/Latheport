@@ -1,0 +1,2227 @@
+{
+ "scorecard": "M10 stage 10a accuracy (reelport frames for the host, strip, probe)",
+ "date": "2026-11-24T20:36:22-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.63,
+  "python": "3.13.2"
+ },
+ "reelport_api": 5,
+ "controls": [
+  {
+   "name": "frame_reader_reads_ffmpegs_frame_77",
+   "status": "pass",
+   "detail": "read 77"
+  },
+  {
+   "name": "frame_reader_off_by_one_fails",
+   "status": "pass",
+   "detail": "read 77, not 78"
+  }
+ ],
+ "exact": [
+  {
+   "file": "coded30.mp4",
+   "seeks": [
+    {
+     "target": 630,
+     "landed": 630,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 0,
+     "ms": 259
+    },
+    {
+     "target": 135,
+     "landed": 135,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 265
+    },
+    {
+     "target": 819,
+     "landed": 819,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 265
+    },
+    {
+     "target": 363,
+     "landed": 363,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 261
+    },
+    {
+     "target": 531,
+     "landed": 531,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 275
+    },
+    {
+     "target": 241,
+     "landed": 241,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 259
+    },
+    {
+     "target": 47,
+     "landed": 47,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 268
+    },
+    {
+     "target": 708,
+     "landed": 708,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 271
+    },
+    {
+     "target": 1,
+     "landed": 1,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 263
+    },
+    {
+     "target": 899,
+     "landed": 899,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 280
+    },
+    {
+     "target": 450,
+     "landed": 450,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 0,
+     "ms": 256
+    },
+    {
+     "target": 29,
+     "landed": 29,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 283
+    },
+    {
+     "target": 31,
+     "landed": 31,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 267
+    },
+    {
+     "target": 59,
+     "landed": 59,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 285
+    },
+    {
+     "target": 61,
+     "landed": 61,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 261
+    },
+    {
+     "target": 89,
+     "landed": 89,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 282
+    },
+    {
+     "target": 300,
+     "landed": 300,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 0,
+     "ms": 258
+    },
+    {
+     "target": 301,
+     "landed": 301,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 271
+    },
+    {
+     "target": 302,
+     "landed": 302,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 266
+    },
+    {
+     "target": 599,
+     "landed": 599,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 299
+    },
+    {
+     "target": 600,
+     "landed": 600,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 0,
+     "ms": 262
+    },
+    {
+     "target": 601,
+     "landed": 601,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 268
+    },
+    {
+     "target": 777,
+     "landed": 777,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 291
+    },
+    {
+     "target": 13,
+     "landed": 13,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 276
+    },
+    {
+     "target": 222,
+     "landed": 222,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 278
+    },
+    {
+     "target": 444,
+     "landed": 444,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 304
+    },
+    {
+     "target": 666,
+     "landed": 666,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 266
+    },
+    {
+     "target": 888,
+     "landed": 888,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 279
+    },
+    {
+     "target": 111,
+     "landed": 111,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 298
+    },
+    {
+     "target": 333,
+     "landed": 333,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 277
+    }
+   ],
+   "steps": {
+    "on": 10,
+    "back": 10,
+    "of": 10,
+    "between": 0
+   },
+   "pause_at": {
+    "from": 90,
+    "to": 540,
+    "last": 540,
+    "after": 0,
+    "handed_over": 450,
+    "state": "PAUSED",
+    "stopped_right": true,
+    "control_next_fails": true
+   },
+   "stats": {
+    "shown": 529,
+    "late": 0,
+    "dropped": 0,
+    "held": 0,
+    "decoder": "D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place); H.264 MP4, 900 samples, 30 keyframes"
+   },
+   "summary": {
+    "seeks_exact": 30,
+    "seeks": 30,
+    "controls_fail": true,
+    "others_first": 26,
+    "steps_exact": "10/10 on, 10/10 back"
+   }
+  },
+  {
+   "file": "coded600.mp4",
+   "seeks": [
+    {
+     "target": 17969,
+     "landed": 17969,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 285
+    },
+    {
+     "target": 9001,
+     "landed": 9001,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 264
+    },
+    {
+     "target": 61,
+     "landed": 61,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 269
+    },
+    {
+     "target": 12345,
+     "landed": 12345,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 313
+    },
+    {
+     "target": 3601,
+     "landed": 3601,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 262
+    },
+    {
+     "target": 15000,
+     "landed": 15000,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 0,
+     "ms": 260
+    },
+    {
+     "target": 7777,
+     "landed": 7777,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 296
+    },
+    {
+     "target": 59,
+     "landed": 59,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 310
+    },
+    {
+     "target": 1800,
+     "landed": 1800,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 0,
+     "ms": 261
+    },
+    {
+     "target": 16201,
+     "landed": 16201,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 269
+    },
+    {
+     "target": 4444,
+     "landed": 4444,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 1,
+     "ms": 277
+    },
+    {
+     "target": 10800,
+     "landed": 10800,
+     "exact": true,
+     "control_next_fails": true,
+     "others_first": 0,
+     "ms": 258
+    }
+   ],
+   "steps": {
+    "on": 10,
+    "back": 10,
+    "of": 10,
+    "between": 0
+   },
+   "pause_at": {
+    "from": 3000,
+    "to": 3150,
+    "last": 3150,
+    "after": 0,
+    "handed_over": 150,
+    "state": "PAUSED",
+    "stopped_right": true,
+    "control_next_fails": true
+   },
+   "stats": {
+    "shown": 194,
+    "late": 0,
+    "dropped": 0,
+    "held": 0,
+    "decoder": "D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place); H.264 MP4, 18000 samples, 300 keyframes"
+   },
+   "summary": {
+    "seeks_exact": 12,
+    "seeks": 12,
+    "controls_fail": true,
+    "others_first": 9,
+    "steps_exact": "10/10 on, 10/10 back"
+   }
+  }
+ ],
+ "colours": [
+  {
+   "file": "coded30.mp4",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1280,
+     720
+    ],
+    "ffmpeg default": 24.83,
+    "ffmpeg bt709": 32.52,
+    "ffmpeg bt709 bilinear": 32.52,
+    "control_frame_n_plus_30": 10.97,
+    "control_red_blue_swapped": 4.85,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 25.16,
+    "ffmpeg bt709": 33.86,
+    "ffmpeg bt709 bilinear": 34.08,
+    "control_frame_n_plus_30": 11.02,
+    "control_red_blue_swapped": 4.86,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "turned90.mp4",
+   "frame": 45,
+   "own size": {
+    "size": [
+     720,
+     1280
+    ],
+    "ffmpeg default": 24.83,
+    "ffmpeg bt709": 32.52,
+    "ffmpeg bt709 bilinear": 32.52,
+    "control_frame_n_plus_30": 10.97,
+    "control_red_blue_swapped": 4.85,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     304,
+     540
+    ],
+    "ffmpeg default": 24.68,
+    "ffmpeg bt709": 31.01,
+    "ffmpeg bt709 bilinear": 30.68,
+    "control_frame_n_plus_30": 11.13,
+    "control_red_blue_swapped": 4.86,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "turned270.mkv",
+   "frame": 45,
+   "own size": {
+    "size": [
+     720,
+     1280
+    ],
+    "ffmpeg default": 24.83,
+    "ffmpeg bt709": 32.52,
+    "ffmpeg bt709 bilinear": 32.52,
+    "control_frame_n_plus_30": 10.97,
+    "control_red_blue_swapped": 4.85,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     304,
+     540
+    ],
+    "ffmpeg default": 24.69,
+    "ffmpeg bt709": 31.0,
+    "ffmpeg bt709 bilinear": 30.67,
+    "control_frame_n_plus_30": 11.13,
+    "control_red_blue_swapped": 4.86,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "h264-1080p30.mp4",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1920,
+     1080
+    ],
+    "ffmpeg default": 24.13,
+    "ffmpeg bt709": 33.38,
+    "ffmpeg bt709 bilinear": 33.38,
+    "control_frame_n_plus_30": 17.22,
+    "control_red_blue_swapped": 3.82,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.48,
+    "ffmpeg bt709": 34.96,
+    "ffmpeg bt709 bilinear": 33.08,
+    "control_frame_n_plus_30": 17.32,
+    "control_red_blue_swapped": 3.81,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "hevc-1080p30.mkv",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1920,
+     1080
+    ],
+    "ffmpeg default": 24.21,
+    "ffmpeg bt709": 33.64,
+    "ffmpeg bt709 bilinear": 33.64,
+    "control_frame_n_plus_30": 17.32,
+    "control_red_blue_swapped": 3.83,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.52,
+    "ffmpeg bt709": 35.41,
+    "ffmpeg bt709 bilinear": 33.4,
+    "control_frame_n_plus_30": 17.4,
+    "control_red_blue_swapped": 3.82,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "av1-1080p30.mp4",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1920,
+     1080
+    ],
+    "ffmpeg default": 24.23,
+    "ffmpeg bt709": 33.96,
+    "ffmpeg bt709 bilinear": 33.96,
+    "control_frame_n_plus_30": 17.18,
+    "control_red_blue_swapped": 3.84,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.63,
+    "ffmpeg bt709": 36.54,
+    "ffmpeg bt709 bilinear": 34.11,
+    "control_frame_n_plus_30": 17.28,
+    "control_red_blue_swapped": 3.84,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "vp9-1080p30.webm",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1920,
+     1080
+    ],
+    "ffmpeg default": 24.12,
+    "ffmpeg bt709": 33.2,
+    "ffmpeg bt709 bilinear": 33.2,
+    "control_frame_n_plus_30": 17.18,
+    "control_red_blue_swapped": 3.82,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.44,
+    "ffmpeg bt709": 34.5,
+    "ffmpeg bt709 bilinear": 32.79,
+    "control_frame_n_plus_30": 17.29,
+    "control_red_blue_swapped": 3.82,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "h264-1080p60.mp4",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1920,
+     1080
+    ],
+    "ffmpeg default": 24.14,
+    "ffmpeg bt709": 33.6,
+    "ffmpeg bt709 bilinear": 33.6,
+    "control_frame_n_plus_30": 16.78,
+    "control_red_blue_swapped": 3.82,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.46,
+    "ffmpeg bt709": 35.05,
+    "ffmpeg bt709 bilinear": 33.24,
+    "control_frame_n_plus_30": 16.88,
+    "control_red_blue_swapped": 3.81,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "hevc-1080p60.mkv",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1920,
+     1080
+    ],
+    "ffmpeg default": 24.23,
+    "ffmpeg bt709": 33.87,
+    "ffmpeg bt709 bilinear": 33.87,
+    "control_frame_n_plus_30": 16.88,
+    "control_red_blue_swapped": 3.82,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.5,
+    "ffmpeg bt709": 35.57,
+    "ffmpeg bt709 bilinear": 33.61,
+    "control_frame_n_plus_30": 16.94,
+    "control_red_blue_swapped": 3.81,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "av1-1080p60.mp4",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1920,
+     1080
+    ],
+    "ffmpeg default": 24.22,
+    "ffmpeg bt709": 34.0,
+    "ffmpeg bt709 bilinear": 34.0,
+    "control_frame_n_plus_30": 16.81,
+    "control_red_blue_swapped": 3.83,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.59,
+    "ffmpeg bt709": 36.22,
+    "ffmpeg bt709 bilinear": 34.02,
+    "control_frame_n_plus_30": 16.89,
+    "control_red_blue_swapped": 3.82,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "vp9-1080p60.webm",
+   "frame": 45,
+   "own size": {
+    "size": [
+     1920,
+     1080
+    ],
+    "ffmpeg default": 24.11,
+    "ffmpeg bt709": 33.32,
+    "ffmpeg bt709 bilinear": 33.32,
+    "control_frame_n_plus_30": 16.73,
+    "control_red_blue_swapped": 3.82,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.41,
+    "ffmpeg bt709": 34.51,
+    "ffmpeg bt709 bilinear": 32.88,
+    "control_frame_n_plus_30": 16.83,
+    "control_red_blue_swapped": 3.81,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "h264-2160p60.mp4",
+   "frame": 45,
+   "own size": {
+    "size": [
+     3840,
+     2160
+    ],
+    "ffmpeg default": 24.23,
+    "ffmpeg bt709": 34.63,
+    "ffmpeg bt709 bilinear": 34.63,
+    "control_frame_n_plus_30": 17.66,
+    "control_red_blue_swapped": 3.79,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.28,
+    "ffmpeg bt709": 34.41,
+    "ffmpeg bt709 bilinear": 32.44,
+    "control_frame_n_plus_30": 17.93,
+    "control_red_blue_swapped": 3.8,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "hevc-2160p60.mkv",
+   "frame": 45,
+   "own size": {
+    "size": [
+     3840,
+     2160
+    ],
+    "ffmpeg default": 24.33,
+    "ffmpeg bt709": 35.18,
+    "ffmpeg bt709 bilinear": 35.18,
+    "control_frame_n_plus_30": 17.77,
+    "control_red_blue_swapped": 3.8,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.37,
+    "ffmpeg bt709": 34.89,
+    "ffmpeg bt709 bilinear": 32.75,
+    "control_frame_n_plus_30": 17.97,
+    "control_red_blue_swapped": 3.8,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "av1-2160p60.mp4",
+   "frame": 45,
+   "own size": {
+    "size": [
+     3840,
+     2160
+    ],
+    "ffmpeg default": 24.27,
+    "ffmpeg bt709": 34.75,
+    "ffmpeg bt709 bilinear": 34.75,
+    "control_frame_n_plus_30": 17.66,
+    "control_red_blue_swapped": 3.79,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.29,
+    "ffmpeg bt709": 34.35,
+    "ffmpeg bt709 bilinear": 32.37,
+    "control_frame_n_plus_30": 17.91,
+    "control_red_blue_swapped": 3.8,
+    "controls_fail": true
+   }
+  },
+  {
+   "file": "vp9-2160p60.webm",
+   "frame": 45,
+   "own size": {
+    "size": [
+     3840,
+     2160
+    ],
+    "ffmpeg default": 24.23,
+    "ffmpeg bt709": 34.53,
+    "ffmpeg bt709 bilinear": 34.53,
+    "control_frame_n_plus_30": 17.63,
+    "control_red_blue_swapped": 3.79,
+    "controls_fail": true
+   },
+   "960x540": {
+    "size": [
+     960,
+     540
+    ],
+    "ffmpeg default": 24.27,
+    "ffmpeg bt709": 34.22,
+    "ffmpeg bt709 bilinear": 32.31,
+    "control_frame_n_plus_30": 17.91,
+    "control_red_blue_swapped": 3.8,
+    "controls_fail": true
+   }
+  }
+ ],
+ "strip": [
+  {
+   "file": "coded30.mp4",
+   "ms_first_call": 326.9,
+   "count": 24,
+   "size": [
+    84,
+    48
+   ],
+   "landed_frames": [
+    19,
+    56,
+    94,
+    131,
+    169,
+    206,
+    244,
+    281,
+    319,
+    356,
+    394,
+    431,
+    469,
+    506,
+    544,
+    581,
+    619,
+    656,
+    694,
+    731,
+    769,
+    806,
+    844,
+    881
+   ],
+   "pts_match_numbers": true,
+   "max_error_s": 0.008,
+   "limit_s": 0.1,
+   "lands_right": true,
+   "control_one_slot_later_fails": true,
+   "psnr_every_6th_vs_ffmpeg_bt709": [
+    29.45,
+    29.12,
+    29.5,
+    29.4
+   ]
+  },
+  {
+   "file": "coded600.mp4",
+   "ms_first_call": 38.5,
+   "count": 24,
+   "size": [
+    84,
+    48
+   ],
+   "landed_frames": [
+    360,
+    1140,
+    1860,
+    2640,
+    3360,
+    4140,
+    4860,
+    5640,
+    6360,
+    7140,
+    7860,
+    8640,
+    9360,
+    10140,
+    10860,
+    11640,
+    12360,
+    13140,
+    13860,
+    14640,
+    15360,
+    16140,
+    16860,
+    17640
+   ],
+   "pts_match_numbers": true,
+   "max_error_s": 0.5,
+   "limit_s": 1.0,
+   "lands_right": true,
+   "control_one_slot_later_fails": true,
+   "psnr_every_6th_vs_ffmpeg_bt709": [
+    29.68,
+    28.29,
+    29.63,
+    28.58
+   ]
+  }
+ ],
+ "probe": {
+  "coded30.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 103,
+   "ffprobe": {
+    "duration": 30.0,
+    "video": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 30.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "H.264",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "coded600.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 80,
+   "ffprobe": {
+    "duration": 600.0,
+    "video": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 600.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "H.264",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "turned90.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 71,
+   "ffprobe": {
+    "duration": 30.0,
+    "video": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "side_data_list": [
+       {
+        "rotation": 90
+       }
+      ]
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 30.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "H.264",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "rotation": 90,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "turned270.mkv": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 67,
+   "ffprobe": {
+    "duration": 30.021,
+    "video": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "side_data_list": [
+       {
+        "rotation": -90
+       }
+      ]
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 30.021,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "H.264",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "rotation": -90,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "av1-1080p30.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 64,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [
+     {
+      "codec_name": "av1",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "AV1",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "av1-1080p60.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 65,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [
+     {
+      "codec_name": "av1",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "60/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "AV1",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "av1-2160p60.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 65,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [
+     {
+      "codec_name": "av1",
+      "codec_type": "video",
+      "width": 3840,
+      "height": 2160,
+      "avg_frame_rate": "60/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "AV1",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 3840,
+      "height": 2160,
+      "fps": 60,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "h264-1080p30.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 74,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "H.264",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "h264-1080p60.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 79,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "60/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "H.264",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "h264-2160p60.mp4": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 100,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 3840,
+      "height": 2160,
+      "avg_frame_rate": "60/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "H.264",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 3840,
+      "height": 2160,
+      "fps": 60,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "hevc-1080p30.mkv": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 64,
+   "ffprobe": {
+    "duration": 60.021,
+    "video": [
+     {
+      "codec_name": "hevc",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.021,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "HEVC",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "hevc-1080p60.mkv": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 66,
+   "ffprobe": {
+    "duration": 60.021,
+    "video": [
+     {
+      "codec_name": "hevc",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "60/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.021,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "HEVC",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60.000002,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "hevc-2160p60.mkv": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 63,
+   "ffprobe": {
+    "duration": 60.021,
+    "video": [
+     {
+      "codec_name": "hevc",
+      "codec_type": "video",
+      "width": 3840,
+      "height": 2160,
+      "avg_frame_rate": "60/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.021,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "HEVC",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 3840,
+      "height": 2160,
+      "fps": 60.000002,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "sound-aac.m4a": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": null,
+   "ms_both": 62,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [],
+    "audio": [
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 1,
+      "codec": "AAC",
+      "language": "und",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "sound-flac.flac": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": null,
+   "ms_both": 66,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [],
+    "audio": [
+     {
+      "codec_name": "flac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 0,
+      "codec": "FLAC",
+      "language": "",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "sound-mp3.mp3": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": null,
+   "ms_both": 68,
+   "ffprobe": {
+    "duration": 60.0,
+    "video": [],
+    "audio": [
+     {
+      "codec_name": "mp3",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 0,
+      "codec": "MP3",
+      "language": "",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "sound-opus.opus": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": null,
+   "ms_both": 64,
+   "ffprobe": {
+    "duration": 60.0065,
+    "video": [],
+    "audio": [
+     {
+      "codec_name": "opus",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.0,
+    "video": [],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 0,
+      "codec": "Opus",
+      "language": "",
+      "name": "",
+      "default": true,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "vp9-1080p30.webm": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 77,
+   "ffprobe": {
+    "duration": 60.008,
+    "video": [
+     {
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "opus",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.008,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "VP9",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "Opus",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "vp9-1080p60.webm": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 82,
+   "ffprobe": {
+    "duration": 60.008,
+    "video": [
+     {
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "60/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "opus",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.008,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "VP9",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60.000002,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "Opus",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  },
+  "vp9-2160p60.webm": {
+   "matches": true,
+   "why": [],
+   "control_height_off_fails": true,
+   "ms_both": 121,
+   "ffprobe": {
+    "duration": 60.008,
+    "video": [
+     {
+      "codec_name": "vp9",
+      "codec_type": "video",
+      "width": 3840,
+      "height": 2160,
+      "avg_frame_rate": "60/1"
+     }
+    ],
+    "audio": [
+     {
+      "codec_name": "opus",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 1,
+      "avg_frame_rate": "0/0"
+     }
+    ]
+   },
+   "reelport": {
+    "duration": 60.008,
+    "video": [
+     {
+      "kind": "video",
+      "id": 1,
+      "codec": "VP9",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 0,
+      "channels": 0,
+      "width": 3840,
+      "height": 2160,
+      "fps": 60.000002,
+      "rotation": 0,
+      "selected": false
+     }
+    ],
+    "audio": [
+     {
+      "kind": "sound",
+      "id": 2,
+      "codec": "Opus",
+      "language": "und",
+      "name": "",
+      "default": false,
+      "playable": true,
+      "why": "",
+      "rate": 48000,
+      "channels": 1,
+      "width": 0,
+      "height": 0,
+      "fps": 0,
+      "rotation": 0,
+      "selected": false
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 112
+}

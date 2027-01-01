@@ -1,0 +1,70 @@
+{
+ "file": "av1-1080p.webm",
+ "seconds_of_video": 60.008,
+ "threads": 4,
+ "affinity": "0xfff",
+ "rounds": [
+  {
+   "round": 1,
+   "ours": 27.686,
+   "ours_wall": 27.762,
+   "frames": 1800,
+   "dav1d": 5.195,
+   "dav1d_wall": 5.237,
+   "ours_n": 19.242,
+   "ours_n_wall": 19.323
+  },
+  {
+   "round": 2,
+   "ours_n": 19.243,
+   "ours_n_wall": 19.321,
+   "frames": 1800,
+   "dav1d": 5.157,
+   "dav1d_wall": 5.197,
+   "ours": 27.812,
+   "ours_wall": 27.889
+  },
+  {
+   "round": 3,
+   "ours": 27.474,
+   "ours_wall": 27.552,
+   "frames": 1800,
+   "dav1d": 5.24,
+   "dav1d_wall": 5.281,
+   "ours_n": 18.692,
+   "ours_n_wall": 18.772
+  },
+  {
+   "round": 4,
+   "ours_n": 18.547,
+   "ours_n_wall": 18.626,
+   "frames": 1800,
+   "dav1d": 5.113,
+   "dav1d_wall": 5.151,
+   "ours": 26.934,
+   "ours_wall": 27.006
+  },
+  {
+   "round": 5,
+   "ours": 26.819,
+   "ours_wall": 26.889,
+   "frames": 1800,
+   "dav1d": 5.078,
+   "dav1d_wall": 5.118,
+   "ours_n": 18.508,
+   "ours_n_wall": 18.577
+  }
+ ],
+ "median": {
+  "ours": 27.474,
+  "dav1d": 5.157,
+  "ours_n": 18.692,
+  "ours_wall": 27.552,
+  "dav1d_wall": 5.197,
+  "ours_n_wall": 18.772
+ },
+ "ratio": 5.328,
+ "ratio_wall": 5.302,
+ "real_time_1": 2.184,
+ "real_time_n": 3.21
+}

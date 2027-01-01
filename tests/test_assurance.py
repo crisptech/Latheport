@@ -86,14 +86,14 @@ def test_loss_outweighs_a_step(monkeypatch):
     monkeypatch.setattr(registry, "_edges", fake)
     assert str(registry.find_route("aaa", "ccc")) == "aaa -> bbb -> ccc"
     # ...but an engine still to install costs more than any one loss
-    fake["bbb"] = [registry.Edge("bbb", "ccc", noop, engine="libreoffice")]
+    fake["bbb"] = [registry.Edge("bbb", "ccc", noop, engine="ffmpeg")]
     monkeypatch.setattr(registry.engines, "available", lambda key: False)
     assert str(registry.find_route("aaa", "ccc")) == "aaa -> ccc"
 
 
 def test_gltf_to_glb_goes_through_meshport():
-    assert registry.find_route("glb", "gltf").edges[0].func.__name__ == "meshport_convert"
-    assert registry.find_route("gltf", "glb").edges[0].func.__name__ == "meshport_convert"
+    assert registry.find_route("glb", "gltf").edges[0].func.__name__ == "model_convert"
+    assert registry.find_route("gltf", "glb").edges[0].func.__name__ == "model_convert"
 
 
 def _animated_gltf(path):
@@ -1058,7 +1058,7 @@ def test_obj_objects_stay_separate_parts(samples, tmp_path):
     for fmt in ("glb", "3mf", "fbx"):
         r = Report()
         out = pipeline.convert(obj, fmt, tmp_path / fmt, report=r)
-        assert assurance.inspect(out, fmt)["parts"] == 2, fmt  # trimesh alone made them one
+        assert assurance.inspect(out, fmt)["parts"] == 2, fmt  # (each object is a part of its own)
         assert not r.warnings, r.lines()
 
 

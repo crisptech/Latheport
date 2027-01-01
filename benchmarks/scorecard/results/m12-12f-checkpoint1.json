@@ -1,0 +1,48 @@
+{
+ "file": "vp9-1080p.webm",
+ "rounds": [
+  {
+   "round": 1,
+   "ours": 8.675,
+   "ours_wall": 8.727,
+   "ffmpeg": 4.109,
+   "ffmpeg_wall": 4.155
+  },
+  {
+   "round": 2,
+   "ffmpeg": 4.147,
+   "ffmpeg_wall": 4.19,
+   "ours": 8.728,
+   "ours_wall": 8.779
+  },
+  {
+   "round": 3,
+   "ours": 8.712,
+   "ours_wall": 8.762,
+   "ffmpeg": 4.126,
+   "ffmpeg_wall": 4.172
+  },
+  {
+   "round": 4,
+   "ffmpeg": 4.088,
+   "ffmpeg_wall": 4.137,
+   "ours": 8.665,
+   "ours_wall": 8.714
+  },
+  {
+   "round": 5,
+   "ours": 8.593,
+   "ours_wall": 8.641,
+   "ffmpeg": 4.097,
+   "ffmpeg_wall": 4.145
+  }
+ ],
+ "median": {
+  "ours": 8.675,
+  "ffmpeg": 4.109,
+  "ours_wall": 8.727,
+  "ffmpeg_wall": 4.155
+ },
+ "ratio": 2.111,
+ "ratio_wall": 2.1
+}

@@ -16,8 +16,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from latheport import engines
-from latheport.converters import archives, documents, images, media
+from latheport import engines, paths
+from latheport.converters import archives, images, media
 from latheport.errors import ConversionError
 
 TEXT = "Latheport sample text"
@@ -628,17 +628,34 @@ def _pixport(src: Path, path: Path, fmt: str) -> Path:
     return path
 
 
+def libreoffice() -> str | None:
+    """LibreOffice's console launcher, when it is installed: only the tests use it, to make samples of the kinds
+    Latheport reads but can't write (Latheport itself no longer runs it, since 2.0)."""
+    found = shutil.which("soffice")
+    for pattern in (r"%ProgramFiles%\LibreOffice\program\soffice.exe",
+                    r"%ProgramFiles(x86)%\LibreOffice\program\soffice.exe"):
+        if not found and os.path.isfile(os.path.expandvars(pattern)):
+            found = os.path.expandvars(pattern)
+    if not found:
+        return None
+    com = Path(found).with_suffix(".com")  # waits for the conversion to finish
+    return str(com) if com.exists() else found
+
+
+def _lo_run(args: list[str], out: Path, src: Path) -> None:
+    profile = Path(paths.data_dir()) / "libreoffice-profile"  # the profile the tests always used
+    profile.mkdir(parents=True, exist_ok=True)
+    engines.run([libreoffice(), "--headless", "--norestore", "--nolockcheck", "--nodefault",
+                 f"-env:UserInstallation={profile.as_uri()}", *args, "--outdir", str(out), str(src)], timeout=300)
+
+
 def _soffice(src: Path, path: Path, filt: str) -> Path | None:
     """Ask LibreOffice to save src as path, using export filter filt ('docx', 'dotx:MS Word 2007 XML Template'...)."""
-    if not engines.available("libreoffice"):
+    if not libreoffice():
         return None
     out = path.parent / f"_lo_{path.suffix[1:]}"
     out.mkdir(exist_ok=True)
-    profile = documents._profile()
-    with documents._one_at_a_time(profile):
-        engines.run([documents._soffice(), "--headless", "--norestore", "--nolockcheck", "--nodefault",
-                     f"-env:UserInstallation={profile.as_uri()}", "--convert-to", filt,
-                     "--outdir", str(out), str(src)], timeout=300)
+    _lo_run(["--convert-to", filt], out, src)
     made = next(out.iterdir(), None)
     if made is None:
         return None
@@ -878,18 +895,11 @@ class Samples:
             ttc.save(p)
             return p
         # 3D & CAD & medical
-        if fmt in ("glb", "gltf", "stl", "obj", "ply", "off", "3mf", "dae"):
-            import trimesh
-            box = trimesh.creation.box((2, 2, 2))
-            ball = trimesh.creation.icosphere(1)
-            ball.apply_translation((4, 0, 0))
-            scene = trimesh.Scene({"box": box, "ball": ball})
-            if fmt == "gltf":
-                files = trimesh.exchange.gltf.export_gltf(scene, embed_buffers=True)
-                p.write_bytes(next(v for k, v in files.items() if k.endswith(".gltf")))
-            else:
-                out = (scene if fmt in ("glb", "3mf", "obj", "ply", "stl") else scene.to_mesh()).export(file_type=fmt)
-                p.write_bytes(out.encode() if isinstance(out, str) else out)
+        if fmt in ("glb", "gltf", "stl", "obj", "ply", "off", "3mf", "dae"):  # a box and a ball beside it
+            import meshport
+
+            from .meshkit import two_parts
+            meshport.save(two_parts(1), p, fmt)
             return p
         if fmt in ("fbx", "usd", "usdz", "abc"):
             import meshport
@@ -898,16 +908,9 @@ class Samples:
         if fmt == "blend":  # saved by Blender 5.1: five parts, one with a packed texture
             shutil.copyfile(Path(__file__).parent / "data" / "sample.blend", p)
             return p
-        if fmt in ("step", "iges", "brep"):
-            import gmsh
-            gmsh.initialize(interruptible=False)
-            try:
-                gmsh.option.setNumber("General.Terminal", 0)
-                gmsh.model.occ.addBox(0, 0, 0, 40, 30, 5)
-                gmsh.model.occ.synchronize()
-                gmsh.write(str(p))
-            finally:
-                gmsh.finalize()
+        if fmt in ("step", "iges", "brep"):  # written by hand: a plate with two pins, and a block
+            name = {"step": "fixture.step", "iges": "block.iges", "brep": "block.brep"}[fmt]
+            shutil.copyfile(Path(__file__).parent / "data" / "cad" / name, p)
             return p
         if fmt == "3ds":
             import meshport
@@ -1042,15 +1045,11 @@ class Samples:
 
 def _soffice_writer(html: Path, p: Path, filt: str) -> Path | None:
     """HTML has to be opened by Writer (not Writer/Web) to be saved as a Word document."""
-    if not engines.available("libreoffice"):
+    if not libreoffice():
         return None
     out = p.parent / f"_lo_{p.suffix[1:]}"
     out.mkdir(exist_ok=True)
-    profile = documents._profile()
-    with documents._one_at_a_time(profile):
-        engines.run([documents._soffice(), "--headless", "--norestore", "--nolockcheck", "--nodefault",
-                     f"-env:UserInstallation={profile.as_uri()}", "--infilter=HTML (StarWriter)",
-                     "--convert-to", filt, "--outdir", str(out), str(html)], timeout=300)
+    _lo_run(["--infilter=HTML (StarWriter)", "--convert-to", filt], out, html)
     made = next(out.iterdir(), None)
     if made is None:
         return None
