@@ -6,6 +6,7 @@ Newest first. Each entry is dated by when it landed.
 
 ### Fixed
 
+- Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
 - vCard contacts keep their role, anniversary and work or home e-mail types as columns, and a note names what has no column. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#75](https://github.com/crisptech/Latheport/pull/75).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
