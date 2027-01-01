@@ -20,6 +20,7 @@ Newest first. Each entry is dated by when it landed.
 - CSV files that begin with Excel's `sep=` line are read with that separator, tabs included. Contributed by [@DushsK](https://github.com/DushsK) in [#123](https://github.com/crisptech/Latheport/pull/123).
 - Google's and Outlook's contact CSVs keep an address's parts, a phone's kind, the organization and the labels. Contributed by [@dongheun89](https://github.com/dongheun89) in [#87](https://github.com/crisptech/Latheport/pull/87).
 - Excel formulas without a saved result show their text (`=A2+B2`) instead of an empty cell, and the note counts them. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#79](https://github.com/crisptech/Latheport/pull/79).
+- vCard contacts keep their role, anniversary and work or home e-mail types as columns, and a note names what has no column. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#75](https://github.com/crisptech/Latheport/pull/75).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 

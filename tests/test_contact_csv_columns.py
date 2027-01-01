@@ -137,3 +137,11 @@ def test_labels_keep_their_commas_and_join_the_categories():
 def test_the_primary_mark_on_an_address_kind():
     lines = _card({"Name": "Ada", "Address 1 - Type": "* Work", "Address 1 - City": "Lyon"})
     assert [x for x in lines if x.startswith("ADR")] == ["ADR;TYPE=WORK:;;;Lyon;;;"]
+
+
+def test_an_emails_kind_picks_its_column():
+    vcf = contacts.write_vcards([{"Name": "Ada", "E-mail 1 - Type": "* Home", "E-mail 1 - Value": "a@example.com",
+                                  "E-mail 2 - Label": "Work", "E-mail 2 - Value": "b@example.com",
+                                  "E-mail 3 - Type": "Other", "E-mail 3 - Value": "c@example.com"}])
+    card = contacts.read_vcards(vcf)[0]
+    assert (card["Home email"], card["Work email"], card["Email"]) == ("a@example.com", "b@example.com", "c@example.com")
