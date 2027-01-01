@@ -221,7 +221,16 @@ def load(path: Path, fmt: str):
         return {s: dict(cp[s]) for s in cp.sections()}
     if fmt in ("csv", "tsv"):
         body = text()  # Excel's "CSV" is often Windows-1252, its "Unicode text" UTF-16
-        delim = "\t" if fmt == "tsv" else _sniff_delim(body[:4096])
+        if fmt == "tsv":
+            delim = "\t"
+        else:
+            # Excel's optional separator directive is one physical line, not a CSV record.
+            directive = re.match(r"sep=([^\r\n])(?:\r\n|[\r\n]|$)", body)
+            if directive:
+                delim = directive[1]
+                body = body[directive.end():]
+            else:
+                delim = _sniff_delim(body[:4096])
         rows = csv.DictReader(io.StringIO(body, newline=""), delimiter=delim)
         header = rows.fieldnames = _unique(rows.fieldnames or [])
         records = list(rows)

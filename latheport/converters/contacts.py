@@ -205,7 +205,49 @@ _CONTACT_HEADERS = {
     "business fax": "Fax", "address": "Address", "home address": "Home address", "work address": "Work address",
     "business address": "Work address", "birthday": "Birthday", "website": "Website", "web page": "Website",
     "url": "Website", "note": "Note", "notes": "Note", "categories": "Categories", "group membership": "Categories",
+    # the newer Google export names the organization's parts and its groups this way
+    "organization name": "Organization", "organization title": "Title", "organization department": "Department",
 }
+
+# Google and Outlook spread a phone's kind and an address's parts over several columns; a row is read as a
+# whole so that those columns become the TEL type and the ADR parts instead of a note.
+_PHONE_KINDS = {"cell": "Mobile", "mobile": "Mobile", "iphone": "Mobile", "work": "Work phone",
+                "home": "Home phone", "fax": "Fax"}
+_COMMA = "\x00"  # a comma inside a label, kept apart from those between labels until it is written
+# an address's parts in vCard 3.0's order (RFC 2426, 3.2.1)
+_ADDRESS_SLOTS = ("pobox", "extended", "street", "locality", "region", "postal", "country")
+_ADDRESS_HEADERS = {"po box": "pobox", "p o box": "pobox", "extended address": "extended", "street": "street",
+                    "street 2": "street", "street 3": "street",
+                    "city": "locality", "locality": "locality", "region": "region", "state": "region",
+                    "postal code": "postal", "zip code": "postal", "country": "country",
+                    "country region": "country"}
+# Outlook's place prefix: Business Street, Home City, Other Postal Code
+_ADDRESS_PLACES = {"business": "WORK", "home": "HOME", "other": ""}
+
+
+def _address_column(header: str) -> tuple[str, str, str] | None:
+    """(the group it belongs to, which part of ADR it is, its type) for a Google or Outlook address
+    column: 'Address 1 - City' -> ('address 1', 'locality', ''), 'Business Street' -> ('business',
+    'street', 'WORK'). None when the column is not part of an address."""
+    h = _norm(header)
+    place, _, tail = h.partition(" ")
+    tail = tail.replace("address po box", "po box")  # Outlook's "Business Address PO Box"
+    if place in _ADDRESS_PLACES and tail in _ADDRESS_HEADERS:
+        return place, _ADDRESS_HEADERS[tail], _ADDRESS_PLACES[place]
+    m = re.fullmatch(r"address (\d+) ([a-z ]+)", h)
+    if not m:
+        return None
+    part = {"type": "type", "label": "type", "formatted": "formatted"}.get(m[2], _ADDRESS_HEADERS.get(m[2]))
+    return (f"address {m[1]}", part, "") if part else None
+
+
+def _type_column(header: str) -> tuple[str, int] | None:
+    """('phone' | 'email', the number) for a Google column that names a value's kind: 'Phone 1 - Type'."""
+    found = re.fullmatch(r"(e mail|email|phone) (\d+) (?:type|label)", _norm(header))
+    if found:
+        return ("email" if found[1] != "phone" else "phone"), int(found[2])
+    plain = re.fullmatch(r"(e mail|email) (?:type|label)", _norm(header))  # Outlook's unnumbered pair
+    return ("email", 1) if plain else None
 
 
 def _contact_column(header: str) -> str | None:
@@ -221,19 +263,94 @@ def _contact_column(header: str) -> str | None:
     return None
 
 
+def _kind(text: str) -> str:
+    """A kind as Google writes it ('Work', or '* Work' for its own ones), to look up."""
+    return text.strip().removeprefix("*").strip().lower()
+
+
+def _free(card: dict, column: str) -> str:
+    """The column itself, or the next numbered one when the contact already has a value there."""
+    base, n, name = re.sub(r" \d+$", "", column), 1, column
+    while name in card:
+        n += 1
+        name = f"{base} {n}"
+    return name
+
+
+def _contact_row(rec: dict) -> tuple[dict[str, str], list[tuple[str, list[str]]]]:
+    """One table row as our columns, and its addresses as ADR parts.
+
+    The row is read as a whole: Google's 'Phone 1 - Type' names the kind of 'Phone 1 - Value', its
+    'Address 1 - Street', '- City' and so on are the parts of one address, and Labels are categories.
+    Nothing of that reaches the note."""
+    card: dict[str, str] = {}
+    extra: list[str] = []
+    addresses: dict[str, dict] = {}
+    kinds: dict[int, str] = {}
+    categories: list[str] = []
+    # first the columns that only say how another column is to be read
+    for key, value in rec.items():
+        header, text = str(key), str(value)
+        address = _address_column(header)
+        if address:
+            group, part, place = address
+            found = addresses.setdefault(group, {"parts": {}, "type": place, "formatted": ""})
+            if part == "type":  # Google's 'Address 1 - Type': Work or Home, in any case
+                found["type"] = {"work": "WORK", "home": "HOME"}.get(_kind(text), "")
+            elif part == "formatted":
+                found["formatted"] = text.strip()
+            elif text.strip():
+                # a street written over several columns keeps its own lines
+                found["parts"][part] = "\n".join(filter(None, [found["parts"].get(part), text.strip()]))
+            continue
+        named = _type_column(header)
+        if named and named[0] == "phone":
+            kinds[named[1]] = text.strip()  # an e-mail's kind has no column of ours, and is no note
+    # then the values themselves
+    for key, value in rec.items():
+        header, text = str(key), str(value)
+        if _address_column(header) or _type_column(header):
+            continue
+        if _norm(header) in ("labels", "group membership"):  # 'Work ::: Friends ::: * myContacts'
+            labels = [part.strip() for part in text.split(":::")]
+            # a star marks Google's own groups: * myContacts is every contact, the others read well without it
+            labels = [x.removeprefix("*").strip() for x in labels if _norm(x) != "mycontacts"]
+            categories += [x.replace(",", _COMMA) for x in labels if x]
+            continue
+        column = _contact_column(header)
+        if column is None:
+            if text.strip():
+                extra.append(f"{header}: {value}")
+            continue
+        if column.startswith("Phone") and kinds:  # 'Phone 1' with TYPE Mobile is our Mobile column
+            number = int(column.split(" ")[1]) if " " in column else 1
+            kind = _kind(kinds.get(number, ""))
+            kind = "Fax" if kind.endswith(" fax") else _PHONE_KINDS.get(kind)  # Work Fax, Home Fax
+            if kind:
+                column = kind + ("" if number == 1 else f" {number}")
+        if re.match(r"(Phone|Mobile|Work phone|Home phone|Fax|Email)\b", column):
+            if not text.strip():
+                continue
+            column = _free(card, column)  # Phone 1 of the kind Mobile, beside a Mobile column
+        card[column] = text
+    if categories:
+        card["Categories"] = ",".join(filter(None, [card.get("Categories", ""), *categories]))
+    if extra:
+        card["Note"] = "\n".join(filter(None, [card.get("Note", "")] + extra))
+    parts_out = []
+    for found in addresses.values():
+        parts = [found["parts"].get(slot, "") for slot in _ADDRESS_SLOTS]
+        if not any(parts):
+            parts[2] = found["formatted"]  # 'Address 1 - Formatted' is all there is
+        if any(parts):
+            parts_out.append((found["type"], parts))
+    return card, parts_out
+
+
 def write_vcards(records: list[dict]) -> str:
     out = []
     for rec in records:
-        card: dict[str, str] = {}
-        extra = []
-        for k, v in rec.items():
-            col = _contact_column(k)
-            if col:
-                card[col] = str(v)
-            elif str(v).strip():
-                extra.append(f"{k}: {v}")
-        if extra:
-            card["Note"] = "\n".join(filter(None, [card.get("Note", "")] + extra))
+        card, addresses = _contact_row(rec)
         full = card.get("Name") or " ".join(card.get(k, "") for k in ("First name", "Last name")).strip()
         full = full or card.get("Organization") or card.get("Email") or card.get("Phone") or card.get("Mobile")
         if not full:
@@ -261,7 +378,9 @@ def write_vcards(records: list[dict]) -> str:
             elif base in ("Nickname", "Title", "Birthday", "Note", "Categories", "Website"):
                 prop = {"Nickname": "NICKNAME", "Title": "TITLE", "Birthday": "BDAY", "Note": "NOTE",
                         "Categories": "CATEGORIES", "Website": "URL"}[base]
-                lines.append(f"{prop}:{v.replace(chr(92) + ',', ',') if prop == 'CATEGORIES' else v}")
+                lines.append(f"{prop}:{v.replace(chr(92) + ',', ',').replace(_COMMA, chr(92) + ',') if prop == 'CATEGORIES' else v}")
+        for kind, parts in addresses:  # one ADR per address, its parts in RFC 2426's order
+            lines.append("ADR" + (f";TYPE={kind}" if kind else "") + ":" + ";".join(_escape(p) for p in parts))
         lines.append("END:VCARD")
         out.append("\r\n".join(_fold(line) for line in lines))
     if not out:
@@ -527,17 +646,26 @@ def _ics_value(v, utc: bool, zone: str = "") -> tuple[str, str]:
     return ";VALUE=DATE", v.strftime("%Y%m%d")
 
 
-def _excluded_dates(cell: str) -> list[str]:
+_NEXT_EXCLUSION = re.compile(r"[^,\[\]]+(?=,|\[|$)")
+
+
+def _excluded_dates(cell: str, formats: tuple[str, ...]) -> list[str]:
     """Split the date list, keeping commas inside a bracketed time zone name."""
     dates = []
     start = 0
-    in_zone = False
+    depth = 0
     for i, char in enumerate(cell):
         if char == "[":
-            in_zone = True
-        elif char == "]":
-            in_zone = False
-        elif char == "," and not in_zone:
+            depth += 1
+        elif char == "]" and depth:
+            depth -= 1
+        elif char == ",":
+            if depth:
+                # A literal unmatched '[' in a zone must not swallow the next date.
+                match = _NEXT_EXCLUSION.match(cell, i + 1) if cell[i - 1] == "]" else None
+                if not match or _parse_when(match[0], formats=formats)[0] is None:
+                    continue
+                depth = 0
             dates.append(cell[start:i])
             start = i + 1
     dates.append(cell[start:])
@@ -603,7 +731,7 @@ def write_events(records: list[dict]) -> str:
             categories = re.sub(r"\r\n?|\n", lambda _: r"\n", categories)
             lines.append(f"CATEGORIES:{categories}")
         for dates, default_zone in ((pick("excluded dates", "exdate"), tz), (pick("floating excluded dates"), "")):
-            for entry in _excluded_dates(dates):
+            for entry in _excluded_dates(dates, formats):
                 entry = entry.strip()
                 if not entry:
                     continue

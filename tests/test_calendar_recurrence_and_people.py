@@ -21,6 +21,7 @@ EXDATE;TZID=Europe/London:20260608T100000,20260615T100000
 EXDATE:20260622T090000Z
 EXDATE;TZID=Europe/Paris:20260629T110000
 EXDATE;TZID="(UTC+01:00) Amsterdam, Berlin, Rome":20261217T100000
+EXDATE;TZID="Zone [Std], Fiji":20261218T100000
 EXDATE;TZID=Europe/London:20261224T090000
 EXDATE:20260706T100000
 END:VEVENT
@@ -52,8 +53,23 @@ def test_calendar_file_round_trip(tmp_path, fmt):
     assert "EXDATE:20260622T090000Z" in out
     assert "EXDATE;TZID=Europe/Paris:20260629T110000" in out
     assert 'EXDATE;TZID="(UTC+01:00) Amsterdam, Berlin, Rome":20261217T100000' in out
+    assert 'EXDATE;TZID="Zone [Std], Fiji":20261218T100000' in out
     assert "EXDATE;TZID=Europe/London:20261224T090000" in out
     assert "EXDATE:20260706T100000" in out
+
+
+@pytest.mark.parametrize("next_zone", ["Europe/Paris", "Zone ]East", "Zone [Std], Fiji"])
+def test_literal_open_bracket_in_zone_keeps_the_next_exclusion(next_zone):
+    dates = f"2026-06-08T10:00:00[Zone [West], 2026-06-15T10:00:00[{next_zone}]"
+    out = contacts.write_events([{"Start": "2026-06-01", "Excluded dates": dates}])
+    assert out.count("EXDATE;") == 2
+    assert contacts.read_events(out)[0]["Excluded dates"] == dates
+
+
+def test_literal_open_bracket_before_day_first_exclusion():
+    dates = "2026-06-08T10:00:00[Zone [West], 15/06/2026"
+    out = contacts.write_events([{"Start": "14/06/2026", "Excluded dates": dates}])
+    assert "EXDATE;VALUE=DATE:20260615" in out
 
 
 def test_all_day_exclusions_and_plain_event():
