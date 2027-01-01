@@ -80,24 +80,31 @@ def _fold(line: str) -> str:
     return "\r\n".join(out)
 
 
-def _components(text: str, kind: str) -> list[list[tuple[str, dict, str]]]:
-    """Every BEGIN:kind ... END:kind block, its lines parsed (nested blocks like VALARM skipped)."""
+def _components(text: str, kind: str) -> list[tuple[list[tuple[str, dict, str]], list[dict]]]:
+    """Every BEGIN:kind ... END:kind block: its lines parsed, and each VALARM in it as name -> (params, value)
+    (other nested blocks skipped)."""
     found, cur, depth = [], None, 0
     for line in _unfold(text):
         name, params, value = _parse_line(line)
         if name == "BEGIN":
             if value.upper() == kind and cur is None:
-                cur, depth = [], 0
+                cur, alarms, depth = [], [], 0
             elif cur is not None:
                 depth += 1
+                if depth == 1:
+                    nested = {}
+                    if value.upper() == "VALARM":
+                        alarms.append(nested)
         elif name == "END":
             if cur is not None and depth == 0 and value.upper() == kind:
-                found.append(cur)
+                found.append((cur, alarms))
                 cur = None
             elif cur is not None:
                 depth -= 1
         elif cur is not None and depth == 0:
             cur.append((name, params, value))
+        elif cur is not None and depth == 1:
+            nested[name] = (params, value)
     return found
 
 
@@ -140,7 +147,7 @@ def _add(rec: dict, key: str, value: str) -> None:
 
 def read_vcards(text: str) -> list[dict]:
     cards = []
-    for lines in _components(text, "VCARD"):
+    for lines, _ in _components(text, "VCARD"):
         rec: dict = {}
         for name, params, value in lines:
             if params.get("ENCODING", "").upper() in ("B", "BASE64"):
@@ -451,6 +458,22 @@ def _calendar_people_lines(prop: str, people: str) -> list[str]:
     return lines
 
 
+def _reminder_minutes(alarm: dict) -> int | None:
+    """How long before the start a VALARM goes off, or None for one that a table can't hold."""
+    params, trigger = alarm.get("TRIGGER", ({}, ""))
+    if (alarm.get("ACTION", ({}, ""))[1].upper() != "DISPLAY" or "REPEAT" in alarm
+            or params.get("RELATED", "").upper() == "END"):
+        return None
+    try:
+        delta = _duration(trigger)
+    except (OverflowError, ValueError):  # a number too big for a duration
+        return None
+    minute = dt.timedelta(minutes=1)
+    if delta is None or delta > dt.timedelta(0) or delta % minute:
+        return None  # a fixed date and time, after the start, or not in whole minutes
+    return -(delta // minute)
+
+
 def read_events(text: str) -> list[dict]:
     tasks = len(_components(text, "VTODO"))
     journals = len(_components(text, "VJOURNAL"))
@@ -463,7 +486,8 @@ def read_events(text: str) -> list[dict]:
         note(f"{' and '.join(left)} {'was' if tasks + journals == 1 else 'were'} left out: "
              "tables hold events only")
     events = []
-    for lines in _components(text, "VEVENT"):
+    left_out = 0
+    for lines, alarms in _components(text, "VEVENT"):
         rec: dict = {}
         props = {}
         attendees, categories, exclusions = [], [], []
@@ -515,7 +539,22 @@ def read_events(text: str) -> list[dict]:
         if "ORGANIZER" in props:
             params, value = props["ORGANIZER"]
             rec["Organizer"] = _calendar_person(params, value)
+        if "URL" in props:
+            rec["URL"] = props["URL"][1]  # a URI: its commas and semicolons aren't escaped
+        for alarm in alarms:
+            if alarm.get("ACTION", ({}, ""))[1].upper() == "NONE":
+                continue  # Apple's way of saying that the event has no reminder
+            minutes = _reminder_minutes(alarm)
+            if minutes is None or "Reminder" in rec:
+                left_out += 1
+                continue
+            rec["Reminder"] = minutes
+            if "DESCRIPTION" in alarm:
+                rec["Reminder text"] = _unescape(alarm["DESCRIPTION"][1])
         events.append({k: v for k, v in rec.items() if v != ""} | {"All day": rec["All day"]})
+    if left_out:
+        note(f"{_counted(left_out, 'reminder was', 'reminders were')} left out: tables hold one display reminder "
+             "per event, not repeated and in whole minutes before the start")
     return events
 
 
@@ -607,17 +646,26 @@ def _ics_value(v, utc: bool, zone: str = "") -> tuple[str, str]:
     return ";VALUE=DATE", v.strftime("%Y%m%d")
 
 
-def _excluded_dates(cell: str) -> list[str]:
+_NEXT_EXCLUSION = re.compile(r"[^,\[\]]+(?=,|\[|$)")
+
+
+def _excluded_dates(cell: str, formats: tuple[str, ...]) -> list[str]:
     """Split the date list, keeping commas inside a bracketed time zone name."""
     dates = []
     start = 0
-    in_zone = False
+    depth = 0
     for i, char in enumerate(cell):
         if char == "[":
-            in_zone = True
-        elif char == "]":
-            in_zone = False
-        elif char == "," and not in_zone:
+            depth += 1
+        elif char == "]" and depth:
+            depth -= 1
+        elif char == ",":
+            if depth:
+                # A literal unmatched '[' in a zone must not swallow the next date.
+                match = _NEXT_EXCLUSION.match(cell, i + 1) if cell[i - 1] == "]" else None
+                if not match or _parse_when(match[0], formats=formats)[0] is None:
+                    continue
+                depth = 0
             dates.append(cell[start:i])
             start = i + 1
     dates.append(cell[start:])
@@ -646,7 +694,7 @@ def write_events(records: list[dict]) -> str:
         example = next((c for c in date_cells if _DAY_FIRST_HINT.search(c)), None)
         if example:
             note(f"Dates like {example} were read as month/day")
-    skipped = 0
+    skipped = left_out = 0
     for rec in records:
         cell = {_norm(k): str(v) for k, v in rec.items()}
 
@@ -683,7 +731,7 @@ def write_events(records: list[dict]) -> str:
             categories = re.sub(r"\r\n?|\n", lambda _: r"\n", categories)
             lines.append(f"CATEGORIES:{categories}")
         for dates, default_zone in ((pick("excluded dates", "exdate"), tz), (pick("floating excluded dates"), "")):
-            for entry in _excluded_dates(dates):
+            for entry in _excluded_dates(dates, formats):
                 entry = entry.strip()
                 if not entry:
                     continue
@@ -694,6 +742,18 @@ def write_events(records: list[dict]) -> str:
                 zone = zone.removesuffix("]") if bracket else default_zone
                 params, text = _ics_value(value, is_utc, zone)
                 lines.append(f"EXDATE{params}:{text}")
+        if url := pick("url").strip():
+            if re.search(r"[\r\n]", url):
+                note("Links with a line break in them were left out: an event holds one link")
+            else:
+                lines.append(f"URL:{url}")
+        if minutes := pick("reminder").strip():
+            if re.fullmatch(r"[0-9]+", minutes):
+                message = pick("reminder text", "subject", "title", "summary", "name") or "Reminder"
+                lines += ["BEGIN:VALARM", "ACTION:DISPLAY", f"TRIGGER:-PT{minutes}M",
+                          f"DESCRIPTION:{_escape(message)}", "END:VALARM"]
+            else:
+                left_out += 1
         lines.append("END:VEVENT")
         count += 1
     if not count:
@@ -701,6 +761,9 @@ def write_events(records: list[dict]) -> str:
     if skipped:
         note(f"{skipped} row had no date Latheport could read and was left out" if skipped == 1
              else f"{skipped} rows had no date Latheport could read and were left out")
+    if left_out:
+        note(f"{_counted(left_out, 'reminder was', 'reminders were')} left out: "
+             "the Reminder column takes whole minutes before the start")
     lines.append("END:VCALENDAR")
     return "\r\n".join(_fold(line) for line in lines) + "\r\n"
 
