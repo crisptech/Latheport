@@ -218,7 +218,7 @@ def to_text(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
         for i in range(total):
             cancel.check()
             raw = pdfium.text(doc[i])
-            if scanned(doc[i], raw):
+            if scanned(doc[i], raw) and next(iter(doc[i].get_objects(max_depth=1)), None):  # a blank page hides no text
                 scanned_pages += 1
             pages.append(raw.replace("\r\n", "\n").strip())
     dst.write_text("\n\n".join(pages), encoding="utf-8")

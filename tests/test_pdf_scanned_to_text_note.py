@@ -85,3 +85,15 @@ def test_a_page_without_text_among_pages_with_it_is_counted(tmp_path):
     assert "Page 1" in out.read_text(encoding="utf-8")
     note = _no_text_note(r)
     assert note is not None and note.startswith("1 of 2 pages"), r.notes
+
+
+def test_a_blank_page_is_not_called_a_picture(tmp_path):
+    from pypdfium2 import PdfDocument
+
+    with PdfDocument(str(_text(tmp_path / "text.pdf"))) as doc:
+        doc.new_page(300, 400)
+        doc.save(tmp_path / "blank-last.pdf")
+    r = Report()
+    out = pipeline.convert(tmp_path / "blank-last.pdf", "txt", out_dir=tmp_path / "out", report=r)
+    assert out.read_text(encoding="utf-8").strip() == "Page 1"
+    assert not [n for n in r.notes if "Make searchable" in n], r.notes
