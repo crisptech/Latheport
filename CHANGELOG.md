@@ -22,6 +22,7 @@ Newest first. Each entry is dated by when it landed.
 - Excel formulas without a saved result show their text (`=A2+B2`) instead of an empty cell, and the note counts them. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#79](https://github.com/crisptech/Latheport/pull/79).
 - vCard contacts keep their role, anniversary and work or home e-mail types as columns, and a note names what has no column. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#75](https://github.com/crisptech/Latheport/pull/75).
 - Areas with holes keep them between KML and GeoJSON. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#73](https://github.com/crisptech/Latheport/pull/73).
+- An FFmpeg file that is damaged or no program can no longer close Latheport while it looks for the graphics card's video encoders.
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 
