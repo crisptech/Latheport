@@ -23,8 +23,8 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from . import engines, losses
-from .errors import NoRouteError
-from .formats import category
+from .errors import DroppedError, NoRouteError
+from .formats import category, dropped
 from .losses import Loss
 
 ConvertFn = Callable[[Path, Path, str, str], "Path | None"]
@@ -303,12 +303,15 @@ def _search(src: str, held: frozenset[str], options: dict | None) -> dict[str, R
 def find_route(src: str, dst: str, held: frozenset[str] | None = None, options: dict | None = None) -> Route:
     route = all_routes(src, held, options).get(dst)
     if route is None:
+        why = dropped(src, dst)  # a format or pair 2.0 doesn't do: said plainly (formats.DROPPED_IN and the rest)
+        if why:
+            raise DroppedError(why)
         raise NoRouteError(f"Can't convert {src.upper()} to {dst.upper()}")
     return route
 
 
 def targets(src: str) -> dict[str, Route]:
-    return all_routes(src)
+    return dict(all_routes(src))
 
 
 def common_targets(srcs: list[str]) -> dict[str, list[Route]]:

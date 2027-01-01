@@ -47,9 +47,9 @@ def test_a_3d_scene_is_read_once(samples, tmp_path, monkeypatch, src_fmt, dst_fm
 
 
 def test_a_mesh_is_read_once(samples, tmp_path, monkeypatch):
-    import trimesh
+    import meshport
     src = samples("ply")
-    reads = _count_reads(monkeypatch, trimesh, "load_scene", src)
+    reads = _count_reads(monkeypatch, meshport, "load", src)
     convert(src, "stl", out_dir=tmp_path / "out", report=Report())
     assert len(reads) == 1
 

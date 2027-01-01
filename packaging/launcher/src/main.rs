@@ -5,8 +5,10 @@
 //! about 0.15 s).
 
 //!
-//! `--finish-update ...` is the last step of an update instead (update.rs), run from a copy of this program.
+//! `--finish-update ...` is the last step of an update instead (update.rs), and `--finish-uninstall ...` the last
+//! step of an uninstall (uninstall.rs), each run from a copy of this program.
 
+mod uninstall;
 mod update;
 
 use std::path::PathBuf;
@@ -27,6 +29,9 @@ fn main() {
     let args: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
     if args.first().is_some_and(|a| a == "--finish-update") {
         exit(update::finish(&args[1..]));
+    }
+    if args.first().is_some_and(|a| a == "--finish-uninstall") {
+        exit(uninstall::finish(&args[1..]));
     }
     let here = std::env::current_exe().ok().and_then(|p| p.parent().map(PathBuf::from)).unwrap_or_default();
     let app = here.join("Latheport.exe");

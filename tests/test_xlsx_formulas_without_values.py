@@ -8,11 +8,11 @@ import zipfile
 from openpyxl import Workbook
 
 from latheport import assurance, pipeline
-from latheport.converters import data
+from latheport.converters.data import load
 
 ROWS = [["a", "b", "total"], [1, 2, "=A2+B2"], [3, 4, 7]]
 
-_CELL = re.compile(r'(<c r="(?P<ref>[A-Z]+[0-9]+)"[^>]*>)(?P<formula><f>.*?</f>)(?:<v>.*?</v>)?(</c>)')
+_CELL = re.compile(r'(<c r="(?P<ref>[A-Z]+[0-9]+)"[^>]*>)(?P<formula><f>.*?</f>)(?:<v>.*?</v>|<v ?/>)?(</c>)')
 
 
 def _book(path, rows=ROWS):
@@ -101,18 +101,40 @@ def test_a_sheet_without_formulas_is_not_changed(tmp_path):
     assert not [line for line in report.notes if "had no saved result" in line]
 
 
-def test_the_second_read_happens_only_for_a_workbook_with_an_empty_cell(tmp_path, monkeypatch):
-    reads = []
-    second_pass = data._formula_text_where_empty
-    monkeypatch.setattr(
-        data, "_formula_text_where_empty",
-        lambda path, sheets: reads.append(path) or second_pass(path, sheets),
-    )
+def test_a_saved_empty_text_is_a_result(tmp_path):
+    """=IF(A2>0,"","x") saves an empty text: the cell was worked out, and there is nothing in it."""
+    source = _with_saved_results(_book(tmp_path / "source.xlsx"), {"C2": ""})
+    with zipfile.ZipFile(source) as z:
+        parts = {i.filename: z.read(i.filename) for i in z.infolist()}
+    sheet = "xl/worksheets/sheet1.xml"
+    parts[sheet] = re.sub(rb'<c r="C2"[^>]*>', b'<c r="C2" t="str">', parts[sheet])
+    with zipfile.ZipFile(source, "w") as z:
+        for name, blob in parts.items():
+            z.writestr(name, blob)
 
-    saved = _with_saved_results(_book(tmp_path / "saved.xlsx"), {"C2": 3})
-    data.load(saved, "xlsx")
-    assert reads == []
+    out, report = _csv(tmp_path, source)
 
-    unsaved = _book(tmp_path / "unsaved.xlsx")
-    data.load(unsaved, "xlsx")
-    assert reads == [unsaved]
+    assert out.read_text(encoding="utf-8-sig").splitlines()[1] == "1,2,"
+    assert not [line for line in report.notes if "had no saved result" in line]
+
+
+def test_saved_and_unsaved_formulas_in_several_sheets_are_told_apart(tmp_path):
+    wb = Workbook()
+    for title in ("First & last", "Second"):
+        ws = wb.active if title != "Second" else wb.create_sheet(title)
+        ws.title = title
+        for row in (["a", "b"], [1, '=IF(A2>0,"","x")'], [2, "=A3*2"]):
+            ws.append(row)
+    wb.save(tmp_path / "source.xlsx")
+    with zipfile.ZipFile(tmp_path / "source.xlsx") as z:
+        parts = {i.filename: z.read(i.filename) for i in z.infolist()}
+    second = "xl/worksheets/sheet2.xml"
+    parts[second] = parts[second].replace(b'<c r="B2">', b'<c r="B2" t="str">')
+    with zipfile.ZipFile(tmp_path / "source.xlsx", "w") as z:
+        for name, blob in parts.items():
+            z.writestr(name, blob)
+
+    sheets = load(tmp_path / "source.xlsx", "xlsx")
+
+    assert [r["b"] for r in sheets["First & last"]] == ['=IF(A2>0,"","x")', "=A3*2"]
+    assert [r["b"] for r in sheets["Second"]] == [None, "=A3*2"]

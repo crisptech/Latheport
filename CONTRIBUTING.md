@@ -21,13 +21,13 @@ python -m venv .venv
 .venv\Scripts\ruff check .
 ```
 
-Tests for engines you don't have installed skip, so the suite runs on any Windows machine. GitHub Actions runs the same tests and `ruff check` on every pull request.
+More commands are in [development](docs/development.md). Tests for engines you don't have installed skip, so the suite runs on any Windows machine. GitHub Actions runs the same tests and `ruff check` on every pull request.
 
 - **New format:** write one function in `latheport/converters/` with `@converter(inputs={...}, outputs={...}, engine=...)`, add it to `formats.py`, and add a sample to `tests/samples.py`. Routing, the CLI and the window pick it up automatically.
-- **Prefer built-in code over engines.** An engine (FFmpeg, LibreOffice, ...) means users install hundreds of megabytes. If a pure-Python library does the job, use it. [meshport](https://github.com/puretechteam/meshport), [packport](https://github.com/puretechteam/packport), [bookport](https://github.com/puretechteam/bookport) and [pixport](https://github.com/puretechteam/pixport) were written for exactly this.
+- **Prefer built-in code over engines.** An engine such as FFmpeg means users install hundreds of megabytes; 2.0 took LibreOffice out for that reason. If a small library does the job, use it. The [libraries written for Latheport](README.md#built-on) each cover one area, and a fix to how a format is read usually belongs in one of them.
 - **Reading text files:** use `latheport.textfile.read_text`, which handles UTF-8, UTF-16 and older Windows encodings.
 - **Untrusted input:** people convert files they downloaded. A file may link to others only in its own folder or one level up (`bookport.limits.safe_path`); never follow absolute or network paths, cap anything that decompresses (`safety.read_capped`), run engines sandboxed where they offer it, and turn library errors into `ConversionError` with a message a user can act on. Add a test that builds the hostile file in code to `tests/test_hardening.py`.
-- **Changelog:** add a dated entry to [CHANGELOG.md](CHANGELOG.md) for anything a user would notice.
+- **Changelog:** add one line under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) for anything a user would notice. If a page in [docs](docs) describes it, change that too.
 
 Keep pull requests to one change each, and match the style of the code around you.
 

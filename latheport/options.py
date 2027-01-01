@@ -466,6 +466,21 @@ def check_pages(value) -> str:
     return pages_text(parse_pages(value))
 
 
+def rack_names() -> list[str]:
+    """The sound editor's racks that are kept by name: Latheport's, then the user's."""
+    from .sound import presets
+    return presets.names(presets.store())
+
+
+def check_rack(value) -> str:
+    wanted = str(value).strip()
+    names = rack_names()
+    found = next((n for n in names if n == wanted), None) or next((n for n in names if n.lower() == wanted.lower()), None)
+    if found is None:
+        raise ValueError(f"Effects is one of: {'; '.join(names)}")
+    return found
+
+
 FORMS = {  # a setting's form: (its check, what --help shows, what it takes in words)
     "adjust": (check_adjust, "NAME=N,...", f"{', '.join(ADJUSTMENTS)}: -100 to 100 each"),
     "angle": (check_angle, "DEGREES", f"degrees, -{STRAIGHTEN_MOST:g} to {STRAIGHTEN_MOST:g}"),
@@ -473,6 +488,7 @@ FORMS = {  # a setting's form: (its check, what --help shows, what it takes in w
     "marks": (check_marks, "JSON", "drawings (JSON)"),
     "file": (check_file, "FILE", "a picture file"),
     "pages": (check_pages, "LIST", "pages in order, like 1-3,5,7r"),
+    "rack": (check_rack, "NAME", "a rack's name"),
 }
 
 
@@ -532,6 +548,8 @@ SETTINGS: dict[str, Setting] = {s.key: s for s in (
     Setting("loudness", "Loudness", "Even out how loud it is (EBU R128), the way streaming services and TV do",
             choices=("streaming", "broadcast"), names=("Even, for streaming (-14 LUFS)", "Even, for TV (-23 LUFS)"),
             auto="As it is"),
+    Setting("rack", "Effects", "Put the sound through effects kept by name in the sound editor (Rack, Presets), such as "
+            "Clear voice", auto="None", form="rack"),
     Setting("rotate", "Turn", "Turn pictures that came out sideways or upside down, or mirror them",
             choices=tuple(TURNS), names=tuple(TURNS.values()), auto="As it is", remember=False, row=False),
     Setting("crop", "Crop to", "Crop pictures to a shape from the middle: square, 4:5 for posts, 16:9 wide, 9:16 for stories",
@@ -634,6 +652,17 @@ def clean(values: dict) -> dict:
     return out
 
 
+def readable(values: dict) -> dict:
+    """Settings kept earlier without a rack that was forgotten since: that isn't a reason to lose the others."""
+    if "rack" not in values:
+        return values
+    try:
+        check_rack(values["rack"])
+    except ValueError:
+        return {k: v for k, v in values.items() if k != "rack"}
+    return values
+
+
 def lasting(values: dict) -> dict:
     """The settings that are kept for next time and in presets (not a trim, which is for one file)."""
     return {k: v for k, v in values.items() if k not in SETTINGS or SETTINGS[k].remember}
@@ -676,7 +705,7 @@ def user_presets() -> dict[str, dict]:
     out = {}
     for name, values in _stored().items():
         try:
-            out[str(name)] = clean(values) if isinstance(values, dict) else {}
+            out[str(name)] = clean(readable(values)) if isinstance(values, dict) else {}
         except ValueError:
             continue  # a hand-edited file with a bad value: skip that preset, keep the rest
     return out

@@ -22,9 +22,10 @@ import threading
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from .. import paths
 from ..errors import ConversionError
 
-HOME = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "Latheport")
+HOME = paths.data_dir()
 # where the models go; LATHEPORT_MODELS points the tests (and anyone who wants) at another folder
 MODELS = os.environ.get("LATHEPORT_MODELS") or os.path.join(HOME, "models")
 
@@ -124,9 +125,13 @@ def runtime_folder() -> str:
     return os.path.join(engines.ENGINE_HOME, f"onnxruntime-{RUNTIME_VERSION}-{_tag()}")
 
 
+def _runtime_library() -> str:
+    return {"win32": "onnxruntime.dll", "darwin": "libonnxruntime.dylib"}.get(sys.platform, "libonnxruntime.so")
+
+
 def runtime_found() -> bool:
     """ONNX Runtime is here: downloaded, or (running from source) the pip package."""
-    if os.path.isfile(os.path.join(runtime_folder(), "onnxruntime", "capi", "onnxruntime.dll")):
+    if os.path.isfile(os.path.join(runtime_folder(), "onnxruntime", "capi", _runtime_library())):
         return True
     if getattr(sys, "frozen", False):
         return False
@@ -160,6 +165,8 @@ def runtime():
 
 def download_runtime(log: Callable[[str], None] | None = None) -> None:
     import packport
+    if sys.platform != "win32":  # the pinned wheels are Windows builds
+        raise ConversionError("The smart tools need the onnxruntime package here (pip install onnxruntime)")
     if _tag() not in RUNTIME_WHEELS:
         raise ConversionError(f"There's no ONNX Runtime for Python {sys.version_info[0]}.{sys.version_info[1]} here")
     url, sha, _ = RUNTIME_WHEELS[_tag()]
@@ -182,8 +189,8 @@ def download_runtime(log: Callable[[str], None] | None = None) -> None:
                         shutil.copyfileobj(stream, f, 1 << 20)
         except packport.PackportError as exc:
             raise ConversionError(f"Couldn't unpack ONNX Runtime: {exc}") from None
-        if not os.path.isfile(os.path.join(unpacked, "onnxruntime", "capi", "onnxruntime.dll")):
-            raise ConversionError("The ONNX Runtime download has no onnxruntime.dll")
+        if not os.path.isfile(os.path.join(unpacked, "onnxruntime", "capi", _runtime_library())):
+            raise ConversionError(f"The ONNX Runtime download has no {_runtime_library()}")
         shutil.rmtree(dest, ignore_errors=True)
         os.replace(unpacked, dest)
 
