@@ -7,6 +7,10 @@ Newest first. Each entry is dated by when it landed.
 ### Fixed
 
 - Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
+- SRT to WebVTT places subtitles by their position codes instead of showing the codes. Contributed by [@nandu-p](https://github.com/nandu-p) in [#121](https://github.com/crisptech/Latheport/pull/121).
+- HTML to Markdown keeps table cells and rows apart when their closing tags are left out. Contributed by [@wddwdw212](https://github.com/wddwdw212) in [#122](https://github.com/crisptech/Latheport/pull/122).
+- Repeating events keep their excluded dates when the time zone's name holds brackets and a comma. Contributed by [@cangen185-sudo](https://github.com/cangen185-sudo) in [#101](https://github.com/crisptech/Latheport/pull/101).
+- Outlook messages whose formatted body is only in compressed RTF keep it, with the HTML it wraps. Contributed by [@dongheun89](https://github.com/dongheun89) in [#90](https://github.com/crisptech/Latheport/pull/90).
 - GPX files keep heart rate, cadence, comments and symbols, and a note names what a map can't hold. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#76](https://github.com/crisptech/Latheport/pull/76).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
