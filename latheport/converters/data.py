@@ -418,18 +418,28 @@ def _load_sqlite(path: Path):
 _NUMBER = re.compile(r"-?(?:0|[1-9]\d{0,14})(?:\.\d+)?")
 
 
-def _numbers(data):
-    """CSV cells are all text; give Excel real numbers ('007' and long IDs stay text).
+class _Shown(float):
+    """A number and how many decimals its CSV showed."""
+    def __new__(cls, value: float, decimals: int):
+        self = super().__new__(cls, value)
+        self.decimals = decimals
+        return self
 
-    A number only replaces the text when it reads back the same: `3.10` and
-    `10.50` keep their trailing zero as text, because turning them into 3.1 and
-    10.5 changes what the cell says (#28).
-    """
+
+def _numbers(data):
+    """CSV cells are all text; give Excel real numbers ('007' and long IDs stay text). A number Excel would show
+    with fewer decimals than the CSV has (3.10, 2.0, 0.00001) brings them along, so a price still adds up and
+    reads as it was written; one with more digits than Excel keeps stays text."""
     def conv(v):
-        if isinstance(v, str) and _NUMBER.fullmatch(v):
-            number = float(v) if "." in v else int(v)
-            return number if _scalar(number) == v else v
-        return v
+        if not isinstance(v, str) or not _NUMBER.fullmatch(v):
+            return v
+        if "." not in v:
+            return int(v)
+        whole, decimals = v.lstrip("-").split(".")
+        if len((whole + decimals).lstrip("0")) > 15 or len(decimals) > 30:
+            return v
+        number = float(v)
+        return number if repr(number) == v and not v.endswith(".0") else _Shown(number, len(decimals))
     if isinstance(data, list):
         return [{k: conv(v) for k, v in r.items()} if isinstance(r, dict) else r for r in data]
     return data
@@ -712,11 +722,17 @@ def _xlsx_write(tables: list[tuple[str, list[list]]], path: Path) -> None:
     from officeport.sheet.model import Sheet, Style, Workbook
     wb = Workbook()
     wb.styles.append(Style(numfmt="[hh]:mm:ss"))  # style 1: a duration
+    shown: dict[int, int] = {}  # decimals -> the style that shows them
     for name, rows in tables:
         sh = Sheet(name)
         for r, row in enumerate(rows):
             for c, v in enumerate(row):
                 cell = _xlsx_cell(v)
+                if isinstance(v, _Shown):
+                    if v.decimals not in shown:
+                        shown[v.decimals] = len(wb.styles)
+                        wb.styles.append(Style(numfmt="0." + "0" * v.decimals))
+                    cell.style = shown[v.decimals]
                 if cell is not None:
                     sh.set(r, c, cell)
         wb.sheets.append(sh)

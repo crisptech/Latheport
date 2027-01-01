@@ -6,7 +6,7 @@ Newest first. Each entry is dated by when it landed.
 
 ### Fixed
 
-- CSV to Excel keeps a number as text when Excel would show it differently, so `3.10` and `10.50` keep their last zero. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#68](https://github.com/crisptech/Latheport/pull/68).
+- CSV to Excel shows numbers with the decimals the CSV had: `3.10` and `10.50` keep their last zero, and still add up. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#68](https://github.com/crisptech/Latheport/pull/68).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 
