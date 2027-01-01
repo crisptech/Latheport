@@ -15,3 +15,6 @@ app/
 .idea/
 .cache/
 packaging/launcher/target/
+
+# local scratch: benchmark players, test corpora, measurements in progress
+work/

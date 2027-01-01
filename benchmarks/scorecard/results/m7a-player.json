@@ -1,0 +1,1164 @@
+{
+ "scorecard": "M7 stage 7a player window",
+ "date": "2026-11-23T22:03:22-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.633,
+  "python": "3.13.2"
+ },
+ "players": {
+  "latheport": "2.0 stage 7a (built)",
+  "vlc": "3.0.24"
+ },
+ "files": {
+  "h264-1080p30": {
+   "bytes": 43596725
+  },
+  "hevc-2160p60": {
+   "bytes": 177586789
+  },
+  "mp3-cover": {
+   "bytes": 1504449
+  }
+ },
+ "settings": {
+  "runs": 5,
+  "cold_runs": 5,
+  "seconds": 15,
+  "rounds": 2,
+  "picture_rule": "mean > 40 and std dev > 40",
+  "song_rule": "the same rule on a square in the middle of the window, where both draw the cover",
+  "launch": "Latheport.exe <file> / vlc.exe <file> (VLC's scorecard options), started directly"
+ },
+ "controls": [
+  {
+   "name": "backdrop_hides_what_is_behind",
+   "status": "pass",
+   "detail": "colour bars in a window: 0.006269400000746828; with the backdrop raised over them: None; want a picture, then none"
+  },
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "100.51% of a core (ticks 99.97%), want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.0 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "first_frame_detector_black_window",
+   "status": "pass",
+   "detail": "timed out on a black window, want a timeout"
+  },
+  {
+   "name": "first_frame_detector_flat_grey_window",
+   "status": "pass",
+   "detail": "timed out on a flat_grey window, want a timeout"
+  },
+  {
+   "name": "first_frame_detector_colour_bars_window",
+   "status": "pass",
+   "detail": "0.006887599996844074 on a colour_bars window, want a detection"
+  },
+  {
+   "name": "latheport_song_without_cover_no_picture",
+   "status": "pass",
+   "detail": "picture None, exit code 0, want no picture and exit code 0"
+  },
+  {
+   "name": "latheport_missing_file_no_picture",
+   "status": "pass",
+   "detail": "picture None, exit code 0, want no picture and exit code 0"
+  },
+  {
+   "name": "fresh_copy_reads_cold",
+   "status": "pass",
+   "detail": "hevc-2160p60.mkv: first 64.6 us, second 2.9 us, disk (unbuffered) 61.5 us a 4 KB read; want first >= 0.5x disk and >= 5x second"
+  },
+  {
+   "name": "fresh_copy_reads_cold_latheport_folder",
+   "status": "pass",
+   "detail": "Latheport.exe, libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll, libx265-217-276e7d75772a32bd086b54d54e01fd11.dll: first 72.5 us, second 3.2 us, disk 68.6 us; want first >= 0.5x disk, >= 5x second"
+  },
+  {
+   "name": "fresh_copy_reads_cold_vlc_folder",
+   "status": "pass",
+   "detail": "libx265_plugin.dll, libqt_plugin.dll, libavcodec_plugin.dll: first 66.8 us, second 2.7 us, disk 62.2 us; want first >= 0.5x disk, >= 5x second"
+  },
+  {
+   "name": "buffered_copy_reads_cached",
+   "status": "pass",
+   "detail": "first 3.4 us, second 3.0 us, disk 63.2 us; want first <= 0.2x disk (the probe sees a cached file as cached)"
+  }
+ ],
+ "warm": {
+  "h264-1080p30": {
+   "latheport": {
+    "warmup": {
+     "ok": true,
+     "ms": 363.2,
+     "controls_ms": 438.8,
+     "trace": {
+      "window shown": 146.626,
+      "Qt attached": 177.434,
+      "first present returned": 344.672,
+      "controls shown": 435.104
+     },
+     "exit_code": 0
+    },
+    "samples": [
+     {
+      "ok": true,
+      "ms": 327.6,
+      "controls_ms": 422.6,
+      "trace": {
+       "window shown": 137.862,
+       "Qt attached": 169.006,
+       "first present returned": 311.165,
+       "controls shown": 418.334
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 340.5,
+      "controls_ms": 452.4,
+      "trace": {
+       "window shown": 133.96,
+       "Qt attached": 167.398,
+       "first present returned": 322.322,
+       "controls shown": 450.502
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 339.8,
+      "controls_ms": 430.7,
+      "trace": {
+       "window shown": 157.066,
+       "Qt attached": 183.314,
+       "first present returned": 327.046,
+       "controls shown": 426.595
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 335.1,
+      "controls_ms": 421.9,
+      "trace": {
+       "window shown": 138.389,
+       "Qt attached": 171.12,
+       "first present returned": 320.25,
+       "controls shown": 418.97
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 331.3,
+      "controls_ms": 451.9,
+      "trace": {
+       "window shown": 147.026,
+       "Qt attached": 180.902,
+       "first present returned": 318.77,
+       "controls shown": 447.547
+      },
+      "exit_code": 0
+     }
+    ],
+    "first_picture": {
+     "median_ms": 335.1,
+     "p90_ms": 340.5,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 430.7,
+     "p90_ms": 452.4,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   },
+   "vlc": {
+    "warmup": {
+     "ok": true,
+     "ms": 583.9,
+     "controls_ms": 584.9,
+     "exit_code": 0
+    },
+    "samples": [
+     {
+      "ok": true,
+      "ms": 542.7,
+      "controls_ms": 543.4,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 533.0,
+      "controls_ms": 533.7,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 546.2,
+      "controls_ms": 546.9,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 531.9,
+      "controls_ms": 532.6,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 540.5,
+      "controls_ms": 541.1,
+      "exit_code": 0
+     }
+    ],
+    "first_picture": {
+     "median_ms": 540.5,
+     "p90_ms": 546.2,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 541.1,
+     "p90_ms": 546.9,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   }
+  },
+  "hevc-2160p60": {
+   "latheport": {
+    "warmup": {
+     "ok": true,
+     "ms": 336.3,
+     "controls_ms": 423.3,
+     "trace": {
+      "window shown": 135.022,
+      "Qt attached": 169.144,
+      "first present returned": 317.859,
+      "controls shown": 419.315
+     },
+     "exit_code": 0
+    },
+    "samples": [
+     {
+      "ok": true,
+      "ms": 329.9,
+      "controls_ms": 433.3,
+      "trace": {
+       "window shown": 137.589,
+       "Qt attached": 172.066,
+       "first present returned": 315.709,
+       "controls shown": 429.216
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 341.4,
+      "controls_ms": 447.1,
+      "trace": {
+       "window shown": 148.866,
+       "Qt attached": 179.362,
+       "first present returned": 326.251,
+       "controls shown": 441.795
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 329.3,
+      "controls_ms": 434.9,
+      "trace": {
+       "window shown": 150.65,
+       "Qt attached": 177.654,
+       "first present returned": 317.965,
+       "controls shown": 430.398
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 334.2,
+      "controls_ms": 438.5,
+      "trace": {
+       "window shown": 134.069,
+       "Qt attached": 168.16,
+       "first present returned": 315.774,
+       "controls shown": 434.546
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 335.8,
+      "controls_ms": 442.6,
+      "trace": {
+       "window shown": 156.251,
+       "Qt attached": 182.814,
+       "first present returned": 321.878,
+       "controls shown": 438.779
+      },
+      "exit_code": 0
+     }
+    ],
+    "first_picture": {
+     "median_ms": 334.2,
+     "p90_ms": 341.4,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 438.5,
+     "p90_ms": 447.1,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   },
+   "vlc": {
+    "warmup": {
+     "ok": true,
+     "ms": 559.3,
+     "controls_ms": 560.0,
+     "exit_code": 0
+    },
+    "samples": [
+     {
+      "ok": true,
+      "ms": 559.1,
+      "controls_ms": 559.8,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 550.3,
+      "controls_ms": 551.0,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 573.9,
+      "controls_ms": 574.6,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 554.6,
+      "controls_ms": 555.3,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 564.1,
+      "controls_ms": 564.7,
+      "exit_code": 0
+     }
+    ],
+    "first_picture": {
+     "median_ms": 559.1,
+     "p90_ms": 573.9,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 559.8,
+     "p90_ms": 574.6,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   }
+  },
+  "mp3-cover": {
+   "latheport": {
+    "warmup": {
+     "ok": true,
+     "ms": 367.7,
+     "controls_ms": 450.9,
+     "trace": {
+      "window shown": 134.488,
+      "Qt attached": 170.824,
+      "controls shown": 446.55
+     },
+     "exit_code": 0
+    },
+    "samples": [
+     {
+      "ok": true,
+      "ms": 320.0,
+      "controls_ms": 455.7,
+      "trace": {
+       "window shown": 142.202,
+       "Qt attached": 178.075,
+       "controls shown": 451.021
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 335.7,
+      "controls_ms": 468.9,
+      "trace": {
+       "window shown": 147.886,
+       "Qt attached": 177.862,
+       "controls shown": 465.682
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 382.1,
+      "controls_ms": 442.2,
+      "trace": {
+       "window shown": 168.675,
+       "Qt attached": 182.955,
+       "controls shown": 439.558
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 315.3,
+      "controls_ms": 445.2,
+      "trace": {
+       "window shown": 141.226,
+       "Qt attached": 174.557,
+       "controls shown": 440.528
+      },
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 369.0,
+      "controls_ms": 420.2,
+      "trace": {
+       "window shown": 171.67,
+       "Qt attached": 189.536,
+       "controls shown": 415.774
+      },
+      "exit_code": 0
+     }
+    ],
+    "first_picture": {
+     "median_ms": 335.7,
+     "p90_ms": 382.1,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 445.2,
+     "p90_ms": 468.9,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   },
+   "vlc": {
+    "warmup": {
+     "ok": true,
+     "ms": 644.6,
+     "controls_ms": 645.1,
+     "exit_code": 0
+    },
+    "samples": [
+     {
+      "ok": true,
+      "ms": 639.2,
+      "controls_ms": 639.7,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 639.7,
+      "controls_ms": 640.2,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 634.2,
+      "controls_ms": 634.7,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 628.6,
+      "controls_ms": 629.1,
+      "exit_code": 0
+     },
+     {
+      "ok": true,
+      "ms": 633.9,
+      "controls_ms": 634.4,
+      "exit_code": 0
+     }
+    ],
+    "first_picture": {
+     "median_ms": 634.2,
+     "p90_ms": 639.7,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 634.7,
+     "p90_ms": 640.2,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   }
+  }
+ },
+ "cold": {
+  "h264-1080p30": {
+   "latheport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 423.7,
+      "controls_ms": 506.3,
+      "trace": {
+       "window shown": 202.925,
+       "Qt attached": 240.552,
+       "first present returned": 399.67,
+       "controls shown": 502.328
+      },
+      "exit_code": 0,
+      "copy_s": 0.4
+     },
+     {
+      "ok": true,
+      "ms": 400.0,
+      "controls_ms": 515.5,
+      "trace": {
+       "window shown": 199.744,
+       "Qt attached": 230.134,
+       "first present returned": 385.581,
+       "controls shown": 511.226
+      },
+      "exit_code": 0,
+      "copy_s": 0.4
+     },
+     {
+      "ok": true,
+      "ms": 392.4,
+      "controls_ms": 509.5,
+      "trace": {
+       "window shown": 195.792,
+       "Qt attached": 235.627,
+       "first present returned": 377.893,
+       "controls shown": 505.515
+      },
+      "exit_code": 0,
+      "copy_s": 0.5
+     },
+     {
+      "ok": true,
+      "ms": 405.9,
+      "controls_ms": 527.1,
+      "trace": {
+       "window shown": 210.925,
+       "Qt attached": 241.024,
+       "first present returned": 390.31,
+       "controls shown": 523.488
+      },
+      "exit_code": 0,
+      "copy_s": 0.5
+     },
+     {
+      "ok": true,
+      "ms": 466.1,
+      "controls_ms": 568.4,
+      "trace": {
+       "window shown": 253.669,
+       "Qt attached": 290.168,
+       "first present returned": 451.797,
+       "controls shown": 562.52
+      },
+      "exit_code": 0,
+      "copy_s": 0.4
+     }
+    ],
+    "first_picture": {
+     "median_ms": 405.9,
+     "p90_ms": 466.1,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 515.5,
+     "p90_ms": 568.4,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   },
+   "vlc": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 727.8,
+      "controls_ms": 728.4,
+      "exit_code": 0,
+      "copy_s": 1.2
+     },
+     {
+      "ok": true,
+      "ms": 692.6,
+      "controls_ms": 693.3,
+      "exit_code": 0,
+      "copy_s": 1.1
+     },
+     {
+      "ok": true,
+      "ms": 699.8,
+      "controls_ms": 700.4,
+      "exit_code": 0,
+      "copy_s": 1.0
+     },
+     {
+      "ok": true,
+      "ms": 715.4,
+      "controls_ms": 716.0,
+      "exit_code": 0,
+      "copy_s": 1.1
+     },
+     {
+      "ok": true,
+      "ms": 714.7,
+      "controls_ms": 715.4,
+      "exit_code": 0,
+      "copy_s": 1.1
+     }
+    ],
+    "first_picture": {
+     "median_ms": 714.7,
+     "p90_ms": 727.8,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 715.4,
+     "p90_ms": 728.4,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   }
+  },
+  "hevc-2160p60": {
+   "latheport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 390.9,
+      "controls_ms": 552.2,
+      "trace": {
+       "window shown": 195.214,
+       "Qt attached": 231.282,
+       "first present returned": 372.694,
+       "controls shown": 548.774
+      },
+      "exit_code": 0,
+      "copy_s": 0.5
+     },
+     {
+      "ok": true,
+      "ms": 398.1,
+      "controls_ms": 511.5,
+      "trace": {
+       "window shown": 191.763,
+       "Qt attached": 230.362,
+       "first present returned": 374.795,
+       "controls shown": 506.038
+      },
+      "exit_code": 0,
+      "copy_s": 0.5
+     },
+     {
+      "ok": true,
+      "ms": 419.5,
+      "controls_ms": 543.9,
+      "trace": {
+       "window shown": 208.606,
+       "Qt attached": 243.298,
+       "first present returned": 383.122,
+       "controls shown": 525.848
+      },
+      "exit_code": 0,
+      "copy_s": 0.5
+     },
+     {
+      "ok": true,
+      "ms": 413.5,
+      "controls_ms": 523.3,
+      "trace": {
+       "window shown": 207.376,
+       "Qt attached": 248.371,
+       "first present returned": 395.037,
+       "controls shown": 516.982
+      },
+      "exit_code": 0,
+      "copy_s": 0.6
+     },
+     {
+      "ok": true,
+      "ms": 392.2,
+      "controls_ms": 532.3,
+      "trace": {
+       "window shown": 184.63,
+       "Qt attached": 223.192,
+       "first present returned": 378.544,
+       "controls shown": 527.192
+      },
+      "exit_code": 0,
+      "copy_s": 0.6
+     }
+    ],
+    "first_picture": {
+     "median_ms": 398.1,
+     "p90_ms": 419.5,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 532.3,
+     "p90_ms": 552.2,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   },
+   "vlc": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 730.6,
+      "controls_ms": 731.4,
+      "exit_code": 0,
+      "copy_s": 1.2
+     },
+     {
+      "ok": true,
+      "ms": 739.0,
+      "controls_ms": 739.7,
+      "exit_code": 0,
+      "copy_s": 1.2
+     },
+     {
+      "ok": true,
+      "ms": 741.3,
+      "controls_ms": 742.0,
+      "exit_code": 0,
+      "copy_s": 1.2
+     },
+     {
+      "ok": true,
+      "ms": 739.0,
+      "controls_ms": 739.7,
+      "exit_code": 0,
+      "copy_s": 1.2
+     },
+     {
+      "ok": true,
+      "ms": 746.2,
+      "controls_ms": 746.9,
+      "exit_code": 0,
+      "copy_s": 1.2
+     }
+    ],
+    "first_picture": {
+     "median_ms": 739.0,
+     "p90_ms": 746.2,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 739.7,
+     "p90_ms": 746.9,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   }
+  },
+  "mp3-cover": {
+   "latheport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 368.0,
+      "controls_ms": 496.8,
+      "trace": {
+       "window shown": 193.272,
+       "Qt attached": 232.242,
+       "controls shown": 491.939
+      },
+      "exit_code": 0,
+      "copy_s": 0.4
+     },
+     {
+      "ok": true,
+      "ms": 376.2,
+      "controls_ms": 469.2,
+      "trace": {
+       "window shown": 206.005,
+       "Qt attached": 233.981,
+       "controls shown": 462.186
+      },
+      "exit_code": 0,
+      "copy_s": 0.4
+     },
+     {
+      "ok": true,
+      "ms": 452.4,
+      "controls_ms": 515.1,
+      "trace": {
+       "window shown": 211.114,
+       "Qt attached": 248.795,
+       "controls shown": 510.28
+      },
+      "exit_code": 0,
+      "copy_s": 0.4
+     },
+     {
+      "ok": true,
+      "ms": 397.9,
+      "controls_ms": 484.7,
+      "trace": {
+       "window shown": 189.056,
+       "Qt attached": 225.829,
+       "controls shown": 479.605
+      },
+      "exit_code": 0,
+      "copy_s": 0.4
+     },
+     {
+      "ok": true,
+      "ms": 369.1,
+      "controls_ms": 500.2,
+      "trace": {
+       "window shown": 196.531,
+       "Qt attached": 236.659,
+       "controls shown": 494.333
+      },
+      "exit_code": 0,
+      "copy_s": 0.4
+     }
+    ],
+    "first_picture": {
+     "median_ms": 376.2,
+     "p90_ms": 452.4,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 496.8,
+     "p90_ms": 515.1,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   },
+   "vlc": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 785.1,
+      "controls_ms": 785.7,
+      "exit_code": 0,
+      "copy_s": 1.1
+     },
+     {
+      "ok": true,
+      "ms": 772.6,
+      "controls_ms": 773.1,
+      "exit_code": 0,
+      "copy_s": 1.0
+     },
+     {
+      "ok": true,
+      "ms": 786.0,
+      "controls_ms": 786.5,
+      "exit_code": 0,
+      "copy_s": 1.1
+     },
+     {
+      "ok": true,
+      "ms": 800.9,
+      "controls_ms": 801.5,
+      "exit_code": 0,
+      "copy_s": 1.0
+     },
+     {
+      "ok": true,
+      "ms": 774.7,
+      "controls_ms": 775.2,
+      "exit_code": 0,
+      "copy_s": 1.0
+     }
+    ],
+    "first_picture": {
+     "median_ms": 785.1,
+     "p90_ms": 800.9,
+     "n": 5
+    },
+    "controls": {
+     "median_ms": 785.7,
+     "p90_ms": 801.5,
+     "n": 5
+    },
+    "failed": 0,
+    "exit_codes": [
+     "0"
+    ]
+   }
+  }
+ },
+ "steady": {
+  "h264-1080p30": {
+   "latheport": {
+    "runs": [
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 1.56,
+      "cpu_pct_ticks_reference": 0.52,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 74.1,
+      "rss_mb": 164.5,
+      "ok": true
+     },
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 1.41,
+      "cpu_pct_ticks_reference": 1.77,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 76.9,
+      "rss_mb": 167.2,
+      "ok": true
+     }
+    ],
+    "cpu_pct_of_one_core": 1.5,
+    "private_mb": 75.5
+   },
+   "vlc": {
+    "runs": [
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 4.06,
+      "cpu_pct_ticks_reference": 2.81,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 83.0,
+      "rss_mb": 164.5,
+      "ok": true
+     },
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 4.19,
+      "cpu_pct_ticks_reference": 2.4,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 83.3,
+      "rss_mb": 164.9,
+      "ok": true
+     }
+    ],
+    "cpu_pct_of_one_core": 4.1,
+    "private_mb": 83.2
+   }
+  },
+  "hevc-2160p60": {
+   "latheport": {
+    "runs": [
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 2.13,
+      "cpu_pct_ticks_reference": 1.77,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 83.7,
+      "rss_mb": 174.9,
+      "ok": true
+     },
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 2.12,
+      "cpu_pct_ticks_reference": 0.62,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 83.4,
+      "rss_mb": 175.5,
+      "ok": true
+     }
+    ],
+    "cpu_pct_of_one_core": 2.1,
+    "private_mb": 83.6
+   },
+   "vlc": {
+    "runs": [
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 8.59,
+      "cpu_pct_ticks_reference": 7.6,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 224.1,
+      "rss_mb": 305.9,
+      "ok": true
+     },
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 8.56,
+      "cpu_pct_ticks_reference": 9.37,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 223.6,
+      "rss_mb": 305.5,
+      "ok": true
+     }
+    ],
+    "cpu_pct_of_one_core": 8.6,
+    "private_mb": 223.8
+   }
+  },
+  "mp3-cover": {
+   "latheport": {
+    "runs": [
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 0.49,
+      "cpu_pct_ticks_reference": 0.31,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 48.8,
+      "rss_mb": 122.4,
+      "ok": true
+     },
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 0.46,
+      "cpu_pct_ticks_reference": 0.31,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 48.3,
+      "rss_mb": 122.6,
+      "ok": true
+     }
+    ],
+    "cpu_pct_of_one_core": 0.5,
+    "private_mb": 48.5
+   },
+   "vlc": {
+    "runs": [
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 1.46,
+      "cpu_pct_ticks_reference": 1.25,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 21.0,
+      "rss_mb": 75.7,
+      "ok": true
+     },
+     {
+      "seconds": 15.0,
+      "cpu_pct_of_one_core": 1.45,
+      "cpu_pct_ticks_reference": 2.4,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 21.0,
+      "rss_mb": 75.6,
+      "ok": true
+     }
+    ],
+    "cpu_pct_of_one_core": 1.5,
+    "private_mb": 21.0
+   }
+  }
+ },
+ "gate": {
+  "warm": {
+   "h264-1080p30": {
+    "latheport_ms": 335.1,
+    "vlc_ms": 540.5,
+    "ratio": 0.62,
+    "status": "pass"
+   },
+   "hevc-2160p60": {
+    "latheport_ms": 334.2,
+    "vlc_ms": 559.1,
+    "ratio": 0.598,
+    "status": "pass"
+   },
+   "mp3-cover": {
+    "latheport_ms": 335.7,
+    "vlc_ms": 634.2,
+    "ratio": 0.529,
+    "status": "pass"
+   }
+  },
+  "cold": {
+   "h264-1080p30": {
+    "latheport_ms": 405.9,
+    "vlc_ms": 714.7,
+    "ratio": 0.568,
+    "status": "pass"
+   },
+   "hevc-2160p60": {
+    "latheport_ms": 398.1,
+    "vlc_ms": 739.0,
+    "ratio": 0.539,
+    "status": "pass"
+   },
+   "mp3-cover": {
+    "latheport_ms": 376.2,
+    "vlc_ms": 785.1,
+    "ratio": 0.479,
+    "status": "pass"
+   }
+  }
+ },
+ "wall_s": 396
+}

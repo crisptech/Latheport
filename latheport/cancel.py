@@ -16,6 +16,7 @@ import threading
 import time
 
 from .errors import ConversionError
+from .speed import full_speed
 
 
 class Cancelled(ConversionError):
@@ -130,13 +131,34 @@ def _kill_windows_tree(root: int) -> None:
             k32.CloseHandle(h)
 
 
+def _kill_group(proc: subprocess.Popen, grace: float = 2.0) -> None:
+    """Off Windows: the process's own group (it was started in its own session, engines.run), so what it started goes
+    too. SIGTERM, then SIGKILL after the grace. Never our own group (a process started without a session of its own)."""
+    import os
+    import signal
+    try:
+        group = os.getpgid(proc.pid)
+        if group == os.getpgid(0):
+            return
+        os.killpg(group, signal.SIGTERM)
+        end = time.monotonic() + grace
+        while proc.poll() is None and time.monotonic() < end:
+            time.sleep(0.05)
+        if proc.poll() is None:
+            os.killpg(group, signal.SIGKILL)
+    except (OSError, AttributeError):  # already gone, or no process groups here
+        pass
+
+
 def _kill(proc: subprocess.Popen) -> None:
-    """The program and everything it started: LibreOffice's soffice.exe runs soffice.bin, and
-    killing only the first would leave the second converting (and holding the files)."""
+    """The program and everything it started: a launcher that runs the real program would,
+    killed alone, leave the second one converting (and holding the files)."""
     if proc.poll() is not None:
         return
     if sys.platform == "win32":
         _kill_windows_tree(proc.pid)
+    else:
+        _kill_group(proc)
     if proc.poll() is None:
         proc.kill()
 
@@ -177,7 +199,9 @@ def moved(n: int) -> None:
 
 @contextlib.contextmanager
 def track(proc: subprocess.Popen):
-    """Kill proc if the conversion running on this thread is stopped while it runs."""
+    """Kill proc if the conversion running on this thread is stopped while it runs, and keep it at full speed while the
+    window is behind others (speed.py)."""
+    full_speed(proc)
     token = _current.get()
     if token is None:
         yield proc

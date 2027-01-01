@@ -132,13 +132,13 @@ FEATURES: dict[str, Feature] = {
         lambda d: "Attachments are listed by name: the files themselves are left out",
         _in({"eml", "msg"}), _in({"eml", "msg"})),
     "parts": Feature(
-        _say("{DST} holds one mesh: all parts are merged into one"),
-        _in(MESH_PARTS, {"step", "iges", "brep"}), _in(MESH_PARTS, {"step", "iges", "brep", "dae"}),
+        _say("{DST} holds one mesh: all parts are merged into one, without their names"),
+        _in(MESH_PARTS, {"step", "iges", "brep", "dae"}), _in(MESH_PARTS, {"step", "iges", "brep", "dae"}),
         weight=MAJOR, affects=("parts",)),
-    "materials": Feature(
+    "materials": Feature(  # (STEP and IGES parts may be coloured; BREP holds no colours)
         _say("{DST} holds shape only: colors and textures are left out"),
-        _in({"glb", "gltf", "obj", "fbx", "3ds", "usd", "usdz", "blend", "dae", "3mf", "ply"}),
-        _in({"glb", "gltf", "obj", "fbx", "3ds", "usd", "usdz", "blend", "dae"})),
+        _in({"glb", "gltf", "obj", "fbx", "3ds", "usd", "usdz", "blend", "dae", "3mf", "ply", "off", "step", "iges"}),
+        _in({"glb", "gltf", "obj", "fbx", "3ds", "usd", "usdz", "blend", "dae", "step", "iges"})),
     "animation": Feature(
         _say("{DST} holds no animation: the model is saved as it stands"),
         _in(ANIMATED_3D), _in({"abc"}), affects=("animation",)),

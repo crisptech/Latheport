@@ -35,7 +35,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import options, pdfium
+from .. import options, pdfium, resets
 from ..chrome import CaptionButtons, Frameless
 from . import jobs
 from .look import GAP, INK, RAIL, IconButton, stylesheet
@@ -255,6 +255,7 @@ class PagesWindow(Frameless, QWidget):
         self.size.setFixedWidth(110)
         self.size.setToolTip("How big the pages show")
         self.size.valueChanged.connect(self._size)
+        resets.on(self.size, self.card, words="the usual size")
         self.caption = CaptionButtons({"text": INK["text"], "hover": INK["raised"]})
         for w in (self.undo_btn, self.redo_btn, self._sep(), self.size, self._sep(), self.caption):
             lay.addWidget(w)

@@ -52,7 +52,7 @@ _CATALOG = {
         "rtf": "Rich Text", "txt": "Plain text", "wpd": "WordPerfect", "pages": "Apple Pages",
         "xps": "XPS", "oxps": "OpenXPS", "docm": "Word (macros)", "dotx": "Word template",
         "dot": "Word 97-2003 template", "wps": "Microsoft Works", "ps": "PostScript",
-        "djvu": "DjVu", "hwp": "Hangul (HWP)", "ipynb": "Jupyter notebook",
+        "djvu": "DjVu", "hwp": "Hangul (HWP)", "hwpx": "Hangul (HWPX)", "ipynb": "Jupyter notebook",
     },
     "Spreadsheet": {
         "xlsx": "Excel", "xls": "Excel 97-2003", "ods": "OpenDocument sheet",
@@ -137,7 +137,7 @@ ALIASES = {
     "gzip": "gz", "bzip2": "bz2", "brotli": "br", "qcow": "qcow2", "hfsx": "hfs", "xip": "xar",
     "swm": "wim", "esd": "wim", "udeb": "deb", "appxbundle": "appx",
     "msixbundle": "msix", "apks": "apk", "xapk": "apk",
-    "svgz": "svg", "epsf": "eps", "epsi": "eps", "dfxp": "ttml", "mhtml": "mht", "asciidoc": "adoc",
+    "wp5": "wpd", "w51": "wpd", "svgz": "svg", "epsf": "eps", "epsi": "eps", "dfxp": "ttml", "mhtml": "mht", "asciidoc": "adoc",
     "latex": "tex", "ltx": "tex", "rest": "rst", "mediawiki": "wiki", "djv": "djvu", "docbook": "dbk",
     "asc": "adoc",
     "vcard": "vcf", "ical": "ics", "icalendar": "ics", "ifb": "ics", "otc": "ttc", "sami": "smi",
@@ -158,8 +158,8 @@ COMMON_TARGETS = {
     "mp3": "wav", "wav": "mp3", "flac": "mp3", "m4a": "mp3", "ape": "flac", "wv": "flac",
     "srt": "vtt", "vtt": "srt", "ass": "srt", "ssa": "srt",
     "pdf": "docx", "docx": "pdf", "odt": "docx", "txt": "pdf",
-    "xlsx": "pdf", "csv": "xlsx", "tsv": "xlsx", "xls": "xlsx", "ods": "xlsx", "numbers": "xlsx",
-    "pptx": "pdf", "odp": "pptx", "key": "pptx",
+    "xlsx": "pdf", "csv": "xlsx", "tsv": "xlsx", "xls": "xlsx", "ods": "xlsx", "numbers": "pdf",
+    "pptx": "pdf", "odp": "pdf", "key": "pdf",
     "epub": "pdf", "mobi": "epub", "azw3": "epub", "azw": "epub", "fb2": "epub", "fbz": "epub", "lit": "epub",
     "pdb": "epub", "lrf": "epub", "htmlz": "epub", "txtz": "epub", "pml": "epub", "pmlz": "epub", "rb": "epub",
     "tcr": "epub", "snb": "epub",
@@ -167,7 +167,7 @@ COMMON_TARGETS = {
     "jsonl": "json", "sqlite": "xlsx",
     "md": "pdf", "html": "pdf", "mht": "html", "tex": "pdf", "rst": "html", "org": "html",
     "adoc": "html", "wiki": "html", "typ": "pdf", "dbk": "html", "man": "txt", "textile": "html", "ipynb": "html", "djvu": "pdf", "ps": "pdf", "eps": "pdf",
-    "hwp": "pdf", "dbf": "xlsx", "chm": "pdf", "eml": "pdf", "msg": "pdf",
+    "hwp": "pdf", "hwpx": "pdf", "dbf": "xlsx", "chm": "pdf", "eml": "pdf", "msg": "pdf",
     "gpx": "kml", "kml": "gpx", "kmz": "kml", "geojson": "kml", "vcf": "csv", "ics": "csv",
     "sbv": "srt", "sub": "srt", "ttml": "srt", "smi": "srt", "m4r": "mp3", "dsf": "flac", "dff": "flac",
     "3g2": "mp4", "ttc": "ttf", "3ds": "obj",
@@ -193,6 +193,39 @@ def category(fmt: str) -> str:
 
 def label(fmt: str) -> str:
     return FORMATS.get(fmt, ("Other", fmt.upper()))[1] or fmt.upper()
+
+
+_UNPUBLISHED = "no description of the format was ever published"
+# Formats 2.0 does not build (M16 16h). They stay detected and named, and the message below says so in place of a
+# bare "can't convert". The GUI, the command line and the planner all read these tables through dropped().
+DROPPED_IN = {fmt: f"{label(fmt)} files aren't supported in Latheport 2.0 ({_UNPUBLISHED})."
+              for fmt in ("vsd", "wps", "cdr", "pub")}
+DROPPED_OUT = {fmt: f".{fmt} isn't written by Latheport 2.0: choose .{new}, which every {app} since 2007 opens."
+               for fmt, new, app in (("doc", "docx", "Word"), ("xls", "xlsx", "Excel"), ("ppt", "pptx", "PowerPoint"))}
+
+
+# Apple's iWork files: 2.0 reads the preview picture Apple saves in them (iwork.py), nothing else of the file.
+PREVIEW_ONLY = {"pages": "Pages", "numbers": "Numbers", "key": "Keynote"}
+PREVIEW_OUT = {"png", "jpg", "pdf"}
+
+
+# Conversions 2.0 can't do yet (M16 16n, decision B): no writer for them. Take a pair out when its writer comes
+# (16o: the .pptx writer took out .odp, .odg, .pps, .ppt and .vsdx to .pptx).
+NOT_YET = {
+    ("vsdx", "odg"): "Latheport 2.0 can't write OpenDocument drawings (.odg) yet: choose PDF, SVG or PNG.",
+}
+
+
+def dropped(src: str, dst: str) -> str | None:
+    """Why 2.0 doesn't do this conversion, or None: a format 2.0 does not build, which nothing here can read or
+    write; an iWork file asked for more than its preview; a pair with no writer yet. Asked only when there is no
+    route (registry.find_route), so a route of our own always wins over a sentence."""
+    if DROPPED_IN.get(src) or DROPPED_OUT.get(dst):
+        return DROPPED_IN.get(src) or DROPPED_OUT.get(dst)
+    if src in PREVIEW_ONLY and dst not in PREVIEW_OUT:
+        return (f"Latheport 2.0 reads only the preview Apple saves in {PREVIEW_ONLY[src]} files: "
+                "choose PNG, JPG or PDF.")
+    return NOT_YET.get((src, dst))
 
 
 def viewable(fmt: str) -> bool:
