@@ -4,6 +4,10 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+### Changed
+
+- Folder to comic links its pages instead of copying them where the drive allows, so it needs no extra space while it works. Contributed by [@AbuzaidXA](https://github.com/AbuzaidXA) in [#93](https://github.com/crisptech/Latheport/pull/93).
+
 ### Fixed
 
 - Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
