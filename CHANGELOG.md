@@ -6,6 +6,7 @@ Newest first. Each entry is dated by when it landed.
 
 ### Fixed
 
+- Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
 - Areas with holes keep them between KML and GeoJSON. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#73](https://github.com/crisptech/Latheport/pull/73).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
