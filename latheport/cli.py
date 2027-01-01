@@ -11,8 +11,11 @@
   latheport talk.mp4 --to mp4 --start 1:30 --end 5:00 --target-size 10
   latheport part1.mp4 part2.mp4 --to mp4 --join   join videos (or sound) into one, in order
   latheport view model.fbx               look at a 3D model, in a window
+  latheport notes.md                     read and write a Markdown file, in the Markdown window
   latheport watch Downloads --to pdf     convert what lands in a folder (into Downloads/Converted)
   latheport presets                      list presets and settings
+  latheport defaults [--remove]          offer Latheport as a default app in Windows (or stop)
+  latheport uninstall [--dry-run]        remove Latheport and what it keeps on this computer
   latheport engines [--install KEY]      show / install conversion engines
 """
 
@@ -26,11 +29,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import __version__, cancel, engines, options, pipeline, registry
+from . import __version__, awake, cancel, engines, options, pipeline, registry
 from .assurance import Report
 from .detect import detect, normalize
 from .errors import ConversionError, EngineMissingError
-from .formats import CATEGORIES, category, describe, suggest, viewable
+from .formats import CATEGORIES, DROPPED_IN, category, describe, suggest, viewable
 
 
 def _expand(patterns: list[str]) -> list[Path]:
@@ -108,6 +111,8 @@ def cmd_list(paths: list[Path], as_json: bool = False) -> int:
         print(f"{path.name}  [{describe(fmt)}]")
         if not routes:
             print("  (nothing)")
+        if fmt in DROPPED_IN:
+            print("  " + DROPPED_IN[fmt])
         common = suggest(fmt, routes)
         if common:
             print(f"  {'Most common':<13} {common}")
@@ -171,10 +176,10 @@ def cmd_convert(paths: list[Path], target: str | None, extract: bool, out: str |
 
     previous = signal.signal(signal.SIGINT, stop)
     try:
-        with cancel.using(token):
+        with cancel.using(token), awake.hold("Converting files"):
             if join:
                 return _join(paths, target, out, yes, settings, as_json)
-            return _convert_all(paths, target, extract, out, yes, settings, as_json)
+            return _convert_files(paths, target, extract, out, yes, settings, as_json)
     except cancel.Cancelled:
         print("Stopped: what was being converted wasn't saved", file=sys.stderr)
         return 130
@@ -206,8 +211,8 @@ def _join(paths: list[Path], target: str, out: str | None, yes: bool, settings: 
     return 1
 
 
-def _convert_all(paths: list[Path], target: str | None, extract: bool, out: str | None, yes: bool,
-                 settings: dict | None, as_json: bool) -> int:
+def _convert_files(paths: list[Path], target: str | None, extract: bool, out: str | None, yes: bool,
+                   settings: dict | None, as_json: bool) -> int:
     failures = 0
     info = sys.stderr if as_json else sys.stdout  # with --json, stdout holds only the reports
     for i, path in enumerate(paths, 1):
@@ -261,6 +266,39 @@ def _text_boxes(texts: list[str], places: list[str], meme: bool) -> list[dict]:
                                 for i, t in enumerate(texts)])
 
 
+def cmd_defaults(remove: bool) -> int:
+    """Offers Latheport to Windows as a player for video and sound and the app for Markdown (Default apps, "Open
+    with"), or takes that out.
+    It never makes Latheport the default: the user picks that, in Open with or in Windows' Default apps."""
+    from . import defaults
+    if sys.platform != "win32":
+        print("Default apps are a Windows setting", file=sys.stderr)
+        return 2
+    try:
+        if remove:
+            defaults.remove()
+            left = defaults.leftovers()
+            if left:
+                print("Couldn't take out: " + ", ".join(left), file=sys.stderr)
+                return 1
+            print("Latheport is no longer offered in Default apps or Open with. "
+                  "Files you had set to open with it go back to Windows' choice.")
+            return 0
+        exts = defaults.install()
+    except OSError as exc:
+        print(f"Couldn't change the registry: {exc}", file=sys.stderr)
+        return 1
+    missing = defaults.problems()
+    if missing:
+        print("Registered, but: " + "; ".join(missing), file=sys.stderr)
+        return 1
+    print(f"Latheport is offered for {len(exts)} kinds of files: {', '.join(exts)} (videos and music open in the "
+          f"player, Markdown in the Markdown window).")
+    print("Nothing was made the default. To pick Latheport for a kind of file, right-click one, choose Open with > "
+          "Choose another app, pick Latheport and click Always; or use Settings > Apps > Default apps.")
+    return 0
+
+
 def cmd_presets() -> int:
     print("Presets (--preset NAME):")
     for name, values in options.all_presets().items():
@@ -290,7 +328,7 @@ def cmd_watch(folders: list[Path], target: str, settings: dict, as_json: bool) -
 
     def convert(path: Path, w) -> None:
         try:
-            with cancel.using(token):
+            with cancel.using(token), awake.hold("Converting files"):
                 report = Report()
                 result = pipeline.convert(path, w.target, w.out, report=report, options=w.options)
         except cancel.Cancelled:
@@ -334,15 +372,70 @@ def cmd_view(paths: list[Path]) -> int:
     return gui_main(["--view", *files])
 
 
+def cmd_markdown(path: Path) -> int:
+    """A Markdown file in the Markdown window, through the one running Latheport (instance.py): an open Latheport
+    takes it (a file already open there comes to the front), else this process becomes Latheport. The installed
+    terminal tool hands it to Latheport.exe next to it, as a double-click does."""
+    if getattr(sys, "frozen", False):
+        app = Path(sys.executable).with_name("Latheport.exe")
+        if not app.is_file():
+            print(f"Latheport.exe isn't next to {Path(sys.executable).name}, so there's no window to show "
+                  f"{path.name} in", file=sys.stderr)
+            return 1
+        subprocess.Popen([str(app), "--markdown", str(path.resolve())])
+        return 0
+    from .instance import MARKDOWN_MARKER
+    from .instance import main as gui_main
+    return gui_main([MARKDOWN_MARKER, str(path)])
+
+
+def cmd_play(paths: list) -> int:
+    """Play videos and songs in Latheport's player: files, folders (in Explorer's order), M3U or M3U8 playlists,
+    radio stations' lists (PLS, ASX, XSPF), web addresses (http:// or https://, radio too) and discs (a DVD or Blu-ray
+    folder, an .iso image, a drive), one after another. The installed terminal tool
+    hands them to Latheport.exe next to it (which starts playing before it loads anything else); from source they
+    play in this process."""
+    from . import discs, playlist, quickplay
+    paths = [playlist.item(p) for p in paths]  # an address stays as it is (a Path would lose its //)
+    for path in paths:
+        if not path.exists():
+            print(f"Not found: {path}", file=sys.stderr)
+            return 2
+    if len(paths) == 1 and paths[0].is_file() and not quickplay.playable(str(paths[0])) \
+            and not playlist.is_list(paths[0]) and not isinstance(paths[0], (playlist.Address, discs.Disc)):
+        print(f"{paths[0].name} isn't a video or music file Latheport plays (it can convert it: --to FORMAT)",
+              file=sys.stderr)
+        return 2
+    items, _ = playlist.expand(paths)
+    if not items:
+        print("There's no video or music file in " + ", ".join(p.name or str(p) for p in paths), file=sys.stderr)
+        return 2
+    # a disc (its folder, image or drive) as reelport opens it (discs.canonical)
+    resolved = [str(p) if isinstance(p, playlist.Address) else discs.canonical(p) or str(Path(p).resolve())
+                for p in paths]
+    if getattr(sys, "frozen", False):
+        app = Path(sys.executable).with_name("Latheport.exe")
+        if not app.is_file():
+            print(f"Latheport.exe isn't next to {Path(sys.executable).name}, so there's no player to start",
+                  file=sys.stderr)
+            return 1
+        one = len(resolved) == 1 and (quickplay.playable(resolved[0]) or quickplay.is_url(resolved[0])
+                                      or discs.is_disc(resolved[0]))
+        subprocess.Popen([str(app), *resolved] if one else [str(app), "--play", *resolved])
+        return 0
+    from .player import main as play
+    return play(paths=resolved)
+
+
 def main(argv: list[str] | None = None) -> int:
+    from . import _as_app
+    _as_app()
     argv = sys.argv[1:] if argv is None else argv
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             # a pipe or file gets UTF-8 (what scripts reading --json expect); a console keeps its own
             piped = not stream.isatty()
             stream.reconfigure(**({"encoding": "utf-8"} if piped else {}), errors="replace")
-    from .migrate import at_start
-    at_start()  # ConvertAll's presets and downloads, the first time (the installed app only)
 
     if argv and argv[0] == "engines":
         p = argparse.ArgumentParser(prog="latheport engines", description="Show or install conversion engines")
@@ -352,6 +445,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if argv and argv[0] == "presets":
         return cmd_presets()
+
+    if argv and argv[0] == "uninstall":
+        from .uninstall import main as uninstall_main
+        return uninstall_main(argv[1:])
+
+    if argv and argv[0] == "defaults":
+        p = argparse.ArgumentParser(prog="latheport defaults", description="Offer Latheport to Windows as a player "
+                                    "for video and sound files (42 kinds) and as the app for Markdown files (6 kinds, "
+                                    "opened in the Markdown window): it appears in Open with and is registered "
+                                    "with Default apps, for the current user. Nothing is made the default; you pick that in "
+                                    "Windows. The right-click entries are separate.")
+        p.add_argument("--remove", action="store_true", help="take Latheport out of Default apps and Open with "
+                       "('latheport uninstall' does this too)")
+        return cmd_defaults(p.parse_args(argv[1:]).remove)
 
     if argv and argv[0] == "watch":
         p = argparse.ArgumentParser(prog="latheport watch", description="Convert the files that land in folders, "
@@ -381,6 +488,29 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         return cmd_watch(folders, normalize(a.to), settings, a.json)
 
+    if argv and argv[0] == "play":
+        p = argparse.ArgumentParser(prog="latheport play", description="Play videos and music in Latheport's "
+                                    "player, one after another (Space pauses, arrows seek, N and P go to the next "
+                                    "and previous file, F is full screen, M mutes; right-click the picture for the "
+                                    "rest)")
+        p.add_argument("files", nargs="+", help="video or music files (MP4, MKV, WebM, AVI, MP3, FLAC, M4A, Ogg...), "
+                       "folders (played in Explorer's order), M3U/M3U8 playlists, radio lists (PLS, ASX, XSPF), "
+                       "web addresses (http://, https://, radio stations too) or DVDs and Blu-rays (a disc's folder, "
+                       "an .iso image or a drive such as D:\\)")
+        return cmd_play(p.parse_args(argv[1:]).files)
+
+    if len(argv) == 1 and not argv[0].startswith("-") and Path(argv[0]).is_file():
+        from .quickplay import playable
+        if playable(argv[0]):  # `latheport film.mkv`: nothing to convert it to was asked, so it plays
+            return cmd_play([Path(argv[0])])
+        from .mdfile import is_markdown
+        if is_markdown(argv[0]):  # `latheport notes.md` (and a double-click from source): the Markdown window
+            return cmd_markdown(Path(argv[0]))
+
+    if argv and argv[0] in ("colour", "color"):
+        from .picker.command import main as colour_main
+        return colour_main(argv[1:])
+
     if argv and argv[0] == "view":
         p = argparse.ArgumentParser(prog="latheport view", description="Show 3D models in a window")
         p.add_argument("files", nargs="+", help="3D models or CAD parts")
@@ -393,8 +523,13 @@ def main(argv: list[str] | None = None) -> int:
 
     p = argparse.ArgumentParser(prog="latheport", description="Convert, compress, edit or extract any file.",
                                 epilog="Run 'latheport engines' to see installed conversion engines, "
-                                       "'latheport view FILE' to look at a 3D model, or "
-                                       "'latheport presets' for presets and settings.")
+                                       "'latheport view FILE' to look at a 3D model, "
+                                       "'latheport play FILE' to play a video or song, "
+                                       "'latheport NOTES.md' to read and write a Markdown file, "
+                                       "'latheport colour --pick' to pick a colour from the screen, "
+                                       "'latheport defaults' to offer Latheport as a default app, "
+                                       "'latheport presets' for presets and settings, or "
+                                       "'latheport uninstall --dry-run' to see what removing Latheport takes out.")
     p.add_argument("files", nargs="+", help="files or folders (wildcards ok)")
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--to", "-t", metavar="FORMAT", help="target format, e.g. png, mp3, pdf, zip")

@@ -1,6 +1,8 @@
 """packaging/release.py won't zip a build that names this computer's home folder."""
 
 import importlib.util
+import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,10 +49,69 @@ def test_licenses_folder_has_every_component_and_refuses_one_without_a_license(t
     assert rel.write_licenses(tmp_path / "again", bare) == ["mystery 1.0"]
 
 
-BUILT_IN = ["ezdxf", "ezdxf.addons.drawing", "ezdxf.addons.drawing.svg", "ezdxf.recover", "trimesh", "pydicom",
-            "py7zr", "openpyxl", "mammoth", "markdown", "markdownify", "bs4", "pysubs2", "fontTools.ttLib", "PIL.Image",
-            "pillow_heif", "pypdfium2", "meshport", "bookport", "packport", "vtracer", "pycdlib", "olefile", "puremagic",
-            "yaml", "tomli_w", "lxml.etree", "networkx", "lz4.frame", "brotli", "numpy", "PySide6.QtSvg",
+def test_a_library_being_worked_on_brings_all_its_notices(tmp_path):
+    """Installed from its folder, a library lists only its LICENSE; the notices of what is compiled into it (or of a
+    font or a list of names it holds) must reach the zip too."""
+    rel = _release()
+    project = tmp_path / "lib"
+    want = ["LICENSE", "THIRD-PARTY-NOTICES.md", "native/licenses/zlib.txt", "src/lib/colour/NAMES-LICENSES.txt",
+            "src/lib/fonts/OFL.txt"]
+    other = ["README.md", "src/lib/licenses.py", "tests/data/LICENSE-sample.txt", "target/release/LICENSE",
+             ".venv/LICENSE"]
+    for name in want + other:
+        (project / name).parent.mkdir(parents=True, exist_ok=True)
+        (project / name).write_text(name)
+    files = rel.project_notices(project)
+    assert sorted(f.relative_to(project).as_posix() for f in files) == want
+    out = tmp_path / "licenses"
+    assert rel.write_licenses(out, [rel.Component("lib", "1", "MIT", "", files, [], project)]) == []
+    assert sorted(f.relative_to(out / "lib").as_posix() for f in (out / "lib").rglob("*") if f.is_file()) == want
+
+
+def test_only_a_library_installed_from_its_folder_is_looked_for_there(tmp_path):
+    rel = _release()
+
+    class Dist:
+        def __init__(self, url):
+            self.url = url
+
+        def read_text(self, _name):
+            return self.url and json.dumps({"url": self.url})
+    repo = tmp_path / "lib"
+    (repo / "python").mkdir(parents=True)
+    (repo / ".git").mkdir()
+    wheel = tmp_path / "lib-1-py3-none-any.whl"
+    wheel.write_bytes(b"")
+    assert rel._project(Dist((repo / "python").as_uri())) == repo  # the repository, not only its Python part
+    assert rel._project(Dist(wheel.as_uri())) is None
+    assert rel._project(Dist("https://github.com/x/y")) is None and rel._project(Dist(None)) is None
+
+
+def test_every_library_of_ours_the_app_loads_is_in_the_build():
+    """The build finds an editable install only when Latheport.spec names it, and a DLL loaded by its path only when
+    it is listed: Disk space was missing from the built app that way."""
+    import ast
+    import re
+    used = set()
+    for f in (ROOT / "latheport").rglob("*.py"):
+        for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+            names = ([a.name for a in node.names] if isinstance(node, ast.Import) else
+                     [node.module] if isinstance(node, ast.ImportFrom) and node.module and not node.level else [])
+            used |= {n.split(".")[0] for n in names}
+    ours = {n for n in used if n.endswith("port") or n.startswith("puretech_")} - {"latheport", "puretech_player"}
+    assert {"reelport", "diskport", "bookport", "meshport"} <= ours
+    spec = (ROOT / "Latheport.spec").read_text(encoding="utf-8")
+    modules = spec[spec.index("MODULES ="):spec.index("EXCLUDES =")] + spec[spec.index("hiddenimports="):]
+    assert {n for n in ours if not re.search(rf'"{n}"', modules)} == set()
+    for name in ("reelport", "diskport", "typeport"):  # their DLLs
+        assert re.search(rf'BINARIES \+= .*"{name}"\)\]', spec), name
+        assert f"{name.upper()}_HOME" in spec[spec.index("gui = Analysis"):]
+
+
+BUILT_IN = ["ezdxf", "ezdxf.addons.drawing", "ezdxf.addons.drawing.svg", "ezdxf.recover", "pydicom",
+            "officeport.html", "latheport.htmltree", "latheport.htmltomd", "latheport.subwrite", "fontTools.ttLib", "PIL.Image",
+            "pillow_heif", "pypdfium2", "meshport", "bookport", "packport", "vtracer", "latheport.converters.isowrite",
+            "yaml", "latheport.tomlwrite", "lz4.frame", "brotli", "numpy", "PySide6.QtSvg",
             "latheport.converters", "latheport.pdfium", "latheport.qtdraw"]
 
 
@@ -104,3 +165,16 @@ def test_a_program_that_needs_the_visual_cpp_runtime_isnt_shipped(tmp_path):
     assert [(p.name, dll) for p, dll in rel.missing_runtime(app)] == [("needs.exe", "vcruntime140.dll")]
     shutil.copyfile(app / "_internal" / "vcruntime140.dll", app / "vcruntime140.dll")
     assert rel.missing_runtime(app) == []
+
+
+def test_a_build_with_other_versions_than_pinned_is_refused():
+    """An old pixport-native in the environment built an app whose video editor didn't open."""
+    from importlib.metadata import version
+    rel = _release()
+    text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    ours = {n for n in ("meshport", "packport", "packport-native", "bookport", "bookport-native", "pixport", "pixport-native", "officeport",
+                        "typeport", "reelport", "diskport", "puretech-player", "puretech-tray")}
+    said = {x.split()[0] for x in rel.not_as_pinned(re.sub(r"v\d+\.\d+\.\d+", "v0.0.99", text))}
+    assert said == ours  # every one is pinned, and none passes at another version
+    v = version("pytest")
+    assert rel.not_as_pinned(f'"pytest @ git+https://x/y@v{v}",\n"nosuchthing @ https://x/releases/download/v1.2.3/n-1.2.3.whl ;"') == ["nosuchthing missing, not 1.2.3"]

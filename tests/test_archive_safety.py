@@ -256,10 +256,10 @@ def test_7z_hostile_names(fence):
                                      "empty.txt": b""},
               rename={"xx/up.txt": "../up.txt", "d/qqx.txt": "d/q:x.txt", "zzz.txt": "z:z.txt"})
     files, notes = fence.extract(arc)
-    assert files == {"_CON": b"con", "ok.txt": b"ok", "empty.txt": b""}
-    # py7zr won't write a name with a ':' on Windows, so those are left out too (zip, tar and
-    # 7-Zip turn the ':' into "_")
-    assert notes[0].startswith("3 entries skipped")
+    # a ':' becomes "_" as in zip, tar and 7-Zip (py7zr used to leave those entries out); only the name that
+    # climbs out of the folder is left out
+    assert files == {"_CON": b"con", "ok.txt": b"ok", "empty.txt": b"", "d/q_x.txt": b"qx", "z_z.txt": b"drive-like"}
+    assert notes[0].startswith("1 entry skipped")
 
 
 @pytest.mark.parametrize("damage", ["truncated", "bad-crc"])

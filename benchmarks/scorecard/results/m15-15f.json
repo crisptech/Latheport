@@ -1,0 +1,381 @@
+{
+ "stage": "15f",
+ "date": "2026-12-06 05:01",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.655,
+  "python": "3.13.2"
+ },
+ "cameras_listed": 1,
+ "vlc": "3.0.24",
+ "test_camera": "not measured: Windows' camera service could not load the test camera's DLL from the user's folders (0x80070003); see work/m15/progress-15f.md",
+ "not_measured": [
+  "latency (frame sent to frame on screen)",
+  "dropped and repeated frames over 60 s against known frames",
+  "A/V sync against a known click"
+ ],
+ "controls": [
+  {
+   "name": "lit on a black window",
+   "status": "pass",
+   "detail": "lit=False"
+  },
+  {
+   "name": "lit on colour bars",
+   "status": "pass",
+   "detail": "lit=True"
+  },
+  {
+   "name": "reelport with a camera that doesn't exist",
+   "status": "pass",
+   "detail": "no such camera"
+  },
+  {
+   "name": "VLC with a camera that doesn't exist",
+   "status": "pass",
+   "detail": {
+    "first_s": null
+   }
+  },
+  {
+   "name": "CPU reader: idle near 0, busy near 100",
+   "status": "pass",
+   "detail": {
+    "idle": 0.0,
+    "busy": 99.9
+   }
+  }
+ ],
+ "runs": {
+  "vlc": [
+   {
+    "first_s": 1.143,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 20.78,
+    "cpu_pct_ticks_reference": 20.22,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 110.6,
+    "rss_mb": 192.8
+   },
+   {
+    "first_s": 1.104,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 20.5,
+    "cpu_pct_ticks_reference": 19.03,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 110.7,
+    "rss_mb": 193.0
+   },
+   {
+    "first_s": 1.066,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 20.18,
+    "cpu_pct_ticks_reference": 19.26,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 110.4,
+    "rss_mb": 192.7
+   },
+   {
+    "first_s": 1.102,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 21.54,
+    "cpu_pct_ticks_reference": 21.42,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 107.6,
+    "rss_mb": 189.9
+   },
+   {
+    "first_s": 1.083,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 20.51,
+    "cpu_pct_ticks_reference": 18.64,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 110.7,
+    "rss_mb": 192.9
+   }
+  ],
+  "reelport": [
+   {
+    "first_s": 1.077,
+    "first_from_open_s": 0.889,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 1.51,
+    "cpu_pct_ticks_reference": 1.46,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 27.0,
+    "rss_mb": 65.3,
+    "reelport": {
+     "first_frame_ms": 876.183,
+     "first_shown_ms": 878.682,
+     "frames": 1080,
+     "shown": 1080,
+     "gaps": 697,
+     "width": 1920,
+     "height": 1080,
+     "fps": 30,
+     "subtype": "NV12",
+     "path": "direct",
+     "error": null,
+     "frame_to_present_ms": {
+      "median_ms": 34.2,
+      "p90_ms": 34.6,
+      "n": 1080
+     },
+     "frame_to_arrival_ms": {
+      "median_ms": 33.7,
+      "p90_ms": 33.9,
+      "n": 1080
+     },
+     "capture_after_close": {
+      "cameras": 0,
+      "camera_threads": 0,
+      "mics": 0,
+      "mic_threads": 0
+     }
+    }
+   },
+   {
+    "first_s": 1.042,
+    "first_from_open_s": 0.868,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 1.47,
+    "cpu_pct_ticks_reference": 1.28,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 26.9,
+    "rss_mb": 65.2,
+    "reelport": {
+     "first_frame_ms": 857.22,
+     "first_shown_ms": 858.479,
+     "frames": 1080,
+     "shown": 1080,
+     "gaps": 697,
+     "width": 1920,
+     "height": 1080,
+     "fps": 30,
+     "subtype": "NV12",
+     "path": "direct",
+     "error": null,
+     "frame_to_present_ms": {
+      "median_ms": 34.1,
+      "p90_ms": 34.4,
+      "n": 1080
+     },
+     "frame_to_arrival_ms": {
+      "median_ms": 33.6,
+      "p90_ms": 33.9,
+      "n": 1080
+     },
+     "capture_after_close": {
+      "cameras": 0,
+      "camera_threads": 0,
+      "mics": 0,
+      "mic_threads": 0
+     }
+    }
+   },
+   {
+    "first_s": 1.037,
+    "first_from_open_s": 0.855,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 1.49,
+    "cpu_pct_ticks_reference": 1.41,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 26.8,
+    "rss_mb": 65.1,
+    "reelport": {
+     "first_frame_ms": 843.204,
+     "first_shown_ms": 844.387,
+     "frames": 1080,
+     "shown": 1080,
+     "gaps": 697,
+     "width": 1920,
+     "height": 1080,
+     "fps": 30,
+     "subtype": "NV12",
+     "path": "direct",
+     "error": null,
+     "frame_to_present_ms": {
+      "median_ms": 34.2,
+      "p90_ms": 34.7,
+      "n": 1080
+     },
+     "frame_to_arrival_ms": {
+      "median_ms": 33.7,
+      "p90_ms": 34.0,
+      "n": 1080
+     },
+     "capture_after_close": {
+      "cameras": 0,
+      "camera_threads": 0,
+      "mics": 0,
+      "mic_threads": 0
+     }
+    }
+   },
+   {
+    "first_s": 1.043,
+    "first_from_open_s": 0.861,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 1.44,
+    "cpu_pct_ticks_reference": 1.17,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 26.7,
+    "rss_mb": 65.0,
+    "reelport": {
+     "first_frame_ms": 848.298,
+     "first_shown_ms": 849.902,
+     "frames": 1080,
+     "shown": 1080,
+     "gaps": 697,
+     "width": 1920,
+     "height": 1080,
+     "fps": 30,
+     "subtype": "NV12",
+     "path": "direct",
+     "error": null,
+     "frame_to_present_ms": {
+      "median_ms": 34.1,
+      "p90_ms": 34.4,
+      "n": 1080
+     },
+     "frame_to_arrival_ms": {
+      "median_ms": 33.7,
+      "p90_ms": 33.9,
+      "n": 1080
+     },
+     "capture_after_close": {
+      "cameras": 0,
+      "camera_threads": 0,
+      "mics": 0,
+      "mic_threads": 0
+     }
+    }
+   },
+   {
+    "first_s": 1.049,
+    "first_from_open_s": 0.858,
+    "seconds": 60.03,
+    "cpu_pct_of_one_core": 1.44,
+    "cpu_pct_ticks_reference": 1.51,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 26.7,
+    "rss_mb": 65.0,
+    "reelport": {
+     "first_frame_ms": 846.09,
+     "first_shown_ms": 847.302,
+     "frames": 1080,
+     "shown": 1080,
+     "gaps": 697,
+     "width": 1920,
+     "height": 1080,
+     "fps": 30,
+     "subtype": "NV12",
+     "path": "direct",
+     "error": null,
+     "frame_to_present_ms": {
+      "median_ms": 34.1,
+      "p90_ms": 34.4,
+      "n": 1080
+     },
+     "frame_to_arrival_ms": {
+      "median_ms": 33.7,
+      "p90_ms": 33.8,
+      "n": 1080
+     },
+     "capture_after_close": {
+      "cameras": 0,
+      "camera_threads": 0,
+      "mics": 0,
+      "mic_threads": 0
+     }
+    }
+   }
+  ]
+ },
+ "table": {
+  "vlc": {
+   "first_s": {
+    "median": 1.102,
+    "n": 5,
+    "of": 5
+   },
+   "cpu_pct_of_one_core": {
+    "median": 20.51,
+    "n": 5,
+    "of": 5
+   },
+   "private_mb": {
+    "median": 110.6,
+    "n": 5,
+    "of": 5
+   }
+  },
+  "reelport": {
+   "first_s": {
+    "median": 1.043,
+    "n": 5,
+    "of": 5
+   },
+   "cpu_pct_of_one_core": {
+    "median": 1.47,
+    "n": 5,
+    "of": 5
+   },
+   "private_mb": {
+    "median": 26.8,
+    "n": 5,
+    "of": 5
+   },
+   "first_from_open_s": {
+    "median": 0.861,
+    "n": 5,
+    "of": 5
+   }
+  }
+ },
+ "mic": {
+  "mic": {
+   "rate": 48000,
+   "channels": 2,
+   "bits": 32,
+   "float": true,
+   "frames": 275040,
+   "glitches": 0,
+   "overrun": 0,
+   "delay_ms": 21.044,
+   "error": null
+  },
+  "peak_max": 1.1507741426441953e-09,
+  "camera_frames": 85,
+  "camera_frame_delay_ms": 33.74230000190437,
+  "capture_after_close": {
+   "cameras": 0,
+   "camera_threads": 0,
+   "mics": 0,
+   "mic_threads": 0
+  },
+  "av_offset_ms_by_arrival": 12.7
+ }
+}

@@ -1,0 +1,363 @@
+{
+ "scorecard": "M13 13f: IPTV lists over HTTP on 127.0.0.1 against VLC 3.0.24",
+ "date": "2026-12-01T19:18:27-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.618,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "settings": {
+  "players": [
+   "vlc",
+   "latheport"
+  ],
+  "runs": 7,
+  "seconds": 10,
+  "switches": 6,
+  "list_type": "audio/x-mpegurl",
+  "server": "work/m13/netserve.py on 127.0.0.1, this process",
+  "order": "players take turns, the order flipping each list"
+ },
+ "open": {
+  "big50": {
+   "vlc": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 1191.9
+     },
+     {
+      "ok": true,
+      "ms": 1226.6
+     },
+     {
+      "ok": true,
+      "ms": 1536.3
+     },
+     {
+      "ok": true,
+      "ms": 1281.0
+     },
+     {
+      "ok": true,
+      "ms": 1496.2
+     },
+     {
+      "ok": true,
+      "ms": 1391.9
+     },
+     {
+      "ok": true,
+      "ms": 1550.4
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 778.4
+    },
+    "median_ms": 1391.9,
+    "p90_ms": 1536.3,
+    "n": 7,
+    "failed": 0
+   },
+   "latheport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 1759.0
+     },
+     {
+      "ok": true,
+      "ms": 1595.9
+     },
+     {
+      "ok": true,
+      "ms": 1803.0
+     },
+     {
+      "ok": true,
+      "ms": 1547.3
+     },
+     {
+      "ok": true,
+      "ms": 1880.0
+     },
+     {
+      "ok": true,
+      "ms": 1368.4
+     },
+     {
+      "ok": true,
+      "ms": 1798.9
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 1917.9
+    },
+    "median_ms": 1759.0,
+    "p90_ms": 1803.0,
+    "n": 7,
+    "failed": 0
+   }
+  },
+  "big5000": {
+   "latheport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 1689.6
+     },
+     {
+      "ok": true,
+      "ms": 1762.8
+     },
+     {
+      "ok": true,
+      "ms": 1574.0
+     },
+     {
+      "ok": true,
+      "ms": 2982.0
+     },
+     {
+      "ok": true,
+      "ms": 1569.4
+     },
+     {
+      "ok": true,
+      "ms": 1766.4
+     },
+     {
+      "ok": true,
+      "ms": 1422.1
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 1428.9
+    },
+    "median_ms": 1689.6,
+    "p90_ms": 1766.4,
+    "n": 7,
+    "failed": 0
+   },
+   "vlc": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 3390.3
+     },
+     {
+      "ok": true,
+      "ms": 3550.6
+     },
+     {
+      "ok": true,
+      "ms": 3292.5
+     },
+     {
+      "ok": true,
+      "ms": 10247.8
+     },
+     {
+      "ok": true,
+      "ms": 3335.8
+     },
+     {
+      "ok": true,
+      "ms": 3562.8
+     },
+     {
+      "ok": true,
+      "ms": 3407.8
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 3339.2
+    },
+    "median_ms": 3407.8,
+    "p90_ms": 3562.8,
+    "n": 7,
+    "failed": 0
+   }
+  },
+  "big50000": {
+   "vlc": {
+    "samples": [
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s"
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s"
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s"
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s"
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s"
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s"
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s"
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s",
+      "retry": true
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s",
+      "retry": true
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s",
+      "retry": true
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s",
+      "retry": true
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s",
+      "retry": true
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s",
+      "retry": true
+     },
+     {
+      "ok": false,
+      "kind": "timeout",
+      "error": "no video area in 15 s",
+      "retry": true
+     }
+    ],
+    "warmup": {
+     "ok": false,
+     "kind": "timeout",
+     "error": "no video area in 15 s"
+    },
+    "median_ms": null,
+    "p90_ms": null,
+    "n": 0,
+    "failed": 14
+   },
+   "latheport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 2300.3
+     },
+     {
+      "ok": true,
+      "ms": 3385.5
+     },
+     {
+      "ok": true,
+      "ms": 2650.2
+     },
+     {
+      "ok": true,
+      "ms": 3622.8
+     },
+     {
+      "ok": true,
+      "ms": 2635.6
+     },
+     {
+      "ok": true,
+      "ms": 3450.0
+     },
+     {
+      "ok": true,
+      "ms": 2798.9
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 2221.2
+    },
+    "median_ms": 2798.9,
+    "p90_ms": 3450.0,
+    "n": 7,
+    "failed": 0
+   }
+  }
+ },
+ "steady": {},
+ "switch": {},
+ "wall_seconds": 346,
+ "table": [
+  {
+   "what": "big50: first picture, ms (median)",
+   "vlc": 1391.9,
+   "latheport": 1759.0,
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "big5000: first picture, ms (median)",
+   "vlc": 3407.8,
+   "latheport": 1689.6,
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "big50000: first picture, ms (median)",
+   "vlc": null,
+   "latheport": 2798.9,
+   "latheport_vs_vlc": null
+  }
+ ],
+ "verdicts": {
+  "latheport_vs_vlc": {
+   "win": 1,
+   "tie": 0,
+   "loss": 1,
+   "not tested": 1
+  }
+ }
+}

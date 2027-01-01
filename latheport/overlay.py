@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import functools
 import math
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -19,11 +20,116 @@ FONT_FILES = {"sans": "Inter-SemiBold.ttf", "serif": "Lora-Variable.ttf", "bold"
               "hand": "Caveat-SemiBold.ttf"}
 WIDEST = 0.94       # of the picture's width: longer text wraps, then shrinks
 MOST_LINES = 3
+RLM = "\u200f"      # says that a line reads from the right, whatever it begins with; never drawn
+
+
+class TitleFont(ImageFont.FreeTypeFont):
+    """One of the bundled fonts for Pillow to draw with, that borrows what it lacks (Arabic, Hindi, Thai, Chinese, emoji and
+    so on) from the system's fonts, joined and ordered as documents are. Text it has every letter of is Pillow's own work."""
+
+    _kept: dict
+
+    def _parts(self, text: str) -> list | None:
+        """The line from left to right, [(its font or None for this one, text or glyphs, width, places)], or None for text
+        that needs nothing."""
+        if text.isascii():
+            return None
+        if not hasattr(self, "_kept"):
+            self._kept = {}
+        if text in self._kept:
+            return self._kept[text]
+        parts = None
+        book, own = _system_fonts(str(self.path), any("\u3040" <= ch <= "\u30ff" for ch in text))
+        if own is not None and not all(own.has(ch) for ch in text):
+            from bookport.pdf import scripts
+            parts = []
+            rtl = scripts.rtl([text])
+            # what is never drawn goes: marks of direction and of variants; those of joining stay, the letters around them need them
+            seen = "".join(ch for ch in text if ch in scripts.JOINERS or unicodedata.category(ch) != "Cf" and not "\ufe00" <= ch <= "\ufe0f")
+            for face, pairs in book.runs(seen, own, bold=True, rtl=rtl):
+                run = "".join(ch for ch, _said in pairs)
+                if face is own:
+                    run = "".join(ch for ch in run if ch not in scripts.JOINERS)  # what no font has shows as a box
+                    parts.append((None, run, super().getlength(run) if run else 0.0, ()))
+                    continue
+                units, glyphs, advances, _chars = face.measure(run)
+                k = self.size / face.upm
+                places, x = [], 0.0
+                for advance, (right, up) in zip(advances, getattr(glyphs, "shifts", ()) or [(0, 0)] * len(glyphs), strict=True):
+                    places.append(((x + right) * k, up * k))
+                    x += advance
+                parts.append((face.font, glyphs, units * k, places))
+        if len(self._kept) < 500:
+            self._kept[text] = parts
+        return parts
+
+    def getlength(self, text, *args, **kw) -> float:
+        parts = self._parts(text)
+        return super().getlength(text, *args, **kw) if parts is None else sum(p[2] for p in parts)
+
+    def _drawn(self, parts: list, stroke: float, anchor: str, start: tuple[float, float]) -> tuple[Image.Image, int, int]:
+        """The line's ink as a grey picture, and where its left top corner is from the anchor."""
+        import typeport
+        rise = super().getbbox("x", anchor="l" + anchor[1])[1] - super().getbbox("x", anchor="ls")[1]
+        x = start[0] - {"m": 0.5, "r": 1.0}.get(anchor[0], 0.0) * sum(p[2] for p in parts)
+        y = start[1] + rise
+        inks = []
+        for face, what, width, places in parts:
+            if face is None:
+                if what.strip():
+                    mask, (left, top) = super().getmask2(what, "L", stroke_width=stroke, anchor="ls", start=(x % 1, y % 1), stroke_filled=True)
+                    if mask.size[0] and mask.size[1]:
+                        inks.append((Image.frombytes("L", mask.size, bytes(mask)), left + math.floor(x), top + math.floor(y)))
+            else:
+                for g, (right, up) in zip(what, places, strict=True):
+                    gx, gy = x + right, y - up
+                    got = face.render_glyph(g, self.size, gx % 1, -gy % 1)
+                    if stroke and got.width:
+                        got = typeport.grow(got, stroke)
+                    if got.width and got.height:
+                        inks.append((Image.frombytes("L", (got.width, got.height), got.data), math.floor(gx) + got.left, math.ceil(gy) - got.top))
+            x += width
+        if not inks:
+            return Image.new("L", (0, 0)), 0, 0
+        x0, y0 = min(i[1] for i in inks), min(i[2] for i in inks)
+        out = Image.new("L", (max(i[1] + i[0].width for i in inks) - x0, max(i[2] + i[0].height for i in inks) - y0))
+        for im, left, top in inks:
+            box = (left - x0, top - y0, left - x0 + im.width, top - y0 + im.height)
+            out.paste(ImageChops.lighter(out.crop(box), im), box)
+        return out, x0, y0
+
+    def getmask2(self, text, mode="", direction=None, features=None, language=None, stroke_width=0, anchor=None, ink=0, start=None, *args, **kw):
+        parts = self._parts(text)
+        if parts is None:
+            return super().getmask2(text, mode, direction, features, language, stroke_width, anchor, ink, start, *args, **kw)
+        im, x0, y0 = self._drawn(parts, stroke_width, anchor or "la", start or (0.0, 0.0))
+        return im.im, (x0, y0)
+
+    def getbbox(self, text, mode="", direction=None, features=None, language=None, stroke_width=0, anchor=None):
+        parts = self._parts(text)
+        if parts is None:
+            return super().getbbox(text, mode, direction, features, language, stroke_width, anchor)
+        im, x0, y0 = self._drawn(parts, stroke_width, anchor or "la", (0.0, 0.0))
+        return x0, y0, x0 + im.width, y0 + im.height
+
+
+HEAVY = ("Microsoft YaHei", "Microsoft JhengHei", "Yu Gothic", "Malgun Gothic", "Segoe UI")  # families with a real bold, as titles are
+
+
+@functools.lru_cache(maxsize=8)
+def _system_fonts(path: str, japanese: bool) -> tuple:
+    """The system's fonts and the one at path, as documents use them; (None, None) without the engine for it."""
+    try:
+        import typeport
+        from officeport.fonts import Face, FontBook
+        return FontBook(fallbacks=("Yu Gothic", *HEAVY) if japanese else HEAVY), Face(typeport.Font(path), 0, False, False)
+    except Exception:  # noqa: BLE001 - typeport's own error or an OSError: such letters stay as Pillow draws them
+        return None, None
 
 
 @functools.lru_cache(maxsize=64)
 def font(name: str, px: int) -> ImageFont.FreeTypeFont:
-    f = ImageFont.truetype(str(FONT_DIR / FONT_FILES[name]), max(4, px))
+    f = TitleFont(str(FONT_DIR / FONT_FILES[name]), max(4, px))
     if name == "serif":
         f.set_variation_by_axes([600])  # Lora ships as it is (its licence reserves the name): semibold here
     return f
@@ -33,12 +139,30 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, f, width: float) -> list[str]:
     """text in lines no wider than width, breaking between words (a single long word stays whole)."""
     lines: list[str] = []
     for word in text.split():
-        trial = f"{lines[-1]} {word}" if lines else word
-        if lines and draw.textlength(trial, font=f) <= width:
-            lines[-1] = trial
-        else:
-            lines.append(word)
+        for k, piece in enumerate(_pieces(word)):
+            trial = f"{lines[-1]}{'' if k else ' '}{piece}" if lines else piece
+            if lines and draw.textlength(trial, font=f) <= width:
+                lines[-1] = trial
+            else:
+                lines.append(piece)
+    if not text.isascii():
+        from bookport.pdf import scripts
+        if scripts.rtl([text]):
+            lines = [RLM + line for line in lines]
     return lines or [""]
+
+
+def _pieces(word: str) -> list[str]:
+    """A word as the parts a line may end after: more than one where words are written without spaces (Chinese, Japanese,
+    Thai and others)."""
+    if word.isascii() or max(word) < "\u0e00":
+        return [word]
+    try:
+        import typeport
+    except Exception:  # noqa: BLE001 - a build without it, or a broken one
+        return [word]
+    ends = [i for i, may in enumerate(typeport.line_breaks(word, words=True), 1) if may and i < len(word)]
+    return [word[a:b] for a, b in zip([0, *ends], [*ends, len(word)], strict=True)]
 
 
 def _fit(draw: ImageDraw.ImageDraw, text: str, name: str, px: int, width: float) -> tuple:

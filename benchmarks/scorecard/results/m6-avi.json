@@ -1,0 +1,1874 @@
+{
+ "scorecard": "M6 stage 9a: AVI (H.264 with PCM, MP3, AC-3, AAC) against VLC",
+ "date": "2026-11-23T08:39:28-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.28,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "reelport": "0.0.1 (M6 stage 9a, host A)",
+ "signal": "1 kHz at -30 dBFS, first half of every second, silent 10..20 s and 40..50 s; loopback threshold -60 dBFS",
+ "settings": {
+  "runs": 3,
+  "seeks": [
+   35,
+   8,
+   52
+  ],
+  "order": "players take turns, the order flipping each run, one untimed launch each first",
+  "verdict": "lower is better; a tie is within 5 % or 10 ms (times), 0.5 points (CPU), 5 MB (memory)"
+ },
+ "files": {
+  "avi-h264-pcm.avi": {
+   "vlc": {
+    "runs": 3,
+    "first_frame_ms": 782.3,
+    "first_frame_ms_all": [
+     642.6,
+     1033.3,
+     782.3
+    ],
+    "first_sound_ms": 852.6,
+    "first_sound_ms_all": [
+     655.6,
+     1228.1,
+     852.6
+    ],
+    "first_sound_not_tested": 0,
+    "cpu_pct_of_one_core": 11.3,
+    "private_mb": 88.7,
+    "seek_ms": 153.9,
+    "seek_ms_all": [
+     240.7,
+     164.1,
+     151.4,
+     205.7,
+     145.7,
+     146.0,
+     211.6,
+     150.9,
+     153.9
+    ],
+    "seek_exact_ms": 153.9,
+    "seeks_failed": 0,
+    "seeks_not_tested": 0,
+    "errors": []
+   },
+   "reelport": {
+    "runs": 3,
+    "first_frame_ms": 398.4,
+    "first_frame_ms_all": [
+     398.4,
+     199.3,
+     1161.3
+    ],
+    "first_sound_ms": 429.6,
+    "first_sound_ms_all": [
+     423.4,
+     429.6,
+     1711.1
+    ],
+    "first_sound_not_tested": 0,
+    "cpu_pct_of_one_core": 2.9,
+    "private_mb": 54.5,
+    "seek_ms": 12.0,
+    "seek_ms_all": [
+     23.5,
+     10.6,
+     12.3,
+     null,
+     8.3,
+     11.4,
+     11.8,
+     19.5,
+     12.2
+    ],
+    "seek_exact_ms": 12.2,
+    "seeks_failed": 0,
+    "seeks_not_tested": 1,
+    "errors": []
+   }
+  },
+  "avi-h264-mp3.avi": {
+   "vlc": {
+    "runs": 3,
+    "first_frame_ms": 674.5,
+    "first_frame_ms_all": [
+     799.9,
+     674.5,
+     629.8
+    ],
+    "first_sound_ms": 759.9,
+    "first_sound_ms_all": [
+     913.8,
+     759.9,
+     716.5
+    ],
+    "first_sound_not_tested": 0,
+    "cpu_pct_of_one_core": 11.6,
+    "private_mb": 87.7,
+    "seek_ms": 152.5,
+    "seek_ms_all": [
+     204.8,
+     152.5,
+     145.7,
+     210.1,
+     145.2,
+     152.8,
+     188.2,
+     152.5,
+     134.2
+    ],
+    "seek_exact_ms": 152.5,
+    "seeks_failed": 0,
+    "seeks_not_tested": 0,
+    "errors": []
+   },
+   "reelport": {
+    "runs": 3,
+    "first_frame_ms": 199.1,
+    "first_frame_ms_all": [
+     199.1,
+     412.1,
+     151.9
+    ],
+    "first_sound_ms": 466.3,
+    "first_sound_ms_all": [
+     569.0,
+     466.3,
+     423.7
+    ],
+    "first_sound_not_tested": 0,
+    "cpu_pct_of_one_core": 2.9,
+    "private_mb": 54.5,
+    "seek_ms": 11.9,
+    "seek_ms_all": [
+     13.5,
+     12.0,
+     10.1,
+     11.2,
+     11.9,
+     10.8,
+     17.5,
+     11.2,
+     12.9
+    ],
+    "seek_exact_ms": 12.0,
+    "seeks_failed": 0,
+    "seeks_not_tested": 0,
+    "errors": []
+   }
+  },
+  "avi-h264-ac3.avi": {
+   "vlc": {
+    "runs": 3,
+    "first_frame_ms": 939.6,
+    "first_frame_ms_all": [
+     939.6,
+     944.2,
+     793.2
+    ],
+    "first_sound_ms": 982.6,
+    "first_sound_ms_all": [
+     982.6,
+     998.2,
+     877.5
+    ],
+    "first_sound_not_tested": 0,
+    "cpu_pct_of_one_core": 11.1,
+    "private_mb": 87.9,
+    "seek_ms": 153.4,
+    "seek_ms_all": [
+     204.8,
+     151.5,
+     153.4,
+     212.9,
+     145.8,
+     146.1,
+     209.9,
+     155.8,
+     142.4
+    ],
+    "seek_exact_ms": 153.4,
+    "seeks_failed": 0,
+    "seeks_not_tested": 0,
+    "errors": []
+   },
+   "reelport": {
+    "runs": 3,
+    "first_frame_ms": 291.6,
+    "first_frame_ms_all": [
+     291.6,
+     256.5,
+     402.3
+    ],
+    "first_sound_ms": 484.9,
+    "first_sound_ms_all": [
+     484.9,
+     604.2,
+     430.4
+    ],
+    "first_sound_not_tested": 0,
+    "cpu_pct_of_one_core": 3.0,
+    "private_mb": 54.1,
+    "seek_ms": 11.1,
+    "seek_ms_all": [
+     24.0,
+     10.3,
+     10.9,
+     11.3,
+     4.9,
+     11.1,
+     30.1,
+     10.8,
+     14.4
+    ],
+    "seek_exact_ms": 11.1,
+    "seeks_failed": 0,
+    "seeks_not_tested": 0,
+    "errors": []
+   }
+  },
+  "avi-h264-aac.avi": {
+   "vlc": {
+    "runs": 3,
+    "first_frame_ms": 758.3,
+    "first_frame_ms_all": [
+     767.8,
+     646.9,
+     758.3
+    ],
+    "first_sound_ms": 802.4,
+    "first_sound_ms_all": [
+     802.4,
+     682.4,
+     830.1
+    ],
+    "first_sound_not_tested": 0,
+    "cpu_pct_of_one_core": 11.7,
+    "private_mb": 87.9,
+    "seek_ms": 152.2,
+    "seek_ms_all": [
+     181.2,
+     138.8,
+     151.7,
+     213.1,
+     163.3,
+     145.8,
+     200.9,
+     152.2,
+     152.1
+    ],
+    "seek_exact_ms": 152.2,
+    "seeks_failed": 0,
+    "seeks_not_tested": 0,
+    "errors": []
+   },
+   "reelport": {
+    "runs": 3,
+    "first_frame_ms": 195.2,
+    "first_frame_ms_all": [
+     171.2,
+     195.2,
+     376.4
+    ],
+    "first_sound_ms": 521.2,
+    "first_sound_ms_all": [
+     442.5,
+     521.2,
+     827.5
+    ],
+    "first_sound_not_tested": 0,
+    "cpu_pct_of_one_core": 3.0,
+    "private_mb": 55.1,
+    "seek_ms": 11.1,
+    "seek_ms_all": [
+     35.6,
+     11.1,
+     11.1,
+     12.0,
+     4.9,
+     7.5,
+     11.3,
+     10.7,
+     10.4
+    ],
+    "seek_exact_ms": 11.1,
+    "seeks_failed": 0,
+    "seeks_not_tested": 0,
+    "errors": []
+   }
+  }
+ },
+ "sessions": [
+  {
+   "player": "vlc",
+   "file": "avi-h264-pcm.avi",
+   "first_frame_ms": 642.6,
+   "first_sound_ms": 655.6,
+   "cpu_pct_of_one_core": 11.33,
+   "private_mb": 88.7,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 9) then (9, 9) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 240.7,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 305.4
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 164.1,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 164.1
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 151.4,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 151.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1483
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-pcm.avi",
+   "first_frame_ms": 398.4,
+   "first_sound_ms": 423.4,
+   "trace_ms": {
+    "first present returned": 385.747,
+    "first sound written": 410.461,
+    "first sound played": null
+   },
+   "cpu_pct_of_one_core": 2.68,
+   "private_mb": 54.2,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 17) then (9, 17) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 23.5,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 58.2
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 10.6,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 10.6
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 12.3,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 12.3
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1441
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-pcm.avi",
+   "first_frame_ms": 199.3,
+   "first_sound_ms": 429.6,
+   "trace_ms": {
+    "first present returned": 393.134,
+    "first sound written": 416.803,
+    "first sound played": null
+   },
+   "cpu_pct_of_one_core": 2.92,
+   "private_mb": 54.5,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "not tested",
+     "detail": "read None then None 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": null,
+     "not_tested": "another window was over the time code (process 5224 window class 'Chrome_WidgetWin_1' at (378, 683)): not tested"
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 8.3,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 8.3
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 11.4,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 11.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1722
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-pcm.avi",
+   "first_frame_ms": 1033.3,
+   "first_sound_ms": 1228.1,
+   "cpu_pct_of_one_core": 12.0,
+   "private_mb": 88.6,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (6, 27) then (8, 27) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 205.7,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 275.6
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 145.7,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 145.7
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 146.0,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 146.0
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -9.8,
+    "packets": 1595
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-pcm.avi",
+   "first_frame_ms": 782.3,
+   "first_sound_ms": 852.6,
+   "cpu_pct_of_one_core": 11.13,
+   "private_mb": 89.0,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 5) then (9, 5) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 211.6,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 276.9
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 150.9,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 150.9
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 153.9,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 153.9
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1460
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-pcm.avi",
+   "first_frame_ms": 1161.3,
+   "first_sound_ms": 1711.1,
+   "trace_ms": {
+    "first present returned": 1196.453,
+    "first sound written": 1697.637,
+    "first sound played": null
+   },
+   "cpu_pct_of_one_core": 2.91,
+   "private_mb": 57.4,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (6, 8) then (8, 9) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 11.8,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 52.7
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 19.5,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 19.5
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 12.2,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 12.2
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1313
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-mp3.avi",
+   "first_frame_ms": 199.1,
+   "first_sound_ms": 569.0,
+   "trace_ms": {
+    "first present returned": 383.784,
+    "first sound written": 524.872,
+    "first sound played": 550.912
+   },
+   "cpu_pct_of_one_core": 3.05,
+   "private_mb": 54.1,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 14) then (9, 14) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 13.5,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 55.7
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 12.0,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 12.0
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 10.1,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 10.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.9,
+    "packets": 1432
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-mp3.avi",
+   "first_frame_ms": 799.9,
+   "first_sound_ms": 913.8,
+   "cpu_pct_of_one_core": 11.58,
+   "private_mb": 87.7,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 4) then (9, 4) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 204.8,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 275.8
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 152.5,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 152.5
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 145.7,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 145.7
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -28.4,
+    "packets": 1459
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-mp3.avi",
+   "first_frame_ms": 674.5,
+   "first_sound_ms": 759.9,
+   "cpu_pct_of_one_core": 11.77,
+   "private_mb": 87.9,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 8) then (9, 8) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 210.1,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 274.8
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 145.2,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 145.2
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 152.8,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 152.8
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -28.4,
+    "packets": 1477
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-mp3.avi",
+   "first_frame_ms": 412.1,
+   "first_sound_ms": 466.3,
+   "trace_ms": {
+    "first present returned": 391.872,
+    "first sound written": 424.034,
+    "first sound played": 450.458
+   },
+   "cpu_pct_of_one_core": 2.89,
+   "private_mb": 57.2,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 17) then (9, 17) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 11.2,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 40.4
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 11.9,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 11.9
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 10.8,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 10.8
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.9,
+    "packets": 1438
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-mp3.avi",
+   "first_frame_ms": 151.9,
+   "first_sound_ms": 423.7,
+   "trace_ms": {
+    "first present returned": 355.882,
+    "first sound written": 381.834,
+    "first sound played": 407.173
+   },
+   "cpu_pct_of_one_core": 2.76,
+   "private_mb": 54.5,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 18) then (9, 18) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 17.5,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 46.6
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 11.2,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 11.2
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 12.9,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 12.9
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.9,
+    "packets": 1445
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-mp3.avi",
+   "first_frame_ms": 629.8,
+   "first_sound_ms": 716.5,
+   "cpu_pct_of_one_core": 10.93,
+   "private_mb": 87.6,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 9) then (9, 9) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 188.2,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 252.5
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 152.5,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 152.5
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 134.2,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 134.2
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -28.4,
+    "packets": 1478
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-ac3.avi",
+   "first_frame_ms": 939.6,
+   "first_sound_ms": 982.6,
+   "cpu_pct_of_one_core": 11.04,
+   "private_mb": 87.9,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 0) then (9, 0) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 204.8,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 269.2
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 151.5,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 151.5
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 153.4,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 153.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1446
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-ac3.avi",
+   "first_frame_ms": 291.6,
+   "first_sound_ms": 484.9,
+   "trace_ms": {
+    "first present returned": 439.035,
+    "first sound written": 465.723,
+    "first sound played": null
+   },
+   "cpu_pct_of_one_core": 2.91,
+   "private_mb": 54.1,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 15) then (9, 16) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 24.0,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 53.2
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 10.3,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 10.3
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 10.9,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 10.9
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1436
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-ac3.avi",
+   "first_frame_ms": 256.5,
+   "first_sound_ms": 604.2,
+   "trace_ms": {
+    "first present returned": 413.728,
+    "first sound written": 585.128,
+    "first sound played": null
+   },
+   "cpu_pct_of_one_core": 2.98,
+   "private_mb": 57.5,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 12) then (9, 12) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 11.3,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 40.4
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 4.9,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 4.9
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 11.1,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 11.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1421
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-ac3.avi",
+   "first_frame_ms": 944.2,
+   "first_sound_ms": 998.2,
+   "cpu_pct_of_one_core": 11.72,
+   "private_mb": 88.0,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 0) then (9, 0) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 212.9,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 287.1
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 145.8,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 145.8
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 146.1,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 146.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1445
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-ac3.avi",
+   "first_frame_ms": 793.2,
+   "first_sound_ms": 877.5,
+   "cpu_pct_of_one_core": 11.11,
+   "private_mb": 87.8,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 4) then (9, 4) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 209.9,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 274.6
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 155.8,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 155.8
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 142.4,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 142.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1457
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-ac3.avi",
+   "first_frame_ms": 402.3,
+   "first_sound_ms": 430.4,
+   "trace_ms": {
+    "first present returned": 380.25,
+    "first sound written": 411.568,
+    "first sound played": null
+   },
+   "cpu_pct_of_one_core": 3.04,
+   "private_mb": 48.2,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 17) then (9, 17) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 30.1,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 64.3
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 10.8,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 10.8
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 14.4,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 14.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1441
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-aac.avi",
+   "first_frame_ms": 171.2,
+   "first_sound_ms": 442.5,
+   "trace_ms": {
+    "first present returned": 372.107,
+    "first sound written": 401.84,
+    "first sound played": 418.213
+   },
+   "cpu_pct_of_one_core": 3.26,
+   "private_mb": 55.0,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 17) then (9, 18) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 35.6,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 70.4
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 11.1,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 11.1
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 11.1,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 11.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.7,
+    "packets": 1443
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-aac.avi",
+   "first_frame_ms": 767.8,
+   "first_sound_ms": 802.4,
+   "cpu_pct_of_one_core": 11.89,
+   "private_mb": 88.0,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 5) then (9, 5) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 181.2,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 247.4
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 138.8,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 138.8
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 151.7,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 151.7
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.7,
+    "packets": 1461
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-aac.avi",
+   "first_frame_ms": 646.9,
+   "first_sound_ms": 682.4,
+   "cpu_pct_of_one_core": 11.7,
+   "private_mb": 87.5,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 9) then (9, 9) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 213.1,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 276.7
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 163.3,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 163.3
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 145.8,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 145.8
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.7,
+    "packets": 1479
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-aac.avi",
+   "first_frame_ms": 195.2,
+   "first_sound_ms": 521.2,
+   "trace_ms": {
+    "first present returned": 408.675,
+    "first sound written": 480.432,
+    "first sound played": 499.634
+   },
+   "cpu_pct_of_one_core": 2.96,
+   "private_mb": 55.1,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 15) then (9, 15) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 12.0,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 46.7
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 4.9,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 4.9
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 7.5,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 7.5
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.7,
+    "packets": 1434
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "avi-h264-aac.avi",
+   "first_frame_ms": 376.4,
+   "first_sound_ms": 827.5,
+   "trace_ms": {
+    "first present returned": 489.312,
+    "first sound written": 786.43,
+    "first sound played": 802.528
+   },
+   "cpu_pct_of_one_core": 3.01,
+   "private_mb": 55.6,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 6) then (9, 6) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 11.3,
+     "landed": [
+      34,
+      0
+     ],
+     "exact_ms": 45.9
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 10.7,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 10.7
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 10.4,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 10.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.7,
+    "packets": 1403
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "avi-h264-aac.avi",
+   "first_frame_ms": 758.3,
+   "first_sound_ms": 830.1,
+   "cpu_pct_of_one_core": 11.74,
+   "private_mb": 87.9,
+   "controls": [
+    {
+     "name": "timecode_advances",
+     "status": "pass",
+     "detail": "read (7, 5) then (9, 6) 2 s later"
+    },
+    {
+     "name": "seek_reader_rejects_wrong_target",
+     "status": "pass",
+     "detail": "seek 30: saw 32, wrong 50 seen=None"
+    }
+   ],
+   "seeks": [
+    {
+     "target": 35,
+     "ok": true,
+     "ms": 200.9,
+     "landed": [
+      34,
+      27
+     ],
+     "exact_ms": 269.8
+    },
+    {
+     "target": 8,
+     "ok": true,
+     "ms": 152.2,
+     "landed": [
+      8,
+      0
+     ],
+     "exact_ms": 152.2
+    },
+    {
+     "target": 52,
+     "ok": true,
+     "ms": 152.1,
+     "landed": [
+      52,
+      0
+     ],
+     "exact_ms": 152.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.7,
+    "packets": 1463
+   }
+  }
+ ],
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "FAIL",
+   "detail": "110.35% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "199.9 MB above an idle process, want 190..215"
+  }
+ ],
+ "table": [
+  {
+   "file": "avi-h264-pcm.avi",
+   "first_frame_ms": [
+    398.4,
+    782.3,
+    "win"
+   ],
+   "first_sound_ms": [
+    429.6,
+    852.6,
+    "win"
+   ],
+   "cpu_pct": [
+    2.9,
+    11.3,
+    "win"
+   ],
+   "private_mb": [
+    54.5,
+    88.7,
+    "win"
+   ],
+   "seek_first_picture_ms": [
+    12.0,
+    153.9,
+    "win"
+   ],
+   "seek_exact_ms": [
+    12.2,
+    153.9,
+    "win"
+   ]
+  },
+  {
+   "file": "avi-h264-mp3.avi",
+   "first_frame_ms": [
+    199.1,
+    674.5,
+    "win"
+   ],
+   "first_sound_ms": [
+    466.3,
+    759.9,
+    "win"
+   ],
+   "cpu_pct": [
+    2.9,
+    11.6,
+    "win"
+   ],
+   "private_mb": [
+    54.5,
+    87.7,
+    "win"
+   ],
+   "seek_first_picture_ms": [
+    11.9,
+    152.5,
+    "win"
+   ],
+   "seek_exact_ms": [
+    12.0,
+    152.5,
+    "win"
+   ]
+  },
+  {
+   "file": "avi-h264-ac3.avi",
+   "first_frame_ms": [
+    291.6,
+    939.6,
+    "win"
+   ],
+   "first_sound_ms": [
+    484.9,
+    982.6,
+    "win"
+   ],
+   "cpu_pct": [
+    3.0,
+    11.1,
+    "win"
+   ],
+   "private_mb": [
+    54.1,
+    87.9,
+    "win"
+   ],
+   "seek_first_picture_ms": [
+    11.1,
+    153.4,
+    "win"
+   ],
+   "seek_exact_ms": [
+    11.1,
+    153.4,
+    "win"
+   ]
+  },
+  {
+   "file": "avi-h264-aac.avi",
+   "first_frame_ms": [
+    195.2,
+    758.3,
+    "win"
+   ],
+   "first_sound_ms": [
+    521.2,
+    802.4,
+    "win"
+   ],
+   "cpu_pct": [
+    3.0,
+    11.7,
+    "win"
+   ],
+   "private_mb": [
+    55.1,
+    87.9,
+    "win"
+   ],
+   "seek_first_picture_ms": [
+    11.1,
+    152.2,
+    "win"
+   ],
+   "seek_exact_ms": [
+    11.1,
+    152.2,
+    "win"
+   ]
+  }
+ ],
+ "controls_summary": {
+  "pass": 49,
+  "FAIL": 1,
+  "not tested": 1
+ },
+ "wall_s": 1162.2
+}
