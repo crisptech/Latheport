@@ -86,3 +86,9 @@ def test_each_polygon_in_a_multigeometry_keeps_its_own_hole():
     kml = write_kml(read_geojson(geojson))
     assert kml.decode().count("<outerBoundaryIs>") == 2
     assert kml.decode().count("<innerBoundaryIs>") == 1
+
+
+def test_a_hole_without_points_is_left_out():
+    m = read_kml(_kml(_polygon(" ")))
+    assert [len(polygon) for polygon in _polygon_rings(write_geojson(m))] == [1]
+    assert b"<innerBoundaryIs>" not in write_kml(m)

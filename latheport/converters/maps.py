@@ -45,7 +45,7 @@ class Line:
 def _add_ring(line: Line, pts: list[Point], holes: list[list[Point]] | None = None) -> None:
     """Append a ring and the rings inside it, keeping Line.holes lined up with Line.segments."""
     line.segments.append(pts)
-    line.holes.append(list(holes or ()))
+    line.holes.append([hole for hole in holes or () if hole])
 
 
 @dataclass
