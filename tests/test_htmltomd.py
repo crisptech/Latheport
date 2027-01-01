@@ -243,6 +243,8 @@ def test_a_word_equation_reaches_markdown_and_comes_back(tmp_path):
     "<table><thead><tr><th>a<th>b</thead><tbody><tr><td>1<td>2</tbody></table>",
     "<table><thead><tr><th>a<th>b<tbody><tr><td>1<td>2</table>",
 ])
+
+
 def test_optional_table_end_tags(page):
     closed = "<table><tr><th>a</th><th>b</th></tr><tr><td>1</td><td>2</td></tr></table>"
     assert to_md(page) == to_md(closed)
