@@ -20,6 +20,8 @@ def _cells(tmp_path, csv_text):
 
 @pytest.mark.parametrize("text, value, shown", [("3.10", 3.1, "0.00"), ("10.50", 10.5, "0.00"), ("2.0", 2, "0.0"),
                                                 ("-7.000", -7, "0.000"), ("0.00001", 0.00001, "0.00000"), ("0.0", 0, "0.0")])
+
+
 def test_a_number_keeps_the_decimals_it_was_written_with(tmp_path, text, value, shown):
     cells = _cells(tmp_path, f"id,price\n1,{text}\n")
 
