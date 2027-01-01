@@ -1,0 +1,1063 @@
+{
+ "scorecard": "M13 13g: an RTSP camera on 127.0.0.1 against VLC 3.0.24",
+ "date": "2026-12-02T17:26:55-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.67,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "settings": {
+  "players": [
+   "vlc",
+   "reelport",
+   "latheport"
+  ],
+  "runs": 3,
+  "seconds": 60.0,
+  "recovery_seconds": 30.0,
+  "freeze_s": 1.0,
+  "vlc_args": [
+   "--rtsp-tcp"
+  ],
+  "server": "work/m13/rtspserve.py on 127.0.0.1, this process (FFmpeg's publish replayed)",
+  "stream": "cam: 1280x720 H.264 25 fps (keyframe every 2 s, no B-frames) and AAC",
+  "order": "players take turns, the order flipping each run"
+ },
+ "first": {
+  "tcp": {
+   "vlc": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 697.5
+     },
+     {
+      "ok": true,
+      "ms": 714.5
+     },
+     {
+      "ok": true,
+      "ms": 715.2
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 870.4
+    },
+    "median_ms": 714.5,
+    "p90_ms": 715.2,
+    "n": 3,
+    "failed": 0
+   },
+   "reelport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 1167.8
+     },
+     {
+      "ok": true,
+      "ms": 1143.4
+     },
+     {
+      "ok": true,
+      "ms": 1147.5
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 1153.9
+    },
+    "median_ms": 1147.5,
+    "p90_ms": 1167.8,
+    "n": 3,
+    "failed": 0
+   },
+   "latheport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 1386.2
+     },
+     {
+      "ok": true,
+      "ms": 1434.8
+     },
+     {
+      "ok": true,
+      "ms": 1420.1
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 1342.2
+    },
+    "median_ms": 1420.1,
+    "p90_ms": 1434.8,
+    "n": 3,
+    "failed": 0
+   }
+  },
+  "udp": {
+   "reelport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 1164.3
+     },
+     {
+      "ok": true,
+      "ms": 1152.3
+     },
+     {
+      "ok": true,
+      "ms": 1143.0
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 1157.0
+    },
+    "median_ms": 1152.3,
+    "p90_ms": 1164.3,
+    "n": 3,
+    "failed": 0
+   },
+   "latheport": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 1406.0
+     },
+     {
+      "ok": true,
+      "ms": 1267.2
+     },
+     {
+      "ok": true,
+      "ms": 1386.9
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 1372.9
+    },
+    "median_ms": 1386.9,
+    "p90_ms": 1406.0,
+    "n": 3,
+    "failed": 0
+   }
+  }
+ },
+ "watch": {
+  "tcp": {
+   "latheport": {
+    "ok": true,
+    "first_ms": 3299.8,
+    "steady": {
+     "seconds": 57.01,
+     "cpu_pct_of_one_core": 2.35,
+     "cpu_pct_ticks_reference": 2.6,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 129.9,
+     "rss_mb": 219.1
+    },
+    "reads": 6039,
+    "unread": 0,
+    "frames": 1501,
+    "shown_share": 1.0,
+    "latency_median_ms": 991.4,
+    "latency_p95_ms": 999.0,
+    "latency_worst_ms": 1012.5,
+    "latency_best_ms": 983.7,
+    "freezes": 0,
+    "freeze_s": 0,
+    "longest_gap_s": 0.054,
+    "freezes_at_s": [],
+    "stats": {
+     "transport": "tcp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 15175,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 2,
+     "reports_sent": 62,
+     "reports_received": 126,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   },
+   "reelport": {
+    "ok": true,
+    "first_ms": 1250.7,
+    "steady": {
+     "seconds": 57.0,
+     "cpu_pct_of_one_core": 1.97,
+     "cpu_pct_ticks_reference": 2.49,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 94.7,
+     "rss_mb": 134.7
+    },
+    "reads": 6988,
+    "unread": 0,
+    "frames": 1500,
+    "shown_share": 1.0,
+    "latency_median_ms": 1080.7,
+    "latency_p95_ms": 1085.5,
+    "latency_worst_ms": 1091.7,
+    "latency_best_ms": 1056.9,
+    "freezes": 0,
+    "freeze_s": 0,
+    "longest_gap_s": 0.059,
+    "freezes_at_s": [],
+    "stats": {
+     "transport": "tcp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 14708,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 2,
+     "reports_sent": 60,
+     "reports_received": 122,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   },
+   "vlc": {
+    "ok": true,
+    "first_ms": 822.2,
+    "steady": {
+     "seconds": 57.0,
+     "cpu_pct_of_one_core": 6.19,
+     "cpu_pct_ticks_reference": 6.33,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 64.2,
+     "rss_mb": 146.9
+    },
+    "reads": 7559,
+    "unread": 0,
+    "frames": 1477,
+    "shown_share": 0.985,
+    "latency_median_ms": 1290.6,
+    "latency_p95_ms": 1306.3,
+    "latency_worst_ms": 1316.5,
+    "latency_best_ms": 380.2,
+    "freezes": 0,
+    "freeze_s": 0,
+    "longest_gap_s": 0.976,
+    "freezes_at_s": []
+   }
+  },
+  "udp": {
+   "latheport": {
+    "ok": true,
+    "first_ms": 2411.7,
+    "steady": {
+     "seconds": 57.0,
+     "cpu_pct_of_one_core": 2.77,
+     "cpu_pct_ticks_reference": 1.86,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 130.9,
+     "rss_mb": 219.8
+    },
+    "reads": 5776,
+    "unread": 0,
+    "frames": 1501,
+    "shown_share": 1.0,
+    "latency_median_ms": 980.9,
+    "latency_p95_ms": 988.1,
+    "latency_worst_ms": 994.4,
+    "latency_best_ms": 973.3,
+    "freezes": 0,
+    "freeze_s": 0,
+    "longest_gap_s": 0.053,
+    "freezes_at_s": [],
+    "stats": {
+     "transport": "udp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 14936,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 2,
+     "reports_sent": 60,
+     "reports_received": 124,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   },
+   "reelport": {
+    "ok": true,
+    "first_ms": 1278.0,
+    "steady": {
+     "seconds": 57.01,
+     "cpu_pct_of_one_core": 2.25,
+     "cpu_pct_ticks_reference": 2.69,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 94.6,
+     "rss_mb": 134.5
+    },
+    "reads": 5841,
+    "unread": 0,
+    "frames": 1500,
+    "shown_share": 1.0,
+    "latency_median_ms": 1090.7,
+    "latency_p95_ms": 1096.9,
+    "latency_worst_ms": 1103.2,
+    "latency_best_ms": 1062.1,
+    "freezes": 0,
+    "freeze_s": 0,
+    "longest_gap_s": 0.071,
+    "freezes_at_s": [],
+    "stats": {
+     "transport": "udp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 14709,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 2,
+     "reports_sent": 60,
+     "reports_received": 122,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   }
+  }
+ },
+ "loss": {
+  "tcp": {
+   "vlc": {
+    "ok": true,
+    "first_ms": 992.2,
+    "reads": 6246,
+    "unread": 630,
+    "frames": 1247,
+    "shown_share": 0.831,
+    "latency_median_ms": 1376.2,
+    "latency_p95_ms": 1467.7,
+    "latency_worst_ms": 1537.6,
+    "latency_best_ms": 550.3,
+    "freezes": 1,
+    "freeze_s": 1.247,
+    "longest_gap_s": 1.247,
+    "freezes_at_s": [
+     [
+      36.59,
+      1.25
+     ]
+    ]
+   },
+   "reelport": {
+    "ok": true,
+    "first_ms": 2000.1,
+    "reads": 5881,
+    "unread": 142,
+    "frames": 1454,
+    "shown_share": 0.969,
+    "latency_median_ms": 1061.6,
+    "latency_p95_ms": 1069.4,
+    "latency_worst_ms": 1072.9,
+    "latency_best_ms": 1033.0,
+    "freezes": 0,
+    "freeze_s": 0,
+    "longest_gap_s": 0.676,
+    "freezes_at_s": [],
+    "stats": {
+     "transport": "tcp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 14725,
+     "lost": 151,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 137,
+     "skipped": 0,
+     "keepalives": 2,
+     "reports_sent": 60,
+     "reports_received": 124,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   },
+   "latheport": {
+    "ok": true,
+    "first_ms": 1860.6,
+    "reads": 5712,
+    "unread": 222,
+    "frames": 1429,
+    "shown_share": 0.952,
+    "latency_median_ms": 1061.1,
+    "latency_p95_ms": 1067.9,
+    "latency_worst_ms": 1076.8,
+    "latency_best_ms": 1054.1,
+    "freezes": 1,
+    "freeze_s": 1.006,
+    "longest_gap_s": 1.006,
+    "freezes_at_s": [
+     [
+      18.23,
+      1.01
+     ]
+    ],
+    "stats": {
+     "transport": "tcp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 14702,
+     "lost": 148,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 140,
+     "skipped": 0,
+     "keepalives": 2,
+     "reports_sent": 60,
+     "reports_received": 124,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   }
+  },
+  "udp": {
+   "reelport": {
+    "ok": true,
+    "first_ms": 3147.1,
+    "reads": 5833,
+    "unread": 778,
+    "frames": 1313,
+    "shown_share": 0.875,
+    "latency_median_ms": 1070.9,
+    "latency_p95_ms": 1076.4,
+    "latency_worst_ms": 1081.7,
+    "latency_best_ms": 1050.3,
+    "freezes": 4,
+    "freeze_s": 6.418,
+    "longest_gap_s": 2.054,
+    "freezes_at_s": [
+     [
+      5.13,
+      2.05
+     ],
+     [
+      7.38,
+      1.32
+     ],
+     [
+      25.14,
+      2.04
+     ],
+     [
+      51.85,
+      1.01
+     ]
+    ],
+    "stats": {
+     "transport": "udp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 14959,
+     "lost": 170,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 155,
+     "skipped": 0,
+     "keepalives": 2,
+     "reports_sent": 62,
+     "reports_received": 126,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   },
+   "latheport": {
+    "ok": true,
+    "first_ms": 1848.9,
+    "reads": 5666,
+    "unread": 105,
+    "frames": 1459,
+    "shown_share": 0.972,
+    "latency_median_ms": 1071.4,
+    "latency_p95_ms": 1079.2,
+    "latency_worst_ms": 1234.6,
+    "latency_best_ms": 1063.7,
+    "freezes": 0,
+    "freeze_s": 0,
+    "longest_gap_s": 0.365,
+    "freezes_at_s": [],
+    "stats": {
+     "transport": "udp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 14694,
+     "lost": 141,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 134,
+     "skipped": 0,
+     "keepalives": 2,
+     "reports_sent": 60,
+     "reports_received": 124,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   }
+  }
+ },
+ "recovery": {
+  "tcp": {
+   "latheport": {
+    "ok": true,
+    "first_ms": 3498.1,
+    "reads": 2948,
+    "unread": 0,
+    "frames": 709,
+    "shown_share": 0.945,
+    "latency_median_ms": 672.6,
+    "latency_p95_ms": 1093.8,
+    "latency_worst_ms": 2314.5,
+    "latency_best_ms": 380.3,
+    "freezes": 1,
+    "freeze_s": 1.265,
+    "longest_gap_s": 1.265,
+    "freezes_at_s": [
+     [
+      11.14,
+      1.26
+     ]
+    ],
+    "stats": {
+     "transport": "tcp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 1,
+     "packets": 5452,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 0,
+     "reports_sent": 30,
+     "reports_received": 66,
+     "sound_offset_ms": 0.0,
+     "last_error": "the connection was lost: the camera closed it"
+    },
+    "drop_at_s": 10.19,
+    "recovered": true,
+    "recovery_s": 0.089,
+    "drop_to_picture_s": 0.077
+   },
+   "reelport": {
+    "ok": true,
+    "first_ms": 3110.6,
+    "reads": 3014,
+    "unread": 0,
+    "frames": 712,
+    "shown_share": 0.949,
+    "latency_median_ms": 573.1,
+    "latency_p95_ms": 1064.2,
+    "latency_worst_ms": 2293.3,
+    "latency_best_ms": 385.4,
+    "freezes": 1,
+    "freeze_s": 1.312,
+    "longest_gap_s": 1.312,
+    "freezes_at_s": [
+     [
+      11.14,
+      1.31
+     ]
+    ],
+    "stats": {
+     "transport": "tcp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 1,
+     "packets": 5454,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 0,
+     "reports_sent": 30,
+     "reports_received": 66,
+     "sound_offset_ms": 0.0,
+     "last_error": "the connection was lost: the camera closed it"
+    },
+    "drop_at_s": 10.22,
+    "recovered": true,
+    "recovery_s": 0.122,
+    "drop_to_picture_s": 0.083
+   },
+   "vlc": {
+    "ok": true,
+    "first_ms": 858.4,
+    "reads": 3152,
+    "unread": 899,
+    "frames": 241,
+    "shown_share": 0.916,
+    "latency_median_ms": 1296.7,
+    "latency_p95_ms": 1314.4,
+    "latency_worst_ms": 1321.1,
+    "latency_best_ms": 391.0,
+    "freezes": 1,
+    "freeze_s": 19.509,
+    "longest_gap_s": 19.509,
+    "freezes_at_s": [
+     [
+      11.35,
+      19.51
+     ]
+    ],
+    "drop_at_s": 10.35,
+    "recovered": true,
+    "recovery_s": 0.077,
+    "drop_to_picture_s": 0.066
+   }
+  },
+  "udp": {
+   "latheport": {
+    "ok": true,
+    "first_ms": 2532.4,
+    "reads": 3021,
+    "unread": 0,
+    "frames": 734,
+    "shown_share": 0.978,
+    "latency_median_ms": 597.0,
+    "latency_p95_ms": 1034.9,
+    "latency_worst_ms": 1408.4,
+    "latency_best_ms": 378.9,
+    "freezes": 0,
+    "freeze_s": 0,
+    "longest_gap_s": 0.459,
+    "freezes_at_s": [],
+    "stats": {
+     "transport": "udp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 1,
+     "packets": 5328,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 0,
+     "reports_sent": 28,
+     "reports_received": 64,
+     "sound_offset_ms": 0.0,
+     "last_error": "the connection was lost: the camera closed it"
+    },
+    "drop_at_s": 10.19,
+    "recovered": true,
+    "recovery_s": 0.082,
+    "drop_to_picture_s": 0.057
+   },
+   "reelport": {
+    "ok": true,
+    "first_ms": 3131.7,
+    "reads": 2924,
+    "unread": 0,
+    "frames": 708,
+    "shown_share": 0.943,
+    "latency_median_ms": 463.8,
+    "latency_p95_ms": 1053.9,
+    "latency_worst_ms": 2385.0,
+    "latency_best_ms": 454.2,
+    "freezes": 1,
+    "freeze_s": 1.411,
+    "longest_gap_s": 1.411,
+    "freezes_at_s": [
+     [
+      11.1,
+      1.41
+     ]
+    ],
+    "stats": {
+     "transport": "udp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 1,
+     "packets": 5383,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 0,
+     "reports_sent": 30,
+     "reports_received": 66,
+     "sound_offset_ms": 0.0,
+     "last_error": "the connection was lost: the camera closed it"
+    },
+    "drop_at_s": 10.18,
+    "recovered": true,
+    "recovery_s": 0.082,
+    "drop_to_picture_s": 0.075
+   }
+  }
+ },
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "99.07% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.2 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "delay_200_ms_reads_200_ms_more",
+   "status": "pass",
+   "detail": "1050.3 -> 1270.3 ms, want +150..250",
+   "run": {
+    "base": {
+     "ok": true,
+     "first_ms": 1196.0,
+     "reads": 1938,
+     "unread": 0,
+     "frames": 500,
+     "shown_share": 0.999,
+     "latency_median_ms": 1050.3,
+     "latency_p95_ms": 1057.1,
+     "latency_worst_ms": 1061.4,
+     "latency_best_ms": 1022.5,
+     "freezes": 0,
+     "freeze_s": 0,
+     "longest_gap_s": 0.064,
+     "freezes_at_s": [],
+     "stats": {
+      "transport": "tcp",
+      "state": "playing",
+      "video": "H.264",
+      "sound": "AAC",
+      "auth": "none",
+      "lip_sync": "sender reports",
+      "reconnects": 0,
+      "packets": 5137,
+      "lost": 0,
+      "late": 0,
+      "repeated": 0,
+      "damaged_pictures": 0,
+      "skipped": 0,
+      "keepalives": 0,
+      "reports_sent": 20,
+      "reports_received": 42,
+      "sound_offset_ms": 0.0,
+      "last_error": ""
+     }
+    },
+    "delay": {
+     "ok": true,
+     "first_ms": 1732.9,
+     "reads": 2132,
+     "unread": 0,
+     "frames": 500,
+     "shown_share": 0.998,
+     "latency_median_ms": 1270.3,
+     "latency_p95_ms": 1276.6,
+     "latency_worst_ms": 1282.0,
+     "latency_best_ms": 1245.6,
+     "freezes": 0,
+     "freeze_s": 0,
+     "longest_gap_s": 0.059,
+     "freezes_at_s": [],
+     "stats": {
+      "transport": "tcp",
+      "state": "playing",
+      "video": "H.264",
+      "sound": "AAC",
+      "auth": "none",
+      "lip_sync": "sender reports",
+      "reconnects": 0,
+      "packets": 5135,
+      "lost": 0,
+      "late": 0,
+      "repeated": 0,
+      "damaged_pictures": 0,
+      "skipped": 0,
+      "keepalives": 0,
+      "reports_sent": 20,
+      "reports_received": 44,
+      "sound_offset_ms": 0.0,
+      "last_error": ""
+     }
+    }
+   }
+  },
+  {
+   "name": "camera_silent_3_s_shows_a_freeze",
+   "status": "pass",
+   "detail": "longest gap 2.518 s, want 2.5 or more",
+   "run": {
+    "ok": true,
+    "first_ms": 1257.6,
+    "reads": 2076,
+    "unread": 0,
+    "frames": 438,
+    "shown_share": 0.876,
+    "latency_median_ms": 3476.4,
+    "latency_p95_ms": 3487.8,
+    "latency_worst_ms": 3493.2,
+    "latency_best_ms": 992.1,
+    "freezes": 1,
+    "freeze_s": 2.518,
+    "longest_gap_s": 2.518,
+    "freezes_at_s": [
+     [
+      8.81,
+      2.52
+     ]
+    ],
+    "stats": {
+     "transport": "tcp",
+     "state": "playing",
+     "video": "H.264",
+     "sound": "AAC",
+     "auth": "none",
+     "lip_sync": "sender reports",
+     "reconnects": 0,
+     "packets": 5080,
+     "lost": 0,
+     "late": 0,
+     "repeated": 0,
+     "damaged_pictures": 0,
+     "skipped": 0,
+     "keepalives": 0,
+     "reports_sent": 20,
+     "reports_received": 38,
+     "sound_offset_ms": 0.0,
+     "last_error": ""
+    }
+   }
+  }
+ ],
+ "wall_seconds": 897,
+ "table": [
+  {
+   "what": "tcp: first picture, ms (median)",
+   "vlc": 714.5,
+   "reelport": 1147.5,
+   "latheport": 1420.1,
+   "reelport_vs_vlc": "loss",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "tcp: latency on screen, ms (median)",
+   "vlc": 1290.6,
+   "reelport": 1080.7,
+   "latheport": 991.4,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "tcp: latency on screen, ms (worst)",
+   "vlc": 1316.5,
+   "reelport": 1091.7,
+   "latheport": 1012.5,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "tcp: CPU, % of one core",
+   "vlc": 6.19,
+   "reelport": 1.97,
+   "latheport": 2.35,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "tcp: memory, private MB",
+   "vlc": 64.2,
+   "reelport": 94.7,
+   "latheport": 129.9,
+   "reelport_vs_vlc": "loss",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "tcp: freezes over 1 s, 1 % loss and reordering",
+   "vlc": 1,
+   "reelport": 0,
+   "latheport": 1,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "tie"
+  },
+  {
+   "what": "tcp: longest gap, s, 1 % loss and reordering",
+   "vlc": 1.247,
+   "reelport": 0.676,
+   "latheport": 1.006,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "tcp: recovery after a dropped connection, s (the run's length when never)",
+   "vlc": 0.077,
+   "reelport": 0.122,
+   "latheport": 0.089,
+   "reelport_vs_vlc": "tie",
+   "latheport_vs_vlc": "tie"
+  },
+  {
+   "what": "udp: first picture, ms (median)",
+   "vlc": "not tested",
+   "reelport": 1152.3,
+   "latheport": 1386.9,
+   "reelport_vs_vlc": null,
+   "latheport_vs_vlc": null
+  },
+  {
+   "what": "udp: latency on screen, ms (median)",
+   "vlc": "not tested",
+   "reelport": 1090.7,
+   "latheport": 980.9,
+   "reelport_vs_vlc": null,
+   "latheport_vs_vlc": null
+  },
+  {
+   "what": "udp: latency on screen, ms (worst)",
+   "vlc": "not tested",
+   "reelport": 1103.2,
+   "latheport": 994.4,
+   "reelport_vs_vlc": null,
+   "latheport_vs_vlc": null
+  },
+  {
+   "what": "udp: CPU, % of one core",
+   "vlc": "not tested",
+   "reelport": 2.25,
+   "latheport": 2.77,
+   "reelport_vs_vlc": null,
+   "latheport_vs_vlc": null
+  },
+  {
+   "what": "udp: memory, private MB",
+   "vlc": "not tested",
+   "reelport": 94.6,
+   "latheport": 130.9,
+   "reelport_vs_vlc": null,
+   "latheport_vs_vlc": null
+  },
+  {
+   "what": "udp: freezes over 1 s, 1 % loss and reordering",
+   "vlc": "not tested",
+   "reelport": 4,
+   "latheport": 0,
+   "reelport_vs_vlc": null,
+   "latheport_vs_vlc": null
+  },
+  {
+   "what": "udp: longest gap, s, 1 % loss and reordering",
+   "vlc": "not tested",
+   "reelport": 2.054,
+   "latheport": 0.365,
+   "reelport_vs_vlc": null,
+   "latheport_vs_vlc": null
+  },
+  {
+   "what": "udp: recovery after a dropped connection, s (the run's length when never)",
+   "vlc": "not tested",
+   "reelport": 0.082,
+   "latheport": 0.082,
+   "reelport_vs_vlc": null,
+   "latheport_vs_vlc": null
+  }
+ ],
+ "verdicts": {
+  "reelport_vs_vlc": {
+   "win": 5,
+   "tie": 1,
+   "loss": 2,
+   "not tested": 8
+  },
+  "latheport_vs_vlc": {
+   "win": 4,
+   "tie": 2,
+   "loss": 2,
+   "not tested": 8
+  }
+ },
+ "not_tested": "VLC over UDP opens its sockets on every interface (not allowed here): not tested"
+}

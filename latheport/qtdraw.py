@@ -34,7 +34,7 @@ def app():
         return existing
     if threading.current_thread() is not threading.main_thread():
         raise ConversionError("Drawing this needs Latheport's main thread")
-    if sys.platform != "win32" and not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+    if sys.platform.startswith("linux") and not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     _APP.append(QApplication(["latheport"]))  # one made and dropped leaves the next with no fonts
     return _APP[0]

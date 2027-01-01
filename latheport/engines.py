@@ -1,18 +1,17 @@
-"""External conversion engines: find them, run them, install them with winget (or, for the ones
-winget doesn't carry, download their official release: gmsh for CAD parts, and the smart tools)."""
+"""External conversion engines: find them, run them, install them with winget (or, for the smart
+tools, which winget doesn't carry, download their official release)."""
 
 from __future__ import annotations
 
 import glob
-import hashlib
 import os
 import shutil
 import subprocess
 import sys
-import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from . import paths
 from .errors import ConversionError
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -35,7 +34,7 @@ class Engine:
 
 
 # Engines Latheport unpacks into its own folder: per user, no installer, no admin prompt
-ENGINE_HOME = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "Latheport", "engines")
+ENGINE_HOME = os.path.join(paths.data_dir(), "engines")
 
 
 ENGINES: dict[str, Engine] = {e.key: e for e in [
@@ -44,11 +43,6 @@ ENGINES: dict[str, Engine] = {e.key: e for e in [
         r"%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg*\*\bin\ffmpeg.exe",
         r"%ProgramFiles%\ffmpeg\bin\ffmpeg.exe",
     )),
-    Engine("libreoffice", "LibreOffice", "soffice", "TheDocumentFoundation.LibreOffice", "~350 MB", (
-        r"%ProgramFiles%\LibreOffice\program\soffice.exe",
-        r"%ProgramFiles(x86)%\LibreOffice\program\soffice.exe",
-    )),
-    Engine("gmsh", "gmsh", "gmsh", "", "~90 MB"),  # a Python module and its DLL: see find_gmsh
     Engine("winrar", "WinRAR", "rar", "", "", (
         r"%ProgramFiles%\WinRAR\Rar.exe",
         r"%ProgramFiles(x86)%\WinRAR\Rar.exe",
@@ -119,9 +113,6 @@ def behind_shim(path: str) -> str:
 def find(key: str) -> str | None:
     if key in _cache:
         return _cache[key]
-    if key == "gmsh":
-        _cache[key] = find_gmsh()
-        return _cache[key]
     eng = ENGINES[key]
     if eng.smart:
         from . import smart
@@ -152,6 +143,17 @@ def require(key: str) -> str:
     return exe
 
 
+def to_reelport() -> None:
+    """Tells reelport where FFmpeg is, for what it can't decode itself (DNxHR, CineForm and the like): nothing when it knows."""
+    import contextlib
+
+    import reelport
+    path = find("ffmpeg")
+    if (reelport.ffmpeg() or None) != path:
+        with contextlib.suppress(reelport.ReelportError):
+            reelport.set_ffmpeg(path)
+
+
 def refresh() -> None:
     _cache.clear()
     _reg_path.clear()
@@ -177,88 +179,6 @@ def size_text(key: str) -> str:
     return eng.size
 
 
-# ---- gmsh (STEP, IGES and BREP to a mesh): a Python module and its 85 MB DLL, downloaded the
-# first time a CAD part is converted rather than shipped with every copy of Latheport. The
-# wheel on PyPI is pinned by version and SHA-256; only gmsh.py, the DLL and gmsh's license and
-# credits are taken out of it.
-
-GMSH_WHEEL = (("https://files.pythonhosted.org/packages/78/e9/63c763c0d75544680800651d5ea8c7c3203ae4b5e054706f19a54021a7fb/"
-               "gmsh-4.15.2-py2.py3-none-win_amd64.whl"),
-              "7b36083bb410fa27c5d0e052929d1a9844a5b09169d66017b72b41aabd49d711")
-GMSH_KEEP = ("gmsh.py", "LICENSE.txt", "CREDITS.txt")
-
-
-def find_gmsh() -> str | None:
-    """gmsh.py: the one Latheport downloaded, or (when Latheport runs from source) the pip
-    package's. The frozen app has no gmsh of its own."""
-    folder = os.path.join(ENGINE_HOME, "gmsh")
-    if os.path.isfile(os.path.join(folder, "gmsh.py")) and glob.glob(os.path.join(folder, "gmsh-*.dll")):
-        return os.path.join(folder, "gmsh.py")
-    if getattr(sys, "frozen", False):
-        return None
-    import importlib.util
-    try:
-        spec = importlib.util.find_spec("gmsh")
-    except (ImportError, ValueError):
-        return None
-    return spec.origin if spec and spec.origin else None
-
-
-def load_gmsh():
-    """The gmsh module, imported from where find_gmsh() says it is."""
-    path = find("gmsh")
-    if not path:
-        from .errors import EngineMissingError
-        raise EngineMissingError(["gmsh"])
-    if "gmsh" in sys.modules:
-        return sys.modules["gmsh"]
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("gmsh", path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules["gmsh"] = module
-    try:
-        spec.loader.exec_module(module)
-    except BaseException:
-        del sys.modules["gmsh"]
-        raise
-    return module
-
-
-def _download_gmsh(log: Callable[[str], None] | None) -> None:
-    import urllib.request
-
-    import packport
-    url, sha256 = GMSH_WHEEL
-    with tempfile.TemporaryDirectory(prefix="latheport-gmsh-") as tmp:
-        wheel = os.path.join(tmp, url.rsplit("/", 1)[-1])
-        if log:
-            log(f"Downloading {url.rsplit('/', 1)[-1]}")
-        h = hashlib.sha256()
-        with urllib.request.urlopen(url, timeout=60) as r, open(wheel, "wb") as f:
-            while chunk := r.read(1 << 20):
-                h.update(chunk)
-                f.write(chunk)
-        if h.hexdigest() != sha256:
-            raise ConversionError("The gmsh download didn't match its published checksum")
-        dest = os.path.join(ENGINE_HOME, "gmsh")
-        shutil.rmtree(dest, ignore_errors=True)
-        os.makedirs(dest)
-        found = set()
-        try:
-            with packport.open(wheel) as archive:
-                for item, stream in archive.files():
-                    leaf = item.name.rsplit("/", 1)[-1]
-                    if leaf in GMSH_KEEP or (leaf.startswith("gmsh-") and leaf.endswith(".dll")):
-                        with open(os.path.join(dest, leaf), "xb") as out:
-                            shutil.copyfileobj(stream, out, 1 << 20)
-                        found.add("dll" if leaf.endswith(".dll") else leaf)
-        except packport.PackportError as exc:
-            raise ConversionError(f"Couldn't unpack the gmsh download: {exc}") from None
-        if not {"gmsh.py", "dll"} <= found:
-            shutil.rmtree(dest, ignore_errors=True)
-            raise ConversionError("The gmsh download has no gmsh.py or no DLL")
-
-
 def _smart(key: str) -> Callable[[Callable[[str], None] | None], None]:
     def download(log: Callable[[str], None] | None) -> None:
         from . import smart
@@ -267,9 +187,7 @@ def _smart(key: str) -> Callable[[Callable[[str], None] | None], None]:
 
 
 DOWNLOADERS: dict[str, Callable[[Callable[[str], None] | None], None]] = {
-    "gmsh": _download_gmsh,
-    **{e.key: _smart(e.key) for e in ENGINES.values() if e.smart},
-}
+    e.key: _smart(e.key) for e in ENGINES.values() if e.smart}
 
 
 def install(key: str, log: Callable[[str], None] | None = None) -> bool:
@@ -298,7 +216,29 @@ def install(key: str, log: Callable[[str], None] | None = None) -> bool:
             log(line)
     proc.wait()
     refresh()
+    if available(key):
+        remember_winget(eng.winget_id)
     return available(key)
+
+
+def remember_winget(winget_id: str, record: str | None = None) -> None:
+    """Notes a program winget installed for Latheport (%LOCALAPPDATA%\\Latheport\\winget.json), so the uninstall
+    window can offer to remove it too (a tick box, off by default: footprint.winget_programs)."""
+    import json
+    record = record or os.path.join(os.path.dirname(ENGINE_HOME), "winget.json")
+    try:
+        with open(record, encoding="utf-8") as f:
+            ids = [i for i in json.load(f) if isinstance(i, str)]
+    except (OSError, ValueError, TypeError):
+        ids = []
+    if winget_id in ids:
+        return
+    try:
+        os.makedirs(os.path.dirname(record), exist_ok=True)
+        with open(record, "w", encoding="utf-8") as f:
+            json.dump([*ids, winget_id], f)
+    except OSError:
+        pass
 
 
 def _length(seconds: float) -> str:
@@ -315,6 +255,7 @@ def run(args: list[str], timeout: float | None = None, cwd: str | None = None,
     cmd = [str(a) for a in args]
     with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8",
                           errors="replace", creationflags=NO_WINDOW, cwd=cwd,
+                          start_new_session=sys.platform != "win32",  # cancel._kill_group ends its children too
                           env={**os.environ, **env} if env else None,
                           stdin=subprocess.DEVNULL) as p, cancel.track(p):  # a question gets no answer, not a hang
         try:

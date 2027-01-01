@@ -14,7 +14,7 @@ from ..losses import loss
 from ..registry import converter, note, option, take
 from .images import ICONS, READ, enable_heif
 from .media import AUDIO_IN, VIDEO_IN
-from .subtitles import PYSUBS2, STYLED_SUBS, TEXT_SUBS
+from .subtitles import STYLED_SUBS, TEXT_SUBS
 
 OCR_IN = READ - set(ICONS) - {"xbm", "xpm"}  # pictures with something to read; not icons or 1-bit marks
 LINE = 42        # characters a subtitle line holds (the usual limit for reading at a glance)
@@ -83,12 +83,8 @@ def cues(said) -> list[tuple[float, float, str]]:
 
 
 def write_subtitles(said, dst: Path, fmt: str) -> None:
-    import pysubs2
-    subs = pysubs2.SSAFile()
-    for start, end, text in cues(said):
-        subs.append(pysubs2.SSAEvent(start=round(start * 1000), end=round(end * 1000),
-                                     text=text.replace("\n", "\\N")))
-    subs.save(str(dst), encoding="utf-8", format_=PYSUBS2[fmt])
+    from .. import subwrite
+    subwrite.save(subwrite.from_cues(cues(said)), dst, fmt)
 
 
 def transcript(said) -> str:

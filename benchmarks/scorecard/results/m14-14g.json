@@ -1,0 +1,2743 @@
+{
+ "stage": "14f",
+ "date": "2026-12-05",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.669,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "players": [
+  "vlc",
+  "latheport"
+ ],
+ "runs": 5,
+ "nav_runs": 3,
+ "seconds": 20,
+ "capture": "PrintWindow (PW_RENDERFULLCONTENT) of VLC's video window and of reelport's window's client area inside Latheport's player",
+ "discs": [
+  {
+   "disc": "dvd-ntsc",
+   "form": "folder",
+   "kind": "dvd",
+   "first": {
+    "what": "root menu",
+    "vlc_target": "the disc's own start",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 672.7,
+      "second": 100
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 688.5,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 659.7,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 674.4,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 843.1,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 660.7,
+       "second": 100
+      }
+     ],
+     "median_ms": 674.4,
+     "p90_ms": 843.1,
+     "n": 5,
+     "failed": 0
+    },
+    "latheport": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 427.8,
+      "second": 100,
+      "player_ready_ms": 864.6
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 362.3,
+       "second": 100,
+       "player_ready_ms": 724.7
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 360.4,
+       "second": 100,
+       "player_ready_ms": 776.1
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 386.4,
+       "second": 100,
+       "player_ready_ms": 972.8
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 387.6,
+       "second": 100,
+       "player_ready_ms": 916.7
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 357.1,
+       "second": 100,
+       "player_ready_ms": 714.3
+      }
+     ],
+     "median_ms": 362.3,
+     "p90_ms": 387.6,
+     "n": 5,
+     "failed": 0,
+     "player_ready": {
+      "median_ms": 776.1,
+      "p90_ms": 972.8,
+      "n": 5
+     }
+    },
+    "control_wrong_target": {
+     "name": "latheport_dvd-ntsc_folder_first_wrong_target",
+     "status": "pass",
+     "detail": "seconds (142, 147): not seen"
+    }
+   },
+   "menu": {
+    "sessions": {
+     "vlc": [
+      {
+       "player": "vlc",
+       "controls": [
+        {
+         "name": "vlc_button_wrong_target",
+         "status": "pass",
+         "detail": "button 4 lit: None"
+        }
+       ],
+       "first_menu_ms": 729.8,
+       "button_ms": 15.9,
+       "menu_to_title_ms": 100.1,
+       "menu_key_ms": 104.2,
+       "ok": true,
+       "resume_ms": null,
+       "resume": "not available in VLC 3.0.24",
+       "left_second": 20
+      },
+      {
+       "player": "vlc",
+       "controls": [
+        {
+         "name": "vlc_button_wrong_target",
+         "status": "pass",
+         "detail": "button 4 lit: None"
+        }
+       ],
+       "first_menu_ms": 680.2,
+       "button_ms": 13.5,
+       "menu_to_title_ms": 102.8,
+       "menu_key_ms": 104.4,
+       "ok": true,
+       "resume_ms": null,
+       "resume": "not available in VLC 3.0.24",
+       "left_second": 20
+      },
+      {
+       "player": "vlc",
+       "controls": [
+        {
+         "name": "vlc_button_wrong_target",
+         "status": "pass",
+         "detail": "button 4 lit: None"
+        }
+       ],
+       "first_menu_ms": 731.6,
+       "button_ms": 11.3,
+       "menu_to_title_ms": 71.8,
+       "menu_key_ms": 98.8,
+       "ok": true,
+       "resume_ms": null,
+       "resume": "not available in VLC 3.0.24",
+       "left_second": 20
+      }
+     ],
+     "latheport": [
+      {
+       "player": "latheport",
+       "controls": [
+        {
+         "name": "latheport_button_wrong_target",
+         "status": "pass",
+         "detail": "button 4 lit: None"
+        }
+       ],
+       "first_menu_ms": 376.5,
+       "button_ms": 22.8,
+       "menu_to_title_ms": 47.4,
+       "menu_key_ms": 47.3,
+       "resume_ms": 42.0,
+       "resume_second": 19,
+       "left_second": 20,
+       "ok": true
+      },
+      {
+       "player": "latheport",
+       "controls": [
+        {
+         "name": "latheport_button_wrong_target",
+         "status": "pass",
+         "detail": "button 4 lit: None"
+        }
+       ],
+       "first_menu_ms": 375.6,
+       "button_ms": 22.8,
+       "menu_to_title_ms": 48.6,
+       "menu_key_ms": 47.7,
+       "resume_ms": 46.5,
+       "resume_second": 19,
+       "left_second": 20,
+       "ok": true
+      },
+      {
+       "player": "latheport",
+       "controls": [
+        {
+         "name": "latheport_button_wrong_target",
+         "status": "pass",
+         "detail": "button 4 lit: None"
+        }
+       ],
+       "first_menu_ms": 384.7,
+       "button_ms": 22.6,
+       "menu_to_title_ms": 47.2,
+       "menu_key_ms": 65.6,
+       "resume_ms": 45.2,
+       "resume_second": 19,
+       "left_second": 20,
+       "ok": true
+      }
+     ]
+    },
+    "lines": {
+     "first_menu_ms": {
+      "vlc": {
+       "median_ms": 729.8,
+       "p90_ms": 731.6,
+       "n": 3,
+       "failed": 0
+      },
+      "latheport": {
+       "median_ms": 376.5,
+       "p90_ms": 384.7,
+       "n": 3,
+       "failed": 0
+      }
+     },
+     "button_ms": {
+      "vlc": {
+       "median_ms": 13.5,
+       "p90_ms": 15.9,
+       "n": 3,
+       "failed": 0
+      },
+      "latheport": {
+       "median_ms": 22.8,
+       "p90_ms": 22.8,
+       "n": 3,
+       "failed": 0
+      }
+     },
+     "menu_to_title_ms": {
+      "vlc": {
+       "median_ms": 100.1,
+       "p90_ms": 102.8,
+       "n": 3,
+       "failed": 0
+      },
+      "latheport": {
+       "median_ms": 47.4,
+       "p90_ms": 48.6,
+       "n": 3,
+       "failed": 0
+      }
+     },
+     "menu_key_ms": {
+      "vlc": {
+       "median_ms": 104.2,
+       "p90_ms": 104.4,
+       "n": 3,
+       "failed": 0
+      },
+      "latheport": {
+       "median_ms": 47.7,
+       "p90_ms": 65.6,
+       "n": 3,
+       "failed": 0
+      }
+     },
+     "resume_ms": {
+      "vlc": {
+       "median_ms": null,
+       "p90_ms": null,
+       "n": 0,
+       "failed": 3
+      },
+      "latheport": {
+       "median_ms": 45.2,
+       "p90_ms": 46.5,
+       "n": 3,
+       "failed": 0
+      }
+     }
+    }
+   },
+   "nav": {
+    "sessions": {
+     "vlc": [
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 570.2,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 499.7,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 540.1,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 576.0,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_dvd-ntsc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 580.2,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 505.3,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 534.8,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 575.8,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_dvd-ntsc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 568.0,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 505.1,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 534.4,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 569.2,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_dvd-ntsc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ],
+     "latheport": [
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 12.1,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 11.1,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 23.0,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 59.5,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_dvd-ntsc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 22.1,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 23.6,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 24.5,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 58.6,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_dvd-ntsc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 12.2,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 24.8,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 22.2,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 48.0,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_dvd-ntsc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ]
+    },
+    "lines": {
+     "chapter_next": {
+      "vlc": {
+       "median_ms": 570.2,
+       "p90_ms": 580.2,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 12.2,
+       "p90_ms": 22.1,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "chapter_prev": {
+      "vlc": {
+       "median_ms": 505.1,
+       "p90_ms": 505.3,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 23.6,
+       "p90_ms": 24.8,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "seek": {
+      "vlc": {
+       "median_ms": 534.8,
+       "p90_ms": 540.1,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        36,
+        36,
+        36
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 23.0,
+       "p90_ms": 24.5,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        35,
+        36,
+        36
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "switch": {
+      "vlc": {
+       "median_ms": 575.8,
+       "p90_ms": 576.0,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        64,
+        64,
+        64
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 58.6,
+       "p90_ms": 59.5,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        64,
+        64,
+        64
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     }
+    }
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 17.3,
+      "cpu_pct_ticks_reference": 16.93,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 51.2,
+      "rss_mb": 132.9,
+      "ok": true,
+      "title_length": 60,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 87,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 686,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.02,
+      "cpu_pct_of_one_core": 16.98,
+      "cpu_pct_ticks_reference": 17.24,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 50.9,
+      "rss_mb": 132.6,
+      "ok": true,
+      "title_length": 60,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 87,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 686,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "latheport": [
+     {
+      "seconds": 20.01,
+      "cpu_pct_of_one_core": 3.8,
+      "cpu_pct_ticks_reference": 3.67,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 73.3,
+      "rss_mb": 163.3,
+      "ok": true,
+      "title_length": 60,
+      "fps": 29.97002997002997,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 90,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 689,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 3.72,
+      "cpu_pct_ticks_reference": 3.05,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 73.2,
+      "rss_mb": 163.8,
+      "ok": true,
+      "title_length": 60,
+      "fps": 29.97002997002997,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 90,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 689,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "dvd-ntsc",
+   "form": "image",
+   "kind": "dvd",
+   "first": {
+    "what": "root menu",
+    "vlc_target": "the disc's own start",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 634.5,
+      "second": 100
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 628.6,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 650.6,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 628.8,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 631.7,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 672.7,
+       "second": 100
+      }
+     ],
+     "median_ms": 631.7,
+     "p90_ms": 672.7,
+     "n": 5,
+     "failed": 0
+    },
+    "latheport": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 355.5,
+      "second": 100,
+      "player_ready_ms": 701.7
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 355.1,
+       "second": 100,
+       "player_ready_ms": 747.8
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 363.1,
+       "second": 100,
+       "player_ready_ms": 1083.8
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 347.8,
+       "second": 100,
+       "player_ready_ms": 699.0
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 346.8,
+       "second": 100,
+       "player_ready_ms": 529.0
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 348.4,
+       "second": 100,
+       "player_ready_ms": 1080.7
+      }
+     ],
+     "median_ms": 348.4,
+     "p90_ms": 363.1,
+     "n": 5,
+     "failed": 0,
+     "player_ready": {
+      "median_ms": 747.8,
+      "p90_ms": 1083.8,
+      "n": 5
+     }
+    },
+    "control_wrong_target": {
+     "name": "latheport_dvd-ntsc_image_first_wrong_target",
+     "status": "pass",
+     "detail": "seconds (142, 147): not seen"
+    }
+   },
+   "nav": {
+    "sessions": {
+     "vlc": [
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 605.2,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 493.3,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 539.2,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 569.0,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_dvd-ntsc_image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 575.7,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 493.0,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 535.4,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 586.4,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_dvd-ntsc_image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 604.5,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 499.1,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 522.6,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 581.5,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_dvd-ntsc_image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "vlc_dvd-ntsc_image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ],
+     "latheport": [
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 11.5,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 23.0,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 22.3,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 103.1,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_dvd-ntsc_image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 11.4,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 11.9,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 21.0,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 59.8,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_dvd-ntsc_image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 10.6,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 22.9,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 21.9,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "command": "title 2",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 56.3,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_dvd-ntsc_image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_dvd-ntsc_image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ]
+    },
+    "lines": {
+     "chapter_next": {
+      "vlc": {
+       "median_ms": 604.5,
+       "p90_ms": 605.2,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 11.4,
+       "p90_ms": 11.5,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "chapter_prev": {
+      "vlc": {
+       "median_ms": 493.3,
+       "p90_ms": 499.1,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 22.9,
+       "p90_ms": 23.0,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "seek": {
+      "vlc": {
+       "median_ms": 535.4,
+       "p90_ms": 539.2,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        36,
+        36,
+        36
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 21.9,
+       "p90_ms": 22.3,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        35,
+        36,
+        36
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "switch": {
+      "vlc": {
+       "median_ms": 581.5,
+       "p90_ms": 586.4,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        64,
+        64,
+        64
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 59.8,
+       "p90_ms": 103.1,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        64,
+        64,
+        64
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     }
+    }
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.04,
+      "cpu_pct_of_one_core": 16.93,
+      "cpu_pct_ticks_reference": 17.94,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 50.7,
+      "rss_mb": 132.4,
+      "ok": true,
+      "title_length": 60,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 87,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 686,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.02,
+      "cpu_pct_of_one_core": 16.95,
+      "cpu_pct_ticks_reference": 16.31,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 51.2,
+      "rss_mb": 132.9,
+      "ok": true,
+      "title_length": 60,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 87,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 686,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "latheport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 3.67,
+      "cpu_pct_ticks_reference": 3.51,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 72.7,
+      "rss_mb": 162.9,
+      "ok": true,
+      "title_length": 60,
+      "fps": 29.97002997002997,
+      "frames": {
+       "displayed": 600,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 90,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 690,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.01,
+      "cpu_pct_of_one_core": 3.59,
+      "cpu_pct_ticks_reference": 3.75,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 65.3,
+      "rss_mb": 144.2,
+      "ok": true,
+      "title_length": 60,
+      "fps": 29.97002997002997,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 90,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 689,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "bd-h264",
+   "form": "folder",
+   "kind": "bluray",
+   "first": {
+    "what": "the main feature (playlist 0)",
+    "vlc_target": "its title",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 689.1,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 659.6,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 671.6,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 673.9,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 688.9,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 636.7,
+       "second": 1
+      }
+     ],
+     "median_ms": 671.6,
+     "p90_ms": 688.9,
+     "n": 5,
+     "failed": 0
+    },
+    "latheport": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 370.3,
+      "second": 0,
+      "player_ready_ms": 773.1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 379.1,
+       "second": 0,
+       "player_ready_ms": 824.2
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 370.0,
+       "second": 0,
+       "player_ready_ms": 798.8
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 357.2,
+       "second": 0,
+       "player_ready_ms": 1069.4
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 366.7,
+       "second": 0,
+       "player_ready_ms": 847.9
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 347.8,
+       "second": 0,
+       "player_ready_ms": 742.5
+      }
+     ],
+     "median_ms": 366.7,
+     "p90_ms": 379.1,
+     "n": 5,
+     "failed": 0,
+     "player_ready": {
+      "median_ms": 824.2,
+      "p90_ms": 1069.4,
+      "n": 5
+     }
+    },
+    "control_wrong_target": {
+     "name": "latheport_bd-h264_folder_first_wrong_target",
+     "status": "pass",
+     "detail": "seconds (90, 95): not seen"
+    }
+   },
+   "nav": {
+    "sessions": {
+     "vlc": [
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 1588.2,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 1458.4,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 1557.7,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 1538.9,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 1458.7,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 1557.4,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 1537.6,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 1464.9,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 1587.6,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ],
+     "latheport": [
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 22.1,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 14.9,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 25.3,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 214.9,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 11.4,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 23.0,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 22.1,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 47.5,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "latheport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 12.1,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 22.6,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 22.9,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 48.5,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "latheport_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "latheport_bd-h264_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ]
+    },
+    "lines": {
+     "chapter_next": {
+      "vlc": {
+       "median_ms": 1538.9,
+       "p90_ms": 1588.2,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 12.1,
+       "p90_ms": 22.1,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        14,
+        14,
+        14
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "chapter_prev": {
+      "vlc": {
+       "median_ms": 1458.7,
+       "p90_ms": 1464.9,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 22.6,
+       "p90_ms": 23.0,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        14,
+        14,
+        14
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "seek": {
+      "vlc": {
+       "median_ms": 1557.7,
+       "p90_ms": 1587.6,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        36,
+        36,
+        36
+       ],
+       "not_tested": [],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 22.9,
+       "p90_ms": 25.3,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        35,
+        35,
+        35
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     },
+     "switch": {
+      "vlc": {
+       "median_ms": null,
+       "p90_ms": null,
+       "n": 0,
+       "failed": 0,
+       "landed": [
+        null,
+        null,
+        null
+       ],
+       "not_tested": [
+        "title 2 not found in VLC's list",
+        "title 2 not found in VLC's list",
+        "title 2 not found in VLC's list"
+       ],
+       "session_failed": []
+      },
+      "latheport": {
+       "median_ms": 48.5,
+       "p90_ms": 214.9,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        64,
+        64,
+        64
+       ],
+       "not_tested": [],
+       "session_failed": []
+      }
+     }
+    }
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.84,
+      "cpu_pct_ticks_reference": 4.84,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 90.3,
+      "rss_mb": 172.4,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 482,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 64,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 546,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.78,
+      "cpu_pct_ticks_reference": 5.23,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 87.2,
+      "rss_mb": 169.3,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 482,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 63,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 545,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "latheport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 3.54,
+      "cpu_pct_ticks_reference": 2.97,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 85.6,
+      "rss_mb": 177.2,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.01,
+      "cpu_pct_of_one_core": 3.54,
+      "cpu_pct_ticks_reference": 2.66,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 85.4,
+      "rss_mb": 177.7,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "ia-chp-esc-training",
+   "form": "image",
+   "kind": "dvd",
+   "first": {
+    "what": "the first picture (any)",
+    "vlc_target": "the disc's own start",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 632.9,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 699.1,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 647.0,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 627.8,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 624.5,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 660.9,
+       "second": null
+      }
+     ],
+     "median_ms": 647.0,
+     "p90_ms": 699.1,
+     "n": 5,
+     "failed": 0
+    },
+    "latheport": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 377.6,
+      "second": null,
+      "player_ready_ms": 613.1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 374.1,
+       "second": null,
+       "player_ready_ms": 718.8
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 351.2,
+       "second": null,
+       "player_ready_ms": 762.0
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 341.1,
+       "second": null,
+       "player_ready_ms": 694.9
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 345.1,
+       "second": null,
+       "player_ready_ms": 714.6
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 347.5,
+       "second": null,
+       "player_ready_ms": 791.9
+      }
+     ],
+     "median_ms": 347.5,
+     "p90_ms": 374.1,
+     "n": 5,
+     "failed": 0,
+     "player_ready": {
+      "median_ms": 718.8,
+      "p90_ms": 791.9,
+      "n": 5
+     }
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "no seconds on the picture of a downloaded disc"
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 15.44,
+      "cpu_pct_ticks_reference": 17.47,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 51.5,
+      "rss_mb": 133.2,
+      "ok": true,
+      "title_length": null,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 601,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 189,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 790,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 14.88,
+      "cpu_pct_ticks_reference": 14.35,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 51.9,
+      "rss_mb": 133.7,
+      "ok": true,
+      "title_length": null,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 600,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 189,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 789,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "latheport": [
+     {
+      "seconds": 20.01,
+      "cpu_pct_of_one_core": 3.63,
+      "cpu_pct_ticks_reference": 3.67,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 65.1,
+      "rss_mb": 142.8,
+      "ok": true,
+      "title_length": null,
+      "fps": null,
+      "frames": {
+       "displayed": 600,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 172,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 772,
+        "lost": 0
+       }
+      }
+     },
+     {
+      "seconds": 20.01,
+      "cpu_pct_of_one_core": 3.63,
+      "cpu_pct_ticks_reference": 3.91,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 71.7,
+      "rss_mb": 160.4,
+      "ok": true,
+      "title_length": null,
+      "fps": null,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 172,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 771,
+        "lost": 0
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "refused": [
+  {
+   "disc": "dvd-protected, bd-protected",
+   "why": "the protected-looking controls are never opened by a player here (tests/test_player14f.py checks the sentence)"
+  }
+ ],
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "99.58% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "199.9 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "printwindow_detector_black_window",
+   "status": "pass",
+   "detail": "no picture on a black window, want none"
+  },
+  {
+   "name": "printwindow_detector_flat_grey_window",
+   "status": "pass",
+   "detail": "no picture on a flat_grey window, want none"
+  },
+  {
+   "name": "printwindow_detector_colour_bars_window",
+   "status": "pass",
+   "detail": "picture after 0.005 s on a colour_bars window, want a picture"
+  }
+ ],
+ "minutes": 17.3
+}
