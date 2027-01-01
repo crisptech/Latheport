@@ -87,3 +87,18 @@ def test_gpx_to_gpx_keeps_the_extension_and_the_symbol():
     assert (back.points[0].sym, back.points[0].desc) == ("Summit", "Windy, bring a coat")
     point = back.lines[0].segments[0][0]
     assert (point.hr, point.cad) == ("152", "88")
+
+
+def test_map_files_without_a_place_for_them_say_so(tmp_path):
+    source = tmp_path / "ride.gpx"
+    source.write_bytes(_gpx('<wpt lat="1" lon="2"><name>Hut</name><sym>Lodge</sym></wpt>'
+                            '<trk><trkseg><trkpt lat="1" lon="2"><extensions><t:TrackPointExtension>'
+                            '<t:hr>120</t:hr></t:TrackPointExtension></extensions></trkpt>'
+                            '<trkpt lat="1.1" lon="2"/></trkseg></trk>'))
+    for fmt in ("kml", "kmz", "geojson"):
+        report = Report()
+        convert(source, fmt, out_dir=tmp_path / fmt, report=report)
+        assert [n for n in report.notes if "symbols, heart rate" in n], (fmt, report.notes)
+    report = Report()
+    convert(source, "csv", out_dir=tmp_path / "csv", report=report)  # CONTROL: a table has columns for them
+    assert not [n for n in report.notes if "no place" in n]

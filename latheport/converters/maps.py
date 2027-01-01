@@ -535,6 +535,11 @@ def read_map(src: Path, fmt: str) -> Map:
            if s in ("kml", "kmz") else [])
 def map_convert(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     m = read_map(src, src_fmt)
+    if dst_fmt not in ("gpx", "csv"):
+        held = [label for label, attr in (("symbols", "sym"), ("heart rate", "hr"), ("cadence", "cad"))
+                if any(getattr(p, attr) for p in _all_points(m))]
+        if held:
+            note(f"{dst_fmt.upper()} has no place for these, so they are left out: {', '.join(held)}")
     if dst_fmt == "kmz":
         with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("doc.kml", write_kml(m))
