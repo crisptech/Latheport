@@ -1,0 +1,1379 @@
+{
+ "scorecard": "M12 stage 12a: VLC on the codecs reelport can't decode yet",
+ "date": "2026-11-30T21:12:56-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.665,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "settings": {
+  "runs": 3,
+  "seconds": 10,
+  "order": "players take turns, the order flipping each run, one untimed launch each first",
+  "ffmpeg_threads": [
+   1,
+   8
+  ],
+  "players": [
+   "vlc-sw",
+   "reelport-hevc-own"
+  ]
+ },
+ "files": {
+  "hevc-1080p.mp4": {
+   "what": "HEVC in MP4 (phones, cameras, video sites)",
+   "first_frame": {
+    "vlc-sw": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 951.0
+      },
+      {
+       "ok": true,
+       "ms": 958.7
+      },
+      {
+       "ok": true,
+       "ms": 963.6
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 1029.3
+     },
+     "median_ms": 958.7,
+     "p90_ms": 963.6,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport-hevc-own": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 367.6
+      },
+      {
+       "ok": true,
+       "ms": 402.7
+      },
+      {
+       "ok": true,
+       "ms": 402.6
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 414.0
+     },
+     "median_ms": 402.6,
+     "p90_ms": 402.7,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc-sw": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 19.78,
+     "cpu_pct_ticks_reference": 16.82,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 224.1,
+     "rss_mb": 305.6,
+     "ok": true,
+     "frames": {
+      "displayed": 285,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 88,
+       "lost": 0,
+       "decoded": 247,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 3487,
+        "input bitrate": 6488,
+        "demux bytes read": 3413,
+        "demux bitrate": 6488,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 247,
+        "frames displayed": 88,
+        "frames lost": 0,
+        "audio decoded": 399,
+        "buffers played": 199,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 373,
+       "lost": 0,
+       "decoded": 819,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 11100,
+        "input bitrate": 6891,
+        "demux bytes read": 11019,
+        "demux bitrate": 7051,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 819,
+        "frames displayed": 373,
+        "frames lost": 0,
+        "audio decoded": 1313,
+        "buffers played": 656,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport-hevc-own": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 43.29,
+     "cpu_pct_ticks_reference": 41.4,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 84.8,
+     "rss_mb": 123.4,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "reelport's HEVC decoder, 4 threads; HEVC MP4, 1800 samples, 8 keyframes",
+        "sound": "AAC in MP4, 48000 Hz, 2 channels",
+        "position": 2.9659
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 390,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "reelport's HEVC decoder, 4 threads; HEVC MP4, 1800 samples, 8 keyframes",
+        "sound": "AAC in MP4, 48000 Hz, 2 channels",
+        "position": 12.9655
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "python.exe"
+     ]
+    }
+   },
+   "seek": {
+    "targets": [
+     {
+      "t": 30.0,
+      "on_keyframe": false,
+      "keyframe_before": 25.0,
+      "decode_forward_ms": 5000
+     },
+     {
+      "t": 15.0,
+      "on_keyframe": false,
+      "keyframe_before": 8.333,
+      "decode_forward_ms": 6667
+     },
+     {
+      "t": 45.0,
+      "on_keyframe": false,
+      "keyframe_before": 41.667,
+      "decode_forward_ms": 3333
+     }
+    ],
+    "reference": {
+     "frames": 1800,
+     "frame_ms": 33.33,
+     "keyframes": 8,
+     "keyframes_from": "packets",
+     "compared_pixels": 346,
+     "compared": "grey pixels that change",
+     "interlaced": false,
+     "decode_seconds": 3.31
+    },
+    "players": {
+     "vlc-sw": {
+      "warmup": {
+       "samples": [
+        {
+         "target": 30.0,
+         "before_s": 4.233,
+         "captures": 100,
+         "interval_ms": 12.0,
+         "interval_p90_ms": 17.6,
+         "unrecognised": 0,
+         "jumps_outside": [],
+         "ok": true,
+         "first_ms": 308.7,
+         "first_at_ms": 0.0,
+         "seek_ms": 308.7,
+         "landed_at_ms": 0.0,
+         "landed_frames": 0,
+         "landings": 1,
+         "d": 0.291,
+         "target_ms": 308.7,
+         "wrong_at_s": 35.0,
+         "wrong_d": 123.047,
+         "wrong_rejected": true,
+         "all_landings": [
+          {
+           "ms": 308.7,
+           "at_ms": 0.0,
+           "frames": 0,
+           "d": 0.291
+          }
+         ]
+        },
+        {
+         "target": 15.0,
+         "before_s": 31.3,
+         "captures": 91,
+         "interval_ms": 17.2,
+         "interval_p90_ms": 18.2,
+         "unrecognised": 0,
+         "jumps_outside": [],
+         "ok": true,
+         "first_ms": 425.0,
+         "first_at_ms": -66.7,
+         "seek_ms": 425.0,
+         "landed_at_ms": -66.7,
+         "landed_frames": -2,
+         "landings": 1,
+         "d": 0.351,
+         "target_ms": 442.7,
+         "wrong_at_s": 20.0,
+         "wrong_d": 132.802,
+         "wrong_rejected": true,
+         "all_landings": [
+          {
+           "ms": 425.0,
+           "at_ms": -66.7,
+           "frames": -2,
+           "d": 0.351
+          }
+         ]
+        },
+        {
+         "target": 45.0,
+         "before_s": 16.3,
+         "captures": 84,
+         "interval_ms": 12.9,
+         "interval_p90_ms": 17.9,
+         "unrecognised": 0,
+         "jumps_outside": [],
+         "ok": true,
+         "first_ms": 219.4,
+         "first_at_ms": -100.0,
+         "seek_ms": 219.4,
+         "landed_at_ms": -100.0,
+         "landed_frames": -3,
+         "landings": 1,
+         "d": 0.342,
+         "target_ms": 236.8,
+         "wrong_at_s": 50.0,
+         "wrong_d": 177.436,
+         "wrong_rejected": true,
+         "all_landings": [
+          {
+           "ms": 219.4,
+           "at_ms": -100.0,
+           "frames": -3,
+           "d": 0.342
+          }
+         ]
+        }
+       ],
+       "video_area": [
+        100,
+        100,
+        1280,
+        720
+       ],
+       "picture": [
+        100,
+        100,
+        1280,
+        720
+       ],
+       "picture_from": {
+        "seen": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "fitted": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "used": "seen"
+       },
+       "idle": {
+        "target": 2.733,
+        "before_s": 1.233,
+        "captures": 253,
+        "interval_ms": 11.8,
+        "interval_p90_ms": 12.4,
+        "unrecognised": 0,
+        "jumps_outside": [],
+        "ok": true,
+        "landings": 0,
+        "played_to_s": 4.233
+       },
+       "ok": true
+      },
+      "sessions": [
+       {
+        "samples": [
+         {
+          "target": 30.0,
+          "before_s": 1.233,
+          "captures": 111,
+          "interval_ms": 11.8,
+          "interval_p90_ms": 12.1,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 302.7,
+          "first_at_ms": -66.7,
+          "seek_ms": 302.7,
+          "landed_at_ms": -66.7,
+          "landed_frames": -2,
+          "landings": 1,
+          "d": 0.312,
+          "target_ms": 314.2,
+          "wrong_at_s": 35.0,
+          "wrong_d": 180.893,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 302.7,
+            "at_ms": -66.7,
+            "frames": -2,
+            "d": 0.312
+           }
+          ]
+         },
+         {
+          "target": 15.0,
+          "before_s": 31.3,
+          "captures": 119,
+          "interval_ms": 11.7,
+          "interval_p90_ms": 12.3,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 398.6,
+          "first_at_ms": -66.7,
+          "seek_ms": 398.6,
+          "landed_at_ms": -66.7,
+          "landed_frames": -2,
+          "landings": 1,
+          "d": 0.351,
+          "target_ms": 410.1,
+          "wrong_at_s": 20.0,
+          "wrong_d": 132.802,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 398.6,
+            "at_ms": -66.7,
+            "frames": -2,
+            "d": 0.351
+           }
+          ]
+         },
+         {
+          "target": 45.0,
+          "before_s": 16.3,
+          "captures": 96,
+          "interval_ms": 11.9,
+          "interval_p90_ms": 17.3,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 237.0,
+          "first_at_ms": 0.0,
+          "seek_ms": 237.0,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.321,
+          "target_ms": 237.0,
+          "wrong_at_s": 50.0,
+          "wrong_d": 123.397,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 237.0,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.321
+           }
+          ]
+         }
+        ],
+        "video_area": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture_from": {
+         "seen": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "fitted": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "used": "seen"
+        },
+        "ok": true
+       },
+       {
+        "samples": [
+         {
+          "target": 30.0,
+          "before_s": 1.233,
+          "captures": 112,
+          "interval_ms": 11.8,
+          "interval_p90_ms": 12.3,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 314.1,
+          "first_at_ms": -66.7,
+          "seek_ms": 314.1,
+          "landed_at_ms": -66.7,
+          "landed_frames": -2,
+          "landings": 1,
+          "d": 0.312,
+          "target_ms": 325.3,
+          "wrong_at_s": 35.0,
+          "wrong_d": 180.893,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 314.1,
+            "at_ms": -66.7,
+            "frames": -2,
+            "d": 0.312
+           }
+          ]
+         },
+         {
+          "target": 15.0,
+          "before_s": 31.3,
+          "captures": 118,
+          "interval_ms": 11.8,
+          "interval_p90_ms": 12.7,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 411.0,
+          "first_at_ms": -66.7,
+          "seek_ms": 411.0,
+          "landed_at_ms": -66.7,
+          "landed_frames": -2,
+          "landings": 1,
+          "d": 0.351,
+          "target_ms": 427.3,
+          "wrong_at_s": 20.0,
+          "wrong_d": 132.802,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 411.0,
+            "at_ms": -66.7,
+            "frames": -2,
+            "d": 0.351
+           }
+          ]
+         },
+         {
+          "target": 45.0,
+          "before_s": 16.3,
+          "captures": 92,
+          "interval_ms": 12.0,
+          "interval_p90_ms": 17.9,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 232.4,
+          "first_at_ms": -100.0,
+          "seek_ms": 232.4,
+          "landed_at_ms": -100.0,
+          "landed_frames": -3,
+          "landings": 1,
+          "d": 0.342,
+          "target_ms": 250.0,
+          "wrong_at_s": 50.0,
+          "wrong_d": 177.436,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 232.4,
+            "at_ms": -100.0,
+            "frames": -3,
+            "d": 0.342
+           }
+          ]
+         }
+        ],
+        "video_area": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture_from": {
+         "seen": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "fitted": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "used": "seen"
+        },
+        "ok": true
+       },
+       {
+        "samples": [
+         {
+          "target": 30.0,
+          "before_s": 1.233,
+          "captures": 112,
+          "interval_ms": 11.8,
+          "interval_p90_ms": 12.1,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 314.1,
+          "first_at_ms": -66.7,
+          "seek_ms": 314.1,
+          "landed_at_ms": -66.7,
+          "landed_frames": -2,
+          "landings": 1,
+          "d": 0.312,
+          "target_ms": 325.6,
+          "wrong_at_s": 35.0,
+          "wrong_d": 180.893,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 314.1,
+            "at_ms": -66.7,
+            "frames": -2,
+            "d": 0.312
+           }
+          ]
+         },
+         {
+          "target": 15.0,
+          "before_s": 31.3,
+          "captures": 118,
+          "interval_ms": 11.8,
+          "interval_p90_ms": 12.3,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 397.5,
+          "first_at_ms": -66.7,
+          "seek_ms": 397.5,
+          "landed_at_ms": -66.7,
+          "landed_frames": -2,
+          "landings": 1,
+          "d": 0.351,
+          "target_ms": 409.0,
+          "wrong_at_s": 20.0,
+          "wrong_d": 132.802,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 397.5,
+            "at_ms": -66.7,
+            "frames": -2,
+            "d": 0.351
+           }
+          ]
+         },
+         {
+          "target": 45.0,
+          "before_s": 16.3,
+          "captures": 92,
+          "interval_ms": 12.2,
+          "interval_p90_ms": 17.5,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 243.1,
+          "first_at_ms": -100.0,
+          "seek_ms": 243.1,
+          "landed_at_ms": -100.0,
+          "landed_frames": -3,
+          "landings": 1,
+          "d": 0.342,
+          "target_ms": 260.9,
+          "wrong_at_s": 50.0,
+          "wrong_d": 177.436,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 243.1,
+            "at_ms": -100.0,
+            "frames": -3,
+            "d": 0.342
+           }
+          ]
+         }
+        ],
+        "video_area": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture_from": {
+         "seen": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "fitted": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "used": "seen"
+        },
+        "ok": true
+       }
+      ],
+      "summary": {
+       "seek_median_ms": 314.1,
+       "seek_p90_ms": 398.6,
+       "first_median_ms": 314.1,
+       "target_median_ms": 325.3,
+       "target_reached": 9,
+       "landed_at_median_ms": -66.7,
+       "landed_at_range_ms": [
+        -100.0,
+        0.0
+       ],
+       "first_at_median_ms": -66.7,
+       "landed_frames_range": [
+        -3,
+        0
+       ],
+       "landed_on_target_frame": 1,
+       "previews": 0,
+       "interval_median_ms": 11.8,
+       "timed": 9,
+       "passed": 9,
+       "failed": 0,
+       "not_tested": 0,
+       "sessions_failed": 0,
+       "control_wrong_rejected": [
+        12,
+        12
+       ],
+       "control_idle": "pass"
+      }
+     },
+     "reelport-hevc-own": {
+      "warmup": {
+       "samples": [
+        {
+         "target": 30.0,
+         "before_s": 4.1,
+         "captures": 106,
+         "interval_ms": 13.2,
+         "interval_p90_ms": 17.7,
+         "unrecognised": 0,
+         "jumps_outside": [],
+         "ok": true,
+         "first_ms": 520.6,
+         "first_at_ms": 0.0,
+         "seek_ms": 520.6,
+         "landed_at_ms": 0.0,
+         "landed_frames": 0,
+         "landings": 1,
+         "d": 0.294,
+         "target_ms": 520.6,
+         "wrong_at_s": 35.0,
+         "wrong_d": 123.05,
+         "wrong_rejected": true,
+         "all_landings": [
+          {
+           "ms": 520.6,
+           "at_ms": 0.0,
+           "frames": 0,
+           "d": 0.294
+          }
+         ]
+        },
+        {
+         "target": 15.0,
+         "before_s": 31.267,
+         "captures": 124,
+         "interval_ms": 12.1,
+         "interval_p90_ms": 17.9,
+         "unrecognised": 0,
+         "jumps_outside": [],
+         "ok": true,
+         "first_ms": 701.2,
+         "first_at_ms": 0.0,
+         "seek_ms": 701.2,
+         "landed_at_ms": 0.0,
+         "landed_frames": 0,
+         "landings": 1,
+         "d": 0.347,
+         "target_ms": 701.2,
+         "wrong_at_s": 20.0,
+         "wrong_d": 96.874,
+         "wrong_rejected": true,
+         "all_landings": [
+          {
+           "ms": 701.2,
+           "at_ms": 0.0,
+           "frames": 0,
+           "d": 0.347
+          }
+         ]
+        },
+        {
+         "target": 45.0,
+         "before_s": 16.3,
+         "captures": 118,
+         "interval_ms": 11.8,
+         "interval_p90_ms": 12.1,
+         "unrecognised": 0,
+         "jumps_outside": [],
+         "ok": true,
+         "first_ms": 385.5,
+         "first_at_ms": 0.0,
+         "seek_ms": 385.5,
+         "landed_at_ms": 0.0,
+         "landed_frames": 0,
+         "landings": 1,
+         "d": 0.327,
+         "target_ms": 385.5,
+         "wrong_at_s": 50.0,
+         "wrong_d": 123.394,
+         "wrong_rejected": true,
+         "all_landings": [
+          {
+           "ms": 385.5,
+           "at_ms": 0.0,
+           "frames": 0,
+           "d": 0.327
+          }
+         ]
+        }
+       ],
+       "video_area": [
+        100,
+        100,
+        1280,
+        720
+       ],
+       "picture": [
+        100,
+        100,
+        1280,
+        720
+       ],
+       "picture_from": {
+        "seen": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "fitted": [
+         0,
+         0,
+         1280,
+         720
+        ],
+        "used": "seen"
+       },
+       "idle": {
+        "target": 2.6,
+        "before_s": 1.1,
+        "captures": 252,
+        "interval_ms": 11.8,
+        "interval_p90_ms": 12.5,
+        "unrecognised": 0,
+        "jumps_outside": [],
+        "ok": true,
+        "landings": 0,
+        "played_to_s": 4.067
+       },
+       "ok": true
+      },
+      "sessions": [
+       {
+        "samples": [
+         {
+          "target": 30.0,
+          "before_s": 1.067,
+          "captures": 129,
+          "interval_ms": 11.7,
+          "interval_p90_ms": 12.2,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 514.6,
+          "first_at_ms": 0.0,
+          "seek_ms": 514.6,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.294,
+          "target_ms": 514.6,
+          "wrong_at_s": 35.0,
+          "wrong_d": 123.05,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 514.6,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.294
+           }
+          ]
+         },
+         {
+          "target": 15.0,
+          "before_s": 31.267,
+          "captures": 141,
+          "interval_ms": 11.8,
+          "interval_p90_ms": 12.5,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 691.7,
+          "first_at_ms": 0.0,
+          "seek_ms": 691.7,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.347,
+          "target_ms": 691.7,
+          "wrong_at_s": 20.0,
+          "wrong_d": 96.874,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 691.7,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.347
+           }
+          ]
+         },
+         {
+          "target": 45.0,
+          "before_s": 16.267,
+          "captures": 91,
+          "interval_ms": 16.6,
+          "interval_p90_ms": 17.9,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 367.4,
+          "first_at_ms": 0.0,
+          "seek_ms": 367.4,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.327,
+          "target_ms": 367.4,
+          "wrong_at_s": 50.0,
+          "wrong_d": 123.394,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 367.4,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.327
+           }
+          ]
+         }
+        ],
+        "video_area": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture_from": {
+         "seen": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "fitted": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "used": "seen"
+        },
+        "ok": true
+       },
+       {
+        "samples": [
+         {
+          "target": 30.0,
+          "before_s": 1.1,
+          "captures": 130,
+          "interval_ms": 11.7,
+          "interval_p90_ms": 12.4,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 536.9,
+          "first_at_ms": 0.0,
+          "seek_ms": 536.9,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.294,
+          "target_ms": 536.9,
+          "wrong_at_s": 35.0,
+          "wrong_d": 123.05,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 536.9,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.294
+           }
+          ]
+         },
+         {
+          "target": 15.0,
+          "before_s": 31.267,
+          "captures": 134,
+          "interval_ms": 11.9,
+          "interval_p90_ms": 16.5,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 685.5,
+          "first_at_ms": 0.0,
+          "seek_ms": 685.5,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.347,
+          "target_ms": 685.5,
+          "wrong_at_s": 20.0,
+          "wrong_d": 96.874,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 685.5,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.347
+           }
+          ]
+         },
+         {
+          "target": 45.0,
+          "before_s": 16.267,
+          "captures": 101,
+          "interval_ms": 12.1,
+          "interval_p90_ms": 17.8,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 373.5,
+          "first_at_ms": 0.0,
+          "seek_ms": 373.5,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.327,
+          "target_ms": 373.5,
+          "wrong_at_s": 50.0,
+          "wrong_d": 123.394,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 373.5,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.327
+           }
+          ]
+         }
+        ],
+        "video_area": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture_from": {
+         "seen": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "fitted": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "used": "seen"
+        },
+        "ok": true
+       },
+       {
+        "samples": [
+         {
+          "target": 30.0,
+          "before_s": 1.1,
+          "captures": 130,
+          "interval_ms": 11.7,
+          "interval_p90_ms": 12.3,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 525.6,
+          "first_at_ms": 0.0,
+          "seek_ms": 525.6,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.294,
+          "target_ms": 525.6,
+          "wrong_at_s": 35.0,
+          "wrong_d": 123.05,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 525.6,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.294
+           }
+          ]
+         },
+         {
+          "target": 15.0,
+          "before_s": 31.267,
+          "captures": 141,
+          "interval_ms": 11.8,
+          "interval_p90_ms": 12.5,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 674.5,
+          "first_at_ms": 0.0,
+          "seek_ms": 674.5,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.347,
+          "target_ms": 674.5,
+          "wrong_at_s": 20.0,
+          "wrong_d": 96.874,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 674.5,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.347
+           }
+          ]
+         },
+         {
+          "target": 45.0,
+          "before_s": 16.267,
+          "captures": 92,
+          "interval_ms": 16.3,
+          "interval_p90_ms": 18.0,
+          "unrecognised": 0,
+          "jumps_outside": [],
+          "ok": true,
+          "first_ms": 383.6,
+          "first_at_ms": 0.0,
+          "seek_ms": 383.6,
+          "landed_at_ms": 0.0,
+          "landed_frames": 0,
+          "landings": 1,
+          "d": 0.327,
+          "target_ms": 383.6,
+          "wrong_at_s": 50.0,
+          "wrong_d": 123.394,
+          "wrong_rejected": true,
+          "all_landings": [
+           {
+            "ms": 383.6,
+            "at_ms": 0.0,
+            "frames": 0,
+            "d": 0.327
+           }
+          ]
+         }
+        ],
+        "video_area": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture": [
+         100,
+         100,
+         1280,
+         720
+        ],
+        "picture_from": {
+         "seen": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "fitted": [
+          0,
+          0,
+          1280,
+          720
+         ],
+         "used": "seen"
+        },
+        "ok": true
+       }
+      ],
+      "summary": {
+       "seek_median_ms": 525.6,
+       "seek_p90_ms": 685.5,
+       "first_median_ms": 525.6,
+       "target_median_ms": 525.6,
+       "target_reached": 9,
+       "landed_at_median_ms": 0.0,
+       "landed_at_range_ms": [
+        0.0,
+        0.0
+       ],
+       "first_at_median_ms": 0.0,
+       "landed_frames_range": [
+        0,
+        0
+       ],
+       "landed_on_target_frame": 9,
+       "previews": 0,
+       "interval_median_ms": 11.8,
+       "timed": 9,
+       "passed": 9,
+       "failed": 0,
+       "not_tested": 0,
+       "sessions_failed": 0,
+       "control_wrong_rejected": [
+        12,
+        12
+       ],
+       "control_idle": "pass"
+      }
+     }
+    }
+   }
+  }
+ },
+ "seek_settings": {
+  "thumb": [
+   128,
+   72
+  ],
+  "grey_spread": 30,
+  "match_below_grey_levels": 8.0,
+  "window_s": [
+   -3.0,
+   1.0
+  ],
+  "timeout_s": 6.0,
+  "observe_s": 1.0,
+  "wrong_reference_s": 5.0,
+  "idle_lead_s": 1.5,
+  "vlc_seek": "rc interface over localhost: 'seek N' (whole seconds), VLC's defaults otherwise",
+  "reelport_seek": "runner stdin 'seek N' -> Player.seek(N) (exact, as Latheport's timeline click)",
+  "verdict": "reelport against VLC on the median seek ms; tie within 10 % of VLC's"
+ },
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "99.84% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.1 MB above an idle process, want 190..215"
+  }
+ ],
+ "wall_seconds": 109,
+ "seek_table": [
+  {
+   "file": "hevc-1080p.mp4",
+   "targets": [
+    30.0,
+    15.0,
+    45.0
+   ],
+   "decode_forward_ms": [
+    5000,
+    6667,
+    3333
+   ],
+   "verdict": null,
+   "verdict_target": null,
+   "vlc-sw": {
+    "seek_median_ms": 314.1,
+    "seek_p90_ms": 398.6,
+    "first_median_ms": 314.1,
+    "target_median_ms": 325.3,
+    "target_reached": 9,
+    "landed_at_median_ms": -66.7,
+    "landed_at_range_ms": [
+     -100.0,
+     0.0
+    ],
+    "landed_frames_range": [
+     -3,
+     0
+    ],
+    "landed_on_target_frame": 1,
+    "previews": 0,
+    "passed": 9,
+    "timed": 9,
+    "failed": 0,
+    "not_tested": 0,
+    "control_idle": "pass",
+    "control_wrong_rejected": [
+     12,
+     12
+    ],
+    "interval_median_ms": 11.8
+   },
+   "reelport-hevc-own": {
+    "seek_median_ms": 525.6,
+    "seek_p90_ms": 685.5,
+    "first_median_ms": 525.6,
+    "target_median_ms": 525.6,
+    "target_reached": 9,
+    "landed_at_median_ms": 0.0,
+    "landed_at_range_ms": [
+     0.0,
+     0.0
+    ],
+    "landed_frames_range": [
+     0,
+     0
+    ],
+    "landed_on_target_frame": 9,
+    "previews": 0,
+    "passed": 9,
+    "timed": 9,
+    "failed": 0,
+    "not_tested": 0,
+    "control_idle": "pass",
+    "control_wrong_rejected": [
+     12,
+     12
+    ],
+    "interval_median_ms": 11.8
+   }
+  }
+ ]
+}

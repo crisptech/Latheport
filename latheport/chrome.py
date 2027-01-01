@@ -13,23 +13,28 @@ from __future__ import annotations
 
 import ctypes
 import sys
+import weakref
 from ctypes import wintypes
 
-from PySide6.QtCore import QObject, QPoint, QPointF, QRectF, Qt, Signal
+from PySide6.QtCore import QObject, QPoint, QPointF, QRect, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import (
     QAbstractButton,
     QAbstractSpinBox,
     QComboBox,
     QDialog,
+    QFrame,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QListWidget,
+    QScrollArea,
     QSlider,
     QVBoxLayout,
     QWidget,
 )
+
+from . import resets
 
 INTERACTIVE = (QAbstractButton, QComboBox, QSlider, QLineEdit, QAbstractSpinBox, QListWidget)
 
@@ -40,6 +45,38 @@ HTCLIENT, HTCAPTION, HTMAXBUTTON = 1, 2, 9
 HT_EDGES = {(-1, 0): 10, (1, 0): 11, (0, -1): 12, (-1, -1): 13, (1, -1): 14, (0, 1): 15, (-1, 1): 16, (1, 1): 17}
 EDGE = 6        # logical pixels along each side that resize the window
 CLOSE_RED = "#c42b1c"
+
+
+def room_of(w: QWidget) -> QRect:
+    """What a window can take: its screen without the taskbar."""
+    return w.screen().availableGeometry()
+
+
+class Tall(QScrollArea):
+    """A column that scrolls when the window is shorter than it. It asks for its whole height (up to `most`)."""
+
+    def __init__(self, inside: QWidget, least: int = 120, most: int | None = None) -> None:
+        super().__init__()
+        self.most = most
+        self.setWidgetResizable(True)
+        self.setFrameShape(QFrame.NoFrame)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.setFocusPolicy(Qt.NoFocus)  # Tab goes to what is in it, and brings it into view
+        self.setWidget(inside)
+        self.setMinimumHeight(least)
+
+    def whole(self, width: int) -> int:
+        """The height that shows all of it at this width."""
+        lay = self.widget().layout()
+        high = lay.totalHeightForWidth(width) if lay.hasHeightForWidth() else lay.totalSizeHint().height()
+        return high if self.most is None else min(high, self.most)
+
+    def sizeHint(self) -> QSize:
+        wide = self.widget().sizeHint().width()
+        return QSize(wide, self.whole(wide))
+
+    def minimumSizeHint(self) -> QSize:
+        return QSize(self.widget().minimumSizeHint().width() + self.verticalScrollBar().sizeHint().width(), self.minimumHeight())
 
 
 class CaptionButton(QAbstractButton):
@@ -136,10 +173,35 @@ class Frameless:
 
     def showEvent(self, e) -> None:
         super().showEvent(e)
+        if not getattr(self, "_fitted", False) and not e.spontaneous():
+            self._fitted = True
+            self.fit_screen()
         if sys.platform == "win32" and not self._native and self.windowHandle() is not None \
                 and self.windowHandle().screen() is not None and _real_platform():
             self._hwnd = int(self.winId())
             self._native = _keep_native_frame(self._hwnd, self._resizable, self._caption.max is not None)
+
+    def fit_screen(self) -> None:
+        """The first time it shows: no bigger than the screen, and all of it on the screen."""
+        # QWidget's own size and the rest: a window can have a slider called size (Pages of a PDF)
+        if self.isMaximized() or self.isFullScreen():
+            return
+        room = room_of(self)
+        least = QWidget.minimumSize(self)
+        if least != least.boundedTo(room.size()):  # else left to the layout, which knows what its contents need
+            self.setMinimumSize(least.boundedTo(room.size()))
+        size = QWidget.size(self).boundedTo(room.size())
+        if size != QWidget.size(self):
+            self.resize(size)
+        at = QWidget.geometry(self)
+        if not self.testAttribute(Qt.WA_Moved):  # Windows puts it where it likes, which can be too low for a tall one
+            if at.width() <= room.width() * 3 // 4 and at.height() <= room.height() * 3 // 4:
+                return
+            at.moveCenter(room.center())
+        at.moveLeft(max(room.left(), min(at.left(), room.right() + 1 - at.width())))
+        at.moveTop(max(room.top(), min(at.top(), room.bottom() + 1 - at.height())))
+        if at.topLeft() != self.pos():
+            self.move(at.topLeft())
 
     def changeEvent(self, e) -> None:
         super().changeEvent(e)
@@ -238,6 +300,17 @@ class Dialog(Frameless, QDialog):
         outer.addWidget(self.body, 1)
         self.frameless(self.titlebar, self.caption, resizable)
 
+    def showEvent(self, e) -> None:
+        super().showEvent(e)
+        if not e.spontaneous():
+            resets.all_in(self)
+
+    def hug(self) -> None:
+        """As tall as what is in it needs at this width, up to the screen. (adjustSize stops at two thirds of the screen, and cuts text off.)"""
+        self.layout().activate()
+        wide = max(QWidget.width(self), self.minimumSizeHint().width())
+        self.resize(wide, min(room_of(self).height(), self.layout().totalHeightForWidth(wide)))
+
     def setWindowTitle(self, title: str) -> None:
         super().setWindowTitle(title)
         if getattr(self, "title", None) is not None:
@@ -249,18 +322,22 @@ class _Mover(QObject):
 
     def __init__(self, win):
         super().__init__()
-        self.win = win
+        # weakly: the window holds this filter, so a strong reference back made every frameless window a cycle
+        # that only Python's cycle collector frees, on whichever thread it runs then. A worker thread (an update's
+        # download, a conversion) freeing a closed dialog or window deleted its QWidget off Qt's thread: a crash
+        self._win = weakref.ref(win)
 
     def eventFilter(self, obj, e) -> bool:
         # Qt can still send events while Python takes the window apart at exit: nothing to move then
-        if getattr(self, "win", None) is None or getattr(self.win, "_native", False):
+        win = self._win() if getattr(self, "_win", None) is not None else None
+        if win is None or getattr(win, "_native", False):
             return False
-        if e.type() == e.Type.MouseButtonPress and e.button() == Qt.LeftButton and self.win.windowHandle():
-            self.win.windowHandle().startSystemMove()
+        if e.type() == e.Type.MouseButtonPress and e.button() == Qt.LeftButton and win.windowHandle():
+            win.windowHandle().startSystemMove()
             return True
         if e.type() == e.Type.MouseButtonDblClick and e.button() == Qt.LeftButton \
-                and self.win._caption.max is not None:
-            self.win._caption.toggle()
+                and win._caption.max is not None:
+            win._caption.toggle()
             return True
         return False
 

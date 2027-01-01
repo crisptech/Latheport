@@ -1,0 +1,79 @@
+{
+ "stage": "15g test camera",
+ "date": "2026-12-06 16:18",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.654,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "seconds": 10.0,
+ "runs": 1,
+ "format": "1280x720 NV12 30",
+ "proof": [
+  {
+   "when": "before",
+   "time": "16:18:43",
+   "folder_exists": false,
+   "folder_files": [],
+   "hkcu_clsid_key_exists": false,
+   "windows_devices_named_test_camera": 0,
+   "windows_camera_class_devices": 2,
+   "media_foundation_cameras": 1,
+   "media_foundation_has_test_camera": false
+  },
+  {
+   "when": "camera made",
+   "time": "16:18:45",
+   "folder_exists": true,
+   "folder_files": [
+    "testcam.dll"
+   ],
+   "hkcu_clsid_key_exists": true,
+   "windows_devices_named_test_camera": 0,
+   "windows_camera_class_devices": 2,
+   "media_foundation_cameras": 1,
+   "media_foundation_has_test_camera": false
+  },
+  {
+   "when": "after",
+   "time": "16:18:46",
+   "folder_exists": false,
+   "folder_files": [],
+   "hkcu_clsid_key_exists": false,
+   "windows_devices_named_test_camera": 0,
+   "windows_camera_class_devices": 2,
+   "media_foundation_cameras": 1,
+   "media_foundation_has_test_camera": false
+  }
+ ],
+ "camtool_ready": {
+  "ready": false,
+  "error": "IMFVirtualCamera::Start failed (0x80070003)"
+ },
+ "error": "the test camera didn't start",
+ "camtool_removed": {
+  "exit": 2,
+  "lines": [
+   {
+    "removed": true,
+    "unregister": 0,
+    "registered_after": false
+   }
+  ],
+  "stderr": "removed the camera (0xc00d36d5, shutdown 0x00000000)"
+ },
+ "scratch_deleted": true
+}

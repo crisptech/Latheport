@@ -6,6 +6,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -282,6 +283,44 @@ def test_files_dropped_while_converting_wait_their_turn(window, tmp_path, monkey
     assert started[-1].files == [b] and window.files == [b] and window.queue[1].state == "converting"
 
 
+def test_the_converters_thread_is_held_until_it_has_ended(window, tmp_path, monkeypatch):
+    """The window let go of the job when it said "done", a moment before its thread ended (it still gives back the
+    hold that keeps the PC awake). Freed in that moment, Qt ends the program; and quitting then didn't count it."""
+    import contextlib
+    import gc
+
+    from PySide6.QtWidgets import QApplication
+
+    from latheport import gui
+    real = gui.awake.hold
+    looked = threading.Event()  # the thread ends once the test has looked, however slow the PC is
+
+    @contextlib.contextmanager
+    def slow(*a, **k):
+        with real(*a, **k):
+            yield
+        looked.wait(20)
+    monkeypatch.setattr(gui.awake, "hold", slow)
+    f = tmp_path / "a.json"
+    f.write_text('{"a": 1}', encoding="utf-8")
+    before = set(gui._THREADS)
+    window.run_job(gui.Job([f], "yaml", []))
+    end = time.monotonic() + 20
+    while window.job is not None and time.monotonic() < end:
+        QApplication.processEvents()
+        time.sleep(0.002)
+    assert window.job is None
+    gc.collect()
+    held = gui._THREADS - before
+    still = len(held) == 1 and next(iter(held)).isRunning() and gui.still_running(window)
+    looked.set()
+    assert still
+    while gui._THREADS - before and time.monotonic() < end:
+        QApplication.processEvents()
+        time.sleep(0.002)
+    assert not (gui._THREADS - before) and not next(iter(held)).isRunning()  # over: let go
+
+
 def test_cancel_stops_the_queue_too(window, tmp_path):
     a, b = picture(tmp_path / "a.png"), picture(tmp_path / "b.png")
     window.set_files([a])
@@ -314,18 +353,24 @@ def test_watched_folder_converts_into_converted(window, tmp_path, monkeypatch):
 
 
 def test_closing_while_watching_goes_to_the_notification_area_only_when_asked(window, tmp_path, monkeypatch):
-    from latheport import gui
+    from latheport import gui, tray
     folder = tmp_path / "inbox"
     folder.mkdir()
     window.set_watch_list([{"folder": str(folder), "target": "pdf"}])
-    monkeypatch.setattr(gui.QSystemTrayIcon, "isSystemTrayAvailable", staticmethod(lambda: True))
+    monkeypatch.setattr(gui, "tray_available", lambda: True)
+    monkeypatch.setattr(tray.TrayIcon, "show", lambda self: setattr(self, "shown", True))
+    monkeypatch.setattr(tray.TrayIcon, "visible", property(lambda self: getattr(self, "shown", False)))
+    monkeypatch.setattr(tray.TrayIcon, "hide", lambda self: setattr(self, "shown", False))
     window.show()
-    assert not window._to_tray()  # off by default
-    window.settings.setValue("watch/tray", "true")
-    assert window._to_tray()
-    assert not window.isVisible() and window.tray is not None
-    window._quit_from_tray()
-    assert window.quitting
+    window.close()  # off by default (and the tests' window asks nothing): it closes
+    assert not window.isVisible() and not window.tray.visible
+    window.show()
+    gui.WatchDialog(window).tray.setChecked(True)  # the same choice as Settings' "Keep Latheport..."
+    assert window.settings.value("tray/keep") == "true" and window.tray.visible
+    window.close()
+    assert not window.isVisible() and window.tray.visible
+    window.quit_from_tray()
+    assert window.quitting and not window.tray.visible
 
 
 def test_update_link_shows_and_the_check_can_be_turned_off(window, monkeypatch):
@@ -348,7 +393,7 @@ def test_update_link_shows_and_the_check_can_be_turned_off(window, monkeypatch):
     window.update_job = None
     window.check_updates(now=10 * updates.EVERY_S + 60)  # asked already today
     assert len(asked) == 1
-    window.update_action.setChecked(False)
+    window.show_settings().updates.setChecked(False)  # in Settings now
     assert not window.update_bar.isVisibleTo(window)
     window.check_updates(now=20 * updates.EVERY_S)
     assert len(asked) == 1

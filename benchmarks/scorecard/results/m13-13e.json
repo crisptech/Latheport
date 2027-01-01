@@ -1,0 +1,994 @@
+{
+ "scorecard": "M13 13e: internet radio over HTTP on 127.0.0.1 against VLC 3.0.24",
+ "date": "2026-12-01T13:07:49-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.658,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "settings": {
+  "players": [
+   "vlc",
+   "reelport",
+   "latheport"
+  ],
+  "stations": [
+   "mp3",
+   "aac",
+   "opus"
+  ],
+  "runs": 3,
+  "seconds": 10,
+  "title_seconds": 22.0,
+  "drop_at_s": 8.0,
+  "steady_seconds": 60.0,
+  "first_sound": "the player's own clock first at 1 s or more, less 1 s",
+  "server": "work/m13/netserve.py radio mode on 127.0.0.1, this process",
+  "order": "players take turns, the order flipping each run and station"
+ },
+ "stations": {
+  "mp3": {
+   "first": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 468.2
+      },
+      {
+       "ok": true,
+       "ms": 442.4
+      },
+      {
+       "ok": true,
+       "ms": 424.0
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 417.6
+     },
+     "median_ms": 442.4,
+     "p90_ms": 468.2,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 252.2
+      },
+      {
+       "ok": true,
+       "ms": 246.2
+      },
+      {
+       "ok": true,
+       "ms": 263.7
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 277.4
+     },
+     "median_ms": 252.2,
+     "p90_ms": 263.7,
+     "n": 3,
+     "failed": 0
+    },
+    "latheport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 315.1
+      },
+      {
+       "ok": true,
+       "ms": 270.5
+      },
+      {
+       "ok": true,
+       "ms": 305.0
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 259.2
+     },
+     "median_ms": 305.0,
+     "p90_ms": 315.1,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 1.51,
+     "cpu_pct_ticks_reference": 1.56,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 21.2,
+     "rss_mb": 75.6,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "decoded": 0,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 80,
+        "input bitrate": 128,
+        "demux bytes read": 66,
+        "demux bitrate": 128,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 0,
+        "frames displayed": 0,
+        "frames lost": 0,
+        "audio decoded": 322,
+        "buffers played": 161,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "decoded": 0,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 236,
+        "input bitrate": 128,
+        "demux bytes read": 222,
+        "demux bitrate": 128,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 0,
+        "frames displayed": 0,
+        "frames lost": 0,
+        "audio decoded": 1086,
+        "buffers played": 543,
+        "buffers lost": 0
+       }
+      }
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 0.84,
+     "cpu_pct_ticks_reference": 0.62,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 17.6,
+     "rss_mb": 37.7,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "MP3 in radio stream, 44100 Hz, 2 channels",
+        "sound": "MP3 in radio stream, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 3.0688
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "MP3 in radio stream, 44100 Hz, 2 channels",
+        "sound": "MP3 in radio stream, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 13.1524
+       }
+      }
+     }
+    },
+    "latheport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 3.6,
+     "cpu_pct_ticks_reference": 3.28,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 64.5,
+     "rss_mb": 152.8,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "MP3 in radio stream, 44100 Hz, 2 channels",
+        "sound": "MP3 in radio stream, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 3.1704
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "MP3 in radio stream, 44100 Hz, 2 channels",
+        "sound": "MP3 in radio stream, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 13.1638
+       }
+      }
+     }
+    }
+   }
+  },
+  "aac": {
+   "first": {
+    "latheport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 235.8
+      },
+      {
+       "ok": true,
+       "ms": 218.7
+      },
+      {
+       "ok": true,
+       "ms": 243.0
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 660.2
+     },
+     "median_ms": 235.8,
+     "p90_ms": 243.0,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 218.6
+      },
+      {
+       "ok": true,
+       "ms": 202.9
+      },
+      {
+       "ok": true,
+       "ms": 299.2
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 228.4
+     },
+     "median_ms": 218.6,
+     "p90_ms": 299.2,
+     "n": 3,
+     "failed": 0
+    },
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 534.7
+      },
+      {
+       "ok": true,
+       "ms": 590.8
+      },
+      {
+       "ok": true,
+       "ms": 544.1
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 571.5
+     },
+     "median_ms": 544.1,
+     "p90_ms": 590.8,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "latheport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 3.36,
+     "cpu_pct_ticks_reference": 2.81,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 66.5,
+     "rss_mb": 158.3,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "AAC in radio stream, 44100 Hz, 2 channels",
+        "sound": "AAC in radio stream, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 3.1275
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "AAC in radio stream, 44100 Hz, 2 channels",
+        "sound": "AAC in radio stream, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 13.108
+       }
+      }
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 0.84,
+     "cpu_pct_ticks_reference": 0.78,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 18.5,
+     "rss_mb": 38.9,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "AAC in radio stream, 44100 Hz, 2 channels",
+        "sound": "AAC in radio stream, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 3.0248
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "AAC in radio stream, 44100 Hz, 2 channels",
+        "sound": "AAC in radio stream, 44100 Hz, 2 channels; to the device's 48000 Hz, 2 channels",
+        "position": 13.1059
+       }
+      }
+     }
+    },
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 1.46,
+     "cpu_pct_ticks_reference": 1.87,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 21.3,
+     "rss_mb": 75.8,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "decoded": 0,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 79,
+        "input bitrate": 131,
+        "demux bytes read": 67,
+        "demux bitrate": 128,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 0,
+        "frames displayed": 0,
+        "frames lost": 0,
+        "audio decoded": 347,
+        "buffers played": 173,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "decoded": 0,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 239,
+        "input bitrate": 131,
+        "demux bytes read": 224,
+        "demux bitrate": 122,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 0,
+        "frames displayed": 0,
+        "frames lost": 0,
+        "audio decoded": 1223,
+        "buffers played": 611,
+        "buffers lost": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "opus": {
+   "first": {
+    "vlc": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 2168.5
+      },
+      {
+       "ok": true,
+       "ms": 2871.9
+      },
+      {
+       "ok": true,
+       "ms": 1257.4
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 3368.9
+     },
+     "median_ms": 2168.5,
+     "p90_ms": 2871.9,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 1734.9
+      },
+      {
+       "ok": true,
+       "ms": 1728.1
+      },
+      {
+       "ok": true,
+       "ms": 1775.7
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 1782.1
+     },
+     "median_ms": 1734.9,
+     "p90_ms": 1775.7,
+     "n": 3,
+     "failed": 0
+    },
+    "latheport": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 1721.2
+      },
+      {
+       "ok": true,
+       "ms": 1722.7
+      },
+      {
+       "ok": true,
+       "ms": 1718.7
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 1716.1
+     },
+     "median_ms": 1721.2,
+     "p90_ms": 1722.7,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc": {
+     "seconds": 10.03,
+     "cpu_pct_of_one_core": 1.1,
+     "cpu_pct_ticks_reference": 1.4,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 21.7,
+     "rss_mb": 76.2,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "decoded": 0,
+       "audio_lost": 98,
+       "raw": {
+        "input bytes read": 74,
+        "input bitrate": 4,
+        "demux bytes read": 61,
+        "demux bitrate": 99,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 0,
+        "frames displayed": 0,
+        "frames lost": 0,
+        "audio decoded": 445,
+        "buffers played": 100,
+        "buffers lost": 98
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "decoded": 0,
+       "audio_lost": 98,
+       "raw": {
+        "input bytes read": 213,
+        "input bitrate": 103,
+        "demux bytes read": 199,
+        "demux bitrate": 117,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 0,
+        "frames displayed": 0,
+        "frames lost": 0,
+        "audio decoded": 1468,
+        "buffers played": 586,
+        "buffers lost": 98
+       }
+      }
+     }
+    },
+    "reelport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 0.47,
+     "cpu_pct_ticks_reference": 0.47,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 19.8,
+     "rss_mb": 39.5,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "Opus in Ogg radio stream, 48000 Hz, 2 channels",
+        "sound": "Opus in Ogg radio stream, 48000 Hz, 2 channels",
+        "position": 3.0238
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "Opus in Ogg radio stream, 48000 Hz, 2 channels",
+        "sound": "Opus in Ogg radio stream, 48000 Hz, 2 channels",
+        "position": 13.0954
+       }
+      }
+     }
+    },
+    "latheport": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 3.13,
+     "cpu_pct_ticks_reference": 2.97,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 67.8,
+     "rss_mb": 158.0,
+     "ok": true,
+     "frames": {
+      "displayed": 0,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "Opus in Ogg radio stream, 48000 Hz, 2 channels",
+        "sound": "Opus in Ogg radio stream, 48000 Hz, 2 channels",
+        "position": 3.1242
+       }
+      },
+      "end": {
+       "displayed": 0,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 0,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "Opus in Ogg radio stream, 48000 Hz, 2 channels",
+        "sound": "Opus in Ogg radio stream, 48000 Hz, 2 channels",
+        "position": 13.1957
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "99.76% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.1 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "held_silent_reads_no_sound_vlc",
+   "status": "pass",
+   "detail": "its clock never reached 1 s in 10 s"
+  },
+  {
+   "name": "held_silent_reads_no_sound_reelport",
+   "status": "pass",
+   "detail": "its clock never reached 1 s in 10 s"
+  },
+  {
+   "name": "held_silent_reads_no_sound_latheport",
+   "status": "pass",
+   "detail": "its clock never reached 1 s in 10 s"
+  },
+  {
+   "name": "no_titles_shown_when_none_sent_vlc",
+   "status": "pass",
+   "detail": "titles shown [] (all shown ['Pure Tech Test Radio']), sent 0"
+  },
+  {
+   "name": "no_titles_shown_when_none_sent_reelport",
+   "status": "pass",
+   "detail": "titles shown [] (all shown []), sent 0"
+  },
+  {
+   "name": "no_titles_shown_when_none_sent_latheport",
+   "status": "pass",
+   "detail": "titles shown [] (all shown []), sent 0"
+  }
+ ],
+ "titles": {
+  "vlc": {
+   "ok": true,
+   "sent": 5,
+   "shown": [
+    "Pure Tech Test Radio",
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2",
+    "東京ラジオ - Quote",
+    "Pure Tech - First Light",
+    "Pure Tech Test Radio"
+   ],
+   "matched": 2,
+   "missed": 3,
+   "titles_shown": [
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2",
+    "東京ラジオ - Quote",
+    "Pure Tech - First Light"
+   ],
+   "wrong": 1,
+   "latency_s": [
+    0.033,
+    0.049
+   ],
+   "latency_median_s": 0.049
+  },
+  "reelport": {
+   "ok": true,
+   "sent": 4,
+   "shown": [
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2",
+    "東京ラジオ - Quote';Semicolon at Night",
+    "Pure Tech - First Light",
+    "Björk Ensemble - Jóga på Ön",
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2"
+   ],
+   "matched": 4,
+   "missed": 0,
+   "titles_shown": [
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2",
+    "東京ラジオ - Quote';Semicolon at Night",
+    "Pure Tech - First Light",
+    "Björk Ensemble - Jóga på Ön",
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2"
+   ],
+   "wrong": 0,
+   "latency_s": [
+    0.051,
+    0.308,
+    0.384,
+    0.385
+   ],
+   "latency_median_s": 0.384
+  },
+  "latheport": {
+   "ok": true,
+   "sent": 5,
+   "shown": [
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2",
+    "東京ラジオ - Quote';Semicolon at Night",
+    "Pure Tech - First Light",
+    "Björk Ensemble - Jóga på Ön",
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2"
+   ],
+   "matched": 5,
+   "missed": 0,
+   "titles_shown": [
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2",
+    "東京ラジオ - Quote';Semicolon at Night",
+    "Pure Tech - First Light",
+    "Björk Ensemble - Jóga på Ön",
+    "The \"Quote\" Band - Rock 'n' Roll; Part 2"
+   ],
+   "wrong": 0,
+   "latency_s": [
+    0.027,
+    0.446,
+    0.349,
+    0.374,
+    0.327
+   ],
+   "latency_median_s": 0.349
+  }
+ },
+ "drop": {
+  "vlc": {
+   "underruns": 0,
+   "ok": true,
+   "clock_end": 19.0,
+   "longest_still_s": 1.2,
+   "samples": 180
+  },
+  "reelport": {
+   "underruns": 0,
+   "starved_seconds": 0.0,
+   "reconnects": 2,
+   "gap_last_ms": 251.6,
+   "ok": true,
+   "clock_end": 19.7134,
+   "longest_still_s": 0.11,
+   "samples": 392
+  },
+  "latheport": {
+   "underruns": 0,
+   "starved_seconds": 0.0,
+   "reconnects": 2,
+   "gap_last_ms": 251.7,
+   "ok": true,
+   "clock_end": 19.7266,
+   "longest_still_s": 0.26,
+   "samples": 383
+  }
+ },
+ "underruns": {
+  "vlc": {
+   "underruns": 0,
+   "ok": true,
+   "clock_end": 59.0,
+   "longest_still_s": 1.2,
+   "samples": 547
+  },
+  "reelport": {
+   "underruns": 0,
+   "starved_seconds": 0.0,
+   "reconnects": 0,
+   "gap_last_ms": 0.0,
+   "ok": true,
+   "clock_end": 59.6555,
+   "longest_still_s": 0.12,
+   "samples": 1181
+  },
+  "latheport": {
+   "underruns": 0,
+   "starved_seconds": 0.0,
+   "reconnects": 0,
+   "gap_last_ms": 0.0,
+   "ok": true,
+   "clock_end": 59.6746,
+   "longest_still_s": 0.27,
+   "samples": 1173
+  }
+ },
+ "wall_seconds": 603,
+ "table": [
+  {
+   "what": "mp3: first sound, ms (median)",
+   "vlc": 442.4,
+   "reelport": 252.2,
+   "latheport": 305.0,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "mp3: CPU, % of one core",
+   "vlc": 1.51,
+   "reelport": 0.84,
+   "latheport": 3.6,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "mp3: memory, private MB",
+   "vlc": 21.2,
+   "reelport": 17.6,
+   "latheport": 64.5,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "aac: first sound, ms (median)",
+   "vlc": 544.1,
+   "reelport": 218.6,
+   "latheport": 235.8,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "aac: CPU, % of one core",
+   "vlc": 1.46,
+   "reelport": 0.84,
+   "latheport": 3.36,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "aac: memory, private MB",
+   "vlc": 21.3,
+   "reelport": 18.5,
+   "latheport": 66.5,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "opus: first sound, ms (median)",
+   "vlc": 2168.5,
+   "reelport": 1734.9,
+   "latheport": 1721.2,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "opus: CPU, % of one core",
+   "vlc": 1.1,
+   "reelport": 0.47,
+   "latheport": 3.13,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "opus: memory, private MB",
+   "vlc": 21.7,
+   "reelport": 19.8,
+   "latheport": 67.8,
+   "reelport_vs_vlc": "tie",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "title change to shown, s (median)",
+   "vlc": 0.049,
+   "reelport": 0.384,
+   "latheport": 0.349,
+   "reelport_vs_vlc": "loss",
+   "latheport_vs_vlc": "loss"
+  },
+  {
+   "what": "titles missed or wrong",
+   "vlc": 4,
+   "reelport": 0,
+   "latheport": 0,
+   "reelport_vs_vlc": "win",
+   "latheport_vs_vlc": "win"
+  },
+  {
+   "what": "drop: sound lost, s",
+   "vlc": 0.2,
+   "reelport": 0.0,
+   "latheport": 0.0,
+   "reelport_vs_vlc": "tie",
+   "latheport_vs_vlc": "tie"
+  },
+  {
+   "what": "60 s steady: underruns",
+   "vlc": 0,
+   "reelport": 0,
+   "latheport": 0,
+   "reelport_vs_vlc": "tie",
+   "latheport_vs_vlc": "tie"
+  }
+ ],
+ "verdicts": {
+  "reelport_vs_vlc": {
+   "win": 9,
+   "tie": 3,
+   "loss": 1,
+   "not tested": 0
+  },
+  "latheport_vs_vlc": {
+   "win": 4,
+   "tie": 2,
+   "loss": 7,
+   "not tested": 0
+  }
+ },
+ "titles_run": {
+  "date": "2026-12-01T13:23:51-05:00",
+  "note": "titles and their controls measured again in a run of their own: VLC's title read from its window (its rc interface gives none), titles sent in the last 2 s not counted, the station's name shown for want of a title a miss, not a wrong title"
+ },
+ "table_note": "table and verdicts made again from these measurements after the run (the first-sound key fixed)"
+}

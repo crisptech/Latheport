@@ -1,0 +1,192 @@
+{
+ "scorecard": "M12 stage 12a: VLC on the codecs reelport can't decode yet",
+ "date": "2026-11-30T19:46:58-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.634,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "settings": {
+  "runs": 3,
+  "seconds": 10,
+  "order": "players take turns, the order flipping each run, one untimed launch each first",
+  "ffmpeg_threads": [
+   1,
+   8
+  ],
+  "players": [
+   "vlc-sw",
+   "reelport-hevc-own"
+  ]
+ },
+ "files": {
+  "hevc-10bit-1080p.mkv": {
+   "what": "HEVC Main 10 (HDR video)",
+   "first_frame": {
+    "vlc-sw": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 1009.7
+      },
+      {
+       "ok": true,
+       "ms": 1273.0
+      },
+      {
+       "ok": true,
+       "ms": 1135.0
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 1089.1
+     },
+     "median_ms": 1135.0,
+     "p90_ms": 1273.0,
+     "n": 3,
+     "failed": 0
+    },
+    "reelport-hevc-own": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 380.4
+      },
+      {
+       "ok": true,
+       "ms": 390.2
+      },
+      {
+       "ok": true,
+       "ms": 414.6
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 415.0
+     },
+     "median_ms": 390.2,
+     "p90_ms": 414.6,
+     "n": 3,
+     "failed": 0
+    }
+   },
+   "steady": {
+    "vlc-sw": {
+     "seconds": 10.04,
+     "cpu_pct_of_one_core": 25.96,
+     "cpu_pct_ticks_reference": 22.88,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 318.6,
+     "rss_mb": 400.6,
+     "ok": true,
+     "frames": {
+      "displayed": 305,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 85,
+       "lost": 0,
+       "decoded": 233,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 3955,
+        "input bitrate": 0,
+        "demux bytes read": 3280,
+        "demux bitrate": 6684,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 233,
+        "frames displayed": 85,
+        "frames lost": 0,
+        "audio decoded": 402,
+        "buffers played": 201,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 390,
+       "lost": 0,
+       "decoded": 843,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 12065,
+        "input bitrate": 6579,
+        "demux bytes read": 11346,
+        "demux bitrate": 6447,
+        "demux corrupted": 0,
+        "discontinuities": 0,
+        "video decoded": 843,
+        "frames displayed": 390,
+        "frames lost": 0,
+        "audio decoded": 1414,
+        "buffers played": 707,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    },
+    "reelport-hevc-own": {
+     "seconds": 10.0,
+     "cpu_pct_of_one_core": 54.01,
+     "cpu_pct_ticks_reference": 57.34,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 102.2,
+     "rss_mb": 140.1,
+     "ok": true,
+     "frames": {
+      "displayed": 300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 83,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 83,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "reelport's HEVC decoder, 4 threads; HEVC Matroska, seeking by its 3 cue points",
+        "sound": "Opus in Matroska, 48000 Hz, 2 channels",
+        "position": 2.7349
+       }
+      },
+      "end": {
+       "displayed": 383,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 383,
+        "dropped": 0,
+        "late": 0,
+        "decoder": "reelport's HEVC decoder, 4 threads; HEVC Matroska, seeking by its 3 cue points",
+        "sound": "Opus in Matroska, 48000 Hz, 2 channels",
+        "position": 12.7349
+       }
+      },
+      "control_count_matches_clock": "pass"
+     },
+     "processes": [
+      "python.exe"
+     ]
+    }
+   }
+  }
+ },
+ "wall_seconds": 38
+}

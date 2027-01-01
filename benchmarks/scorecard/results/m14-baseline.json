@@ -1,0 +1,3256 @@
+{
+ "stage": "14a baseline",
+ "date": "2026-12-03",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.654,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "players": [
+  "vlc",
+  "reelport",
+  "latheport"
+ ],
+ "runs": 5,
+ "seconds": 20,
+ "capture": "PrintWindow (PW_RENDERFULLCONTENT) of the player's video window",
+ "discs": [
+  {
+   "disc": "dvd-ntsc",
+   "form": "folder",
+   "kind": "dvd",
+   "path": "work/m14/discs/dvd-ntsc",
+   "lists": {
+    "ok": true,
+    "count": 4,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 7,
+      "length_s": 30
+     },
+     {
+      "index": 1,
+      "chapters": 4,
+      "length_s": 59
+     },
+     {
+      "index": 2,
+      "chapters": 2,
+      "length_s": 20
+     },
+     {
+      "index": 3,
+      "chapters": 2,
+      "length_s": 30
+     }
+    ],
+    "compare": {
+     "status": "pass",
+     "titles_truth": 3,
+     "titles_vlc": 3,
+     "rows": [
+      {
+       "truth": 1,
+       "length": 60,
+       "vlc_index": 1,
+       "vlc_length": 59,
+       "chapters_truth": 4,
+       "chapters_vlc": 4,
+       "chapters_match": true
+      },
+      {
+       "truth": 2,
+       "length": 20,
+       "vlc_index": 2,
+       "vlc_length": 20,
+       "chapters_truth": 2,
+       "chapters_vlc": 2,
+       "chapters_match": true
+      },
+      {
+       "truth": 3,
+       "length": 30,
+       "vlc_index": 3,
+       "vlc_length": 30,
+       "chapters_truth": 2,
+       "chapters_vlc": 2,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": []
+    }
+   },
+   "menu": {
+    "what": "root menu",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 632.5,
+      "second": 100
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 616.0,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 640.5,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 624.0,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 613.1,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 607.8,
+       "second": 100
+      }
+     ],
+     "median_ms": 616.0,
+     "p90_ms": 640.5,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-ntsc_folder_menu_wrong_target",
+     "status": "pass",
+     "detail": "seconds (0, 5): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "title": {
+    "vlc_mrl_title": 1,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 638.7,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 1211.7,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 611.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 597.5,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 605.0,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 626.4,
+       "second": 0
+      }
+     ],
+     "median_ms": 611.4,
+     "p90_ms": 1211.7,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-ntsc_folder_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (90, 95): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       14,
+       17
+      ],
+      "ok": true,
+      "ms": 574.0,
+      "landed_second": 15
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       16
+      ],
+      "ok": true,
+      "ms": 501.4,
+      "landed_second": 15,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 36",
+      "want_seconds": [
+       35,
+       38
+      ],
+      "ok": true,
+      "ms": 534.6,
+      "landed_second": 36,
+      "exact": true
+     },
+     "switch": {
+      "command": "title 2",
+      "want_seconds": [
+       64,
+       67
+      ],
+      "ok": true,
+      "ms": 577.8,
+      "landed_second": 64
+     }
+    },
+    "controls": [
+     {
+      "name": "dvd-ntsc_folder_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 45..47: not seen"
+     },
+     {
+      "name": "dvd-ntsc_folder_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 19..21: not seen"
+     },
+     {
+      "name": "dvd-ntsc_folder_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     },
+     {
+      "name": "dvd-ntsc_folder_switch_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 0..60: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.03,
+    "cpu_pct_of_one_core": 16.27,
+    "cpu_pct_ticks_reference": 14.12,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 50.9,
+    "rss_mb": 132.5,
+    "ok": true,
+    "title_length": 60,
+    "fps": 29.97003,
+    "frames": {
+     "displayed": 599,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 87,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 686,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "dvd-ntsc",
+   "form": "image",
+   "kind": "dvd",
+   "path": "work/m14/discs/dvd-ntsc.iso",
+   "lists": {
+    "ok": true,
+    "count": 4,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 7,
+      "length_s": 30
+     },
+     {
+      "index": 1,
+      "chapters": 4,
+      "length_s": 59
+     },
+     {
+      "index": 2,
+      "chapters": 2,
+      "length_s": 20
+     },
+     {
+      "index": 3,
+      "chapters": 2,
+      "length_s": 30
+     }
+    ],
+    "compare": {
+     "status": "pass",
+     "titles_truth": 3,
+     "titles_vlc": 3,
+     "rows": [
+      {
+       "truth": 1,
+       "length": 60,
+       "vlc_index": 1,
+       "vlc_length": 59,
+       "chapters_truth": 4,
+       "chapters_vlc": 4,
+       "chapters_match": true
+      },
+      {
+       "truth": 2,
+       "length": 20,
+       "vlc_index": 2,
+       "vlc_length": 20,
+       "chapters_truth": 2,
+       "chapters_vlc": 2,
+       "chapters_match": true
+      },
+      {
+       "truth": 3,
+       "length": 30,
+       "vlc_index": 3,
+       "vlc_length": 30,
+       "chapters_truth": 2,
+       "chapters_vlc": 2,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": []
+    }
+   },
+   "menu": {
+    "what": "root menu",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 640.1,
+      "second": 100
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 605.4,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 577.4,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 588.8,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 611.2,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 612.7,
+       "second": 100
+      }
+     ],
+     "median_ms": 605.4,
+     "p90_ms": 612.7,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-ntsc_image_menu_wrong_target",
+     "status": "pass",
+     "detail": "seconds (0, 5): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "title": {
+    "vlc_mrl_title": 1,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 657.8,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 604.7,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 589.3,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 579.1,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 595.0,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 625.1,
+       "second": 0
+      }
+     ],
+     "median_ms": 595.0,
+     "p90_ms": 625.1,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-ntsc_image_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (90, 95): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       14,
+       17
+      ],
+      "ok": true,
+      "ms": 576.9,
+      "landed_second": 15
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       16
+      ],
+      "ok": true,
+      "ms": 505.4,
+      "landed_second": 15,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 36",
+      "want_seconds": [
+       35,
+       38
+      ],
+      "ok": true,
+      "ms": 536.2,
+      "landed_second": 36,
+      "exact": true
+     },
+     "switch": {
+      "command": "title 2",
+      "want_seconds": [
+       64,
+       67
+      ],
+      "ok": true,
+      "ms": 577.7,
+      "landed_second": 64
+     }
+    },
+    "controls": [
+     {
+      "name": "dvd-ntsc_image_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 45..47: not seen"
+     },
+     {
+      "name": "dvd-ntsc_image_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 19..21: not seen"
+     },
+     {
+      "name": "dvd-ntsc_image_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     },
+     {
+      "name": "dvd-ntsc_image_switch_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 0..60: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.03,
+    "cpu_pct_of_one_core": 15.93,
+    "cpu_pct_ticks_reference": 14.51,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 51.1,
+    "rss_mb": 132.7,
+    "ok": true,
+    "title_length": 60,
+    "fps": 29.97003,
+    "frames": {
+     "displayed": 599,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 87,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 686,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "dvd-pal",
+   "form": "folder",
+   "kind": "dvd",
+   "path": "work/m14/discs/dvd-pal",
+   "lists": {
+    "ok": true,
+    "count": 3,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 7,
+      "length_s": 20
+     },
+     {
+      "index": 1,
+      "chapters": 4,
+      "length_s": 40
+     },
+     {
+      "index": 2,
+      "chapters": 2,
+      "length_s": 20
+     }
+    ],
+    "compare": {
+     "status": "pass",
+     "titles_truth": 2,
+     "titles_vlc": 2,
+     "rows": [
+      {
+       "truth": 1,
+       "length": 40,
+       "vlc_index": 1,
+       "vlc_length": 40,
+       "chapters_truth": 4,
+       "chapters_vlc": 4,
+       "chapters_match": true
+      },
+      {
+       "truth": 2,
+       "length": 20,
+       "vlc_index": 2,
+       "vlc_length": 20,
+       "chapters_truth": 2,
+       "chapters_vlc": 2,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": []
+    }
+   },
+   "menu": {
+    "what": "root menu",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 672.9,
+      "second": 100
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 610.3,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 602.8,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 596.1,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 599.1,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 600.1,
+       "second": 100
+      }
+     ],
+     "median_ms": 600.1,
+     "p90_ms": 610.3,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-pal_folder_menu_wrong_target",
+     "status": "pass",
+     "detail": "seconds (0, 5): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "title": {
+    "vlc_mrl_title": 1,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 634.3,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 623.6,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 584.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 593.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 615.5,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 613.8,
+       "second": 0
+      }
+     ],
+     "median_ms": 613.8,
+     "p90_ms": 623.6,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-pal_folder_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (70, 75): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       9,
+       12
+      ],
+      "ok": true,
+      "ms": 586.9,
+      "landed_second": 10
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       11
+      ],
+      "ok": true,
+      "ms": 530.6,
+      "landed_second": 10,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 24",
+      "want_seconds": [
+       23,
+       26
+      ],
+      "ok": true,
+      "ms": 565.9,
+      "landed_second": 24,
+      "exact": true
+     },
+     "switch": {
+      "command": "title 2",
+      "want_seconds": [
+       50,
+       53
+      ],
+      "ok": true,
+      "ms": 94.7,
+      "landed_second": 50
+     }
+    },
+    "controls": [
+     {
+      "name": "dvd-pal_folder_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 30..32: not seen"
+     },
+     {
+      "name": "dvd-pal_folder_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 14..16: not seen"
+     },
+     {
+      "name": "dvd-pal_folder_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     },
+     {
+      "name": "dvd-pal_folder_switch_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 0..40: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.02,
+    "cpu_pct_of_one_core": 17.32,
+    "cpu_pct_ticks_reference": 18.57,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 51.8,
+    "rss_mb": 133.5,
+    "ok": true,
+    "title_length": 40,
+    "fps": 25.0,
+    "frames": {
+     "displayed": 498,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 74,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 572,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "dvd-pal",
+   "form": "image",
+   "kind": "dvd",
+   "path": "work/m14/discs/dvd-pal.iso",
+   "lists": {
+    "ok": true,
+    "count": 3,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 7,
+      "length_s": 20
+     },
+     {
+      "index": 1,
+      "chapters": 4,
+      "length_s": 40
+     },
+     {
+      "index": 2,
+      "chapters": 2,
+      "length_s": 20
+     }
+    ],
+    "compare": {
+     "status": "pass",
+     "titles_truth": 2,
+     "titles_vlc": 2,
+     "rows": [
+      {
+       "truth": 1,
+       "length": 40,
+       "vlc_index": 1,
+       "vlc_length": 40,
+       "chapters_truth": 4,
+       "chapters_vlc": 4,
+       "chapters_match": true
+      },
+      {
+       "truth": 2,
+       "length": 20,
+       "vlc_index": 2,
+       "vlc_length": 20,
+       "chapters_truth": 2,
+       "chapters_vlc": 2,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": []
+    }
+   },
+   "menu": {
+    "what": "root menu",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 601.1,
+      "second": 100
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 590.8,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 608.4,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 634.4,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 600.3,
+       "second": 100
+      },
+      {
+       "ok": true,
+       "ms": 614.1,
+       "second": 100
+      }
+     ],
+     "median_ms": 608.4,
+     "p90_ms": 634.4,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-pal_image_menu_wrong_target",
+     "status": "pass",
+     "detail": "seconds (0, 5): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "title": {
+    "vlc_mrl_title": 1,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 600.1,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 593.2,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 632.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 618.5,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 597.7,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 621.1,
+       "second": 0
+      }
+     ],
+     "median_ms": 618.5,
+     "p90_ms": 632.8,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-pal_image_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (70, 75): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       9,
+       12
+      ],
+      "ok": true,
+      "ms": 634.1,
+      "landed_second": 10
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       11
+      ],
+      "ok": true,
+      "ms": 518.4,
+      "landed_second": 10,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 24",
+      "want_seconds": [
+       23,
+       26
+      ],
+      "ok": true,
+      "ms": 559.0,
+      "landed_second": 24,
+      "exact": true
+     },
+     "switch": {
+      "command": "title 2",
+      "want_seconds": [
+       50,
+       53
+      ],
+      "ok": true,
+      "ms": 91.0,
+      "landed_second": 50
+     }
+    },
+    "controls": [
+     {
+      "name": "dvd-pal_image_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 30..32: not seen"
+     },
+     {
+      "name": "dvd-pal_image_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 14..16: not seen"
+     },
+     {
+      "name": "dvd-pal_image_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     },
+     {
+      "name": "dvd-pal_image_switch_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 0..40: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.04,
+    "cpu_pct_of_one_core": 17.74,
+    "cpu_pct_ticks_reference": 17.47,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 51.1,
+    "rss_mb": 132.8,
+    "ok": true,
+    "title_length": 40,
+    "fps": 25.0,
+    "frames": {
+     "displayed": 498,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 74,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 572,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "dvd-firstplay",
+   "form": "folder",
+   "kind": "dvd",
+   "path": "work/m14/discs/dvd-firstplay",
+   "lists": {
+    "ok": true,
+    "count": 3,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 7,
+      "length_s": 15
+     },
+     {
+      "index": 1,
+      "chapters": 3,
+      "length_s": 30
+     },
+     {
+      "index": 2,
+      "chapters": 1,
+      "length_s": 15
+     }
+    ],
+    "compare": {
+     "status": "pass",
+     "titles_truth": 2,
+     "titles_vlc": 2,
+     "rows": [
+      {
+       "truth": 1,
+       "length": 30,
+       "vlc_index": 1,
+       "vlc_length": 30,
+       "chapters_truth": 3,
+       "chapters_vlc": 3,
+       "chapters_match": true
+      },
+      {
+       "truth": 2,
+       "length": 15,
+       "vlc_index": 2,
+       "vlc_length": 15,
+       "chapters_truth": 1,
+       "chapters_vlc": 1,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": []
+    }
+   },
+   "menu": {
+    "what": "title 1 (first play)",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 649.4,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 605.3,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 599.1,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 599.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 611.3,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 619.1,
+       "second": 0
+      }
+     ],
+     "median_ms": 605.3,
+     "p90_ms": 619.1,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-firstplay_folder_menu_wrong_target",
+     "status": "pass",
+     "detail": "seconds (40, 45): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "title": {
+    "vlc_mrl_title": 1,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 633.7,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 619.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 616.0,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 619.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 584.3,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 621.4,
+       "second": 0
+      }
+     ],
+     "median_ms": 619.8,
+     "p90_ms": 621.4,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-firstplay_folder_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (60, 65): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       8,
+       11
+      ],
+      "ok": true,
+      "ms": 580.8,
+      "landed_second": 9
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       10
+      ],
+      "ok": true,
+      "ms": 507.0,
+      "landed_second": 9,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 18",
+      "want_seconds": [
+       17,
+       20
+      ],
+      "ok": true,
+      "ms": 511.5,
+      "landed_second": 18,
+      "exact": true
+     },
+     "switch": {
+      "command": "title 2",
+      "want_seconds": [
+       40,
+       43
+      ],
+      "ok": true,
+      "ms": 577.3,
+      "landed_second": 40
+     }
+    },
+    "controls": [
+     {
+      "name": "dvd-firstplay_folder_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 50..52: not seen"
+     },
+     {
+      "name": "dvd-firstplay_folder_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 13..15: not seen"
+     },
+     {
+      "name": "dvd-firstplay_folder_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     },
+     {
+      "name": "dvd-firstplay_folder_switch_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 0..30: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.03,
+    "cpu_pct_of_one_core": 15.94,
+    "cpu_pct_ticks_reference": 15.76,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 51.3,
+    "rss_mb": 133.0,
+    "ok": true,
+    "title_length": 30,
+    "fps": 29.97003,
+    "frames": {
+     "displayed": 598,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 87,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 685,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "dvd-firstplay",
+   "form": "image",
+   "kind": "dvd",
+   "path": "work/m14/discs/dvd-firstplay.iso",
+   "lists": {
+    "ok": true,
+    "count": 3,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 7,
+      "length_s": 15
+     },
+     {
+      "index": 1,
+      "chapters": 3,
+      "length_s": 30
+     },
+     {
+      "index": 2,
+      "chapters": 1,
+      "length_s": 15
+     }
+    ],
+    "compare": {
+     "status": "pass",
+     "titles_truth": 2,
+     "titles_vlc": 2,
+     "rows": [
+      {
+       "truth": 1,
+       "length": 30,
+       "vlc_index": 1,
+       "vlc_length": 30,
+       "chapters_truth": 3,
+       "chapters_vlc": 3,
+       "chapters_match": true
+      },
+      {
+       "truth": 2,
+       "length": 15,
+       "vlc_index": 2,
+       "vlc_length": 15,
+       "chapters_truth": 1,
+       "chapters_vlc": 1,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": []
+    }
+   },
+   "menu": {
+    "what": "title 1 (first play)",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 624.3,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 606.2,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 600.9,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 583.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 592.9,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 620.9,
+       "second": 0
+      }
+     ],
+     "median_ms": 600.9,
+     "p90_ms": 620.9,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-firstplay_image_menu_wrong_target",
+     "status": "pass",
+     "detail": "seconds (40, 45): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "title": {
+    "vlc_mrl_title": 1,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 627.2,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 614.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 598.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 581.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 578.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 615.0,
+       "second": 0
+      }
+     ],
+     "median_ms": 598.4,
+     "p90_ms": 615.0,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "dvd-firstplay_image_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (60, 65): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       8,
+       11
+      ],
+      "ok": true,
+      "ms": 582.2,
+      "landed_second": 9
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       10
+      ],
+      "ok": true,
+      "ms": 493.4,
+      "landed_second": 9,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 18",
+      "want_seconds": [
+       17,
+       20
+      ],
+      "ok": true,
+      "ms": 518.0,
+      "landed_second": 18,
+      "exact": true
+     },
+     "switch": {
+      "command": "title 2",
+      "want_seconds": [
+       40,
+       43
+      ],
+      "ok": true,
+      "ms": 570.7,
+      "landed_second": 40
+     }
+    },
+    "controls": [
+     {
+      "name": "dvd-firstplay_image_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 50..52: not seen"
+     },
+     {
+      "name": "dvd-firstplay_image_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 13..15: not seen"
+     },
+     {
+      "name": "dvd-firstplay_image_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     },
+     {
+      "name": "dvd-firstplay_image_switch_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 0..30: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.02,
+    "cpu_pct_of_one_core": 16.22,
+    "cpu_pct_ticks_reference": 16.47,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 51.0,
+    "rss_mb": 132.7,
+    "ok": true,
+    "title_length": 30,
+    "fps": 29.97003,
+    "frames": {
+     "displayed": 598,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 87,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 685,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "bd-h264",
+   "form": "folder",
+   "kind": "bluray",
+   "path": "work/m14/discs/bd-h264",
+   "lists_no_bluray_menu": {
+    "ok": true,
+    "count": 1,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 4,
+      "length_s": 60
+     }
+    ],
+    "compare": {
+     "status": "FAIL",
+     "titles_truth": 4,
+     "titles_vlc": 1,
+     "rows": [
+      {
+       "truth": 0,
+       "length": 60,
+       "vlc_index": 0,
+       "vlc_length": 60,
+       "chapters_truth": 4,
+       "chapters_vlc": 4,
+       "chapters_match": true
+      },
+      {
+       "truth": 1,
+       "length": 30,
+       "found": null
+      },
+      {
+       "truth": 2,
+       "length": 8,
+       "found": null
+      },
+      {
+       "truth": 3,
+       "length": 40,
+       "found": null
+      }
+     ],
+     "vlc_extra": []
+    }
+   },
+   "lists": {
+    "ok": true,
+    "count": 3,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 4,
+      "length_s": 60
+     },
+     {
+      "index": 1,
+      "chapters": 4,
+      "length_s": 60
+     },
+     {
+      "index": 2,
+      "chapters": 4,
+      "length_s": 60
+     }
+    ],
+    "compare": {
+     "status": "FAIL",
+     "titles_truth": 4,
+     "titles_vlc": 3,
+     "rows": [
+      {
+       "truth": 0,
+       "length": 60,
+       "vlc_index": 0,
+       "vlc_length": 60,
+       "chapters_truth": 4,
+       "chapters_vlc": 4,
+       "chapters_match": true
+      },
+      {
+       "truth": 1,
+       "length": 30,
+       "found": null
+      },
+      {
+       "truth": 2,
+       "length": 8,
+       "found": null
+      },
+      {
+       "truth": 3,
+       "length": 40,
+       "found": null
+      }
+     ],
+     "vlc_extra": [
+      {
+       "index": 1,
+       "chapters": 4,
+       "length_s": 60
+      },
+      {
+       "index": 2,
+       "chapters": 4,
+       "length_s": 60
+      }
+     ]
+    }
+   },
+   "menu": {
+    "status": "not tested",
+    "why": "no menu on the disc (tsMuxeR writes none)"
+   },
+   "title": {
+    "vlc_mrl_title": 0,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 628.2,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 627.2,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 625.0,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 609.3,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 632.8,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 635.6,
+       "second": 1
+      }
+     ],
+     "median_ms": 627.2,
+     "p90_ms": 635.6,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "bd-h264_folder_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (90, 95): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       14,
+       17
+      ],
+      "ok": true,
+      "ms": 1534.6,
+      "landed_second": 15
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       16
+      ],
+      "ok": true,
+      "ms": 1470.6,
+      "landed_second": 15,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 36",
+      "want_seconds": [
+       35,
+       38
+      ],
+      "ok": true,
+      "ms": 1529.3,
+      "landed_second": 36,
+      "exact": true
+     },
+     "switch": {
+      "status": "not tested",
+      "why": "title 2 not found in VLC's list"
+     }
+    },
+    "controls": [
+     {
+      "name": "bd-h264_folder_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 45..47: not seen"
+     },
+     {
+      "name": "bd-h264_folder_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 19..21: not seen"
+     },
+     {
+      "name": "bd-h264_folder_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.02,
+    "cpu_pct_of_one_core": 4.57,
+    "cpu_pct_ticks_reference": 3.67,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 90.4,
+    "rss_mb": 172.5,
+    "ok": true,
+    "title_length": 60,
+    "fps": 23.976024,
+    "frames": {
+     "displayed": 475,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 66,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 541,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "bd-h264",
+   "form": "image",
+   "kind": "bluray",
+   "path": "work/m14/discs/bd-h264.iso",
+   "lists_no_bluray_menu": {
+    "ok": true,
+    "count": 1,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 4,
+      "length_s": 60
+     }
+    ],
+    "compare": {
+     "status": "pass",
+     "titles_truth": 1,
+     "titles_vlc": 1,
+     "rows": [
+      {
+       "truth": 0,
+       "length": 60,
+       "vlc_index": 0,
+       "vlc_length": 60,
+       "chapters_truth": 4,
+       "chapters_vlc": 4,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": []
+    }
+   },
+   "lists": {
+    "ok": true,
+    "count": 3,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 4,
+      "length_s": 60
+     },
+     {
+      "index": 1,
+      "chapters": 4,
+      "length_s": 60
+     },
+     {
+      "index": 2,
+      "chapters": 4,
+      "length_s": 60
+     }
+    ],
+    "compare": {
+     "status": "FAIL",
+     "titles_truth": 1,
+     "titles_vlc": 3,
+     "rows": [
+      {
+       "truth": 0,
+       "length": 60,
+       "vlc_index": 0,
+       "vlc_length": 60,
+       "chapters_truth": 4,
+       "chapters_vlc": 4,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": [
+      {
+       "index": 1,
+       "chapters": 4,
+       "length_s": 60
+      },
+      {
+       "index": 2,
+       "chapters": 4,
+       "length_s": 60
+      }
+     ]
+    }
+   },
+   "menu": {
+    "status": "not tested",
+    "why": "no menu on the disc (tsMuxeR writes none)"
+   },
+   "title": {
+    "vlc_mrl_title": 0,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 621.0,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 653.0,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 639.7,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 619.6,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 603.2,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 621.1,
+       "second": 1
+      }
+     ],
+     "median_ms": 621.1,
+     "p90_ms": 653.0,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "bd-h264_image_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (90, 95): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       14,
+       17
+      ],
+      "ok": true,
+      "ms": 1552.0,
+      "landed_second": 15
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       16
+      ],
+      "ok": true,
+      "ms": 1465.1,
+      "landed_second": 15,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 36",
+      "want_seconds": [
+       35,
+       38
+      ],
+      "ok": true,
+      "ms": 1541.5,
+      "landed_second": 36,
+      "exact": true
+     },
+     "switch": {
+      "status": "not tested",
+      "why": "one title"
+     }
+    },
+    "controls": [
+     {
+      "name": "bd-h264_image_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 45..47: not seen"
+     },
+     {
+      "name": "bd-h264_image_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 19..21: not seen"
+     },
+     {
+      "name": "bd-h264_image_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.03,
+    "cpu_pct_of_one_core": 4.56,
+    "cpu_pct_ticks_reference": 5.07,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 90.2,
+    "rss_mb": 172.3,
+    "ok": true,
+    "title_length": 60,
+    "fps": 23.976024,
+    "frames": {
+     "displayed": 479,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 65,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 544,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "bd-hevc",
+   "form": "folder",
+   "kind": "bluray",
+   "path": "work/m14/discs/bd-hevc",
+   "lists_no_bluray_menu": {
+    "ok": false,
+    "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+    "dialog": "Errors",
+    "compare": {
+     "status": "not tested",
+     "why": "VLC shows a window: 'Errors' (not clicked; run stopped)"
+    }
+   },
+   "lists": {
+    "ok": true,
+    "count": 3,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 3,
+      "length_s": 30
+     },
+     {
+      "index": 1,
+      "chapters": 3,
+      "length_s": 30
+     },
+     {
+      "index": 2,
+      "chapters": 3,
+      "length_s": 30
+     }
+    ],
+    "compare": {
+     "status": "FAIL",
+     "titles_truth": 2,
+     "titles_vlc": 3,
+     "rows": [
+      {
+       "truth": 0,
+       "length": 30,
+       "vlc_index": 0,
+       "vlc_length": 30,
+       "chapters_truth": 3,
+       "chapters_vlc": 3,
+       "chapters_match": true
+      },
+      {
+       "truth": 1,
+       "length": 10,
+       "found": null
+      }
+     ],
+     "vlc_extra": [
+      {
+       "index": 1,
+       "chapters": 3,
+       "length_s": 30
+      },
+      {
+       "index": 2,
+       "chapters": 3,
+       "length_s": 30
+      }
+     ]
+    }
+   },
+   "menu": {
+    "status": "not tested",
+    "why": "no menu on the disc (tsMuxeR writes none)"
+   },
+   "title": {
+    "vlc_mrl_title": 0,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 610.2,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 612.9,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 705.0,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 630.8,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 619.7,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 634.0,
+       "second": 1
+      }
+     ],
+     "median_ms": 630.8,
+     "p90_ms": 705.0,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "bd-hevc_folder_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (60, 65): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       9,
+       12
+      ],
+      "ok": true,
+      "ms": 520.4,
+      "landed_second": 10
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       11
+      ],
+      "ok": true,
+      "ms": 447.1,
+      "landed_second": 10,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 18",
+      "want_seconds": [
+       17,
+       20
+      ],
+      "ok": true,
+      "ms": 463.8,
+      "landed_second": 18,
+      "exact": true
+     },
+     "switch": {
+      "status": "not tested",
+      "why": "title 2 not found in VLC's list"
+     }
+    },
+    "controls": [
+     {
+      "name": "bd-hevc_folder_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 50..52: not seen"
+     },
+     {
+      "name": "bd-hevc_folder_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 14..16: not seen"
+     },
+     {
+      "name": "bd-hevc_folder_seek_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 2..4: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.03,
+    "cpu_pct_of_one_core": 4.4,
+    "cpu_pct_ticks_reference": 3.51,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 115.4,
+    "rss_mb": 197.4,
+    "ok": true,
+    "title_length": 30,
+    "fps": 23.976024,
+    "frames": {
+     "displayed": 475,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 62,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 537,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "bd-hevc",
+   "form": "image",
+   "kind": "bluray",
+   "path": "work/m14/discs/bd-hevc.iso",
+   "lists_no_bluray_menu": {
+    "ok": false,
+    "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+    "dialog": "Errors",
+    "compare": {
+     "status": "not tested",
+     "why": "VLC shows a window: 'Errors' (not clicked; run stopped)"
+    }
+   },
+   "lists": {
+    "ok": true,
+    "count": 3,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 3,
+      "length_s": 30
+     },
+     {
+      "index": 1,
+      "chapters": 3,
+      "length_s": 30
+     },
+     {
+      "index": 2,
+      "chapters": 3,
+      "length_s": 30
+     }
+    ],
+    "compare": {
+     "status": "FAIL",
+     "titles_truth": 1,
+     "titles_vlc": 3,
+     "rows": [
+      {
+       "truth": 0,
+       "length": 30,
+       "vlc_index": 0,
+       "vlc_length": 30,
+       "chapters_truth": 3,
+       "chapters_vlc": 3,
+       "chapters_match": true
+      }
+     ],
+     "vlc_extra": [
+      {
+       "index": 1,
+       "chapters": 3,
+       "length_s": 30
+      },
+      {
+       "index": 2,
+       "chapters": 3,
+       "length_s": 30
+      }
+     ]
+    }
+   },
+   "menu": {
+    "status": "not tested",
+    "why": "no menu on the disc (tsMuxeR writes none)"
+   },
+   "title": {
+    "vlc_mrl_title": 0,
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 664.7,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 633.9,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 624.3,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 603.5,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 609.4,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 625.1,
+       "second": 1
+      }
+     ],
+     "median_ms": 624.3,
+     "p90_ms": 633.9,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "bd-hevc_image_title_wrong_target",
+     "status": "pass",
+     "detail": "seconds (60, 65): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "lines": {
+     "chapter_next": {
+      "command": "chapter_n",
+      "want_seconds": [
+       9,
+       12
+      ],
+      "ok": true,
+      "ms": 505.1,
+      "landed_second": 10
+     },
+     "chapter_prev": {
+      "command": "chapter_p",
+      "want_seconds": [
+       0,
+       11
+      ],
+      "ok": true,
+      "ms": 446.8,
+      "landed_second": 10,
+      "went_to": "start of this chapter"
+     },
+     "seek": {
+      "command": "seek 18",
+      "want_seconds": [
+       17,
+       20
+      ],
+      "ok": false,
+      "error": "no picture of seconds 17..20 in 10 s",
+      "last_second": 11
+     },
+     "switch": {
+      "status": "not tested",
+      "why": "one title"
+     }
+    },
+    "controls": [
+     {
+      "name": "bd-hevc_image_chapter_next_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 50..52: not seen"
+     },
+     {
+      "name": "bd-hevc_image_chapter_prev_wrong_target",
+      "status": "pass",
+      "detail": "waited 2.5 s for seconds 14..16: not seen"
+     }
+    ],
+    "status": "done"
+   },
+   "steady": {
+    "seconds": 20.04,
+    "cpu_pct_of_one_core": 4.49,
+    "cpu_pct_ticks_reference": 3.59,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 115.2,
+    "rss_mb": 197.2,
+    "ok": true,
+    "title_length": 30,
+    "fps": 23.976024,
+    "frames": {
+     "displayed": 484,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 62,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 546,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "ia-chp-esc-training",
+   "form": "image",
+   "kind": "dvd",
+   "path": "work/m14/downloads/ia-chp-esc-training/ESC_EVOC_PV_DVD.ISO",
+   "lists": {
+    "ok": true,
+    "count": 2,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 7,
+      "length_s": 612
+     },
+     {
+      "index": 1,
+      "chapters": 7,
+      "length_s": 612
+     }
+    ],
+    "compare": {
+     "status": "not tested",
+     "why": "no truth for a downloaded disc"
+    }
+   },
+   "menu": {
+    "what": "first picture (any)",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 616.2,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 601.5,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 618.6,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 597.3,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 592.0,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 617.4,
+       "second": null
+      }
+     ],
+     "median_ms": 601.5,
+     "p90_ms": 618.6,
+     "n": 5,
+     "failed": 0
+    }
+   },
+   "title": {
+    "what": "first picture of MRL#1",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 3912.2,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 3911.9,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 3939.1,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 3935.4,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 3933.4,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 3900.9,
+       "second": null
+      }
+     ],
+     "median_ms": 3933.4,
+     "p90_ms": 3939.1,
+     "n": 5,
+     "failed": 0
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "no seconds on the picture of a downloaded disc"
+   },
+   "steady": {
+    "seconds": 20.04,
+    "cpu_pct_of_one_core": 14.54,
+    "cpu_pct_ticks_reference": 14.35,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 51.4,
+    "rss_mb": 133.0,
+    "ok": true,
+    "title_length": null,
+    "fps": 29.97003,
+    "frames": {
+     "displayed": 600,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 190,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 790,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "ia-jrotc-recruiting-2010",
+   "form": "image",
+   "kind": "dvd",
+   "path": "work/m14/downloads/ia-jrotc-recruiting-2010/20101102_170331.iso",
+   "lists": {
+    "ok": true,
+    "count": 2,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": null,
+      "length_s": 0
+     },
+     {
+      "index": 1,
+      "chapters": 1,
+      "length_s": 512
+     }
+    ],
+    "compare": {
+     "status": "not tested",
+     "why": "no truth for a downloaded disc"
+    }
+   },
+   "menu": {
+    "what": "first picture (any)",
+    "vlc": {
+     "warmup": {
+      "ok": false,
+      "kind": "timeout"
+     },
+     "samples": [
+      {
+       "ok": false,
+       "kind": "timeout"
+      },
+      {
+       "ok": false,
+       "kind": "timeout"
+      },
+      {
+       "ok": false,
+       "kind": "timeout"
+      },
+      {
+       "ok": false,
+       "kind": "timeout"
+      },
+      {
+       "ok": false,
+       "kind": "timeout"
+      }
+     ],
+     "median_ms": null,
+     "p90_ms": null,
+     "n": 0,
+     "failed": 5
+    }
+   },
+   "title": {
+    "what": "first picture of MRL#1",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 629.1,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 603.8,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 627.8,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 614.7,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 595.6,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 582.4,
+       "second": null
+      }
+     ],
+     "median_ms": 603.8,
+     "p90_ms": 627.8,
+     "n": 5,
+     "failed": 0
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "no seconds on the picture of a downloaded disc"
+   },
+   "steady": {
+    "seconds": 20.04,
+    "cpu_pct_of_one_core": 14.28,
+    "cpu_pct_ticks_reference": 13.34,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 53.5,
+    "rss_mb": 135.6,
+    "ok": true,
+    "title_length": null,
+    "fps": 29.97003,
+    "frames": {
+     "displayed": 1200,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 171,
+      "lost": 6
+     },
+     "end": {
+      "displayed": 1371,
+      "lost": 6
+     },
+     "shown_at": "twice the frame rate (fields)",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  },
+  {
+   "disc": "ia-workin-stiff-s1",
+   "form": "image",
+   "kind": "dvd",
+   "path": "work/m14/downloads/ia-workin-stiff-s1/WORKINSTIFFANDFRIENDSSEASON1.iso",
+   "lists": {
+    "ok": true,
+    "count": 13,
+    "titles": [
+     {
+      "index": 0,
+      "chapters": 7,
+      "length_s": 14
+     },
+     {
+      "index": 1,
+      "chapters": 1,
+      "length_s": 18
+     },
+     {
+      "index": 2,
+      "chapters": 1,
+      "length_s": 110
+     },
+     {
+      "index": 3,
+      "chapters": 1,
+      "length_s": 110
+     },
+     {
+      "index": 4,
+      "chapters": 1,
+      "length_s": 92
+     },
+     {
+      "index": 5,
+      "chapters": 1,
+      "length_s": 127
+     },
+     {
+      "index": 6,
+      "chapters": 1,
+      "length_s": 120
+     },
+     {
+      "index": 7,
+      "chapters": 1,
+      "length_s": 90
+     },
+     {
+      "index": 8,
+      "chapters": 1,
+      "length_s": 101
+     },
+     {
+      "index": 9,
+      "chapters": 1,
+      "length_s": 50
+     },
+     {
+      "index": 10,
+      "chapters": 1,
+      "length_s": 91
+     },
+     {
+      "index": 11,
+      "chapters": 1,
+      "length_s": 53
+     },
+     {
+      "index": 12,
+      "chapters": 1,
+      "length_s": 263
+     }
+    ],
+    "compare": {
+     "status": "not tested",
+     "why": "no truth for a downloaded disc"
+    }
+   },
+   "menu": {
+    "what": "first picture (any)",
+    "vlc": {
+     "warmup": {
+      "ok": false,
+      "kind": "timeout"
+     },
+     "samples": [
+      {
+       "ok": false,
+       "kind": "timeout"
+      },
+      {
+       "ok": false,
+       "kind": "timeout"
+      },
+      {
+       "ok": false,
+       "kind": "timeout"
+      },
+      {
+       "ok": false,
+       "kind": "timeout"
+      },
+      {
+       "ok": false,
+       "kind": "timeout"
+      }
+     ],
+     "median_ms": null,
+     "p90_ms": null,
+     "n": 0,
+     "failed": 5
+    }
+   },
+   "title": {
+    "what": "first picture of MRL#1",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 2144.7,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 2108.1,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 2134.3,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 2110.1,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 2108.9,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 2112.2,
+       "second": null
+      }
+     ],
+     "median_ms": 2110.1,
+     "p90_ms": 2134.3,
+     "n": 5,
+     "failed": 0
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "no seconds on the picture of a downloaded disc"
+   },
+   "steady": {
+    "seconds": 20.04,
+    "cpu_pct_of_one_core": 23.0,
+    "cpu_pct_ticks_reference": 24.87,
+    "processes_seen": 1,
+    "processes_at_end": 1,
+    "private_mb": 52.0,
+    "rss_mb": 133.6,
+    "ok": true,
+    "title_length": null,
+    "fps": 29.97003,
+    "frames": {
+     "displayed": 597,
+     "dropped_or_late": 0,
+     "start": {
+      "displayed": 131,
+      "lost": 0
+     },
+     "end": {
+      "displayed": 728,
+      "lost": 0
+     },
+     "shown_at": "the frame rate",
+     "control_count_matches_clock": "pass"
+    }
+   }
+  }
+ ],
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "100.01% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.1 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "printwindow_detector_black_window",
+   "status": "pass",
+   "detail": "no picture on a black window, want none"
+  },
+  {
+   "name": "printwindow_detector_flat_grey_window",
+   "status": "pass",
+   "detail": "no picture on a flat_grey window, want none"
+  },
+  {
+   "name": "printwindow_detector_colour_bars_window",
+   "status": "pass",
+   "detail": "picture after 0.008 s on a colour_bars window, want a picture"
+  },
+  {
+   "name": "list_compare_finds_added_chapter_and_title",
+   "status": "pass",
+   "detail": "status FAIL, titles not found 1, chapter counts wrong 1"
+  }
+ ],
+ "refused": [
+  {
+   "disc": "dvd-protected",
+   "why": "the protected-looking control is never opened"
+  }
+ ],
+ "today": [
+  {
+   "player": "reelport",
+   "given": "dvd-ntsc",
+   "ok": false,
+   "said": [
+    "ERROR open failed: can't open dvd-ntsc: Access is denied. (os error 5)",
+    "STATE error"
+   ],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-ntsc",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/latheport-dvd-ntsc.png",
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 4 items: VIDEO_TS.VOB, VTS_01_0.VOB, VTS_01_1.VOB, VTS_02_1.VOB",
+    "PLAYING VIDEO_TS.VOB"
+   ],
+   "window": true,
+   "first_run_ms": 704.9,
+   "timed": {
+    "median_ms": 725.1,
+    "p90_ms": 729.4,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "reelport",
+   "given": "dvd-ntsc/VIDEO_TS/VIDEO_TS.IFO",
+   "ok": false,
+   "said": [
+    "ERROR open failed: VIDEO_TS.IFO: damaged file: box IDEO at 0 claims 1146504278 bytes, 12288 are left; FFmpeg can't either: ffprobe stopped with exit code 1: .\\work\\m14\\discs\\dvd-ntsc\\VIDEO_TS\\VIDEO_TS.IFO: Invalid data found when processing input",
+    "STATE error"
+   ],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-ntsc/VIDEO_TS/VIDEO_TS.IFO",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "dvd-ntsc.iso",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/reelport-dvd-ntsc.iso.png",
+   "said": [],
+   "window": true,
+   "first_run_ms": 544.6,
+   "timed": {
+    "median_ms": 520.8,
+    "p90_ms": 558.1,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-ntsc.iso",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "dvd-pal",
+   "ok": false,
+   "said": [
+    "ERROR open failed: can't open dvd-pal: Access is denied. (os error 5)",
+    "STATE error"
+   ],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-pal",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/latheport-dvd-pal.png",
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 4 items: VIDEO_TS.VOB, VTS_01_0.VOB, VTS_01_1.VOB, VTS_02_1.VOB",
+    "PLAYING VIDEO_TS.VOB"
+   ],
+   "window": true,
+   "first_run_ms": 703.5,
+   "timed": {
+    "median_ms": 661.0,
+    "p90_ms": 703.0,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "reelport",
+   "given": "dvd-pal/VIDEO_TS/VIDEO_TS.IFO",
+   "ok": false,
+   "said": [
+    "ERROR open failed: VIDEO_TS.IFO: damaged file: box IDEO at 0 claims 1146504278 bytes, 12288 are left; FFmpeg can't either: ffprobe stopped with exit code 1: .\\work\\m14\\discs\\dvd-pal\\VIDEO_TS\\VIDEO_TS.IFO: Invalid data found when processing input",
+    "STATE error"
+   ],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-pal/VIDEO_TS/VIDEO_TS.IFO",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "dvd-pal.iso",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/reelport-dvd-pal.iso.png",
+   "said": [],
+   "window": true,
+   "first_run_ms": 495.7,
+   "timed": {
+    "median_ms": 549.9,
+    "p90_ms": 563.9,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-pal.iso",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "dvd-firstplay",
+   "ok": false,
+   "said": [
+    "ERROR open failed: can't open dvd-firstplay: Access is denied. (os error 5)",
+    "STATE error"
+   ],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-firstplay",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/latheport-dvd-firstplay.png",
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 1 items: VTS_01_1.VOB",
+    "PLAYING VTS_01_1.VOB"
+   ],
+   "window": true,
+   "first_run_ms": 701.9,
+   "timed": {
+    "median_ms": 746.8,
+    "p90_ms": 783.2,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "reelport",
+   "given": "dvd-firstplay/VIDEO_TS/VIDEO_TS.IFO",
+   "ok": false,
+   "said": [
+    "ERROR open failed: VIDEO_TS.IFO: damaged file: box IDEO at 0 claims 1146504278 bytes, 6144 are left; FFmpeg can't either: ffprobe stopped with exit code 1: .\\work\\m14\\discs\\dvd-firstplay\\VIDEO_TS\\VIDEO_TS.IFO: Invalid data found when processing input",
+    "STATE error"
+   ],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-firstplay/VIDEO_TS/VIDEO_TS.IFO",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "dvd-firstplay.iso",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/reelport-dvd-firstplay.iso.png",
+   "said": [],
+   "window": true,
+   "first_run_ms": 494.3,
+   "timed": {
+    "median_ms": 520.9,
+    "p90_ms": 532.9,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "latheport",
+   "given": "dvd-firstplay.iso",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "bd-h264",
+   "ok": false,
+   "said": [
+    "ERROR open failed: can't open bd-h264: Access is denied. (os error 5)",
+    "STATE error"
+   ],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "bd-h264",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/latheport-bd-h264.png",
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 5 items: 00000.m2ts, 00001.m2ts, 00002.m2ts, 00003.m2ts, 00004.m2ts",
+    "PLAYING 00000.m2ts"
+   ],
+   "window": true,
+   "first_run_ms": 767.3,
+   "timed": {
+    "median_ms": 729.0,
+    "p90_ms": 788.2,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "reelport",
+   "given": "bd-h264/BDMV/index.bdmv",
+   "ok": false,
+   "said": [],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "bd-h264/BDMV/index.bdmv",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "bd-h264.iso",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/reelport-bd-h264.iso.png",
+   "said": [],
+   "window": true,
+   "first_run_ms": 678.7,
+   "timed": {
+    "median_ms": 697.4,
+    "p90_ms": 712.6,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "latheport",
+   "given": "bd-h264.iso",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "bd-hevc",
+   "ok": false,
+   "said": [
+    "ERROR open failed: can't open bd-hevc: Access is denied. (os error 5)",
+    "STATE error"
+   ],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "bd-hevc",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/latheport-bd-hevc.png",
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 2 items: 00000.m2ts, 00001.m2ts",
+    "PLAYING 00000.m2ts"
+   ],
+   "window": true,
+   "first_run_ms": 1049.0,
+   "timed": {
+    "median_ms": 766.8,
+    "p90_ms": 767.8,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "reelport",
+   "given": "bd-hevc/BDMV/index.bdmv",
+   "ok": false,
+   "said": [],
+   "window": true,
+   "kind": "no_picture"
+  },
+  {
+   "player": "latheport",
+   "given": "bd-hevc/BDMV/index.bdmv",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  },
+  {
+   "player": "reelport",
+   "given": "bd-hevc.iso",
+   "ok": true,
+   "picture_saved": "work/m14/build/today/reelport-bd-hevc.iso.png",
+   "said": [],
+   "window": true,
+   "first_run_ms": 615.5,
+   "timed": {
+    "median_ms": 648.4,
+    "p90_ms": 676.8,
+    "n": 3
+   },
+   "timed_failed": 0
+  },
+  {
+   "player": "latheport",
+   "given": "bd-hevc.iso",
+   "ok": false,
+   "said": [
+    "INFO quickplay: not a video or music file (gui_entry goes on to the main window)",
+    "INFO `latheport play` list: 0 items:",
+    "DONE"
+   ],
+   "window": false,
+   "kind": "declined"
+  }
+ ],
+ "minutes": 22.7
+}

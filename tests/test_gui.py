@@ -15,13 +15,13 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from latheport import gui
+from latheport import gui, theme
 from latheport.editor import playback
 
 playback.SOUND = False  # no speakers needed (or heard) while videos play in the tests
 
 from .conftest import needs
-from .samples import Samples
+from .samples import Samples, libreoffice
 
 
 @pytest.fixture(scope="module")
@@ -188,14 +188,25 @@ def test_arrow_keys_move_through_the_grid(window, samples):
     assert window.picker.current() == popup.chips[gui.FormatPopup.COLUMNS].property("fmt")
 
 
-def test_formats_needing_an_install_are_marked(window, samples, monkeypatch):
+def test_formats_needing_an_install_are_marked(window, samples, tmp_path, monkeypatch):
     real = gui.engines.find
-    monkeypatch.setattr(gui.engines, "find", lambda k: None if k == "libreoffice" else real(k))
+    monkeypatch.setattr(gui.engines, "find", lambda k: None if k == "ffmpeg" else real(k))
     gui.engines.refresh()
-    popup = _open(window, samples, "pdf")
-    doc = next(c for c in popup.chips if c.property("fmt") == "doc")
-    assert doc.property("needs") is True and "LibreOffice" in doc.toolTip()
+    # a picture: its way on to video needs FFmpeg (LibreOffice was the example until 2.0 took it out, 16n)
+    window.set_files([samples("png")])
+    window.picker.click()
+    popup = window.picker.popup
+    assert popup is not None and popup.isVisible()
+    mp4 = next(c for c in popup.chips if c.property("fmt") == "mp4")
+    assert mp4.property("needs") is True and "FFmpeg" in mp4.toolTip()
+    png_like = next(c for c in popup.chips if c.property("fmt") == "jpg")
+    assert png_like.property("needs") is False  # the control: a picture to a picture needs nothing
     assert any(lbl.objectName() == "legend" for lbl in popup.findChildren(gui.QLabel))
+    old = tmp_path / "deck.odp"
+    old.write_bytes(b"\x00" * 64)
+    window.set_files([old])
+    # an .odp is offered PowerPoint since 16o's .pptx writer (before, formats.NOT_YET left it out), never itself
+    assert "pptx" in window.picker.formats() and "odp" not in window.picker.formats()
 
 
 def test_no_conversions_disables_the_picker(window, tmp_path):
@@ -311,6 +322,9 @@ def test_registers_extract_on_archives_and_convert_elsewhere(monkeypatch):
             pass  # another app's verb on .zip: must survive our removal
         gui.install_context_menu()
         assert value(gui._STAR_KEY, "MUIVerb") == "Open with Latheport"
+        # the convert window outright: one video alone would otherwise start the player (gui_entry.py)
+        assert " --convert " in value(gui._STAR_KEY + r"\command")
+        assert " --convert " in value(gui._DIR_KEY + r"\command")
         assert value(gui._STAR_KEY, "Version") == gui.__version__
         zip_verb = rf"{root}\SystemFileAssociations\.zip\shell\Latheport"
         assert value(zip_verb, "MUIVerb") == "Extract with Latheport"
@@ -362,7 +376,7 @@ def test_dropping_a_model_previews_it(window, app, samples):
 
 def test_cad_parts_preview_too(window, app, samples):
     panel = _preview(window, app, samples("step"))
-    assert panel.model is not None and panel.model.units == ""
+    assert panel.model is not None and panel.model.units == "mm"
 
 
 def test_several_files_get_no_preview(window, app, samples):
@@ -420,7 +434,7 @@ def test_menu_offers_discord_and_about_links_to_it(window):
 
 
 def test_icon_buttons_paint_in_both_themes(window):
-    for palette in (gui.DARK, gui.LIGHT):
+    for palette in (theme.DARK, theme.LIGHT):
         gui.THEME.update(palette)
         for b in window.findChildren(gui.IconButton):
             assert not b.grab().isNull()
@@ -438,7 +452,7 @@ def test_chip_tooltip_says_route_and_losses(window, samples):
     assert "parts" not in _chip(popup, "webp").toolTip()
 
 
-@needs("libreoffice")  # the Word sample is made by LibreOffice
+@pytest.mark.skipif(libreoffice() is None, reason="the Word sample is made by LibreOffice (tests only)")
 def test_chip_tooltip_names_the_route_through_pdf(window, samples):
     window.set_files([samples("docx")])
     window.picker.click()
@@ -449,11 +463,11 @@ def test_chip_tooltip_names_the_route_through_pdf(window, samples):
 def test_status_and_details_after_a_lossy_conversion(window, tmp_path):
     import json
 
-    import trimesh
-    a, b = trimesh.creation.box(), trimesh.creation.icosphere()
-    b.apply_translation([3, 0, 0])
+    import meshport
+
+    from .meshkit import two_parts
     glb = tmp_path / "two.glb"
-    glb.write_bytes(trimesh.Scene({"box": a, "ball": b}).export(file_type="glb"))
+    meshport.save(two_parts(), glb)
     window.set_files([glb])
     window.picker.set_current("stl")
     assert run(window)
@@ -463,7 +477,7 @@ def test_status_and_details_after_a_lossy_conversion(window, tmp_path):
     assert not window.details_btn.isHidden()
     dialog = window.show_details()
     texts = [w.text() for w in dialog.findChildren(gui.QLabel)]
-    assert any("GLB → STL via trimesh" in t for t in texts) and "As noted" in texts
+    assert any("GLB → STL via meshport" in t for t in texts) and "As noted" in texts
     report = json.loads(dialog.copy())
     assert report[0]["target"] == "stl" and report[0]["warnings"] == []
     assert json.loads(gui.QGuiApplication.clipboard().text()) == report
@@ -670,10 +684,31 @@ def test_installing_an_engine_refreshes_the_formats(window, samples, monkeypatch
 
 
 def test_start_menu_error_without_a_message(monkeypatch, tmp_path):
+    from puretech_tray import shortcut
+
+    def fail(*a, **k):
+        raise RuntimeError("  \n")
     monkeypatch.setattr(gui, "start_menu_path", lambda: tmp_path / "x.lnk")
-    monkeypatch.setattr(gui.subprocess, "run", lambda *a, **k: gui.subprocess.CompletedProcess(a, 1, "", "  \n"))
+    monkeypatch.setattr(shortcut, "create_shortcut", fail)
     with pytest.raises(OSError, match="couldn't write the shortcut"):
         gui.install_start_menu()
+
+
+@pytest.mark.skipif(not gui.sys.platform.startswith("win"), reason="Windows shortcut")
+def test_the_start_menu_shortcut_carries_latheports_app_id(tmp_path, monkeypatch):
+    """Windows ties notifications (with buttons) to the shortcut's AppUserModelID:
+    it must be the id the running app takes."""
+    from puretech_tray import shortcut
+    lnk = tmp_path / "Programs" / "Latheport.lnk"
+    monkeypatch.setattr(gui, "start_menu_path", lambda: lnk)
+    gui.install_start_menu()
+    info = shortcut.read_shortcut(str(lnk))
+    assert info["app_id"] == gui.APP_ID == "Latheport.Latheport"
+    assert info["arguments"] == "-m latheport --gui" and gui.shortcut_target(lnk) == info["target"]
+    # the control: a shortcut with another id reads as another id
+    other = tmp_path / "other.lnk"
+    shortcut.create_shortcut(str(other), "Someone.Else", info["target"])
+    assert shortcut.read_shortcut(str(other))["app_id"] != gui.APP_ID
 
 
 # ---- Cancel, and closing the window while a conversion runs
@@ -1237,15 +1272,17 @@ def _clip(tmp_path, name="clip.mp4", seconds=4, size="640x360"):
 
 
 def _frame_at(path, seconds, out):
-    """FFmpeg's own frame at seconds, as numbers."""
+    """FFmpeg's own frame at seconds, as numbers, with the halved colours looked up where they lie (FFmpeg's default
+    repeats them, centred)."""
     import subprocess
 
     import numpy as np
     from PIL import Image
 
     from latheport import engines
+    from latheport.editor import playback
     subprocess.run([engines.find("ffmpeg"), "-y", "-v", "error", "-ss", f"{seconds:.3f}", "-i", str(path),
-                    "-frames:v", "1", str(out)], check=True)
+                    "-vf", f"scale={playback.SMOOTH}", "-frames:v", "1", str(out)], check=True)
     return np.asarray(Image.open(out).convert("RGB"), dtype=np.float32)
 
 
@@ -1276,6 +1313,74 @@ def test_editor_plays_a_video_and_shows_ffmpegs_own_still_when_paused(window, tm
     assert np.abs(grey[..., 0] - grey[..., 1]).max() < 3 and np.abs(grey[..., 1] - grey[..., 2]).max() < 3
     e.close()
     assert e.playback is None
+
+
+@needs("ffmpeg")
+def test_editor_time_stays_where_it_is_put_until_that_frame_comes(window, tmp_path, app):
+    """A video with one keyframe in 8 s (as phones write them). Opened, it shows FFmpeg's still of 1.0 s and then
+    the player's frame of 1.0 s, never the keyframe at 0 the player decodes from. Dragged from 1 s to 7 s (a mouse
+    move every 16 ms), the time, the playhead and the time text stay where the hand puts them (the keyframes the
+    player hands over on the way move nothing, and no picture on the stage goes back to 0), and it ends on the
+    frame of 7 s."""
+    from PySide6.QtCore import QEvent, QPointF
+    from PySide6.QtGui import QMouseEvent
+
+    from latheport.editor.timeline import clock
+
+    from .test_editor_playback import _coded, _number
+    if playback._reelport() is None:
+        pytest.skip("reelport (frames for the host) not here")
+    clip = _coded(tmp_path / "long.mp4", seconds=8, keyint=240)
+    e = _editor(window, [clip], "mp4")
+    assert e.playback is not None and e.playback.engine == "reelport"
+    tl = e.timeline
+    tl.resize(900, tl.height())
+    heads, shown, previews = [], [], []
+    set_position, set_live = tl.set_position, e.stage.set_live
+    tl.set_position = lambda s: (heads.append(s), set_position(s))[1]
+    e.stage.set_live = lambda img: (shown.append(_number(img)), set_live(img))[1]
+    if hasattr(e.playback, "preview"):
+        e.playback.preview.connect(lambda img, t: previews.append(t))
+    # opening at 1.0: only the frame of 1.0 comes (FFmpeg's still of it is up already); under load the player
+    # can send it twice (seen as [30, 30] in 2 of 3 full runs), which shows nothing different
+    assert _pump(app, lambda: shown, 10)
+    _pump(app, lambda: False, 0.5)
+    assert all(abs(h - 1.0) < 1 / 60 for h in heads) and set(shown) == {30}, (heads, shown)
+    assert abs(e.video_time - 1.0) < 1 / 60
+    y = 8 + 22
+    heads.clear(), shown.clear()
+    samples, targets = [], []
+    tl.seek.connect(targets.append)
+
+    def mouse(kind, t, buttons):
+        x = tl.x_of(t)
+        QApplication.sendEvent(tl, QMouseEvent(kind, QPointF(x, y), tl.mapToGlobal(QPointF(x, y)), Qt.LeftButton,
+                                               buttons, Qt.NoModifier))
+
+    mouse(QEvent.MouseButtonPress, 1.0, Qt.LeftButton)
+    for i in range(1, 31):
+        end = time.monotonic() + 0.016
+        while time.monotonic() < end:
+            app.processEvents()
+            samples.append((targets[-1], tl.position, e.video_time, e.time_label.text()))
+            time.sleep(0.002)
+        mouse(QEvent.MouseMove, 1.0 + 6.0 * i / 30, Qt.LeftButton)
+    mouse(QEvent.MouseButtonRelease, 7.0, Qt.NoButton)
+    last = targets[-1]
+    t0 = time.monotonic()
+    assert _pump(app, lambda: shown and shown[-1] == round(last * 30), 15), (last, shown[-5:])
+    landed_ms = (time.monotonic() - t0) * 1000
+    _pump(app, lambda: False, 0.3)
+    samples.append((last, tl.position, e.video_time, e.time_label.text()))
+    half = 1 / 60 + 1e-3
+    off = [s for s in samples if abs(s[1] - s[0]) > half or abs(s[2] - s[0]) > half or not s[3].startswith(clock(s[2]))]
+    assert not off, off[:5]
+    # frames the player finished on the way (each the frame of where the hand was then) may move it; nothing earlier
+    assert min(heads) > 1.0 - half and min(shown) >= 30 and shown[-1] == round(last * 30), (heads, shown, landed_ms)
+    # the control: the player did hand over keyframes on the way (the frame at 0 among them), which the editor kept
+    # out of the time, the playhead and the stage
+    assert previews and min(previews) < 0.5, previews
+    e.close()
 
 
 @needs("ffmpeg")
@@ -1356,11 +1461,11 @@ def test_pause_pauses_while_the_player_is_loading(window, tmp_path, app):
     e = _editor(window, [_clip(tmp_path)], "mp4")
     e.toggle_play()
     assert _pump(app, lambda: e.video_time > 1.2, 10)
-    e.playback._changed("loading")  # what the player sends while it waits on the decoder
+    e.playback.inner._changed("loading")  # what the player sends while it waits on the decoder
     assert e.playback.playing
     e.toggle_play()
     assert e.play_btn.icon == "play" and not e.playback.playing
-    assert _pump(app, lambda: not e.playback.player.playing, 5)  # the player itself paused
+    assert _pump(app, lambda: not e.playback.player_playing, 5)  # the player itself paused
     e.close()
 
 
@@ -1380,12 +1485,12 @@ def test_the_end_of_the_part_kept_stops_it_even_when_the_window_is_busy(window, 
     try:
         e.toggle_play()
         assert _pump(app, lambda: e.video_time > 1.2, 10)
-        assert _pump(app, lambda: not e.playback.player.playing, 10)
+        assert _pump(app, lambda: not e.playback.player_playing, 10)
         _pump(app, lambda: False, 0.6)
     finally:
         busy.stop()
     assert abs(e.video_time - 2.0) <= 0.05, e.video_time
-    assert abs(e.playback.player.position - 2.0) <= 0.05, e.playback.player.position
+    assert abs(e.playback.player_position - 2.0) <= 0.05, e.playback.player_position
     e.close()
 
 
@@ -1543,7 +1648,7 @@ def test_options_open_beside_the_column_never_making_the_window_taller(window, s
     assert panel.body.isVisible() and panel.body.geometry().left() > panel.geometry().right()  # beside the column
     assert panel.body.height() > 400 and window.geometry().bottom() <= window.screen().availableGeometry().bottom()
     headings = [w.text() for w in panel.rows if w.objectName() == "section"]
-    assert headings[:3] == ["VIDEO", "SOUND", "CUT AND SIZE"]  # grouped
+    assert headings[:3] == ["Video", "Sound", "Cut and size"]  # grouped
     if panel.scroll.widget().sizeHint().height() > panel.scroll.viewport().height():
         assert panel.scroll.verticalScrollBar().maximum() > 0  # what doesn't fit scrolls in the panel
     panel.head.click()
@@ -1734,20 +1839,29 @@ def test_quitting_counts_the_editors_threads(window, tmp_path, app):
 
 # ---- the main window
 
+def _fake_tray(monkeypatch):
+    """The notification area without a real icon: TrayIcon records show/hide and notify."""
+    from latheport import tray
+    monkeypatch.setattr(gui, "tray_available", lambda: True)
+    monkeypatch.setattr(tray.TrayIcon, "show", lambda self: setattr(self, "shown", True))
+    monkeypatch.setattr(tray.TrayIcon, "visible", property(lambda self: getattr(self, "shown", False)))
+    monkeypatch.setattr(tray.TrayIcon, "hide", lambda self: setattr(self, "shown", False))
+
+
 def test_back_from_the_tray_closing_quits_again(window, tmp_path, monkeypatch, app):
     """After one close to the notification area, closing never quit again, even with the choice turned off."""
     folder = tmp_path / "watched"
     folder.mkdir()
-    monkeypatch.setattr(gui.QSystemTrayIcon, "isSystemTrayAvailable", staticmethod(lambda: True))
-    window.settings.setValue("watch/tray", "true")
+    _fake_tray(monkeypatch)
+    window.settings.setValue("tray/keep", "true")
     window.set_watch_list([{"folder": str(folder), "target": "png"}])
     window.show()
     window.close()
-    assert not window.isVisible() and not app.quitOnLastWindowClosed() and window.tray.isVisible()
-    window._from_tray()
-    window.settings.setValue("watch/tray", "false")
+    assert not window.isVisible() and not app.quitOnLastWindowClosed() and window.tray.visible
+    window.from_tray()
+    window.set_keep(False)
     window.close()
-    assert app.quitOnLastWindowClosed() and not window.tray.isVisible()
+    assert app.quitOnLastWindowClosed() and not window.tray.visible
 
 
 def test_edit_waits_while_converting_and_a_second_click_raises_the_editor(window, tmp_path, app):
@@ -1791,9 +1905,24 @@ def test_show_in_folder_quotes_a_name_with_a_comma(monkeypatch, tmp_path):
     """Explorer splits /select at commas: an unquoted C:\\out\\a,b.png picked the wrong thing."""
     started = []
     monkeypatch.setattr(gui.sys, "platform", "win32")
-    monkeypatch.setattr(gui.subprocess, "Popen", lambda cmd, *a, **k: started.append(cmd))
+    monkeypatch.setattr("subprocess.Popen", lambda cmd, *a, **k: started.append(cmd))
     gui.reveal(Path(r"C:\out\a,b.png"))
-    assert isinstance(started[0], str) and started[0].endswith(r'/select,"C:\out\a,b.png"')
+    from latheport.space.window import show_in_folder
+    show_in_folder(r"C:\out\a,b.png")
+    assert len(started) == 2
+    assert all(isinstance(s, str) and s.endswith(r'/select,"C:\out\a,b.png"') for s in started)
+
+
+def test_a_heic_preview_is_read_through_pixport(app, heic, pixport_heif, monkeypatch):
+    """The drop zone's picture of a HEIC comes from pixport-native's own HEVC decoder."""
+    calls = []
+    real = pixport_heif.decode_parts
+    monkeypatch.setattr(pixport_heif, "decode_parts", lambda data, bits=0: calls.append(len(data)) or real(data, bits))
+    image = gui._thumbnail(heic, "heic", 72, 48)
+    assert calls, "the preview wasn't read by pixport"
+    assert image is not None and (image.width(), image.height()) == (72, 48)
+    c = image.pixelColor(36, 24)
+    assert (c.red(), c.green(), c.blue()) != (0, 0, 0)
 
 
 def test_thumbnails_are_sharp_on_a_high_dpi_screen(window, tmp_path, app, monkeypatch):
@@ -2007,16 +2136,16 @@ def test_a_watched_folder_that_isnt_there_says_so_and_failures_reach_the_tray(wi
     assert "isn't there" in dialog.list.item(1).toolTip()
     dialog.close()
     told = []
-    monkeypatch.setattr(gui.QSystemTrayIcon, "isSystemTrayAvailable", staticmethod(lambda: True))
-    window.settings.setValue("watch/tray", "true")
+    _fake_tray(monkeypatch)
+    window.settings.setValue("tray/keep", "true")
     window.show()
     window.close()  # to the notification area
-    monkeypatch.setattr(window.tray, "showMessage", lambda *a: told.append(a[1]))
+    monkeypatch.setattr(window.tray, "notify", lambda title, text, *a, **k: told.append(f"{title}: {text}"))
     watched = _photo(here, "new.png")
     window.job = gui.Job([watched], "pdf", [], out_dir=here / "Converted")
     window.job_done([], ["new.png: the file is damaged"])
     assert told == ["Couldn't convert new.png: the file is damaged"]
-    window._quit_from_tray()
+    window.quit_from_tray()
 
 
 def test_details_say_the_editors_settings_in_words():
@@ -2038,7 +2167,7 @@ def themed(request, app, tmp_path, monkeypatch):
     """A main window in the theme asked for (the next test's window gets the usual one back)."""
     settings = QtCore.QSettings(str(tmp_path / "settings.ini"), QtCore.QSettings.IniFormat)
     monkeypatch.setattr(gui, "QSettings", lambda *a: settings)
-    monkeypatch.setattr(gui, "is_dark", lambda: request.param == "dark")
+    monkeypatch.setattr(theme, "is_dark", lambda: request.param == "dark")
     gui.apply_theme(app)
     gc.collect()
     win = gui.Window()
@@ -2085,3 +2214,38 @@ def test_main_header_version_is_centred_on_the_name(themed):
     v_top, v_bottom = inkcheck.span(themed, version, img, columns=version.ink[2] - version.ink[0])  # digits only
     assert abs((l_top + l_bottom) / 2 - (v_top + v_bottom) / 2) <= 1 * version.dpr
     assert version.ink[0] > title.ink[2]  # beside it, not on it
+
+
+def test_restart_to_update_closes_everything_first_or_waits(app, window, tmp_path, monkeypatch):
+    """Kept in the notification area, closing only hid the window: the launcher waited for a program that never ended.
+    And a window with unsaved work may stay, so nothing is started until all are closed."""
+    from PySide6.QtWidgets import QWidget
+
+    from latheport import selfupdate, uninstall
+    said, left = [], ["the player"]
+    monkeypatch.setattr(uninstall, "close_others", lambda window=True: (said.append("others"), list(left))[1])
+    monkeypatch.setattr(selfupdate, "app_dir", lambda: tmp_path)
+    monkeypatch.setattr(selfupdate, "restart", lambda *a: said.append(("restart", window.quitting)))
+    monkeypatch.setattr(QApplication, "quit", lambda *a: said.append(("quit", window.quitting)))
+    monkeypatch.setattr(gui, "tray_available", lambda: True)
+    window.settings.setValue(gui.KEEP_KEY, "true")
+    window.update_version = "9.9.9"
+    window.show()
+
+    class Editor(QWidget):
+        unsaved = True
+
+        def closeEvent(self, e):
+            e.ignore() if self.unsaved else e.accept()
+    editor = Editor()
+    editor.setWindowTitle("Video editor")
+    editor.show()
+    window.restart_to_update()
+    assert said == ["others"] and not window.quitting and window.isVisible()
+    assert "Still open: the player, Video editor" in window.update_note.text()
+    assert not window.update_restart.isHidden()  # to try again
+    left.clear()
+    editor.unsaved = False
+    window.restart_to_update()
+    assert said[1:] == ["others", ("restart", False), ("quit", True)] and not editor.isVisible()
+    assert window.close() and not window.isVisible() and not window.tray.visible  # really closed, not to the notification area

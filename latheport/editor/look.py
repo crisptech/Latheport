@@ -7,6 +7,9 @@ from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QAbstractButton, QHBoxLayout, QPushButton, QWidget
 
+from .. import resets
+from ..theme import fonts
+
 INK = {"stage": "#1b1c1f", "panel": "#25262a", "raised": "#2f3035", "line": "#3a3b41", "text": "#ececf1",
        "muted": "#9a9ba3", "accent": "#f0915a", "accent_hover": "#f5ad83", "accent_text": "#0b0b10",
        "accent_soft": "#46322a", "danger": "#f87171"}
@@ -15,15 +18,16 @@ RAIL = 72      # the tool column's width
 GAP = 8        # between controls; 4, 12 and 16 elsewhere, nothing in between
 
 QSS = """
-#editor, #editor QWidget {{ background: {panel}; color: {text}; font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 9.5pt; }}
+#editor, #editor QWidget {{ background: {panel}; color: {text}; font-family: {fonts}; font-size: 9.5pt; }}
 #editor QToolTip {{ background: {raised}; color: {text}; border: 1px solid {line}; border-radius: 6px; padding: 5px 8px; }}
 #editor QLabel {{ background: transparent; }}
 #editor QLabel#muted {{ color: {muted}; }}
 #editor QLabel#name {{ font-weight: 600; }}
-#editor QLabel#section {{ color: {muted}; font-size: 8pt; font-weight: 600; letter-spacing: 1px; padding-top: 4px; }}
+#editor QLabel#section {{ font-weight: 600; padding-top: 4px; }}
 #editor QLabel#value {{ color: {muted}; min-width: 34px; }}
 #editor QPushButton {{ background: {raised}; border: 1px solid {line}; border-radius: 8px; padding: 0 12px; min-height: 30px; max-height: 30px; }}
 #editor QPushButton:hover {{ border-color: {accent}; }}
+#editor QPushButton:pressed {{ background: {accent_soft}; border-color: {accent}; }}
 #editor QPushButton:checked {{ background: {accent_soft}; border-color: {accent}; }}
 #editor QPushButton:disabled {{ color: {muted}; border-color: {line}; }}
 #editor QPushButton:checked:disabled {{ background: {raised}; border-color: {line}; color: {muted}; }}
@@ -60,7 +64,7 @@ QSS = """
 
 
 def stylesheet() -> str:
-    return QSS.format(**INK)
+    return QSS.format(**INK, fonts=fonts())
 
 
 # ---------------------------------------------------------------- icons, on a 24 x 24 grid
@@ -290,6 +294,7 @@ class Segmented(QWidget):
             self.setToolTip(tooltip)
         self.value = choices[0][1]
         self.set(self.value)
+        resets.on(self, choices[0][1], now=lambda: self.value, put=lambda v: self.set(v, emit=True), words=lambda v: self.buttons[v].text().replace("&&", "&"))
 
     def set(self, value, emit: bool = False) -> None:
         self.value = value

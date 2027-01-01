@@ -11,7 +11,22 @@ Latheport opens files people download from anywhere, so a file that makes it rea
 - PDF pages are drawn with at most 150 million pixels, however big the page says it is.
 - PostScript and EPS run in bookport's own interpreter, which can't open, run, rename or delete files and stops a program that runs too long or nests too deep.
 - The open window takes files only from the same Windows account.
-- Apart from downloads you agree to (an engine, gmsh for a CAD part, a smart tool), the only network request Latheport makes is the update check: at most once a day, from the window, a GET of GitHub's latest-release page for Latheport, with no data about you or your files. Its answer is shown as a link (to a github.com/puretechteam page; anything else is ignored). An update is downloaded only when you click *Update now*, only from this repository's own release downloads on GitHub, and only kept if its size and SHA-256 match what GitHub lists for it; it unpacks only into its own folder beside the app, refusing a zip with any file outside its `Latheport` folder. The check can be turned off in ☰. Watch folders write only into the `Converted` folder inside the watched folder.
+- An update is downloaded only when you click *Update now*, only from this repository's releases on GitHub, and kept only if its size and SHA-256 match what GitHub lists. It unpacks only into its own folder beside the app, and a zip with any file outside its `Latheport` folder is refused.
+- Watch folders write only into the `Converted` folder inside the watched folder.
+
+## When Latheport uses the network
+
+Your files and facts about you are never sent. Latheport connects only for these:
+
+| What | When |
+|---|---|
+| The update check: a request for GitHub's latest-release page | once a day from the window, unless you turn it off in Settings |
+| Downloads: an update, FFmpeg, a smart tool | after you agree |
+| The player: web addresses, streams, internet radio, IPTV channels | when you open or play one. Entries of a list are not fetched until you play them |
+| The player: network cameras (RTSP) | when you open one. A password you type is sent to that camera only |
+| The Markdown window: a picture from the web | when you click it |
+
+Sites whose certificate Windows doesn't trust are not opened. The update check's answer is shown as a link only if it leads to github.com/crisptech or github.com/puretechteam.
 
 `tests/test_hardening.py` and `tests/test_archive_safety.py` build hostile files in code and check each of these.
 
@@ -25,4 +40,4 @@ You'll get a reply within a week. Fixes ship in a new release, and the changelog
 
 Only the latest release gets fixes.
 
-The engines Latheport can call (FFmpeg, LibreOffice) are separate programs. gmsh, for CAD parts, is a library Latheport downloads from PyPI the first time a part needs it, pinned by version and SHA-256 (a download that doesn't match is refused). Report problems in them to their own projects.
+FFmpeg, which Latheport can call, is a separate program. Report problems in it to its own project.

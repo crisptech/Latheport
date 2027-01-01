@@ -1,0 +1,482 @@
+{
+ "what": "HEIC decode to 8-bit RGB(A): pixport (pixport-native's own HEVC decoder) against pillow-heif (libheif + libde265)",
+ "method": "work/m12/bench12e.py: median and best of 5 rounds taking turns in one process, same machine and files; CPU% = process CPU time / wall time during the runs; peak_mb = peak working set growth of a fresh process decoding the file once (file already read)",
+ "machine": {
+  "logical_cpus": 16
+ },
+ "versions": {
+  "pillow_heif": "1.8.1",
+  "pillow": "13.0.0",
+  "pixport_native": "0.2.0 + stage 12e (local build, not released)"
+ },
+ "threads": {
+  "pixport": 8,
+  "pillow-heif": "its default"
+ },
+ "checkpoint_one_thread_12mp": {
+  "pillow-heif": {
+   "median_ms": 825.6,
+   "best_ms": 817.3,
+   "cpu_percent": 98,
+   "shape": [
+    3024,
+    4032,
+    3
+   ],
+   "flat": false
+  },
+  "pixport": {
+   "median_ms": 879.3,
+   "best_ms": 875.6,
+   "cpu_percent": 96,
+   "shape": [
+    3024,
+    4032,
+    3
+   ],
+   "flat": false
+  },
+  "pixport_over_pillow_heif": 1.065,
+  "same_shape": true
+ },
+ "files": {
+  "odd.heic": {
+   "pillow-heif": {
+    "median_ms": 50.0,
+    "best_ms": 48.8,
+    "cpu_percent": 94,
+    "shape": [
+     667,
+     1001,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 9.4
+   },
+   "pixport": {
+    "median_ms": 17.3,
+    "best_ms": 15.9,
+    "cpu_percent": 316,
+    "shape": [
+     667,
+     1001,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 6.2
+   },
+   "pixport_over_pillow_heif": 0.346,
+   "same_shape": true
+  },
+  "1080p.heic": {
+   "pillow-heif": {
+    "median_ms": 141.6,
+    "best_ms": 139.0,
+    "cpu_percent": 98,
+    "shape": [
+     1080,
+     1920,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 23.4
+   },
+   "pixport": {
+    "median_ms": 40.9,
+    "best_ms": 37.7,
+    "cpu_percent": 390,
+    "shape": [
+     1080,
+     1920,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 17.0
+   },
+   "pixport_over_pillow_heif": 0.289,
+   "same_shape": true
+  },
+  "10bit.heic": {
+   "pillow-heif": {
+    "median_ms": 127.5,
+    "best_ms": 125.2,
+    "cpu_percent": 99,
+    "shape": [
+     1080,
+     1920,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 23.5
+   },
+   "pixport": {
+    "median_ms": 41.6,
+    "best_ms": 38.3,
+    "cpu_percent": 367,
+    "shape": [
+     1080,
+     1920,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 15.8
+   },
+   "pixport_over_pillow_heif": 0.326,
+   "same_shape": true
+  },
+  "alpha.heic": {
+   "pillow-heif": {
+    "median_ms": 166.3,
+    "best_ms": 164.2,
+    "cpu_percent": 102,
+    "shape": [
+     1080,
+     1920,
+     4
+    ],
+    "flat": false,
+    "peak_mb": 27.5
+   },
+   "pixport": {
+    "median_ms": 51.7,
+    "best_ms": 47.5,
+    "cpu_percent": 437,
+    "shape": [
+     1080,
+     1920,
+     4
+    ],
+    "flat": false,
+    "peak_mb": 21.1
+   },
+   "pixport_over_pillow_heif": 0.311,
+   "same_shape": true
+  },
+  "12mp.heic": {
+   "pillow-heif": {
+    "median_ms": 819.6,
+    "best_ms": 813.7,
+    "cpu_percent": 98,
+    "shape": [
+     3024,
+     4032,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 127.4
+   },
+   "pixport": {
+    "median_ms": 177.4,
+    "best_ms": 170.2,
+    "cpu_percent": 569,
+    "shape": [
+     3024,
+     4032,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 96.1
+   },
+   "pixport_over_pillow_heif": 0.216,
+   "same_shape": true
+  },
+  "24mp.heic": {
+   "pillow-heif": {
+    "error": "ValueError: Decoder plugin generated an error: Unspecified: Decoding the input data did not give a decompressed image."
+   },
+   "pixport": {
+    "median_ms": 325.7,
+    "best_ms": 324.3,
+    "cpu_percent": 612,
+    "shape": [
+     5712,
+     4284,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 191.2
+   }
+  },
+  "C012.heic": {
+   "pillow-heif": {
+    "median_ms": 30.8,
+    "best_ms": 28.7,
+    "cpu_percent": 100,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 14.7
+   },
+   "pixport": {
+    "median_ms": 13.1,
+    "best_ms": 12.1,
+    "cpu_percent": 331,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 7.3
+   },
+   "pixport_over_pillow_heif": 0.425,
+   "same_shape": true
+  },
+  "C004.heic": {
+   "pillow-heif": {
+    "median_ms": 28.7,
+    "best_ms": 28.6,
+    "cpu_percent": 55,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 14.3
+   },
+   "pixport": {
+    "median_ms": 11.7,
+    "best_ms": 11.1,
+    "cpu_percent": 134,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 7.1
+   },
+   "pixport_over_pillow_heif": 0.408,
+   "same_shape": true
+  },
+  "MIAF005.heic": {
+   "pillow-heif": {
+    "median_ms": 30.2,
+    "best_ms": 29.7,
+    "cpu_percent": 104,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 11.6
+   },
+   "pixport": {
+    "median_ms": 22.6,
+    "best_ms": 21.8,
+    "cpu_percent": 359,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 7.4
+   },
+   "pixport_over_pillow_heif": 0.748,
+   "same_shape": true
+  },
+  "C001.heic": {
+   "pillow-heif": {
+    "median_ms": 29.7,
+    "best_ms": 29.6,
+    "cpu_percent": 104,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 11.8
+   },
+   "pixport": {
+    "median_ms": 22.4,
+    "best_ms": 21.6,
+    "cpu_percent": 139,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 7.6
+   },
+   "pixport_over_pillow_heif": 0.754,
+   "same_shape": true
+  },
+  "C050.heic": {
+   "pillow-heif": {
+    "median_ms": 59.9,
+    "best_ms": 59.6,
+    "cpu_percent": 104,
+    "shape": [
+     960,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 18.8
+   },
+   "pixport": {
+    "median_ms": 20.2,
+    "best_ms": 19.0,
+    "cpu_percent": 463,
+    "shape": [
+     960,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 9.4
+   },
+   "pixport_over_pillow_heif": 0.337,
+   "same_shape": true
+  },
+  "C049.heic": {
+   "pillow-heif": {
+    "median_ms": 83.5,
+    "best_ms": 82.5,
+    "cpu_percent": 94,
+    "shape": [
+     1080,
+     1920,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 24.6
+   },
+   "pixport": {
+    "median_ms": 27.4,
+    "best_ms": 26.3,
+    "cpu_percent": 409,
+    "shape": [
+     1080,
+     1920,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 14.9
+   },
+   "pixport_over_pillow_heif": 0.328,
+   "same_shape": true
+  },
+  "C023.heic": {
+   "pillow-heif": {
+    "median_ms": 28.6,
+    "best_ms": 28.4,
+    "cpu_percent": 105,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 16.1
+   },
+   "pixport": {
+    "median_ms": 11.7,
+    "best_ms": 11.2,
+    "cpu_percent": 419,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 7.3
+   },
+   "pixport_over_pillow_heif": 0.409,
+   "same_shape": true
+  },
+  "C007.heic": {
+   "pillow-heif": {
+    "median_ms": 50.8,
+    "best_ms": 50.4,
+    "cpu_percent": 279,
+    "shape": [
+     1440,
+     2560,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 51.2
+   },
+   "pixport": {
+    "median_ms": 28.5,
+    "best_ms": 27.6,
+    "cpu_percent": 561,
+    "shape": [
+     1440,
+     2560,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 24.7
+   },
+   "pixport_over_pillow_heif": 0.561,
+   "same_shape": true
+  },
+  "C022.heic": {
+   "pillow-heif": {
+    "median_ms": 35.1,
+    "best_ms": 34.7,
+    "cpu_percent": 350,
+    "shape": [
+     960,
+     1440,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 21.3
+   },
+   "pixport": {
+    "median_ms": 24.9,
+    "best_ms": 24.3,
+    "cpu_percent": 531,
+    "shape": [
+     960,
+     1440,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 27.3
+   },
+   "pixport_over_pillow_heif": 0.709,
+   "same_shape": true
+  },
+  "C048.heic": {
+   "pillow-heif": {
+    "median_ms": 28.4,
+    "best_ms": 28.3,
+    "cpu_percent": 107,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 11.7
+   },
+   "pixport": {
+    "median_ms": 11.6,
+    "best_ms": 11.2,
+    "cpu_percent": 132,
+    "shape": [
+     720,
+     1280,
+     3
+    ],
+    "flat": false,
+    "peak_mb": 7.3
+   },
+   "pixport_over_pillow_heif": 0.408,
+   "same_shape": true
+  }
+ },
+ "faster_on_every_file_both_open": true
+}

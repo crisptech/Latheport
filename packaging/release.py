@@ -8,6 +8,7 @@ The zip has a licenses folder: every bundled component's license, the standard t
 """
 
 import ast
+import os
 import shutil
 import subprocess
 import sys
@@ -20,8 +21,8 @@ TEXTS = Path(__file__).resolve().parent / "licenses"  # GPL and LGPL, which some
 sys.path.insert(0, str(ROOT))
 from latheport import __version__
 
-SOURCE = "https://github.com/puretechteam/Latheport"
-LICENSE_FILES = ("license", "licence", "copying", "notice", "copyright", "authors", "credits")
+SOURCE = "https://github.com/crisptech/Latheport"
+LICENSE_FILES = ("license", "licence", "copying", "notice", "copyright", "authors", "credits", "third-party", "ofl.")
 
 # parts inside a bundled package that its wheel names no license for: the libraries pillow-heif's
 # extension is built with, and Qt, which PySide6 wraps (each package's own files only cover itself)
@@ -132,13 +133,9 @@ def bundled(build: Path, internal: Path) -> list[Component]:
                  and Path(dist.locate_file(f)).is_file()]
         info = [f for f in dist.files or [] if ".dist-info/" in str(f).replace("\\", "/")]
         base = Path(dist.locate_file(info[0])).parent if info else None
-        if not files:  # an editable install (a library being worked on): its project folder's LICENSE
-            import json
-            from urllib.parse import unquote, urlparse
-            url = json.loads(dist.read_text("direct_url.json") or "{}").get("url", "")
-            if url.startswith("file:"):
-                project = Path(unquote(urlparse(url).path).lstrip("/"))
-                files = [p for p in (project / "LICENSE", project / "LICENSE.txt") if p.is_file()][:1]
+        project = _project(dist)
+        if project is not None:  # an editable install (a library being worked on) lists none of the notices it has
+            files, base = project_notices(project), project
         if not files:
             files = [TEXTS / f for f in OWN.get(meta["Name"].lower(), [])]
         texts = sorted({t for key, names in NAMED.items() if key in lic for t in names})
@@ -151,12 +148,36 @@ def bundled(build: Path, internal: Path) -> list[Component]:
     return out
 
 
+def _project(dist) -> Path | None:
+    """The project folder of an editable install (the whole repository: reelport's Python part is a folder in it)."""
+    import json
+    from urllib.parse import unquote, urlparse
+    source = json.loads(dist.read_text("direct_url.json") or "{}")
+    if not source.get("url", "").startswith("file:"):
+        return None
+    folder = Path(unquote(urlparse(source["url"]).path).lstrip("/"))
+    if not folder.is_dir():  # installed from a wheel file: its own list of files is complete
+        return None
+    return next((f for f in (folder, folder.parent) if (f / ".git").exists()), folder)
+
+
+def project_notices(project: Path) -> list[Path]:
+    """The license files and notices in a project's folder, apart from those of its test files and build output."""
+    skip = {"tests", "benchmarks", "target", "build", "dist", "work", "node_modules", "__pycache__"}
+    out = []
+    for folder, folders, names in os.walk(project):
+        folders[:] = sorted(f for f in folders if f not in skip and not f.startswith(".") and not f.endswith(".egg-info"))
+        here = Path(folder)
+        out += [here / n for n in sorted(names) if _is_license((here / n).relative_to(project).as_posix())]
+    return out
+
+
 def _is_license(path: str) -> bool:
     """A license file: named so, or kept in a folder of licenses (dist-info/licenses/...)."""
     parts = [p.lower() for p in path.replace("\\", "/").split("/")]
     if parts[-1].endswith((".py", ".pyc", ".pyd", ".dll", ".so")):
         return False  # code (packaging has a module named licenses)
-    return parts[-1].startswith(LICENSE_FILES) or any("licens" in p for p in parts[:-1] if not p.endswith(".dist-info"))
+    return parts[-1].startswith(LICENSE_FILES) or "licenses." in parts[-1] or any("licens" in p for p in parts[:-1] if not p.endswith(".dist-info"))
 
 
 def _version(dist, meta) -> str:
@@ -183,8 +204,6 @@ def write_licenses(dest: Path, parts: list[Component]) -> list[str]:
              "files are in this folder. x265 (inside pillow-heif, used to save HEIC pictures) is licensed under the",
              "GNU GPL version 2 or later, so this download as a whole is distributed under the GPL's terms. Each",
              "component's source is at the address listed with it.",
-             "gmsh (for STEP, IGES and BREP parts) isn't included: Latheport downloads it from PyPI the first time",
-             "it's needed, under its own license (GPL-2.0-or-later).",
              "The smart tools aren't included either: ONNX Runtime (MIT, github.com/microsoft/onnxruntime) and each",
              "tool's model are downloaded the first time one is needed, each under its own license:",
              *[f"  {t.name}: {t.licence}, {t.source}" for t in smart.TOOLS.values()],
@@ -217,9 +236,28 @@ def build_launcher() -> Path:
     return manifest.parent / "target" / "release" / "latheport-cli.exe"
 
 
+def not_as_pinned(text: str) -> list[str]:
+    """The libraries of ours whose installed version isn't the one pyproject.toml pins: the build takes what is installed,
+    and an old compiled part (pixport-native, say) opens the app but not its editors."""
+    import re
+    from importlib.metadata import PackageNotFoundError, version
+    out = []
+    for name, tag in re.findall(r'"([\w-]+) @ \S*?(?:@|/download/)v([\d.]+\d)', text):
+        try:
+            got = version(name)
+        except PackageNotFoundError:
+            got = "missing"
+        if got != tag:
+            out.append(f"{name} {got}, not {tag}")
+    return out
+
+
 def main() -> int:
     if shutil.which("cargo") is None:
         print("Not built: latheport-cli.exe needs Rust's cargo (https://rustup.rs)")
+        return 1
+    if found := not_as_pinned((ROOT / "pyproject.toml").read_text(encoding="utf-8")):
+        print("Not built: install what pyproject.toml pins first (a fresh environment, pip install .):", "; ".join(found))
         return 1
     launcher = build_launcher()
     subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "Latheport.spec"], cwd=ROOT, check=True)

@@ -1,0 +1,349 @@
+{
+ "scorecard": "M7 stage 7b player",
+ "date": "2026-11-23T23:20:16-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.656,
+  "python": "3.13.2"
+ },
+ "players": {
+  "latheport": "2.0 stage 7b (built)",
+  "vlc": "3.0.24"
+ },
+ "settings": {
+  "rounds": 5,
+  "steps": 10,
+  "seconds": 15,
+  "vlc_rc": ""
+ },
+ "controls": [
+  {
+   "name": "backdrop_hides_what_is_behind",
+   "status": "pass",
+   "detail": "colour bars in a window: 0.011222199998883298; with the backdrop raised over them: None; want a picture, then none"
+  },
+  {
+   "name": "frame_reader_reads_ffmpegs_frame_77",
+   "status": "pass",
+   "detail": "read 77, want 77"
+  },
+  {
+   "name": "frame_reader_off_by_one_fails",
+   "status": "pass",
+   "detail": "read 77, the control wants not 78"
+  }
+ ],
+ "next_file": {
+  "latheport": {
+   "samples": [
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 44.9,
+     "exit_code": 0
+    },
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 47.5,
+     "exit_code": 0
+    },
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 51.0,
+     "exit_code": 0
+    },
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 46.1,
+     "exit_code": 0
+    },
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 58.1,
+     "exit_code": 0
+    }
+   ],
+   "median_ms": 47.5,
+   "p90_ms": 58.1,
+   "n": 5,
+   "failed": 0,
+   "exit_codes": [
+    "0"
+   ]
+  },
+  "vlc": {
+   "samples": [
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 140.8,
+     "exit_code": 0
+    },
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 117.7,
+     "exit_code": 0
+    },
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 128.3,
+     "exit_code": 0
+    },
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 105.8,
+     "exit_code": 0
+    },
+    {
+     "ok": true,
+     "grey_is_no_picture": true,
+     "how": "key",
+     "ms": 117.0,
+     "exit_code": 0
+    }
+   ],
+   "median_ms": 117.7,
+   "p90_ms": 140.8,
+   "n": 5,
+   "failed": 0,
+   "exit_codes": [
+    "0"
+   ]
+  }
+ },
+ "frame_step": {
+  "latheport": {
+   "launches": [
+    {
+     "on": [
+      4.4,
+      4.6,
+      11.5,
+      7.1,
+      6.7,
+      12.8,
+      6.1,
+      6.8,
+      10.1,
+      6.7
+     ],
+     "back": [
+      29.1,
+      24.4,
+      27.1,
+      22.7,
+      97.9,
+      105.1,
+      92.0,
+      101.2,
+      95.4,
+      91.2
+     ],
+     "exact_on": 10,
+     "exact_back": 10,
+     "between_on": 0,
+     "between_back": 0,
+     "missed": 0,
+     "how": "key",
+     "exit_code": 0
+    },
+    {
+     "on": [
+      6.2,
+      6.4,
+      6.0,
+      6.7,
+      6.7,
+      5.8,
+      9.2,
+      17.4,
+      6.7,
+      19.0
+     ],
+     "back": [
+      23.6,
+      28.7,
+      25.1,
+      23.4,
+      99.5,
+      98.5,
+      98.4,
+      98.0,
+      96.7,
+      96.1
+     ],
+     "exact_on": 10,
+     "exact_back": 10,
+     "between_on": 0,
+     "between_back": 0,
+     "missed": 0,
+     "how": "key",
+     "exit_code": 0
+    }
+   ],
+   "on": {
+    "median_ms": 6.7,
+    "p90_ms": 12.8,
+    "n": 20
+   },
+   "back": {
+    "median_ms": 93.7,
+    "p90_ms": 99.5,
+    "n": 20
+   },
+   "exact_on": 20,
+   "exact_back": 20,
+   "between_on": 0,
+   "between_back": 0,
+   "missed": 0,
+   "exit_codes": [
+    "0"
+   ]
+  },
+  "vlc": {
+   "launches": [
+    {
+     "on": [
+      4.9,
+      5.2,
+      5.2,
+      9.2,
+      9.9,
+      10.4,
+      16.9,
+      10.5,
+      17.5,
+      16.9
+     ],
+     "back": [],
+     "exact_on": 10,
+     "exact_back": 0,
+     "between_on": 0,
+     "between_back": 0,
+     "missed": 0,
+     "how": "key",
+     "exit_code": 0
+    },
+    {
+     "on": [
+      10.1,
+      10.8,
+      3.8,
+      6.6,
+      16.9,
+      6.9,
+      17.0,
+      15.5,
+      5.6,
+      13.0
+     ],
+     "back": [],
+     "exact_on": 10,
+     "exact_back": 0,
+     "between_on": 0,
+     "between_back": 0,
+     "missed": 0,
+     "how": "key",
+     "exit_code": 0
+    }
+   ],
+   "on": {
+    "median_ms": 10.2,
+    "p90_ms": 16.9,
+    "n": 20
+   },
+   "back": null,
+   "exact_on": 20,
+   "exact_back": 0,
+   "between_on": 0,
+   "between_back": 0,
+   "missed": 0,
+   "exit_codes": [
+    "0"
+   ]
+  }
+ },
+ "speed_2x": {
+  "latheport": {
+   "runs": [
+    {
+     "seconds": 15.0,
+     "cpu_pct_of_one_core": 3.85,
+     "cpu_pct_ticks_reference": 4.37,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 79.8,
+     "rss_mb": 172.5,
+     "ok": true
+    },
+    {
+     "seconds": 15.0,
+     "cpu_pct_of_one_core": 3.21,
+     "cpu_pct_ticks_reference": 0.94,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 79.5,
+     "rss_mb": 171.7,
+     "ok": true
+    }
+   ],
+   "cpu_pct_of_one_core": 3.5,
+   "private_mb": 79.7
+  },
+  "vlc": {
+   "runs": [
+    {
+     "seconds": 15.0,
+     "cpu_pct_of_one_core": 7.67,
+     "cpu_pct_ticks_reference": 3.23,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 86.9,
+     "rss_mb": 168.6,
+     "ok": true
+    },
+    {
+     "seconds": 15.0,
+     "cpu_pct_of_one_core": 7.9,
+     "cpu_pct_ticks_reference": 5.83,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 87.0,
+     "rss_mb": 168.7,
+     "ok": true
+    }
+   ],
+   "cpu_pct_of_one_core": 7.8,
+   "private_mb": 87.0
+  }
+ },
+ "wall_s": 159
+}
