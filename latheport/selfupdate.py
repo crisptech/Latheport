@@ -158,6 +158,8 @@ NO_WINDOW, NEW_GROUP, BREAKAWAY = 0x08000000, 0x00000200, 0x01000000
 def restart(app: Path, version: str, pid: int | None = None) -> subprocess.Popen:
     """Hand over to a copy of the launcher (outside the app's folder, so the folder can be renamed); the caller
     then closes Latheport. Returns the launcher's process."""
+    if sys.platform != "win32":
+        raise UpdateError("Updating from inside Latheport is for Windows")
     if not ready(app, version):
         raise UpdateError("The update isn't downloaded yet")
     work = Path(tempfile.mkdtemp(prefix="latheport-update-"))

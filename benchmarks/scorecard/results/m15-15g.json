@@ -1,0 +1,1158 @@
+{
+ "stage": "15g",
+ "date": "2026-12-06 15:29",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.662,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "seconds": 60.0,
+ "runs": 3,
+ "vlc_line": "stand-in: VLC can't see reelport's test pattern as a camera (the test camera doesn't start: 0x80070003, see m15_testcam.py), so it transcodes the same frames and tone from a lossless file at the same bit rate; its CPU includes decoding that file",
+ "controls": [
+  {
+   "name": "frame reader reads a clean frame",
+   "status": "pass",
+   "detail": null
+  },
+  {
+   "name": "frame reader refuses a flipped cell",
+   "status": "pass",
+   "detail": null
+  },
+  {
+   "name": "quality: the lossless file against its own frames is exact",
+   "status": "pass",
+   "detail": {
+    "psnr_y": Infinity,
+    "psnr_avg": Infinity,
+    "ssim_all": 1.0,
+    "vmaf": 99.914283,
+    "vmaf_every": 4,
+    "ffmpeg_exit": 0
+   }
+  },
+  {
+   "name": "quality: a blurred copy scores lower",
+   "status": "pass",
+   "detail": {
+    "psnr_y": 20.653178,
+    "psnr_avg": 22.414091,
+    "ssim_all": 0.708875,
+    "vmaf": 5.576945,
+    "vmaf_every": 4,
+    "ffmpeg_exit": 0
+   }
+  },
+  {
+   "name": "analysis: the clean file has every frame once",
+   "status": "pass",
+   "detail": {
+    "read": 120,
+    "missing": 0,
+    "repeated": 0
+   }
+  },
+  {
+   "name": "analysis: dropped frames are counted missing",
+   "status": "pass",
+   "detail": {
+    "read": 109,
+    "missing": 12,
+    "repeated": 1
+   }
+  },
+  {
+   "name": "analysis: a doubled frame is counted repeated",
+   "status": "pass",
+   "detail": {
+    "read": 109,
+    "missing": 12,
+    "repeated": 1
+   }
+  },
+  {
+   "name": "analysis: the clean file is in sync",
+   "status": "pass",
+   "detail": {
+    "pairs": 4,
+    "offset_ms_median": 0.0,
+    "offset_ms_min": 0.0,
+    "offset_ms_max": 0.0,
+    "drift_ms": 0.0
+   }
+  },
+  {
+   "name": "sync reader sees 100 ms of shift",
+   "status": "pass",
+   "detail": {
+    "pairs": 4,
+    "offset_ms_median": 100.0,
+    "offset_ms_min": 100.0,
+    "offset_ms_max": 100.0,
+    "drift_ms": 0.0
+   }
+  }
+ ],
+ "sets": {
+  "1280x720@30": {
+   "bitrate_asked": 3317760,
+   "runs": {
+    "reelport": [
+     {
+      "cost": {
+       "seconds": 60.15,
+       "cpu_pct_of_one_core": 6.34,
+       "cpu_pct_ticks_reference": 5.87,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 59.0,
+       "core_seconds": 3.81
+      },
+      "recorder": {
+       "width": 1280,
+       "height": 720,
+       "fps": 30,
+       "sound": true,
+       "encoder": "NVIDIA H.264 Encoder MFT",
+       "hardware": true,
+       "fragmented": true,
+       "frames": 1800,
+       "dropped": 0,
+       "audio_frames": 2879768,
+       "silence_added": 0,
+       "audio_trimmed": 0,
+       "seconds": 59.997489,
+       "bytes": 2129833,
+       "finished": true,
+       "error": null,
+       "code": 0
+      },
+      "camera": {
+       "width": 1280,
+       "height": 720,
+       "fps": 30,
+       "subtype": "NV12",
+       "frames": 1838,
+       "shown": 1838,
+       "gaps": 0,
+       "error": null
+      },
+      "file": {
+       "bytes": 2129833,
+       "streams": [
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "77378",
+         "duration": "60.000000",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "192019",
+         "duration": "60.010667",
+         "start_time": "0.000000"
+        }
+       ],
+       "duration": 60.010667,
+       "frames": 1800,
+       "read": 1800,
+       "unreadable": 0,
+       "first": 95752,
+       "last": 97551,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": 30.81,
+        "offset_ms_min": 30.81,
+        "offset_ms_max": 30.81,
+        "drift_ms": 0.0
+       },
+       "quality": {
+        "psnr_y": 42.639058,
+        "psnr_avg": 44.399119,
+        "ssim_all": 0.999931,
+        "vmaf": 99.997435,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 1800,
+       "lost": 0
+      }
+     },
+     {
+      "cost": {
+       "seconds": 60.14,
+       "cpu_pct_of_one_core": 6.71,
+       "cpu_pct_ticks_reference": 5.87,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 60.5,
+       "core_seconds": 4.04
+      },
+      "recorder": {
+       "width": 1280,
+       "height": 720,
+       "fps": 30,
+       "sound": true,
+       "encoder": "NVIDIA H.264 Encoder MFT",
+       "hardware": true,
+       "fragmented": true,
+       "frames": 1800,
+       "dropped": 0,
+       "audio_frames": 2879864,
+       "silence_added": 0,
+       "audio_trimmed": 0,
+       "seconds": 59.98862,
+       "bytes": 2134371,
+       "finished": true,
+       "error": null,
+       "code": 0
+      },
+      "camera": {
+       "width": 1280,
+       "height": 720,
+       "fps": 30,
+       "subtype": "NV12",
+       "frames": 1838,
+       "shown": 1838,
+       "gaps": 0,
+       "error": null
+      },
+      "file": {
+       "bytes": 2134371,
+       "streams": [
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "78003",
+         "duration": "60.000000",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "192000",
+         "duration": "60.010667",
+         "start_time": "0.000000"
+        }
+       ],
+       "duration": 60.010667,
+       "frames": 1800,
+       "read": 1800,
+       "unreadable": 0,
+       "first": 99121,
+       "last": 100920,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": 21.94,
+        "offset_ms_min": 21.94,
+        "offset_ms_max": 21.94,
+        "drift_ms": 0.0
+       },
+       "quality": {
+        "psnr_y": 42.670704,
+        "psnr_avg": 44.430758,
+        "ssim_all": 0.99993,
+        "vmaf": 99.997783,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 1800,
+       "lost": 0
+      }
+     },
+     {
+      "cost": {
+       "seconds": 60.14,
+       "cpu_pct_of_one_core": 6.41,
+       "cpu_pct_ticks_reference": 5.61,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 59.9,
+       "core_seconds": 3.85
+      },
+      "recorder": {
+       "width": 1280,
+       "height": 720,
+       "fps": 30,
+       "sound": true,
+       "encoder": "NVIDIA H.264 Encoder MFT",
+       "hardware": true,
+       "fragmented": true,
+       "frames": 1799,
+       "dropped": 0,
+       "audio_frames": 2879671,
+       "silence_added": 0,
+       "audio_trimmed": 0,
+       "seconds": 59.966652,
+       "bytes": 2132304,
+       "finished": true,
+       "error": null,
+       "code": 0
+      },
+      "camera": {
+       "width": 1280,
+       "height": 720,
+       "fps": 30,
+       "subtype": "NV12",
+       "frames": 1837,
+       "shown": 1837,
+       "gaps": 0,
+       "error": null
+      },
+      "file": {
+       "bytes": 2132304,
+       "streams": [
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "77752",
+         "duration": "59.966667",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "192020",
+         "duration": "60.010667",
+         "start_time": "0.000000"
+        }
+       ],
+       "duration": 60.010667,
+       "frames": 1799,
+       "read": 1799,
+       "unreadable": 0,
+       "first": 101182,
+       "last": 102980,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": 33.31,
+        "offset_ms_min": 33.31,
+        "offset_ms_max": 33.31,
+        "drift_ms": 0.0
+       },
+       "quality": {
+        "psnr_y": 42.661555,
+        "psnr_avg": 44.421611,
+        "ssim_all": 0.99993,
+        "vmaf": 99.997817,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 1799,
+       "lost": 0
+      }
+     }
+    ],
+    "vlc_stand_in": [
+     {
+      "cost": {
+       "seconds": 12.17,
+       "cpu_pct_of_one_core": 121.07,
+       "cpu_pct_ticks_reference": 120.54,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 178.9,
+       "core_seconds": 14.73
+      },
+      "wall_s": 12.18,
+      "exit": 0,
+      "file": {
+       "bytes": 1854971,
+       "streams": [
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "191554",
+         "duration": "59.989708",
+         "start_time": "0.012646"
+        },
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "43236",
+         "duration": "59.901000",
+         "start_time": "0.000000"
+        }
+       ],
+       "duration": 60.002354,
+       "frames": 1798,
+       "read": 1798,
+       "unreadable": 0,
+       "first": 30000,
+       "last": 31797,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": -0.02,
+        "offset_ms_min": -0.02,
+        "offset_ms_max": 33.98,
+        "drift_ms": -34.0
+       },
+       "quality": {
+        "psnr_y": 78.777865,
+        "psnr_avg": 80.538778,
+        "ssim_all": 0.999999,
+        "vmaf": 99.993865,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 1800,
+       "lost": 2
+      }
+     },
+     {
+      "cost": {
+       "seconds": 12.69,
+       "cpu_pct_of_one_core": 119.98,
+       "cpu_pct_ticks_reference": 118.61,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 179.8,
+       "core_seconds": 15.23
+      },
+      "wall_s": 12.69,
+      "exit": 0,
+      "file": {
+       "bytes": 1854971,
+       "streams": [
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "191554",
+         "duration": "59.989708",
+         "start_time": "0.012646"
+        },
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "43236",
+         "duration": "59.901000",
+         "start_time": "0.000000"
+        }
+       ],
+       "duration": 60.002354,
+       "frames": 1798,
+       "read": 1798,
+       "unreadable": 0,
+       "first": 30000,
+       "last": 31797,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": -0.02,
+        "offset_ms_min": -0.02,
+        "offset_ms_max": 33.98,
+        "drift_ms": -34.0
+       },
+       "quality": {
+        "psnr_y": 78.777865,
+        "psnr_avg": 80.538778,
+        "ssim_all": 0.999999,
+        "vmaf": 99.993865,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 1800,
+       "lost": 2
+      }
+     },
+     {
+      "cost": {
+       "seconds": 12.43,
+       "cpu_pct_of_one_core": 120.12,
+       "cpu_pct_ticks_reference": 116.18,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 178.9,
+       "core_seconds": 14.93
+      },
+      "wall_s": 12.43,
+      "exit": 0,
+      "file": {
+       "bytes": 1854959,
+       "streams": [
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "43236",
+         "duration": "59.901000",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "191554",
+         "duration": "59.989708",
+         "start_time": "0.012646"
+        }
+       ],
+       "duration": 60.002354,
+       "frames": 1798,
+       "read": 1798,
+       "unreadable": 0,
+       "first": 30000,
+       "last": 31797,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": -0.02,
+        "offset_ms_min": -0.02,
+        "offset_ms_max": 33.98,
+        "drift_ms": -34.0
+       },
+       "quality": {
+        "psnr_y": 78.777865,
+        "psnr_avg": 80.538778,
+        "ssim_all": 0.999999,
+        "vmaf": 99.993865,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 1800,
+       "lost": 2
+      }
+     }
+    ]
+   },
+   "median": {
+    "reelport": {
+     "cpu_pct_of_one_core": 6.41,
+     "private_mb": 0.0,
+     "peak_private_mb": 59.9,
+     "cpu_core_seconds": 3.85,
+     "wall_s": null,
+     "bytes": 2132304,
+     "frames_read": 1800,
+     "missing": 0,
+     "repeated": 0,
+     "unreadable": 0,
+     "psnr_y": 42.662,
+     "ssim_all": 1.0,
+     "vmaf": 99.998,
+     "sync_ms": 30.81,
+     "sync_max_ms": 30.81,
+     "sync_min_ms": 30.81,
+     "frames_sent": 1800,
+     "dropped": 0,
+     "lost": 0
+    },
+    "vlc_stand_in": {
+     "cpu_pct_of_one_core": 120.12,
+     "private_mb": 0.0,
+     "peak_private_mb": 178.9,
+     "cpu_core_seconds": 14.93,
+     "wall_s": 12.43,
+     "bytes": 1854971,
+     "frames_read": 1798,
+     "missing": 0,
+     "repeated": 0,
+     "unreadable": 0,
+     "psnr_y": 78.778,
+     "ssim_all": 1.0,
+     "vmaf": 99.994,
+     "sync_ms": -0.02,
+     "sync_max_ms": 33.98,
+     "sync_min_ms": -0.02,
+     "frames_sent": null,
+     "dropped": null,
+     "lost": 2
+    }
+   },
+   "encoder": "NVIDIA H.264 Encoder MFT"
+  },
+  "1920x1080@60": {
+   "bitrate_asked": 14929920,
+   "runs": {
+    "reelport": [
+     {
+      "cost": {
+       "seconds": 60.36,
+       "cpu_pct_of_one_core": 19.07,
+       "cpu_pct_ticks_reference": 18.27,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 68.4,
+       "core_seconds": 11.51
+      },
+      "recorder": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 60,
+       "sound": true,
+       "encoder": "NVIDIA H.264 Encoder MFT",
+       "hardware": true,
+       "fragmented": true,
+       "frames": 3580,
+       "dropped": 0,
+       "audio_frames": 2879776,
+       "silence_added": 0,
+       "audio_trimmed": 0,
+       "seconds": 59.998602,
+       "bytes": 3561326,
+       "finished": true,
+       "error": null,
+       "code": 0
+      },
+      "camera": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 60,
+       "subtype": "NV12",
+       "frames": 3657,
+       "shown": 3657,
+       "gaps": 6,
+       "error": null
+      },
+      "file": {
+       "bytes": 3561326,
+       "streams": [
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "264443",
+         "duration": "60.000000",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "192023",
+         "duration": "60.010667",
+         "start_time": "0.000000"
+        }
+       ],
+       "duration": 60.010667,
+       "frames": 3580,
+       "read": 3580,
+       "unreadable": 0,
+       "first": 208170,
+       "last": 211769,
+       "missing": 20,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 59,
+        "offset_ms_median": 15.25,
+        "offset_ms_min": 15.25,
+        "offset_ms_max": 15.25,
+        "drift_ms": 0.0
+       },
+       "quality": {
+        "psnr_y": 42.641776,
+        "psnr_avg": 44.402121,
+        "ssim_all": 0.999932,
+        "vmaf": 99.99806,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 3580,
+       "lost": 0
+      }
+     },
+     {
+      "cost": {
+       "seconds": 59.58,
+       "cpu_pct_of_one_core": 22.76,
+       "cpu_pct_ticks_reference": 21.85,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 78.5,
+       "rss_mb": 127.6,
+       "peak_private_mb": 185.7,
+       "core_seconds": 13.56
+      },
+      "recorder": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 60,
+       "sound": true,
+       "encoder": "NVIDIA H.264 Encoder MFT",
+       "hardware": true,
+       "fragmented": true,
+       "frames": 3509,
+       "dropped": 0,
+       "audio_frames": 2879765,
+       "silence_added": 0,
+       "audio_trimmed": 0,
+       "seconds": 59.983749,
+       "bytes": 3543036,
+       "finished": true,
+       "error": null,
+       "code": 0
+      },
+      "camera": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 60,
+       "subtype": "NV12",
+       "frames": 3598,
+       "shown": 3598,
+       "gaps": 19,
+       "error": null
+      },
+      "file": {
+       "bytes": 3543036,
+       "streams": [
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "265155",
+         "duration": "59.333333",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "192000",
+         "duration": "60.010667",
+         "start_time": "0.000000"
+        }
+       ],
+       "duration": 60.010667,
+       "frames": 3509,
+       "read": 3509,
+       "unreadable": 0,
+       "first": 235921,
+       "last": 239520,
+       "missing": 91,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 42,
+        "offset_ms_median": -399.6,
+        "offset_ms_min": -399.6,
+        "offset_ms_max": 0.4,
+        "drift_ms": -333.33
+       },
+       "quality": {
+        "psnr_y": 42.621623,
+        "psnr_avg": 44.38197,
+        "ssim_all": 0.999932,
+        "vmaf": 99.997842,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 3509,
+       "lost": 0
+      }
+     },
+     {
+      "cost": {
+       "seconds": 59.66,
+       "cpu_pct_of_one_core": 20.72,
+       "cpu_pct_ticks_reference": 19.01,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 66.0,
+       "rss_mb": 115.1,
+       "peak_private_mb": 155.3,
+       "core_seconds": 12.36
+      },
+      "recorder": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 60,
+       "sound": true,
+       "encoder": "NVIDIA H.264 Encoder MFT",
+       "hardware": true,
+       "fragmented": true,
+       "frames": 3346,
+       "dropped": 18,
+       "audio_frames": 2818245,
+       "silence_added": 1.28,
+       "audio_trimmed": 0,
+       "seconds": 59.986201,
+       "bytes": 3452214,
+       "finished": true,
+       "error": null,
+       "code": 0
+      },
+      "camera": {
+       "width": 1920,
+       "height": 1080,
+       "fps": 60,
+       "subtype": "NV12",
+       "frames": 3497,
+       "shown": 3497,
+       "gaps": 57,
+       "error": null
+      },
+      "file": {
+       "bytes": 3452214,
+       "streams": [
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "259288",
+         "duration": "57.950000",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "192020",
+         "duration": "60.010667",
+         "start_time": "0.000000"
+        }
+       ],
+       "duration": 60.010667,
+       "frames": 3346,
+       "read": 3346,
+       "unreadable": 0,
+       "first": 243018,
+       "last": 246617,
+       "missing": 254,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 53,
+        "offset_ms_median": 52.85,
+        "offset_ms_min": 2.85,
+        "offset_ms_max": 152.85,
+        "drift_ms": 50.0
+       },
+       "quality": {
+        "psnr_y": 42.612698,
+        "psnr_avg": 44.373046,
+        "ssim_all": 0.999932,
+        "vmaf": 99.997896,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 3346,
+       "lost": 0
+      }
+     }
+    ],
+    "vlc_stand_in": [
+     {
+      "cost": {
+       "seconds": 107.88,
+       "cpu_pct_of_one_core": 102.03,
+       "cpu_pct_ticks_reference": 100.64,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 358.7,
+       "core_seconds": 110.07
+      },
+      "wall_s": 107.89,
+      "exit": 0,
+      "file": {
+       "bytes": 2608751,
+       "streams": [
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "191554",
+         "duration": "59.989708",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "139262",
+         "duration": "59.916000",
+         "start_time": "0.005333"
+        }
+       ],
+       "duration": 59.989708,
+       "frames": 3596,
+       "read": 3596,
+       "unreadable": 0,
+       "first": 60000,
+       "last": 63595,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": 0.0,
+        "offset_ms_min": 0.0,
+        "offset_ms_max": 16.0,
+        "drift_ms": -16.0
+       },
+       "quality": {
+        "psnr_y": 74.178231,
+        "psnr_avg": 75.939144,
+        "ssim_all": 0.999999,
+        "vmaf": 99.996866,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 3600,
+       "lost": 4
+      }
+     },
+     {
+      "cost": {
+       "seconds": 111.42,
+       "cpu_pct_of_one_core": 99.35,
+       "cpu_pct_ticks_reference": 98.15,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 358.7,
+       "core_seconds": 110.7
+      },
+      "wall_s": 111.43,
+      "exit": 0,
+      "file": {
+       "bytes": 2608751,
+       "streams": [
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "191554",
+         "duration": "59.989708",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "139262",
+         "duration": "59.916000",
+         "start_time": "0.005333"
+        }
+       ],
+       "duration": 59.989708,
+       "frames": 3596,
+       "read": 3596,
+       "unreadable": 0,
+       "first": 60000,
+       "last": 63595,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": 0.0,
+        "offset_ms_min": 0.0,
+        "offset_ms_max": 16.0,
+        "drift_ms": -16.0
+       },
+       "quality": {
+        "psnr_y": 74.178231,
+        "psnr_avg": 75.939144,
+        "ssim_all": 0.999999,
+        "vmaf": 99.996866,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 3600,
+       "lost": 4
+      }
+     },
+     {
+      "cost": {
+       "seconds": 71.95,
+       "cpu_pct_of_one_core": 123.98,
+       "cpu_pct_ticks_reference": 122.85,
+       "processes_seen": 1,
+       "processes_at_end": 0,
+       "private_mb": 0.0,
+       "rss_mb": 0.0,
+       "peak_private_mb": 358.9,
+       "core_seconds": 89.2
+      },
+      "wall_s": 71.98,
+      "exit": 0,
+      "file": {
+       "bytes": 2608751,
+       "streams": [
+        {
+         "codec_type": "audio",
+         "codec_name": "aac",
+         "bit_rate": "191554",
+         "duration": "59.989708",
+         "start_time": "0.000000"
+        },
+        {
+         "codec_type": "video",
+         "codec_name": "h264",
+         "bit_rate": "139262",
+         "duration": "59.916000",
+         "start_time": "0.005333"
+        }
+       ],
+       "duration": 59.989708,
+       "frames": 3596,
+       "read": 3596,
+       "unreadable": 0,
+       "first": 60000,
+       "last": 63595,
+       "missing": 0,
+       "repeated": 0,
+       "out_of_order": 0,
+       "sync": {
+        "pairs": 60,
+        "offset_ms_median": 0.0,
+        "offset_ms_min": 0.0,
+        "offset_ms_max": 16.0,
+        "drift_ms": -16.0
+       },
+       "quality": {
+        "psnr_y": 74.178231,
+        "psnr_avg": 75.939144,
+        "ssim_all": 0.999999,
+        "vmaf": 99.996866,
+        "vmaf_every": 4,
+        "ffmpeg_exit": 0
+       },
+       "sent": 3600,
+       "lost": 4
+      }
+     }
+    ]
+   },
+   "median": {
+    "reelport": {
+     "cpu_pct_of_one_core": 20.72,
+     "private_mb": 66.0,
+     "peak_private_mb": 155.3,
+     "cpu_core_seconds": 12.36,
+     "wall_s": null,
+     "bytes": 3543036,
+     "frames_read": 3509,
+     "missing": 91,
+     "repeated": 0,
+     "unreadable": 0,
+     "psnr_y": 42.622,
+     "ssim_all": 1.0,
+     "vmaf": 99.998,
+     "sync_ms": 15.25,
+     "sync_max_ms": 15.25,
+     "sync_min_ms": 2.85,
+     "frames_sent": 3509,
+     "dropped": 0,
+     "lost": 0
+    },
+    "vlc_stand_in": {
+     "cpu_pct_of_one_core": 102.03,
+     "private_mb": 0.0,
+     "peak_private_mb": 358.7,
+     "cpu_core_seconds": 110.07,
+     "wall_s": 107.89,
+     "bytes": 2608751,
+     "frames_read": 3596,
+     "missing": 0,
+     "repeated": 0,
+     "unreadable": 0,
+     "psnr_y": 74.178,
+     "ssim_all": 1.0,
+     "vmaf": 99.997,
+     "sync_ms": 0.0,
+     "sync_max_ms": 16.0,
+     "sync_min_ms": 0.0,
+     "frames_sent": null,
+     "dropped": null,
+     "lost": 4
+    }
+   },
+   "encoder": "NVIDIA H.264 Encoder MFT"
+  }
+ },
+ "scratch_deleted": true,
+ "webcam": {
+  "cost": {
+   "seconds": 10.03,
+   "cpu_pct_of_one_core": 8.35,
+   "cpu_pct_ticks_reference": 7.63,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 58.0,
+   "rss_mb": 109.9,
+   "peak_private_mb": 64.3,
+   "core_seconds": 0.84
+  },
+  "recorder": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "sound": true,
+   "encoder": "NVIDIA H.264 Encoder MFT",
+   "hardware": true,
+   "fragmented": true,
+   "frames": 171,
+   "dropped": 0,
+   "audio_frames": 479441,
+   "silence_added": 0,
+   "audio_trimmed": 0,
+   "seconds": 9.932263,
+   "bytes": 6234339,
+   "finished": true,
+   "error": null,
+   "code": 0
+  },
+  "camera": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30,
+   "subtype": "NV12",
+   "frames": 199,
+   "shown": 199,
+   "gaps": 128,
+   "error": null
+  },
+  "file": {
+   "exists": true,
+   "bytes": 6234339,
+   "frames": 171,
+   "duration": 10.005333,
+   "video_codec": "h264",
+   "streams": [
+    "video",
+    "audio"
+   ],
+   "timestamps_not_increasing": 0
+  },
+  "deleted": true
+ }
+}

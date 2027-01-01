@@ -1,0 +1,807 @@
+{
+ "scorecard": "M6 stage 4: sound files (FLAC, Vorbis in Ogg, WAV) against VLC",
+ "date": "2026-11-22T13:49:47-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.623,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "reelport": "0.0.1 (M6 stage 4, host A)",
+ "signal": "1 kHz at -30 dBFS, first half of every second, silent 10..20 s; loopback threshold -60 dBFS",
+ "files": {
+  "sound44-flac.flac": {
+   "vlc": {
+    "runs": 3,
+    "start_ms": 377.2,
+    "start_ms_all": [
+     377.2,
+     376.8,
+     393.4
+    ],
+    "cpu_pct_of_one_core": 2.3,
+    "private_mb": 19.2,
+    "seek_ms": 24.4,
+    "seek_ms_worst": 78.4,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   },
+   "reelport": {
+    "runs": 3,
+    "start_ms": 162.6,
+    "start_ms_all": [
+     177.5,
+     147.9,
+     162.6
+    ],
+    "cpu_pct_of_one_core": 0.9,
+    "private_mb": 20.3,
+    "seek_ms": 18.1,
+    "seek_ms_worst": 26.0,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   }
+  },
+  "sound44-vorbis.ogg": {
+   "vlc": {
+    "runs": 3,
+    "start_ms": 367.9,
+    "start_ms_all": [
+     379.2,
+     359.8,
+     367.9
+    ],
+    "cpu_pct_of_one_core": 1.4,
+    "private_mb": 19.1,
+    "seek_ms": null,
+    "seek_ms_worst": null,
+    "seeks": 12,
+    "seeks_without_sound": 12,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   },
+   "reelport": {
+    "runs": 3,
+    "start_ms": 172.3,
+    "start_ms_all": [
+     195.6,
+     172.3,
+     147.7
+    ],
+    "cpu_pct_of_one_core": 0.9,
+    "private_mb": 20.5,
+    "seek_ms": 18.5,
+    "seek_ms_worst": 30.0,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   }
+  },
+  "sound44-wav.wav": {
+   "vlc": {
+    "runs": 3,
+    "start_ms": 336.6,
+    "start_ms_all": [
+     338.2,
+     336.6,
+     322.5
+    ],
+    "cpu_pct_of_one_core": 1.6,
+    "private_mb": 20.8,
+    "seek_ms": 19.7,
+    "seek_ms_worst": 105.1,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   },
+   "reelport": {
+    "runs": 3,
+    "start_ms": 153.8,
+    "start_ms_all": [
+     160.9,
+     153.8,
+     149.5
+    ],
+    "cpu_pct_of_one_core": 0.8,
+    "private_mb": 20.2,
+    "seek_ms": 17.6,
+    "seek_ms_worst": 33.5,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   }
+  }
+ },
+ "sessions": [
+  {
+   "player": "vlc",
+   "file": "sound44-flac.flac",
+   "start_ms": 377.2,
+   "cpu_pct_of_one_core": 2.3,
+   "private_mb": 19.2,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 74.3
+    },
+    {
+     "target": 25,
+     "ms": 16.9
+    },
+    {
+     "target": 27,
+     "ms": 26.0
+    },
+    {
+     "target": 23,
+     "ms": 21.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1819
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-flac.flac",
+   "start_ms": 177.5,
+   "cpu_pct_of_one_core": 0.87,
+   "private_mb": 20.3,
+   "trace_ms": {
+    "first sound written": 164.186,
+    "first sound played": 178.926
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 21.1
+    },
+    {
+     "target": 25,
+     "ms": 16.3
+    },
+    {
+     "target": 27,
+     "ms": 18.2
+    },
+    {
+     "target": 23,
+     "ms": 19.8
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1790
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-flac.flac",
+   "start_ms": 376.8,
+   "cpu_pct_of_one_core": 2.23,
+   "private_mb": 19.3,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 78.4
+    },
+    {
+     "target": 25,
+     "ms": 24.7
+    },
+    {
+     "target": 27,
+     "ms": 20.5
+    },
+    {
+     "target": 23,
+     "ms": 25.5
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1820
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-flac.flac",
+   "start_ms": 147.9,
+   "cpu_pct_of_one_core": 0.87,
+   "private_mb": 20.2,
+   "trace_ms": {
+    "first sound written": 134.923,
+    "first sound played": 149.723
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 26.0
+    },
+    {
+     "target": 25,
+     "ms": 16.7
+    },
+    {
+     "target": 27,
+     "ms": 18.0
+    },
+    {
+     "target": 23,
+     "ms": 14.8
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1791
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-flac.flac",
+   "start_ms": 393.4,
+   "cpu_pct_of_one_core": 2.36,
+   "private_mb": 19.1,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 75.4
+    },
+    {
+     "target": 25,
+     "ms": 24.0
+    },
+    {
+     "target": 27,
+     "ms": 18.4
+    },
+    {
+     "target": 23,
+     "ms": 21.9
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1818
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-flac.flac",
+   "start_ms": 162.6,
+   "cpu_pct_of_one_core": 0.86,
+   "private_mb": 20.4,
+   "trace_ms": {
+    "first sound written": 148.758,
+    "first sound played": 164.565
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 21.2
+    },
+    {
+     "target": 25,
+     "ms": 18.1
+    },
+    {
+     "target": 27,
+     "ms": 20.1
+    },
+    {
+     "target": 23,
+     "ms": 15.7
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1792
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-vorbis.ogg",
+   "start_ms": 379.2,
+   "cpu_pct_of_one_core": 1.42,
+   "private_mb": 19.4,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": null
+    },
+    {
+     "target": 25,
+     "ms": null
+    },
+    {
+     "target": 27,
+     "ms": null
+    },
+    {
+     "target": 23,
+     "ms": null
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.5,
+    "packets": 1138
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-vorbis.ogg",
+   "start_ms": 195.6,
+   "cpu_pct_of_one_core": 0.88,
+   "private_mb": 20.3,
+   "trace_ms": {
+    "first sound written": 181.309,
+    "first sound played": 196.93
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 30.0
+    },
+    {
+     "target": 25,
+     "ms": 17.8
+    },
+    {
+     "target": 27,
+     "ms": 18.9
+    },
+    {
+     "target": 23,
+     "ms": 18.6
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.4,
+    "packets": 1789
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-vorbis.ogg",
+   "start_ms": 359.8,
+   "cpu_pct_of_one_core": 1.42,
+   "private_mb": 19.1,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": null
+    },
+    {
+     "target": 25,
+     "ms": null
+    },
+    {
+     "target": 27,
+     "ms": null
+    },
+    {
+     "target": 23,
+     "ms": null
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.5,
+    "packets": 1139
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-vorbis.ogg",
+   "start_ms": 172.3,
+   "cpu_pct_of_one_core": 0.9,
+   "private_mb": 21.1,
+   "trace_ms": {
+    "first sound written": 158.48,
+    "first sound played": 174.205
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 15.2
+    },
+    {
+     "target": 25,
+     "ms": 17.1
+    },
+    {
+     "target": 27,
+     "ms": 18.4
+    },
+    {
+     "target": 23,
+     "ms": 17.7
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.4,
+    "packets": 1788
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-vorbis.ogg",
+   "start_ms": 367.9,
+   "cpu_pct_of_one_core": 1.41,
+   "private_mb": 19.1,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": null
+    },
+    {
+     "target": 25,
+     "ms": null
+    },
+    {
+     "target": 27,
+     "ms": null
+    },
+    {
+     "target": 23,
+     "ms": null
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.5,
+    "packets": 1138
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-vorbis.ogg",
+   "start_ms": 147.7,
+   "cpu_pct_of_one_core": 0.88,
+   "private_mb": 20.5,
+   "trace_ms": {
+    "first sound written": 134.949,
+    "first sound played": 150.101
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 29.2
+    },
+    {
+     "target": 25,
+     "ms": 18.8
+    },
+    {
+     "target": 27,
+     "ms": 16.8
+    },
+    {
+     "target": 23,
+     "ms": 24.0
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -29.4,
+    "packets": 1794
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-wav.wav",
+   "start_ms": 338.2,
+   "cpu_pct_of_one_core": 1.57,
+   "private_mb": 20.8,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 72.7
+    },
+    {
+     "target": 25,
+     "ms": 16.1
+    },
+    {
+     "target": 27,
+     "ms": 18.5
+    },
+    {
+     "target": 23,
+     "ms": 20.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1822
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-wav.wav",
+   "start_ms": 160.9,
+   "cpu_pct_of_one_core": 0.83,
+   "private_mb": 20.2,
+   "trace_ms": {
+    "first sound written": 146.682,
+    "first sound played": 163.045
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 32.3
+    },
+    {
+     "target": 25,
+     "ms": 17.5
+    },
+    {
+     "target": 27,
+     "ms": 19.0
+    },
+    {
+     "target": 23,
+     "ms": 15.8
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -12.0,
+    "packets": 2620
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-wav.wav",
+   "start_ms": 336.6,
+   "cpu_pct_of_one_core": 1.56,
+   "private_mb": 20.8,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 73.1
+    },
+    {
+     "target": 25,
+     "ms": 20.7
+    },
+    {
+     "target": 27,
+     "ms": 14.1
+    },
+    {
+     "target": 23,
+     "ms": 19.6
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -11.5,
+    "packets": 4000
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-wav.wav",
+   "start_ms": 153.8,
+   "cpu_pct_of_one_core": 0.83,
+   "private_mb": 20.4,
+   "trace_ms": {
+    "first sound written": 133.987,
+    "first sound played": 153.312
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 33.5
+    },
+    {
+     "target": 25,
+     "ms": 16.6
+    },
+    {
+     "target": 27,
+     "ms": 18.8
+    },
+    {
+     "target": 23,
+     "ms": 17.8
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1837
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-wav.wav",
+   "start_ms": 322.5,
+   "cpu_pct_of_one_core": 1.44,
+   "private_mb": 20.7,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 105.1
+    },
+    {
+     "target": 25,
+     "ms": 15.0
+    },
+    {
+     "target": 27,
+     "ms": 19.1
+    },
+    {
+     "target": 23,
+     "ms": 19.8
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1826
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-wav.wav",
+   "start_ms": 149.5,
+   "cpu_pct_of_one_core": 0.8,
+   "private_mb": 20.1,
+   "trace_ms": {
+    "first sound written": 136.291,
+    "first sound played": 152.328
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 20.8
+    },
+    {
+     "target": 25,
+     "ms": 16.9
+    },
+    {
+     "target": 27,
+     "ms": 16.9
+    },
+    {
+     "target": 23,
+     "ms": 16.6
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1791
+   }
+  }
+ ],
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "100.2% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.0 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "silent_file_reads_no_sound",
+   "status": "pass",
+   "detail": "start None ms, want none"
+  },
+  {
+   "name": "tone_500_ms_later_reads_500_ms_later",
+   "status": "pass",
+   "detail": "starts [184.9, 190.6] ms and [660.7, 681.7] ms, want a difference of 440..560"
+  },
+  {
+   "name": "seek_to_silence_reads_no_sound",
+   "status": "pass",
+   "detail": "no sound, want no sound"
+  }
+ ],
+ "table": [
+  {
+   "file": "sound44-flac.flac",
+   "start_ms": [
+    162.6,
+    377.2,
+    "win"
+   ],
+   "cpu_pct": [
+    0.9,
+    2.3,
+    "win"
+   ],
+   "private_mb": [
+    20.3,
+    19.2,
+    "tie"
+   ],
+   "seek_ms": [
+    18.1,
+    24.4,
+    "tie"
+   ]
+  },
+  {
+   "file": "sound44-vorbis.ogg",
+   "start_ms": [
+    172.3,
+    367.9,
+    "win"
+   ],
+   "cpu_pct": [
+    0.9,
+    1.4,
+    "win"
+   ],
+   "private_mb": [
+    20.5,
+    19.1,
+    "tie"
+   ],
+   "seek_ms": [
+    18.5,
+    null,
+    "win (VLC: no sound after any seek)"
+   ]
+  },
+  {
+   "file": "sound44-wav.wav",
+   "start_ms": [
+    153.8,
+    336.6,
+    "win"
+   ],
+   "cpu_pct": [
+    0.8,
+    1.6,
+    "win"
+   ],
+   "private_mb": [
+    20.2,
+    20.8,
+    "tie"
+   ],
+   "seek_ms": [
+    17.6,
+    19.7,
+    "tie"
+   ]
+  }
+ ],
+ "controls_summary": {
+  "pass": 6,
+  "FAIL": 0,
+  "not tested": 0
+ },
+ "wall_s": 825.3,
+ "findings": {
+  "vlc_ogg_seek": "VLC 3.0.24 stops on a seek in these Ogg Vorbis files (FFmpeg + libvorbis): after rc 'seek 22' or 'seek 50%' it reports is_playing 0, get_length 0 and plays nothing (sound44-vorbis.ogg and burst44-vorbis.ogg); on FLAC the same seeks play (work/m6/vlcseek2.py)",
+  "memory": "both near 20 MB of private memory; reelport's figure is host A's whole process tree (Python and PySide6 runtime included)"
+ }
+}

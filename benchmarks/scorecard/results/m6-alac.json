@@ -1,0 +1,803 @@
+{
+ "scorecard": "M6 stage 10: ALAC in M4A (16-bit 44.1 kHz, 24-bit 96 kHz, 5.1) against VLC",
+ "date": "2026-11-23T16:05:34-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.664,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "reelport": "0.0.1 (M6 stage 10, host A)",
+ "signal": "1 kHz at -30 dBFS, first half of every second, silent 10..20 s; loopback threshold -60 dBFS",
+ "files": {
+  "sound44-alac.m4a": {
+   "vlc": {
+    "runs": 3,
+    "start_ms": 408.0,
+    "start_ms_all": [
+     525.5,
+     338.9,
+     408.0
+    ],
+    "cpu_pct_of_one_core": 0.9,
+    "private_mb": 19.1,
+    "seek_ms": 81.9,
+    "seek_ms_worst": 131.5,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   },
+   "reelport": {
+    "runs": 3,
+    "start_ms": 137.6,
+    "start_ms_all": [
+     133.9,
+     157.5,
+     137.6
+    ],
+    "cpu_pct_of_one_core": 0.8,
+    "private_mb": 20.7,
+    "seek_ms": 15.9,
+    "seek_ms_worst": 22.6,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   }
+  },
+  "sound96-alac24.m4a": {
+   "vlc": {
+    "runs": 3,
+    "start_ms": 311.8,
+    "start_ms_all": [
+     306.2,
+     311.8,
+     316.9
+    ],
+    "cpu_pct_of_one_core": 1.4,
+    "private_mb": 21.2,
+    "seek_ms": 64.3,
+    "seek_ms_worst": 116.1,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   },
+   "reelport": {
+    "runs": 3,
+    "start_ms": 135.8,
+    "start_ms_all": [
+     135.8,
+     134.4,
+     140.4
+    ],
+    "cpu_pct_of_one_core": 1.2,
+    "private_mb": 20.9,
+    "seek_ms": 17.9,
+    "seek_ms_worst": 27.1,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   }
+  },
+  "sound48-alac6.m4a": {
+   "vlc": {
+    "runs": 3,
+    "start_ms": 314.2,
+    "start_ms_all": [
+     323.9,
+     314.2,
+     306.5
+    ],
+    "cpu_pct_of_one_core": 1.1,
+    "private_mb": 19.5,
+    "seek_ms": 57.5,
+    "seek_ms_worst": 162.0,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   },
+   "reelport": {
+    "runs": 3,
+    "start_ms": 136.3,
+    "start_ms_all": [
+     136.3,
+     137.8,
+     135.9
+    ],
+    "cpu_pct_of_one_core": 0.7,
+    "private_mb": 21.0,
+    "seek_ms": 18.2,
+    "seek_ms_worst": 32.8,
+    "seeks": 12,
+    "seeks_without_sound": 0,
+    "errors": [],
+    "back_to_silence_not_silent": 0
+   }
+  }
+ },
+ "sessions": [
+  {
+   "player": "vlc",
+   "file": "sound44-alac.m4a",
+   "start_ms": 525.5,
+   "cpu_pct_of_one_core": 0.9,
+   "private_mb": 19.1,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 131.5
+    },
+    {
+     "target": 25,
+     "ms": 32.5
+    },
+    {
+     "target": 27,
+     "ms": 81.6
+    },
+    {
+     "target": 23,
+     "ms": 82.6
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1811
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-alac.m4a",
+   "start_ms": 133.9,
+   "cpu_pct_of_one_core": 0.68,
+   "private_mb": 20.7,
+   "trace_ms": {
+    "first sound written": 121.427,
+    "first sound played": 138.064
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 15.7
+    },
+    {
+     "target": 25,
+     "ms": 14.5
+    },
+    {
+     "target": 27,
+     "ms": 15.3
+    },
+    {
+     "target": 23,
+     "ms": 16.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1793
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-alac.m4a",
+   "start_ms": 338.9,
+   "cpu_pct_of_one_core": 1.07,
+   "private_mb": 19.2,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 102.3
+    },
+    {
+     "target": 25,
+     "ms": 29.4
+    },
+    {
+     "target": 27,
+     "ms": 82.1
+    },
+    {
+     "target": 23,
+     "ms": 74.9
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -9.8,
+    "packets": 1999
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-alac.m4a",
+   "start_ms": 157.5,
+   "cpu_pct_of_one_core": 1.2,
+   "private_mb": 20.7,
+   "trace_ms": {
+    "first sound written": 141.774,
+    "first sound played": 157.379
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 22.6
+    },
+    {
+     "target": 25,
+     "ms": 16.5
+    },
+    {
+     "target": 27,
+     "ms": 15.2
+    },
+    {
+     "target": 23,
+     "ms": 18.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1794
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound44-alac.m4a",
+   "start_ms": 408.0,
+   "cpu_pct_of_one_core": 0.89,
+   "private_mb": 19.1,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 95.1
+    },
+    {
+     "target": 25,
+     "ms": 33.1
+    },
+    {
+     "target": 27,
+     "ms": 81.7
+    },
+    {
+     "target": 23,
+     "ms": 82.2
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1819
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound44-alac.m4a",
+   "start_ms": 137.6,
+   "cpu_pct_of_one_core": 0.76,
+   "private_mb": 20.8,
+   "trace_ms": {
+    "first sound written": 124.944,
+    "first sound played": 140.869
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 15.1
+    },
+    {
+     "target": 25,
+     "ms": 18.3
+    },
+    {
+     "target": 27,
+     "ms": 14.0
+    },
+    {
+     "target": 23,
+     "ms": 16.2
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1792
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound96-alac24.m4a",
+   "start_ms": 306.2,
+   "cpu_pct_of_one_core": 1.45,
+   "private_mb": 21.1,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 107.1
+    },
+    {
+     "target": 25,
+     "ms": 68.7
+    },
+    {
+     "target": 27,
+     "ms": 54.2
+    },
+    {
+     "target": 23,
+     "ms": 22.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1826
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound96-alac24.m4a",
+   "start_ms": 135.8,
+   "cpu_pct_of_one_core": 1.17,
+   "private_mb": 21.0,
+   "trace_ms": {
+    "first sound written": 122.182,
+    "first sound played": 136.942
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 27.1
+    },
+    {
+     "target": 25,
+     "ms": 14.0
+    },
+    {
+     "target": 27,
+     "ms": 21.3
+    },
+    {
+     "target": 23,
+     "ms": 18.2
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1794
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound96-alac24.m4a",
+   "start_ms": 311.8,
+   "cpu_pct_of_one_core": 1.3,
+   "private_mb": 21.3,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 107.0
+    },
+    {
+     "target": 25,
+     "ms": 70.6
+    },
+    {
+     "target": 27,
+     "ms": 53.1
+    },
+    {
+     "target": 23,
+     "ms": 22.5
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1826
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound96-alac24.m4a",
+   "start_ms": 134.4,
+   "cpu_pct_of_one_core": 1.25,
+   "private_mb": 20.9,
+   "trace_ms": {
+    "first sound written": 121.366,
+    "first sound played": 137.974
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 17.8
+    },
+    {
+     "target": 25,
+     "ms": 17.5
+    },
+    {
+     "target": 27,
+     "ms": 19.4
+    },
+    {
+     "target": 23,
+     "ms": 16.6
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1793
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound96-alac24.m4a",
+   "start_ms": 316.9,
+   "cpu_pct_of_one_core": 1.4,
+   "private_mb": 21.2,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 116.1
+    },
+    {
+     "target": 25,
+     "ms": 70.0
+    },
+    {
+     "target": 27,
+     "ms": 59.9
+    },
+    {
+     "target": 23,
+     "ms": 22.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1823
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound96-alac24.m4a",
+   "start_ms": 140.4,
+   "cpu_pct_of_one_core": 1.26,
+   "private_mb": 20.8,
+   "trace_ms": {
+    "first sound written": 127.03,
+    "first sound played": 143.811
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 17.0
+    },
+    {
+     "target": 25,
+     "ms": 18.0
+    },
+    {
+     "target": 27,
+     "ms": 16.9
+    },
+    {
+     "target": 23,
+     "ms": 18.5
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1795
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound48-alac6.m4a",
+   "start_ms": 323.9,
+   "cpu_pct_of_one_core": 1.09,
+   "private_mb": 19.5,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 141.9
+    },
+    {
+     "target": 25,
+     "ms": 34.6
+    },
+    {
+     "target": 27,
+     "ms": 54.3
+    },
+    {
+     "target": 23,
+     "ms": 62.2
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -22.2,
+    "packets": 1826
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound48-alac6.m4a",
+   "start_ms": 136.3,
+   "cpu_pct_of_one_core": 0.7,
+   "private_mb": 20.9,
+   "trace_ms": {
+    "first sound written": 123.813,
+    "first sound played": 137.955
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 22.4
+    },
+    {
+     "target": 25,
+     "ms": 18.0
+    },
+    {
+     "target": 27,
+     "ms": 15.3
+    },
+    {
+     "target": 23,
+     "ms": 18.5
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1793
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound48-alac6.m4a",
+   "start_ms": 314.2,
+   "cpu_pct_of_one_core": 1.1,
+   "private_mb": 19.6,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 147.2
+    },
+    {
+     "target": 25,
+     "ms": 31.9
+    },
+    {
+     "target": 27,
+     "ms": 50.7
+    },
+    {
+     "target": 23,
+     "ms": 61.4
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -22.2,
+    "packets": 1828
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound48-alac6.m4a",
+   "start_ms": 137.8,
+   "cpu_pct_of_one_core": 0.7,
+   "private_mb": 21.1,
+   "trace_ms": {
+    "first sound written": 124.818,
+    "first sound played": 140.12
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 32.8
+    },
+    {
+     "target": 25,
+     "ms": 15.8
+    },
+    {
+     "target": 27,
+     "ms": 16.8
+    },
+    {
+     "target": 23,
+     "ms": 22.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1794
+   }
+  },
+  {
+   "player": "vlc",
+   "file": "sound48-alac6.m4a",
+   "start_ms": 306.5,
+   "cpu_pct_of_one_core": 1.2,
+   "private_mb": 19.5,
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 162.0
+    },
+    {
+     "target": 25,
+     "ms": 29.4
+    },
+    {
+     "target": 27,
+     "ms": 53.6
+    },
+    {
+     "target": 23,
+     "ms": 60.7
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -22.2,
+    "packets": 1832
+   }
+  },
+  {
+   "player": "reelport",
+   "file": "sound48-alac6.m4a",
+   "start_ms": 135.9,
+   "cpu_pct_of_one_core": 0.71,
+   "private_mb": 21.0,
+   "trace_ms": {
+    "first sound written": 122.699,
+    "first sound played": 136.966
+   },
+   "seeks": [
+    {
+     "target": 22,
+     "ms": 24.3
+    },
+    {
+     "target": 25,
+     "ms": 18.9
+    },
+    {
+     "target": 27,
+     "ms": 14.7
+    },
+    {
+     "target": 23,
+     "ms": 16.1
+    }
+   ],
+   "loopback": {
+    "peak_dbfs": -30.0,
+    "packets": 1793
+   }
+  }
+ ],
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "98.88% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.1 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "silent_file_reads_no_sound",
+   "status": "pass",
+   "detail": "start None ms, want none"
+  },
+  {
+   "name": "tone_500_ms_later_reads_500_ms_later",
+   "status": "pass",
+   "detail": "starts [130.5, 136.4] ms and [635.5, 632.5] ms, want a difference of 440..560"
+  },
+  {
+   "name": "seek_to_silence_reads_no_sound",
+   "status": "pass",
+   "detail": "no sound, want no sound"
+  }
+ ],
+ "table": [
+  {
+   "file": "sound44-alac.m4a",
+   "start_ms": [
+    137.6,
+    408.0,
+    "win"
+   ],
+   "cpu_pct": [
+    0.8,
+    0.9,
+    "tie"
+   ],
+   "private_mb": [
+    20.7,
+    19.1,
+    "tie"
+   ],
+   "seek_ms": [
+    15.9,
+    81.9,
+    "win"
+   ]
+  },
+  {
+   "file": "sound96-alac24.m4a",
+   "start_ms": [
+    135.8,
+    311.8,
+    "win"
+   ],
+   "cpu_pct": [
+    1.2,
+    1.4,
+    "tie"
+   ],
+   "private_mb": [
+    20.9,
+    21.2,
+    "tie"
+   ],
+   "seek_ms": [
+    17.9,
+    64.3,
+    "win"
+   ]
+  },
+  {
+   "file": "sound48-alac6.m4a",
+   "start_ms": [
+    136.3,
+    314.2,
+    "win"
+   ],
+   "cpu_pct": [
+    0.7,
+    1.1,
+    "win"
+   ],
+   "private_mb": [
+    21.0,
+    19.5,
+    "tie"
+   ],
+   "seek_ms": [
+    18.2,
+    57.5,
+    "win"
+   ]
+  }
+ ],
+ "controls_summary": {
+  "pass": 6,
+  "FAIL": 0,
+  "not tested": 0
+ },
+ "wall_s": 824.4
+}

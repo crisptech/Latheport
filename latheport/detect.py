@@ -1,11 +1,11 @@
 """Figure out what format a file is: extension first, magic bytes as fallback."""
 
+import csv
+import json
 from pathlib import Path
 
+from . import signatures
 from .formats import ALIASES, FORMATS, MULTI_EXT
-
-# puremagic extension -> our format key, for files with missing/unknown extensions
-_MAGIC_MAP = {"jpeg": "jpg", "tif": "tiff", "htm": "html", "mpeg": "mpg", "tgz": "tar.gz"}
 
 COMICS = {"cbz", "cbr", "cb7", "cbt"}
 # Comic files are often renamed archives (a ".cbr" that is really a zip): trust the content
@@ -97,7 +97,7 @@ def _comic_kind(path: Path) -> str | None:
     return "cbt" if head[257:262] == b"ustar" else None
 
 
-# Signatures puremagic doesn't know (or confuses), checked first
+# Signatures checked before the full table in signatures.py, with the deeper checks below
 _SIGNATURES = (
     (b"\xc5\xd0\xd3\xc6", "eps"), (b"AT&TFORM", "djvu"), (b"\x04\x22\x4d\x18", "lz4"), (b"\x1f\x9d", "z"),
     (b"070701", "cpio"), (b"070702", "cpio"), (b"070707", "cpio"), (b"xar!", "xar"), (b"KDMV", "vmdk"),
@@ -140,10 +140,10 @@ def _deeper(path: Path, head: bytes) -> str | None:
     if vrs[1:6] == b"BEA01" and any(vrs[k * 2048 + 1:k * 2048 + 6] in (b"NSR02", b"NSR03") for k in range(6)):
         return "udf"
     if head.startswith(bytes.fromhex("d0cf11e0a1b11ae1")):
-        import olefile
+        from packport import cfb
         try:
-            with olefile.OleFileIO(str(path)) as ole:
-                return MSI_CLSIDS.get((ole.root.clsid or "").upper())
+            with cfb.CompoundFile(str(path)) as ole:
+                return MSI_CLSIDS.get(ole.root_clsid.upper())
         except Exception:  # noqa: BLE001 - not an OLE file after all
             return None
     return None
@@ -190,15 +190,59 @@ def _sniff(path: Path) -> str | None:
                     return fmt
     except OSError:
         return None
+    return signatures.sniff(path) or _plain_text(path)
+
+
+TEXT_HEAD = 65536
+JSON_WHOLE = 4 * 1024 * 1024  # a JSON file is parsed whole up to this size, else it's only text
+
+
+def _plain_text(path: Path) -> str | None:
+    """Text with no signature of its own: json if it parses, csv (or tsv) if its first lines split
+    into the same number (3 or more) of comma, semicolon (or tab) fields, otherwise txt. None for binary: NUL bytes (outside
+    UTF-16) or bytes that are neither UTF-8 nor Windows-1252 text."""
     try:
-        import puremagic
-        for match in puremagic.magic_file(str(path)):
-            ext = normalize(_MAGIC_MAP.get(match.extension.lstrip("."), match.extension))
-            if ext in FORMATS:
-                return ext
-    except Exception:  # noqa: BLE001, S110 - puremagic chokes on some files; then it's unknown
-        pass
-    return None
+        with path.open("rb") as f:
+            head = f.read(TEXT_HEAD)
+            size = path.stat().st_size
+    except OSError:
+        return None
+    if not head:
+        return None
+    if head[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        text = head.decode("utf-16", "ignore")
+    elif b"\x00" in head:
+        return None
+    else:
+        try:
+            text = head.decode("utf-8")
+        except UnicodeDecodeError as e:
+            if e.start < len(head) - 3:  # not just a character cut off at the end of the head
+                try:
+                    text = head.decode("cp1252")
+                except UnicodeDecodeError:
+                    return None
+            else:
+                text = head[:e.start].decode("utf-8")
+        text = text.lstrip("\ufeff")
+    if sum(c < " " and c not in "\t\r\n\f" for c in text[:4096]) > 2:
+        return None
+    body = text.strip()
+    if body[:1] in ("{", "[") and size <= JSON_WHOLE:
+        try:
+            json.loads(path.read_bytes().decode("utf-8-sig"))
+            return "json"
+        except (ValueError, OSError):
+            pass
+    lines = [line for line in text.splitlines()[:6] if line.strip()]
+    if size > len(head):
+        lines = lines[:-1]  # the last line read may be cut short
+    if len(lines) >= 2:
+        for sep, fmt in ((",", "csv"), (";", "csv"), ("\t", "tsv")):
+            widths = {len(row) for row in csv.reader(lines[:5], delimiter=sep)}
+            if len(widths) == 1 and widths.pop() >= 3:
+                return fmt
+    return "txt"
 
 
 def strip_ext(path: Path) -> str:

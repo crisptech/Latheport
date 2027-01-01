@@ -6,6 +6,7 @@ import csv
 import datetime as dt
 import io
 import json
+import math
 import plistlib
 import re
 import sqlite3
@@ -243,22 +244,108 @@ def load(path: Path, fmt: str):
             )
         return records
     if fmt == "xlsx":
-        from openpyxl import load_workbook
-        wb = load_workbook(path, read_only=True, data_only=True)
-        sheets = {ws.title: _rows_to_records(list(ws.iter_rows(values_only=True))) for ws in wb.worksheets}
-        wb.close()
+        sheets = {name: _rows_to_records(rows) for name, rows in _xlsx_rows(path).items()}
         return next(iter(sheets.values())) if len(sheets) == 1 else sheets
     raise ConversionError(f"Can't read {fmt}")
 
 
 YAML_GROWTH, YAML_FREE = 20, 100_000  # nodes aliases may expand to: 20 times the file's own, plus a margin
 
+# ---- YAML scalars, read as YAML 1.2 writes them ----
+# PyYAML reads YAML 1.1, where NO, yes, on and off are booleans and 010 is octal 8, so "country: NO" (Norway)
+# became false and a code written 010 became 8, with no note. So booleans, integers and floats are read with
+# YAML 1.2's core schema, the version in use today: only true and false are booleans, and octal is written
+# 0o10. One rule goes further than 1.2: its core schema reads 010 as the integer 10, while here a number with
+# a leading zero stays the text it was written as ("010" stays "010"), a deliberate choice on top of 1.2,
+# because writing the zero says the zero matters (a zip code, a room number).
+# Timestamps keep YAML 1.1's rules, which read a date as a date rather than text.
+_YAML_BOOL = "tag:yaml.org,2002:bool"
+_YAML_INT = "tag:yaml.org,2002:int"
+_YAML_FLOAT = "tag:yaml.org,2002:float"
+_YAML12_BOOL_RE = re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$")
+_YAML12_INT_RE = re.compile(r"^[-+]?(?:0|[1-9][0-9]*|0o[0-7]+|0x[0-9a-fA-F]+|0b[0-1]+)$")
+_YAML12_FLOAT_RE = re.compile(r"^(?:[-+]?(?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][-+]?[0-9]+)?|[0-9]+[eE][-+]?[0-9]+)"
+                              r"|[-+]?\.(?:inf|Inf|INF)|\.(?:nan|NaN|NAN))$")
+_YAML12_INF_RE = re.compile(r"^[-+]?\.(?:inf|Inf|INF)$")
+_YAML12_LOADER = None
+_YAML12_DUMPER = None
+
+
+def _yaml_int(loader, node):
+    """An integer as YAML 1.2 writes it: 10, -10, 0o10 (8), 0x10 (16), 0b10 (2)."""
+    value = loader.construct_scalar(node)
+    sign = -1 if value.startswith("-") else 1
+    text = value.lstrip("+-")
+    for prefix, base in (("0o", 8), ("0O", 8), ("0x", 16), ("0X", 16), ("0b", 2), ("0B", 2)):
+        if text.startswith(prefix):
+            return sign * int(text[len(prefix):], base)
+    return sign * int(text)
+
+
+def _yaml_float(loader, node):
+    """A float as YAML 1.2 writes it: 1.5, .5, 1., 1e3, -.inf, .nan. A number too big for a float (1e400,
+    9e99999) would become infinite and the value written is lost, so it stays the text it was written as;
+    a written infinity (.inf) is still a float."""
+    text = loader.construct_scalar(node)
+    plain = text.lstrip("+-").lower()
+    if plain == ".inf":
+        return -float("inf") if text.startswith("-") else float("inf")
+    if plain == ".nan":
+        return float("nan")
+    value = float(text)
+    if math.isinf(value) and not _YAML12_INF_RE.match(text):
+        return text
+    return value
+
+
+def _yaml12_loader():
+    """SafeLoader, with booleans, integers and floats read as YAML 1.2 writes them; made once."""
+    global _YAML12_LOADER
+    if _YAML12_LOADER is None:
+        import yaml
+
+        class Loader(yaml.SafeLoader):
+            pass
+
+        replaced = (_YAML_BOOL, _YAML_INT, _YAML_FLOAT)
+        Loader.yaml_implicit_resolvers = {
+            first: kept
+            for first, entries in yaml.SafeLoader.yaml_implicit_resolvers.items()
+            if (kept := [(tag, rx) for tag, rx in entries if tag not in replaced])
+        }
+        Loader.add_implicit_resolver(_YAML_BOOL, _YAML12_BOOL_RE, list("tTfF"))
+        Loader.add_implicit_resolver(_YAML_FLOAT, _YAML12_FLOAT_RE, list("-+0123456789."))
+        Loader.add_implicit_resolver(_YAML_INT, _YAML12_INT_RE, list("-+0123456789"))
+        Loader.add_constructor(_YAML_INT, _yaml_int)
+        Loader.add_constructor(_YAML_FLOAT, _yaml_float)
+        _YAML12_LOADER = Loader
+    return _YAML12_LOADER
+
+
+def _yaml12_dumper():
+    """SafeDumper that quotes a string when either YAML would read it as something else: its own YAML 1.1
+    rules, so NO and 010 stay text in 1.1 tools, and YAML 1.2's, so a string only 1.2 reads as a number
+    (1e3, 1.5e3, 1E5, -1e-3, 0o10) is quoted too and does not come back as 1000.0 or 8; made once."""
+    global _YAML12_DUMPER
+    if _YAML12_DUMPER is None:
+        import yaml
+
+        class Dumper(yaml.SafeDumper):
+            pass
+
+        # the dumper's own 1.1 resolvers stay, so a string is quoted when either version reads it as a value
+        Dumper.add_implicit_resolver(_YAML_BOOL, _YAML12_BOOL_RE, list("tTfF"))
+        Dumper.add_implicit_resolver(_YAML_FLOAT, _YAML12_FLOAT_RE, list("-+0123456789."))
+        Dumper.add_implicit_resolver(_YAML_INT, _YAML12_INT_RE, list("-+0123456789"))
+        _YAML12_DUMPER = Dumper
+    return _YAML12_DUMPER
+
 
 def _load_yaml(text: str):
-    """safe_load, but an "alias bomb" is refused: a few hundred bytes whose aliases nest (each naming the one
-    before ten times) expand to gigabytes once written out, though they load as shared objects."""
-    import yaml
-    loader = yaml.SafeLoader(text)
+    """safe_load, but YAML 1.2's scalars, and an "alias bomb" is refused: a few hundred bytes whose aliases
+    nest (each naming the one before ten times) expand to gigabytes once written out, though they load as
+    shared objects."""
+    loader = _yaml12_loader()(text)
     try:
         node = loader.get_single_node()
         if node is None:
@@ -488,13 +575,14 @@ def dump(data, path: Path, fmt: str) -> None:
             plistlib.dump(tree, f, sort_keys=False)
     elif fmt == "yaml":
         import yaml
-        path.write_text(yaml.safe_dump(json.loads(json.dumps(data, default=str)), sort_keys=False,
-                                       allow_unicode=True), encoding="utf-8")
+        # quoted by YAML 1.1's rules and 1.2's together, so what it writes reads back as it went in
+        path.write_text(yaml.dump(json.loads(json.dumps(data, default=str)), Dumper=_yaml12_dumper(),
+                                  sort_keys=False, allow_unicode=True), encoding="utf-8")
     elif fmt == "toml":
         if not isinstance(data, dict):
             data = {"items": data}
-        import tomli_w
-        path.write_text(tomli_w.dumps(_drop_none(data)), encoding="utf-8")
+        from ..tomlwrite import dumps
+        path.write_text(dumps(_drop_none(data)), encoding="utf-8")
     elif fmt == "xml":
         if isinstance(data, dict) and len(data) == 1:
             (tag, val), = data.items()
@@ -529,35 +617,143 @@ def dump(data, path: Path, fmt: str) -> None:
             w.writeheader()
             w.writerows(recs)
     elif fmt == "xlsx":
-        from openpyxl import Workbook
-        wb = Workbook()
         sheets = data if isinstance(data, dict) and data and all(isinstance(v, list) for v in data.values()) \
             and len(data) > 1 else {"Sheet1": data}
-        wb.remove(wb.active)
+        tables = []
         for name, rows in zip(sheet_names(sheets), sheets.values()):
-            ws = wb.create_sheet(name)
             recs = _records(rows)
             fields = list(dict.fromkeys(k for r in recs for k in r))
             wide = [k for k in fields if any(_rounds_in_excel(r.get(k)) for r in recs)]
             if wide:
                 note(f"Whole numbers too large for Excel were stored as text: {_fields(wide)}")
-            ws.append(fields)
-            for r in recs:
-                ws.append([str(r.get(k)) if k in wide and _rounds_in_excel(r.get(k)) else r.get(k)
-                           for k in fields])
-        wb.save(path)
+            tables.append((name, [fields] + [[str(r.get(k)) if k in wide and _rounds_in_excel(r.get(k)) else r.get(k)
+                                              for k in fields] for r in recs]))
+        _xlsx_write(tables, path)
     elif fmt == "sqlite":
         _dump_sqlite(data, path)
     else:
         raise ConversionError(f"Can't write {fmt}")
 
 
+# ---- .xlsx through officeport (no openpyxl) ----
+
+_ELAPSED = re.compile(r"\[(?:h+|m+|s+)\]", re.IGNORECASE)  # a duration format, [h]:mm:ss
+
+
+def _from_serial(x: float, date1904: bool = False):
+    """A date's serial number as a datetime, or as a time of day when it is under a day (what a spreadsheet's
+    reader hands over for a date or time cell)."""
+    day, fraction = divmod(x, 1)
+    diff = dt.timedelta(milliseconds=round(fraction * 86_400_000))
+    if 0 <= x < 1 and diff.days == 0:
+        mins, seconds = divmod(diff.seconds, 60)
+        hours, mins = divmod(mins, 60)
+        return dt.time(hours, mins, seconds, diff.microseconds)
+    if date1904:
+        epoch = dt.datetime(1904, 1, 1)  # noqa: DTZ001 - a spreadsheet's dates carry no time zone
+    else:
+        epoch = dt.datetime(1899, 12, 30)  # noqa: DTZ001
+        if 0 < x < 60:
+            day += 1  # Excel counts a 29 February 1900 that never was
+    return epoch + dt.timedelta(days=day) + diff
+
+
+def _xlsx_rows(path: Path) -> dict[str, list[tuple]]:
+    """Each sheet's rows as tuples (empty cells None; numbers int or float; dates, times and durations as Python
+    values; a formula's last stored result), the way a spreadsheet reader gives them."""
+    from officeport import OfficeportError, sheet
+    from officeport.sheet.model import datetime_to_serial, timedelta_to_days
+    try:
+        wb = sheet.read(path, "xlsx")
+    except OfficeportError as exc:
+        raise ConversionError(str(exc)) from None
+    out = {}
+    for sh in wb.sheets:
+        nrows, ncols = sh.extent()
+        rows = []
+        for r in range(nrows):
+            cells = sh.rows.get(r) or {}
+            row = []
+            for c in range(ncols):
+                cell = cells.get(c)
+                v = None if cell is None else cell.value
+                kind = None if cell is None else cell.kind
+                if kind == "d":
+                    v = _from_serial(datetime_to_serial(v, wb.date1904), wb.date1904)
+                elif kind == "t" and not _ELAPSED.search(wb.styles[cell.style].numfmt.split(";")[0]):
+                    v = _from_serial(timedelta_to_days(v), wb.date1904)  # a time of day (a duration keeps [h]:mm)
+                row.append(v)
+            rows.append(tuple(row))
+        out[sh.name] = rows
+    return out
+
+
+_ILLEGAL_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def _xlsx_cell(v):
+    """A record's value as a workbook cell, or None for no cell. Numbers keep 16 significant digits (as the
+    spreadsheet formats do), NaN, infinity and "" leave the cell empty, a text is cut at the 32,767 characters a
+    cell holds and may not hold control characters."""
+    import math
+
+    from officeport.sheet.model import Cell
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return Cell(v, "b")
+    if isinstance(v, (int, float)):
+        if isinstance(v, float) and not math.isfinite(v):
+            return None
+        s = format(v, ".16g")
+        x = float(s) if any(ch in s for ch in ".eE") else int(s)
+        return Cell(x if math.isfinite(x) else v, "n")  # (16 digits of the largest float round past it)
+    if isinstance(v, bytes):
+        v = str(v, "utf-8")
+    if isinstance(v, str):
+        v = v[:32767]
+        if _ILLEGAL_XML.search(v):
+            raise ValueError(f"{v} cannot be used in worksheets.")
+        return Cell(v, "s") if v else None
+    if isinstance(v, dt.timedelta):
+        return Cell(v, "t", style=1)
+    raise ValueError(f"Cannot convert {v!r} to Excel")
+
+
+def _xlsx_write(tables: list[tuple[str, list[list]]], path: Path) -> None:
+    """tables: (a sheet name from excel.sheet_names, rows of plain values: None, bool, int, float, str, a duration)."""
+    from officeport import OfficeportError, sheet
+    from officeport.sheet.model import Sheet, Style, Workbook
+    wb = Workbook()
+    wb.styles.append(Style(numfmt="[hh]:mm:ss"))  # style 1: a duration
+    for name, rows in tables:
+        sh = Sheet(name)
+        for r, row in enumerate(rows):
+            for c, v in enumerate(row):
+                cell = _xlsx_cell(v)
+                if cell is not None:
+                    sh.set(r, c, cell)
+        wb.sheets.append(sh)
+    try:
+        sheet.write(wb, path, "xlsx")
+    except OfficeportError as exc:
+        raise ConversionError(str(exc)) from None
+
+
 def _sql_type(values) -> str:
-    kinds = {type(v) for v in values if v is not None}
+    kinds = set()
+    needs_integer = False
+    for v in values:
+        if v is not None:
+            kinds.add(type(v))
+        # REAL converts even a bound integer to a double. NUMERIC lets SQLite
+        # keep its exact 64-bit value next to fractional readings.
+        if type(v) is int and float(v) != v:
+            needs_integer = True
     if kinds and kinds <= {int, bool}:
         return "INTEGER"
     if kinds and kinds <= {int, float, bool}:
-        return "REAL"
+        return "NUMERIC" if needs_integer else "REAL"
     return "TEXT"
 
 
