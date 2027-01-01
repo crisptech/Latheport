@@ -1,0 +1,526 @@
+{
+ "rounds": 5,
+ "threads": 0,
+ "files": {
+  "1080p.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 39.5,
+    "best_ms": 35.3
+   },
+   "pillow-heif": {
+    "median_ms": 135.4,
+    "best_ms": 132.8
+   },
+   "ratio": 0.292
+  },
+  "10bit.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 41.1,
+    "best_ms": 34.6
+   },
+   "pillow-heif": {
+    "median_ms": 128.5,
+    "best_ms": 125.9
+   },
+   "ratio": 0.32
+  },
+  "12mp.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 190.0,
+    "best_ms": 185.9
+   },
+   "pillow-heif": {
+    "median_ms": 795.9,
+    "best_ms": 784.9
+   },
+   "ratio": 0.239
+  },
+  "24mp.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": "ValueError: Decoder plugin generated an error: Unspecified: Decoding the input data did not give a decompressed image."
+   },
+   "pixport": {
+    "median_ms": 356.7,
+    "best_ms": 345.1
+   }
+  },
+  "alpha.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 47.4,
+    "best_ms": 44.0
+   },
+   "pillow-heif": {
+    "median_ms": 157.6,
+    "best_ms": 156.1
+   },
+   "ratio": 0.301
+  },
+  "odd.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 19.3,
+    "best_ms": 16.6
+   },
+   "pillow-heif": {
+    "median_ms": 47.0,
+    "best_ms": 46.0
+   },
+   "ratio": 0.411
+  },
+  "C001.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.0,
+    "best_ms": 21.8
+   },
+   "pillow-heif": {
+    "median_ms": 26.9,
+    "best_ms": 26.1
+   },
+   "ratio": 0.818
+  },
+  "C003.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.3,
+    "best_ms": 21.7
+   },
+   "pillow-heif": {
+    "median_ms": 26.9,
+    "best_ms": 26.1
+   },
+   "ratio": 0.829
+  },
+  "C004.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 12.8,
+    "best_ms": 11.1
+   },
+   "pillow-heif": {
+    "median_ms": 25.7,
+    "best_ms": 25.3
+   },
+   "ratio": 0.498
+  },
+  "C007.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 27.0,
+    "best_ms": 25.9
+   },
+   "pillow-heif": {
+    "median_ms": 41.4,
+    "best_ms": 41.0
+   },
+   "ratio": 0.652
+  },
+  "C008.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 26.0,
+    "best_ms": 25.3
+   },
+   "pillow-heif": {
+    "median_ms": 28.5,
+    "best_ms": 27.6
+   },
+   "ratio": 0.912
+  },
+  "C009.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.3,
+    "best_ms": 21.6
+   },
+   "pillow-heif": {
+    "median_ms": 26.5,
+    "best_ms": 26.4
+   },
+   "ratio": 0.842
+  },
+  "C010.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.5,
+    "best_ms": 21.8
+   },
+   "pillow-heif": {
+    "median_ms": 26.6,
+    "best_ms": 25.9
+   },
+   "ratio": 0.846
+  },
+  "C011.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.5,
+    "best_ms": 21.8
+   },
+   "pillow-heif": {
+    "median_ms": 27.1,
+    "best_ms": 26.5
+   },
+   "ratio": 0.83
+  },
+  "C012.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 12.3,
+    "best_ms": 11.0
+   },
+   "pillow-heif": {
+    "median_ms": 26.1,
+    "best_ms": 26.0
+   },
+   "ratio": 0.471
+  },
+  "C013.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.5,
+    "best_ms": 21.7
+   },
+   "pillow-heif": {
+    "median_ms": 23.0,
+    "best_ms": 22.8
+   },
+   "ratio": 0.978
+  },
+  "C014.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.6,
+    "best_ms": 21.3
+   },
+   "pillow-heif": {
+    "median_ms": 23.1,
+    "best_ms": 22.2
+   },
+   "ratio": 0.978
+  },
+  "C015.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.1,
+    "best_ms": 22.0
+   },
+   "pillow-heif": {
+    "median_ms": 26.6,
+    "best_ms": 26.4
+   },
+   "ratio": 0.831
+  },
+  "C022.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 25.3,
+    "best_ms": 23.7
+   },
+   "pillow-heif": {
+    "median_ms": 31.0,
+    "best_ms": 30.9
+   },
+   "ratio": 0.816
+  },
+  "C023.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 11.8,
+    "best_ms": 11.4
+   },
+   "pillow-heif": {
+    "median_ms": 26.1,
+    "best_ms": 25.8
+   },
+   "ratio": 0.452
+  },
+  "C026.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C027.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C028.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C029.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C030.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C031.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C032.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C036.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C037.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C038.heic": {
+   "opens": {
+    "pixport": "PixportError: an HEIF file without a meta box",
+    "pillow-heif": "ValueError: Invalid input: No or invalid primary item"
+   }
+  },
+  "C040.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 15.6,
+    "best_ms": 15.4
+   },
+   "pillow-heif": {
+    "median_ms": 19.3,
+    "best_ms": 18.8
+   },
+   "ratio": 0.808
+  },
+  "C043.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 27.0,
+    "best_ms": 26.1
+   },
+   "pillow-heif": {
+    "median_ms": 32.9,
+    "best_ms": 32.1
+   },
+   "ratio": 0.821
+  },
+  "C045.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 12.7,
+    "best_ms": 11.8
+   },
+   "pillow-heif": {
+    "median_ms": 27.6,
+    "best_ms": 27.3
+   },
+   "ratio": 0.46
+  },
+  "C046.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 26.6,
+    "best_ms": 26.3
+   },
+   "pillow-heif": {
+    "median_ms": 32.3,
+    "best_ms": 31.8
+   },
+   "ratio": 0.824
+  },
+  "C047.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 11.1,
+    "best_ms": 10.9
+   },
+   "pillow-heif": {
+    "median_ms": 25.8,
+    "best_ms": 25.5
+   },
+   "ratio": 0.43
+  },
+  "C048.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 11.5,
+    "best_ms": 10.8
+   },
+   "pillow-heif": {
+    "median_ms": 25.3,
+    "best_ms": 25.0
+   },
+   "ratio": 0.455
+  },
+  "C049.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 28.1,
+    "best_ms": 24.0
+   },
+   "pillow-heif": {
+    "median_ms": 78.2,
+    "best_ms": 75.2
+   },
+   "ratio": 0.359
+  },
+  "C050.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 21.3,
+    "best_ms": 19.0
+   },
+   "pillow-heif": {
+    "median_ms": 56.1,
+    "best_ms": 54.0
+   },
+   "ratio": 0.38
+  },
+  "C051.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.3,
+    "best_ms": 21.6
+   },
+   "pillow-heif": {
+    "median_ms": 26.6,
+    "best_ms": 26.2
+   },
+   "ratio": 0.838
+  },
+  "MIAF005.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 22.1,
+    "best_ms": 21.9
+   },
+   "pillow-heif": {
+    "median_ms": 27.0,
+    "best_ms": 26.0
+   },
+   "ratio": 0.819
+  },
+  "MIAF006.heic": {
+   "opens": {
+    "pixport": true,
+    "pillow-heif": true
+   },
+   "pixport": {
+    "median_ms": 45.0,
+    "best_ms": 44.0
+   },
+   "pillow-heif": {
+    "median_ms": 66.9,
+    "best_ms": 66.3
+   },
+   "ratio": 0.673
+  }
+ }
+}

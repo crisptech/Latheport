@@ -1,8 +1,9 @@
 """Email and saved web pages, with the standard library's MIME parser: .eml and Outlook .msg (read
-with olefile) become a readable HTML page or plain text, and .mht web archives one self-contained
+with packport) become a readable HTML page or plain text, and .mht web archives one self-contained
 HTML file (pictures inlined). PDF comes from the HTML (pdf.py)."""
 
 import base64
+import codecs
 import datetime as dt
 import email
 import email.utils
@@ -13,9 +14,10 @@ from dataclasses import dataclass, field
 from email import policy
 from pathlib import Path
 
+from .. import htmltree
 from ..errors import ConversionError
 from ..registry import converter
-from ..textfile import decode
+from ..textfile import _utf16_without_bom, decode
 from .markup import page
 
 
@@ -38,6 +40,15 @@ class Mail:
 
 # ---- reading
 
+def _part_text(part, default: str = "ascii") -> str:
+    data = part.get_payload(decode=True) or b""
+    try:
+        charset = part.get_content_charset() or default
+        return data.decode("iso-8859-8" if charset == "iso-8859-8-i" else charset, "replace")
+    except (LookupError, UnicodeError):
+        return decode(data)
+
+
 def _read_eml(src: Path) -> Mail:
     with src.open("rb") as f:
         msg = email.message_from_binary_file(f, policy=policy.default)
@@ -47,7 +58,7 @@ def _read_eml(src: Path) -> Mail:
     for kind in ("html", "plain"):
         body = msg.get_body(preferencelist=(kind,))
         if body is not None:
-            setattr(mail, "html" if kind == "html" else "text", body.get_content())
+            setattr(mail, "html" if kind == "html" else "text", _part_text(body))
     for part in msg.walk():
         # An attached email is multipart too. walk() will visit its own attachments.
         if part.get_content_type() == "message/rfc822" and part.is_multipart():
@@ -70,8 +81,7 @@ def _read_eml(src: Path) -> Mail:
                     except (LookupError, UnicodeError):
                         text = decode(body.get_payload(decode=True) or b"")
                     if body.get_content_type() == "text/html":
-                        from bs4 import BeautifulSoup
-                        text = BeautifulSoup(text, "html.parser").get_text("\n")
+                        text = htmltree.parse(text).text("\n")
                 mail.forwarded.append(f"{subject}\n{text.strip()}")
             continue
         if part.is_multipart() or part.get_content_maintype() == "text" and not part.get_filename():
@@ -86,29 +96,66 @@ def _read_eml(src: Path) -> Mail:
 _MSG_PROPS = {"Subject": "0037", "From": "0C1A", "To": "0E04", "Cc": "0E03"}
 
 
-def _msg_prop(ole, pid: str, prefix: str = ""):
+def _html_text(data: bytes, page: int | None) -> str:
+    """Prefer Unicode signatures over the message’s often generic Windows code page."""
+    if not page or data.startswith((codecs.BOM_UTF8, codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE,
+                                    codecs.BOM_UTF32_BE)) or _utf16_without_bom(data):
+        return decode(data)
+    if page in (50225, 52936) or 50220 <= page <= 50222:
+        return data.decode(_code_page(page), "replace")
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        encoding = "cp1252" if page in (28591, 20127) else _code_page(page)
+        return data.decode(encoding, "replace")
+
+
+def _code_page(number: int) -> str:
+    names = {65001: "utf-8", 20127: "ascii", 51932: "euc_jp", 936: "gbk", 54936: "gb18030"}
+    # Unicode streams are detected separately from the 8-bit code page.
+    names.update({1200: "cp1252", 1201: "cp1252", 20866: "koi8_r", 21866: "koi8_u",
+                  10000: "mac_roman", 51949: "euc_kr", 50225: "iso2022_kr", 52936: "hz"})
+    if 28591 <= number <= 28605:
+        name = f"iso8859-{number - 28590}"
+    elif 50220 <= number <= 50222:
+        name = "iso2022_jp"
+    else:
+        name = names.get(number, f"cp{number}")
+    try:
+        return codecs.lookup(name).name
+    except LookupError:
+        return "cp1252"
+
+
+def _msg_prop(ole, pid: str, prefix: str = "", *, encoding: str = "cp1252"):
     for typ in ("001F", "001E", "0102"):
         name = f"{prefix}__substg1.0_{pid}{typ}"
-        if ole.exists(name):
-            data = ole.openstream(name).read()
+        if ole.is_stream(name):
+            data = ole.read(name)
             if typ == "001F":
                 return data.decode("utf-16-le", "replace").rstrip("\x00")
             if typ == "001E":
-                return data.decode("cp1252", "replace").rstrip("\x00")
+                return data.decode(encoding, "replace").rstrip("\x00")
             return data
     return None
 
 
-def _msg_date(ole) -> str:
-    """Sent (or else received) time from the fixed-size property table."""
-    if not ole.exists("__properties_version1.0"):
-        return ""
-    data = ole.openstream("__properties_version1.0").read()
+def _fixed_properties(ole) -> dict[int, int]:
+    """The message's fixed-size properties (its times and code pages), by property number."""
     found = {}
+    if not ole.is_stream("__properties_version1.0"):
+        return found
+    data = ole.read("__properties_version1.0")
     for off in range(32, len(data) - 15, 16):
         tag, = struct.unpack_from("<I", data, off)
         if tag & 0xFFFF == 0x0040:  # PT_SYSTIME
             found[tag >> 16] = struct.unpack_from("<Q", data, off + 8)[0]
+        elif tag in (0x3FFD0003, 0x3FDE0003):  # Message and Internet code pages (PT_LONG)
+            found[tag >> 16] = struct.unpack_from("<I", data, off + 8)[0]
+    return found
+
+
+def _msg_date(found: dict[int, int]) -> str:
     ticks = found.get(0x0039) or found.get(0x0E06)
     if not ticks:
         return ""
@@ -117,37 +164,52 @@ def _msg_date(ole) -> str:
 
 
 def _read_msg(src: Path) -> Mail:
-    import olefile
-    if not olefile.isOleFile(str(src)):
+    import packport
+    from packport import cfb
+    if not cfb.is_cfb(str(src)):
         raise ConversionError("Not an Outlook message")
-    with olefile.OleFileIO(str(src)) as ole:
+    try:
+        return _read_msg_streams(src, cfb)
+    except packport.PackportError as exc:
+        raise ConversionError(f"Couldn't read this Outlook message: {exc}") from None
+
+
+def _read_msg_streams(src: Path, cfb) -> Mail:
+    with cfb.CompoundFile(str(src)) as ole:
+        fixed = _fixed_properties(ole)
+        encoding = _code_page(fixed.get(0x3FFD, 1252))
+
+        def prop(pid: str, prefix: str = ""):
+            return _msg_prop(ole, pid, prefix, encoding=encoding)
+
         mail = Mail()
         for key, pid in _MSG_PROPS.items():
-            value = _msg_prop(ole, pid)
+            value = prop(pid)
             if isinstance(value, str) and value:
                 mail.headers[key] = value
-        sender = _msg_prop(ole, "5D01") or _msg_prop(ole, "0C1F")  # SMTP address
+        sender = prop("5D01") or prop("0C1F")  # SMTP address
         if isinstance(sender, str) and sender and sender not in mail.headers.get("From", ""):
             mail.headers["From"] = f"{mail.headers.get('From', '')} <{sender}>".strip()
-        date = _msg_date(ole)
+        date = _msg_date(fixed)
         if date:
             mail.headers["Date"] = date
-        body = _msg_prop(ole, "1000")
+        body = prop("1000")
         mail.text = body if isinstance(body, str) else ""
-        raw_html = _msg_prop(ole, "1013")
+        raw_html = prop("1013")
         if isinstance(raw_html, bytes):
-            mail.html = decode(raw_html)
+            page = fixed.get(0x3FDE) or fixed.get(0x3FFD)
+            mail.html = _html_text(raw_html, page)
         elif isinstance(raw_html, str):
             mail.html = raw_html
-        for storage in sorted({e[0] for e in ole.listdir() if e[0].startswith("__attach_version1.0_#")}):
+        for storage in sorted({e[0] for e in ole.streams() if e[0].startswith("__attach_version1.0_#")}):
             prefix = f"{storage}/"
-            data = _msg_prop(ole, "3701", prefix)
+            data = prop("3701", prefix)
             if not isinstance(data, bytes):
                 continue  # an attached Outlook item, not a file
-            name = next((n for n in (_msg_prop(ole, p, prefix) for p in ("3707", "3704", "3001"))
+            name = next((n for n in (prop(p, prefix) for p in ("3707", "3704", "3001"))
                          if isinstance(n, str) and n), "attachment")
-            mime = _msg_prop(ole, "370E", prefix)
-            cid = _msg_prop(ole, "3712", prefix)
+            mime = prop("370E", prefix)
+            cid = prop("3712", prefix)
             mail.attachments.append(Attachment(name, data, mime if isinstance(mime, str) and mime else
                                                "application/octet-stream", cid if isinstance(cid, str) else ""))
     if not (mail.headers or mail.text or mail.html):
@@ -162,12 +224,24 @@ def _read(src: Path, fmt: str) -> Mail:
 # ---- writing
 
 def _data_uri(mime: str, data: bytes) -> str:
+    if not re.fullmatch(r"[\w.+-]+/[\w.+-]+", mime):
+        mime = "application/octet-stream"  # a type with a quote or > in it can't break out of the attribute
     return f"data:{mime};base64,{base64.b64encode(data).decode()}"
 
 
-REMOTE = re.compile(r"^\s*(?:https?:|//|ftp:)", re.IGNORECASE)
-SCRIPTED = re.compile(r"^(?:javascript|vbscript):", re.IGNORECASE)
-CSS_REMOTE = re.compile(r"""url\(\s*["']?\s*(?:https?:|//|ftp:)[^)]*\)|@import\s[^;{]*(?:;|$)""", re.IGNORECASE)
+SCRIPTED = re.compile(r"^(?:javascript|vbscript|livescript|mocha|jscript):", re.IGNORECASE)
+_SCHEME = re.compile(r"([a-z][a-z0-9+.-]*):", re.IGNORECASE)
+_FETCHED = ("src", "srcset", "imagesrcset", "background", "poster", "lowsrc", "dynsrc", "data", "codebase", "archive",
+            "manifest", "icon")
+_SCRIPTED_DATA = re.compile(r"^data:[^,;]*(?:html|xml|svg|javascript|ecmascript|xsl)", re.IGNORECASE)
+_REMOVED = frozenset({"script", "iframe", "frame", "frameset", "object", "embed", "applet", "link", "base", "form",
+                      "portal", "fencedframe"})
+_CSS_COMMENT = re.compile(r"/\*.*?(?:\*/|$)", re.DOTALL)
+_CSS_ESCAPE = re.compile(r"\\(?:([0-9a-fA-F]{1,6})[ \t\n\r\f]?|(.))", re.DOTALL)
+_CSS_URL = re.compile(r"url\(\s*([^)]*)\)?", re.IGNORECASE)
+_CSS_STRING = re.compile(r"""(["'])\s*(?:(?:https?|ftp|file|wss?):|//)[^"']*\1?""", re.IGNORECASE)
+_CSS_IMPORT = re.compile(r"""@import(?!\s*(?:url\(\s*)?["']?\s*data:)[^;{}]*;?""", re.IGNORECASE)
+_CSS_RUNS = re.compile(r"expression\s*\(|-moz-binding|(?<![\w-])behavior\s*:|javascript\s*:", re.IGNORECASE)
 
 
 def _scheme_text(text: str) -> str:
@@ -175,33 +249,82 @@ def _scheme_text(text: str) -> str:
     return re.sub(r"[\x00-\x20]", "", text)
 
 
+def _remote(text: str) -> bool:
+    """The address reaches somewhere else (a scheme other than data: and cid:, or //host, or \\\\host): fetched when
+    the page is opened if it's a picture's."""
+    text = _scheme_text(text).replace("\\", "/")
+    if text.startswith("//"):
+        return True
+    found = _SCHEME.match(text)
+    return found is not None and found.group(1).lower() not in ("data", "cid")
+
+
+def _css_unescaped(css: str) -> str:
+    """css as a browser reads it: comments gone, escapes (\\75 rl) resolved."""
+    def char(m):
+        if m.group(2) is not None:
+            return m.group(2)
+        n = int(m.group(1), 16)
+        return chr(n) if 0 < n < 0x110000 and not 0xD800 <= n < 0xE000 else "\ufffd"
+    return _CSS_ESCAPE.sub(char, _CSS_COMMENT.sub(" ", css))
+
+
+def _clean_css(css: str) -> str:
+    """css with no address to the web in it (url(...), @import, strings naming one) and nothing that runs
+    (expression(), -moz-binding): each becomes none. Left alone when it holds none, escapes included."""
+    plain = _css_unescaped(css)
+    out = _CSS_IMPORT.sub("", plain)
+    out = _CSS_URL.sub(lambda m: "none" if _remote(m.group(1).strip().strip("\"'")) else m.group(0), out)
+    out = _CSS_STRING.sub('""', out)
+    out = _CSS_RUNS.sub("none(", out)
+    return css if out == plain else out
+
+
+def _bad_value(name: str, value: str, tag: str) -> bool:
+    """The attribute can't stay: it runs a script when used, or the page would fetch it when opened."""
+    plain = _scheme_text(value)
+    if name.startswith("on") or SCRIPTED.match(plain):
+        return True
+    if name in _FETCHED:
+        if name in ("srcset", "imagesrcset"):
+            return any(_remote(piece) for piece in re.split(r"[\s,]+", value))
+        return _remote(value)
+    if name in ("href", "xlink:href"):
+        return (tag not in ("a", "area") and _remote(value)) or _SCRIPTED_DATA.match(plain) is not None
+    if name in ("action", "formaction"):
+        return _SCRIPTED_DATA.match(plain) is not None
+    if name == "attributename":  # an animation that sets an on... handler or a link
+        return re.match(r"\s*(?:on|(?:xlink:)?href)", value, re.IGNORECASE) is not None
+    return name == "ping"
+
+
 def clean_html(soup) -> None:
-    """Takes out of a parsed page (BeautifulSoup) everything that runs or reaches out when it's opened:
+    """Takes out of a parsed page (htmltree) everything that runs or reaches out when it's opened:
     scripts and their on...= handlers, javascript: links, frames, plugins, links to stylesheets, a refresh,
     and pictures and styles from the web (a sender's tracking pixel tells them the mail was opened). Its own
     <style>, its pictures held as data: URIs and its text stay; links stay as links: they go nowhere until
     clicked. Used for mail, saved web pages and notebooks, which may come from anyone."""
-    for tag in soup(["script", "iframe", "frame", "frameset", "object", "embed", "applet", "link", "base", "form"]):
-        tag.decompose()
-    for tag in soup("meta"):
-        if str(tag.get("http-equiv", "")).lower() == "refresh":
-            tag.decompose()
-    for tag in soup.find_all(True):
-        for name in list(tag.attrs):
-            value = tag.attrs[name]
-            text = " ".join(value) if isinstance(value, list) else str(value)
-            low = name.lower()
-            if low.startswith("on") or SCRIPTED.match(_scheme_text(text)):
-                del tag.attrs[name]
-            elif low in ("src", "srcset", "background", "poster", "lowsrc", "dynsrc") and REMOTE.match(text):
-                del tag.attrs[name]  # the picture from the web isn't fetched (its alt text stays)
-            elif low in ("href", "xlink:href") and tag.name in ("image", "use", "feimage") and REMOTE.match(text):
-                del tag.attrs[name]  # nor a picture an SVG pulls in
-            elif low == "style" and CSS_REMOTE.search(text):
-                tag.attrs[name] = CSS_REMOTE.sub("none", text)  # nor one a style asks for
-    for tag in soup("style"):
-        if tag.string and CSS_REMOTE.search(tag.string):
-            tag.string = CSS_REMOTE.sub("", tag.string)
+    stack = [soup]
+    while stack:
+        parent = stack.pop()
+        kept = []
+        for tag in parent.children:
+            if isinstance(tag, htmltree.Element):
+                name = tag.name
+                if name.rsplit(":", 1)[-1] in _REMOVED or (
+                        name == "meta" and tag.get("http-equiv").strip().lower() == "refresh"):
+                    continue
+                for key in list(tag.attrs):
+                    value = tag.attrs[key]
+                    if _bad_value(key.lower(), value, name):
+                        del tag.attrs[key]
+                    elif key.lower() == "style":
+                        tag.attrs[key] = _clean_css(value)
+                if name == "style":
+                    tag.children = [_clean_css(c) if type(c) is str else c for c in tag.children]
+                stack.append(tag)
+            kept.append(tag)
+        parent.children = kept
 
 
 # Tags and attributes that can't run anything or reach out, whatever their values: a fragment made only of these
@@ -236,20 +359,17 @@ def clean_fragment(fragment: str) -> str:
     (clean_html); one made only of plain tags is returned as it is, unparsed."""
     if _plainly_safe(fragment):
         return fragment
-    from bs4 import BeautifulSoup
-    soup = BeautifulSoup(fragment, "html.parser")
+    soup = htmltree.parse(fragment)
     clean_html(soup)
-    return str(soup)
+    return htmltree.write(soup)
 
 
 def _body_html(raw: str) -> tuple[str, str]:
     """(styles, body) from a full HTML document, cleaned (clean_html)."""
-    from bs4 import BeautifulSoup
-    soup = BeautifulSoup(raw, "html.parser")
+    soup = htmltree.parse(raw)
     clean_html(soup)
-    styles = "".join(str(s) for s in soup("style"))
-    body = soup.body or soup
-    return styles, "".join(str(c) for c in body.contents)
+    styles = "".join(htmltree.write(s) for s in soup.find_all("style"))
+    return styles, htmltree.inner(soup.find("body") or soup)
 
 
 def _size(n: int) -> str:
@@ -288,8 +408,7 @@ def mail_text(mail: Mail) -> str:
     head = "\n".join(f"{k}: {v}" for k, v in mail.headers.items())
     text = mail.text.replace("\r\n", "\n")
     if not text and mail.html:
-        from bs4 import BeautifulSoup
-        text = BeautifulSoup(mail.html, "html.parser").get_text("\n")
+        text = htmltree.parse(mail.html).text("\n")
         text = re.sub(r"\n{3,}", "\n\n", text)
     files = [a.name for a in mail.attachments if a.name]
     tail = ("\n\nAttachments:\n" + "\n".join(f"  {n}" for n in files)) if files else ""
@@ -327,14 +446,14 @@ def mht_to_html(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     root = next((p for p in parts if p.get_content_type() == "text/html"), None)
     if root is None:
         raise ConversionError("No web page found in this archive")
-    page_html = root.get_content()
+    page_html = _part_text(root)
     # every part as a data URI, stylesheets last: the pictures they load (url(...)) go into them first
     others = sorted((p for p in parts if p is not root), key=lambda p: p.get_content_type() == "text/css")
     uris: dict[str, str] = {}
     for part in others:
         data = part.get_payload(decode=True) or b""
         if part.get_content_type() == "text/css":
-            data = _swap_refs(data.decode(part.get_content_charset() or "utf-8", "replace"), uris).encode("utf-8")
+            data = _swap_refs(_part_text(part, "utf-8"), uris).encode("utf-8")
         uri = _data_uri(part.get_content_type(), data)
         for ref in (part["Content-Location"], part["Content-ID"] and "cid:" + part["Content-ID"].strip("<> ")):
             if ref:
@@ -344,13 +463,19 @@ def mht_to_html(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     page_html = re.sub(r"""(<meta[^>]*charset=["']?)[\w-]+""", r"\1utf-8", page_html, flags=re.IGNORECASE)
     # a saved page can come from anywhere: nothing in it may run or reach out when it's opened (clean_html). Its
     # own stylesheets, inlined above as data: links, become <style> first, so the page keeps its look
-    from bs4 import BeautifulSoup
-    soup = BeautifulSoup(page_html, "html.parser")
-    for link in soup("link"):
-        href = str(link.get("href", ""))
-        if href.lower().startswith("data:text/css;base64,"):
-            style = soup.new_tag("style")
-            style.string = base64.b64decode(href.split(",", 1)[1]).decode("utf-8", "replace")
-            link.replace_with(style)
+    soup = htmltree.parse(page_html)
+    stack = [soup]
+    while stack:
+        parent = stack.pop()
+        for i, link in enumerate(parent.children):
+            if not isinstance(link, htmltree.Element):
+                continue
+            href = link.get("href")
+            if link.name == "link" and href.lower().startswith("data:text/css;base64,"):
+                style = htmltree.Element("style")
+                style.children.append(base64.b64decode(href.split(",", 1)[1]).decode("utf-8", "replace"))
+                parent.children[i] = style
+            else:
+                stack.append(link)
     clean_html(soup)
-    dst.write_text(str(soup), encoding="utf-8")
+    dst.write_text(htmltree.write(soup), encoding="utf-8")

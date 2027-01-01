@@ -127,10 +127,10 @@ def check(path: Path, fmt: str) -> None:
     elif cat == "Font":
         from fontTools.ttLib import TTFont
         assert "A" in TTFont(path).getGlyphOrder()
-    elif fmt in ("stl", "obj", "ply", "off", "glb", "gltf", "dae"):
-        import trimesh
-        scene = trimesh.load_scene(str(path))
-        assert sum(len(getattr(g, "faces", ())) for g in scene.geometry.values()) > 0
+    elif fmt in ("stl", "obj", "ply", "off", "glb", "gltf", "dae", "3mf"):
+        import meshport
+        scene = meshport.load(path, fmt)
+        assert sum(len(n.mesh.face_sizes) for n, _ in scene.walk() if n.mesh is not None) > 0
     elif cat == "Archive":
         out = pipeline.extract(path, path.parent / f"_check_{fmt.replace('.', '_')}")
         assert out.exists() and (out.is_file() or any(out.iterdir()))

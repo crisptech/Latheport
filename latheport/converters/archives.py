@@ -10,7 +10,6 @@ import os
 import re
 import shutil
 import stat
-import struct
 import tarfile
 import zipfile
 import zlib
@@ -142,13 +141,14 @@ TAR_STREAM = {"tar.zst": "zst", "tar.lz4": "lz4"}  # tar inside a compressor tar
 ZIP_BASED = {"zipx", "jar", "war", "ear", "apk", "aab", "xpi", "vsix", "nupkg", "whl", "appx", "msix",
              "ipa", "crx"}
 
-# Read by packport (pure Python): RAR (4 and 5, solid, volumes), discs (ISO 9660, UDF), installers
-# and packages, old archivers, disk images and the file systems on them, DMG
-PACKPORT_EXTRACT = {"rar", "cbr", "r00", "iso", "udf", "cab", "arj", "lzh", "wim", "rpm", "deb", "xar", "pkg",
+# Read by packport (pure Python): 7z (every coder but AES, BCJ2 and PPMd included), RAR (4 and 5, solid,
+# volumes), discs (ISO 9660, UDF), installers and packages, old archivers, disk images and the file systems on
+# them, DMG
+PACKPORT_EXTRACT = {"7z", "cb7", "rar", "cbr", "r00", "iso", "udf", "cab", "arj", "lzh", "wim", "rpm", "deb", "xar", "pkg",
                     "ar", "001", "squashfs", "dmg", "vhd", "vhdx", "vmdk", "vdi", "qcow2", "img", "apfs", "hfs"}
 BOOKPORT_EXTRACT = {"chm", "lit"}  # the files inside a help file or a Microsoft Reader book
 MSI_EXTRACT = {"msi", "msp"}  # Windows Installer: OLE streams, with the CABs inside unpacked
-NATIVE_EXTRACT = ({"zip", "cbz", "7z", "cb7", "tar", "cbt", "cpio"} | set(TAR_MODE) | set(TAR_STREAM)
+NATIVE_EXTRACT = ({"zip", "cbz", "tar", "cbt", "cpio"} | set(TAR_MODE) | set(TAR_STREAM)
                   | set(STREAM) | ZIP_BASED | PACKPORT_EXTRACT | BOOKPORT_EXTRACT | MSI_EXTRACT)
 
 COMPRESS_OUT = {"zip", "7z", "iso", "rar", "cpio", "wim"} | set(TAR_MODE) | set(TAR_STREAM) | set(STREAM)
@@ -256,8 +256,10 @@ def _iso_name(name: str, used: set[str], is_dir: bool) -> str:
 
 
 def _joliet_name(name: str, used: set[str]) -> str:
-    """Joliet allows 64 characters (pycdlib counts them in UTF-8 bytes); long names keep their
+    """Joliet allows 64 characters (counted here in UTF-8 bytes, which is stricter); long names keep their
     extension and stay unique."""
+    name = re.sub(r"[*/:;?\\]", "_", name)  # reserved in Joliet; readers cut a name at ";"
+
     def fit(s: str, room: int) -> str:
         while len(s.encode()) > room:
             s = s[:-1]
@@ -273,29 +275,25 @@ def _joliet_name(name: str, used: set[str]) -> str:
 
 
 def _write_iso(src: Path, dst: Path) -> None:
-    import pycdlib
-    iso = pycdlib.PyCdlib()
+    """Level 3 names, Joliet and Rock Ridge 1.09, written by isowrite (our own writer)."""
+    from . import isowrite
     vol = re.sub(r"[^A-Z0-9_]", "_", strip_ext(src).upper())[:32] or "CDROM"
-    iso.new(interchange_level=3, joliet=3, rock_ridge="1.09", vol_ident=vol)
-    try:
-        def add(path: Path, iso_dir: str, joliet_dir: str, depth: int) -> None:
-            used_iso: set[str] = set()
-            used_joliet: set[str] = set()
-            for p in sorted(path.iterdir()) if path.is_dir() else [path]:
-                is_dir = p.is_dir()
-                iso_path = f"{iso_dir}/{_iso_name(p.name, used_iso, is_dir)}"
-                joliet_path = f"{joliet_dir}/{_joliet_name(p.name, used_joliet)}"
-                if is_dir:
-                    if depth >= 7:  # ISO 9660 stops at 8 levels
-                        raise ConversionError(f"{p.name} is nested too deep for an ISO; use zip or 7z")
-                    iso.add_directory(iso_path, rr_name=p.name, joliet_path=joliet_path)
-                    add(p, iso_path, joliet_path, depth + 1)
-                else:
-                    iso.add_file(str(p), iso_path + ";1", rr_name=p.name, joliet_path=joliet_path)
-        add(src, "", "", 0)
-        iso.write(str(dst))
-    finally:
-        iso.close()
+
+    def build(path: Path, depth: int) -> list[isowrite.Node]:
+        used_iso: set[str] = set()
+        used_joliet: set[str] = set()
+        nodes = []
+        for p in sorted(path.iterdir()) if path.is_dir() else [path]:
+            is_dir = p.is_dir()
+            node = isowrite.Node(_iso_name(p.name, used_iso, is_dir), _joliet_name(p.name, used_joliet), p.name, p,
+                                 is_dir)
+            if is_dir:
+                if depth >= 7:  # ISO 9660 stops at 8 levels
+                    raise ConversionError(f"{p.name} is nested too deep for an ISO; use zip or 7z")
+                node.kids = build(p, depth + 1)
+            nodes.append(node)
+        return nodes
+    isowrite.write(dst, build(src, 0), vol, src)
 
 
 # ---- extraction. Every extractor gets the same rules (safety.py): names that climb out of the
@@ -325,7 +323,6 @@ class _Report:
 def extract_to(src: Path, dest: Path, fmt: str, notes: list[str] | None = None) -> None:
     """Unpack src into the folder dest. notes, when given, gets a line for anything skipped or
     renamed."""
-    import py7zr
     dest.mkdir(parents=True, exist_ok=True)
     dest = dest.resolve()
     fmt = CONTAINER.get(fmt, fmt)
@@ -341,12 +338,11 @@ def extract_to(src: Path, dest: Path, fmt: str, notes: list[str] | None = None) 
             _native_extract(src, dest, fmt, report)
         except (Refused, cancel.Cancelled):  # stopped is stopped: not damaged, nor one for packport
             raise
-        except (NotImplementedError, ConversionError, py7zr.exceptions.ArchiveError, zipfile.BadZipFile,
+        except (NotImplementedError, ConversionError, zipfile.BadZipFile,
                 tarfile.TarError, zstd.ZstdError, lzma.LZMAError, zlib.error, EOFError, RuntimeError,
                 OSError) as exc:
-            # zipfile and py7zr don't do every method (Deflate64, PPMd, BCJ2...) or read damaged
-            # archives; packport does both
-            if fmt not in ("zip", "7z"):
+            # zipfile doesn't do every method (Deflate64...) or read damaged archives; packport does both
+            if fmt != "zip":
                 why = str(exc) or type(exc).__name__
                 raise ConversionError(f"Couldn't extract {src.name}; it looks damaged ({why})") from exc
             shutil.rmtree(dest, ignore_errors=True)
@@ -362,8 +358,6 @@ def _native_extract(src: Path, dest: Path, fmt: str, report: _Report) -> None:
     budget = Budget(dest, src.name)
     if fmt == "zip":
         _extract_zip(src, dest, budget, report)
-    elif fmt == "7z":
-        _extract_7z(src, dest, budget, report)
     elif fmt in TAR_STREAM:
         with STREAM[TAR_STREAM[fmt]](src, "rb") as f, tarfile.open(fileobj=f, mode="r|") as tf:
             _extract_tar(tf, dest, budget, report)
@@ -437,86 +431,6 @@ def _extract_tar(tf: tarfile.TarFile, dest: Path, budget: Budget, report: _Repor
     for original, target in copies:
         cancel.check()
         shutil.copy2(original, target)
-    report.renamed += namer.renamed
-
-
-def _extract_7z(src: Path, dest: Path, budget: Budget, report: _Report) -> None:
-    import py7zr
-    from py7zr.helpers import get_sanitized_output_path
-    from py7zr.io import Py7zIO, WriterFactory
-
-    class Writer(Py7zIO):
-        def __init__(self, target: Path):
-            self.f = open(target, "xb")  # noqa: SIM115 - closed by close(), or below on errors
-            opened.append(self.f)
-            self.n = 0
-
-        def write(self, s) -> int:
-            cancel.check()
-            budget.take(len(s))  # py7zr itself stops each file at its declared size
-            self.n += len(s)
-            n = self.f.write(s)
-            cancel.moved(len(s))
-            return n
-
-        def read(self, size=None) -> bytes:
-            return b""
-
-        def seek(self, offset, whence=0) -> int:
-            return self.n
-
-        def seekable(self) -> bool:
-            return False
-
-        def flush(self) -> None:
-            self.f.flush()
-
-        def size(self) -> int:
-            return self.n
-
-        def close(self) -> None:
-            self.f.close()
-
-    namer, where, opened = Namer(), {}, []
-
-    class Factory(WriterFactory):
-        def create(self, filename: str) -> Py7zIO:
-            target = where.pop(filename, None)
-            if target is None:  # a name py7zr renamed itself (the same name twice)
-                target = _place(namer, dest, Path(filename).relative_to(dest).as_posix(), False, report)
-            return Writer(target) if target else py7zr.io.NullIO()
-
-    try:
-        with py7zr.SevenZipFile(src) as z:
-            if z.needs_password():
-                raise Refused(ENCRYPTED.format(src.name))
-            if any("ppmd" in m.lower() for m in z.archiveinfo().method_names):
-                # py7zr's PPMd decoder (pyppmd) crashes the program when it's freed part-way
-                # through, which is what Cancel does: packport reads these (extract_to falls back)
-                raise NotImplementedError("PPMd")
-            infos = z.list()
-            budget.check(sum(i.uncompressed or 0 for i in infos if i.is_file))
-            targets = []
-            for i in infos:
-                try:
-                    key = get_sanitized_output_path(i.filename, dest).as_posix()
-                except py7zr.exceptions.Bad7zFile:  # a name py7zr refuses to extract at all
-                    key = None
-                if not (i.is_file or i.is_directory) or i.is_symlink or key is None:
-                    report.skipped += 1
-                    continue
-                target = _place(namer, dest, i.filename, i.is_directory, report)
-                if target and i.is_file:
-                    targets.append(i.filename)
-                    where[key] = target
-            z.extract(dest, targets=targets, factory=Factory())
-    except py7zr.exceptions.PasswordRequired:
-        raise Refused(ENCRYPTED.format(src.name)) from None
-    finally:
-        for f in opened:
-            f.close()
-    for target in where.values():  # empty files have no data, so py7zr never asks for them
-        target.touch()
     report.renamed += namer.renamed
 
 
@@ -635,26 +549,26 @@ def _msi_name(name: str) -> str:
 def _extract_msi(src: Path, dest: Path, budget: Budget, report: _Report) -> None:
     """A Windows Installer package (or patch): its streams, under their real names; a CAB among
     them (where the installed files are) is unpacked into a folder of its own name."""
-    import olefile
     import packport
+    from packport import cfb
     try:
-        ole = olefile.OleFileIO(str(src))
-    except (OSError, ValueError) as exc:
-        raise ConversionError(f"Couldn't open {src.name} as a Windows Installer package ({exc})") from None
+        ole = cfb.CompoundFile(str(src))
+    except packport.PackportError as exc:
+        raise ConversionError(f"Couldn't open {src.name} as a Windows Installer package ({_ours(exc)})") from None
     namer = Namer()
 
     def read(path) -> bytes:
         try:
-            return ole.openstream(path).read()
-        except (OSError, ValueError, IndexError, struct.error) as exc:  # olefile on a cut-short or damaged file
-            raise ConversionError(f"Couldn't extract {src.name}: the package is damaged ({exc})") from None
+            return ole.read(path)
+        except (packport.PackportError, OSError) as exc:  # a cut-short or damaged file
+            raise ConversionError(f"Couldn't extract {src.name}: the package is damaged ({_ours(exc)})") from None
 
     with ole:
         try:
-            streams = ole.listdir(streams=True, storages=False)
-            sizes = sum(ole.get_size(s) for s in streams)
-        except (OSError, ValueError, IndexError, struct.error) as exc:
-            raise ConversionError(f"Couldn't extract {src.name}: the package is damaged ({exc})") from None
+            streams = ole.streams()
+            sizes = sum(ole.size(s) for s in streams)
+        except (packport.PackportError, OSError) as exc:
+            raise ConversionError(f"Couldn't extract {src.name}: the package is damaged ({_ours(exc)})") from None
         budget.check(sizes)
         for path in streams:
             cancel.check()

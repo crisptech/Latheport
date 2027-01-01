@@ -620,14 +620,14 @@ def test_silence_says_nothing_was_heard(tmp_path, smart_models):
 
 @needs_ffmpeg
 def test_sound_becomes_subtitles_and_a_transcript(tmp_path, spoken, smart_models):
-    import pysubs2
+    import reelport
     report = Report()
     srt = pipeline.convert(spoken, "srt", out_dir=tmp_path, report=report)
-    subs = pysubs2.load(str(srt))
-    assert wer(" ".join(e.plaintext.replace("\n", " ") for e in subs), SPEECH) < 0.05
+    subs = reelport.read_subtitles(srt).cues
+    assert wer(" ".join(e.text.replace("\n", " ") for e in subs), SPEECH) < 0.05
     for e in subs:  # at most two lines of 42 characters on screen
-        assert all(len(line) <= 42 for line in e.plaintext.split("\n")) and e.plaintext.count("\n") <= 1
-        assert e.end > e.start
+        assert all(len(line) <= 42 for line in e.text.split("\n")) and e.text.count("\n") <= 1
+        assert e.end_ms > e.start_ms
     assert any("Heard as English" in n for n in report.notes)
     txt = pipeline.convert(spoken, "txt", out_dir=tmp_path, options={"language": "en"}).read_text(encoding="utf-8")
     assert wer(txt, SPEECH) < 0.05
@@ -638,9 +638,9 @@ def test_a_videos_speech_as_subtitles_burned_in_or_as_a_track(tmp_path, spoken, 
     from tests.test_av_tools import make
     video = make(tmp_path / "talk.mp4", "-f", "lavfi", "-i", "color=c=0x224466:s=640x360:d=40", "-i", str(spoken),
                  "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac")
-    import pysubs2
+    import reelport
     srt = pipeline.convert(video, "srt", out_dir=tmp_path / "s", options={"subtitles_from": "speech"})
-    assert wer(" ".join(e.plaintext.replace("\n", " ") for e in pysubs2.load(str(srt))), SPEECH) < 0.05
+    assert wer(" ".join(e.text.replace("\n", " ") for e in reelport.read_subtitles(srt).cues), SPEECH) < 0.05
     with pytest.raises(ConversionError, match="no subtitle track.*subtitles-from speech"):
         pipeline.convert(video, "srt", out_dir=tmp_path / "n")
     mkv = pipeline.convert(video, "mkv", out_dir=tmp_path / "t", options={"speech_subs": "track"})
@@ -730,14 +730,15 @@ def test_closing_the_editor_while_a_smart_tool_downloads_doesnt_crash(qapp, tmp_
     """The editor waits 3 s for its work when it closes; a download goes on longer. Its thread is kept until it
     ends (a running thread's object let go ends the program), and what it says afterwards goes nowhere."""
     import gc
-    import time
+    import threading
 
     from latheport.editor import window as editor
     photo = tmp_path / "ball.png"
     composite("ball", 320, 240)[0].save(photo)
     e = editor.EditorWindow([(photo, "png")])
     heard = []
-    job = editor.SmartJob(lambda: time.sleep(4.5) or "installed")
+    go = threading.Event()  # the download ends when the test says so, however busy the PC is
+    job = editor.SmartJob(lambda: go.wait(60) and "installed")
     job.done.connect(lambda got, err: heard.append(got))
     e._keep(job)
     job.start()
@@ -746,6 +747,7 @@ def test_closing_the_editor_while_a_smart_tool_downloads_doesnt_crash(qapp, tmp_
     gc.collect()
     from latheport.editor import jobs
     assert job in jobs.RUNNING and job.isRunning()
+    go.set()
     from tests.test_gui import _pump
     assert _pump(qapp, lambda: job not in jobs.RUNNING, 10)
     assert heard == []  # the closed window wasn't called

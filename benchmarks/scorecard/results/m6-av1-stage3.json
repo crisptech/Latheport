@@ -1,0 +1,273 @@
+{
+ "scorecard": "M6 stage 3: Matroska and the other codecs on the graphics card (VP9 added)",
+ "date": "2026-11-22T12:15:53-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.46,
+  "python": "3.13.2"
+ },
+ "players": {
+  "vlc": {
+   "version": "3.0.24",
+   "doc": "VLC 3 as a user starts it (Qt interface, default decoding and output), driven over its rc interface on a\nlocalhost port. Plays silently (--gain=0, so the system volume is left alone)."
+  },
+  "reelport": {
+   "version": "0.0.1 (M2 zero-copy)",
+   "doc": "reelport M2 in host A (PyInstaller + PySide6, the DLL called on its first line): H.264 in MP4 decoded on\nthe graphics card (D3D11VA), pictures sampled in place by the renderer, shown on vsync against the sound\ndevice's clock (a stream of silence: sound is not decoded in M2). Driven through the C interface over host\nA's --control port (seek, stats, position)."
+  }
+ },
+ "vlc_args": [
+  "--ignore-config",
+  "--config=.\\work\\vlc-config\\vlcrc",
+  "--no-qt-privacy-ask",
+  "--no-qt-updates-notif",
+  "--no-one-instance",
+  "--no-one-instance-when-started-from-file",
+  "--no-qt-recentplay",
+  "--qt-continue=0",
+  "--no-media-library",
+  "--no-metadata-network-access",
+  "--no-auto-preparse",
+  "--no-qt-video-autoresize",
+  "--no-qt-system-tray",
+  "--qt-notification=0",
+  "--no-video-title-show",
+  "--no-osd",
+  "--no-snapshot-preview",
+  "--no-loop",
+  "--no-repeat",
+  "--gain=0",
+  "--extraintf=rc",
+  "--rc-host=127.0.0.1:<free port>",
+  "--rc-quiet"
+ ],
+ "settings": {
+  "runs": 9,
+  "seconds": 55,
+  "seek_targets": [
+   35,
+   8,
+   52,
+   20,
+   44,
+   14,
+   27,
+   5
+  ],
+  "seek": "first picture: the screen shows a second in target - 3 .. target + 1 (a keyframe counts); exact: the screen shows the target second",
+  "picture_rule": "mean > 40 and std dev > 40 (B, G, R samples)",
+  "order": "first frame: players take turns run by run, the order flipping each run, one untimed launch each first; seek and steady sessions alternate per file (order flips per file)",
+  "backdrop": "a black window covers the screen behind the players for the whole run",
+  "verdict": "lower is better; a tie is within 5 % or 10 ms (first frame, seek), 0.5 points (CPU), 5 MB (memory), 0 frames (dropped)",
+  "late": "reelport counts late frames (shown more than one frame after their time) apart from dropped ones; VLC's rc interface reports frames lost only"
+ },
+ "not_included": "sound decoding: reelport does not decode sound yet (it plays silence on the sound device to run its clock); VLC decodes the AAC or Opus track (played at volume 0), so its CPU and memory figures include sound decoding and reelport's do not.",
+ "sizes_bytes": {
+  "reelport.dll": 882176
+ },
+ "cold_start": {
+  "status": "not tested",
+  "why": "needs the files and players out of the OS cache (reboot or standby-list purge with administrator rights); all launches are warm"
+ },
+ "controls": [],
+ "files": {
+  "av1-2160p60.mp4": {
+   "vlc": {
+    "steady": {
+     "seconds": 55.04,
+     "cpu_pct_of_one_core": 7.94,
+     "cpu_pct_ticks_reference": 13.85,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 121.1,
+     "rss_mb": 203.6,
+     "ok": true,
+     "frames": {
+      "displayed": 3301,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 174,
+       "lost": 0,
+       "decoded": 374,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 13901,
+        "input bitrate": 29593,
+        "demux bytes read": 13814,
+        "demux bitrate": 26961,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 374,
+        "frames displayed": 174,
+        "frames lost": 0,
+        "audio decoded": 399,
+        "buffers played": 199,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 3475,
+       "lost": 0,
+       "decoded": 6982,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 191089,
+        "input bitrate": 22991,
+        "demux bytes read": 191011,
+        "demux bitrate": 25200,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 6982,
+        "frames displayed": 3475,
+        "frames lost": 0,
+        "audio decoded": 5555,
+        "buffers played": 2777,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "reelport": {
+    "steady": {
+     "seconds": 55.0,
+     "cpu_pct_of_one_core": 3.32,
+     "cpu_pct_ticks_reference": 1.9,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 105.0,
+     "rss_mb": 166.7,
+     "ok": true,
+     "frames": {
+      "displayed": 3300,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 181,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 181,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 184,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 2.9951,
+        "shown_pts": 2.9833,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 3840,
+        "height": 2160,
+        "decoder": "D3D11VA AV1 profile 0 VLD on NVIDIA GeForce RTX 4060 (short slices, 15 NV12 surfaces sampled in place); AV1 MP4, 3600 samples, 30 keyframes",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "end": {
+       "displayed": 3481,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 3481,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 3486,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 57.995,
+        "shown_pts": 57.9833,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 3840,
+        "height": 2160,
+        "decoder": "D3D11VA AV1 profile 0 VLD on NVIDIA GeForce RTX 4060 (short slices, 15 NV12 surfaces sampled in place); AV1 MP4, 3600 samples, 30 keyframes",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "wall_s": 119.2
+  }
+ },
+ "skipped": [],
+ "table": [],
+ "controls_summary": {
+  "pass": 2,
+  "FAIL": 0,
+  "not tested": 0
+ },
+ "wall_s_last": 120.5,
+ "wall_s": 120.5,
+ "av1_2160p60_memory_turns": {
+  "what": "steady 55 s, VLC then reelport, three times (stage 2 open item: 105.2 vs 97.7 MB)",
+  "turns": [
+   {
+    "run": "m6-av1-stage3.json",
+    "date": "2026-11-22T12:15:53-05:00",
+    "vlc": {
+     "private_mb": 121.1,
+     "rss_mb": 203.6,
+     "cpu_pct_of_core": null
+    },
+    "reelport": {
+     "private_mb": 105.0,
+     "rss_mb": 166.7,
+     "cpu_pct_of_core": null
+    }
+   },
+   {
+    "run": "m6-av1-stage3b.json",
+    "date": "2026-11-22T12:18:11-05:00",
+    "vlc": {
+     "private_mb": 97.9,
+     "rss_mb": 180.3,
+     "cpu_pct_of_core": null
+    },
+    "reelport": {
+     "private_mb": 104.9,
+     "rss_mb": 166.6,
+     "cpu_pct_of_core": null
+    }
+   },
+   {
+    "run": "m6-av1-stage3c.json",
+    "date": "2026-11-22T12:20:15-05:00",
+    "vlc": {
+     "private_mb": 97.1,
+     "rss_mb": 179.5,
+     "cpu_pct_of_core": null
+    },
+    "reelport": {
+     "private_mb": 105.0,
+     "rss_mb": 166.8,
+     "cpu_pct_of_core": null
+    }
+   }
+  ],
+  "cause": "the RTX 4060 driver allocates about 50 MB in the player process at the first AV1 inter frame (work/m6/memprobe.py: 70.9 -> 120.9 MB USS between frames 0 and 2, 71.7 MB flat with inter frames not submitted; the same with 10 instead of 15 surfaces and with ConfigBitstreamRaw 2); HEVC and VP9 at 2160p have no such growth (reelport 46.6 and 52.6 MB in total)"
+ }
+}

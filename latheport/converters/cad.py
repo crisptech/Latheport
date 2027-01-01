@@ -1,67 +1,61 @@
-"""CAD: STEP/IGES/BREP solids -> STL mesh via gmsh (OpenCASCADE); DXF drawings -> SVG via ezdxf (and
+"""CAD: STEP/IGES/BREP solids made into triangle meshes by meshport (pure Python: assemblies keep their
+parts, names, placements and colours) and written to any 3D format; DXF drawings -> SVG via ezdxf (and
 on to PDF and PNG with Qt), and SVG/PDF vector drawings -> DXF (PDFium reads their shapes)."""
 
-import shutil
-import threading
 from pathlib import Path
+
+import numpy as np
 
 from ..errors import ConversionError
 from ..losses import loss
-from ..registry import converter, option
+from ..registry import converter, note, option
+from .models import FOLDERS, WRITES, save, units
 
-# gmsh is one global model per process: the window's 3D preview and a conversion of the same
-# part can run at the same time, on two threads, so they take turns.
-_GMSH = threading.Lock()
-# the detail setting: (largest triangle as a share of the part's size, curvature steps per circle)
-DETAIL = {"coarse": (20, 12), "normal": (50, 24), "fine": (150, 48)}
+CAD = {"step", "iges", "brep"}
 
 
-@converter(inputs={"step", "iges", "brep"}, outputs={"stl"}, engine="gmsh", options=("detail",))
-def cad_to_stl(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
-    with _GMSH:
-        _mesh_cad(src, dst, src_fmt)
-
-
-def _mesh_cad(src: Path, dst: Path, src_fmt: str) -> None:
-    from .. import engines
-    gmsh = engines.load_gmsh()  # downloaded the first time it's needed (see engines.py)
-    # gmsh picks its reader by the name's extension: a copy named for the format found in the file (a .stp,
-    # an .igs, a file given the wrong extension) is read as what it is
-    local = dst.parent / f"input.{src_fmt}"
-    shutil.copyfile(src, local)
-    gmsh.initialize(interruptible=False)  # no signal handlers: we may be on a worker thread
+def read_cad(src: Path, src_fmt: str, detail: str = "normal"):
+    """The part or assembly as a meshport scene (metres, Y up), its exact surfaces made into triangles as
+    finely as detail asks (coarse, normal or fine). meshport reads the file by its content and the format
+    given, and refuses what it can't read in plain words; a result with holes is said in the notes."""
+    import meshport
     try:
-        gmsh.option.setNumber("General.Terminal", 0)
-        # IGES (and some STEP exports) store loose faces: sew them into closed solids
-        gmsh.option.setNumber("Geometry.OCCSewFaces", 1)
-        gmsh.option.setNumber("Geometry.OCCMakeSolids", 1)
-        gmsh.model.add("part")
-        gmsh.model.occ.importShapes(str(local))
-        gmsh.model.occ.synchronize()
-        if not gmsh.model.getEntities(3):
-            # surfaces only (typical IGES): make neighbouring faces share edges -> watertight mesh.
-            # Not done for solids, where it would weld touching parts of an assembly together.
-            gmsh.model.occ.removeAllDuplicates()
-            gmsh.model.occ.synchronize()
-        if not gmsh.model.getEntities(2):
-            raise ConversionError("No surfaces found in this CAD file")
-        x0, y0, z0, x1, y1, z1 = gmsh.model.getBoundingBox(-1, -1)
-        diag = ((x1 - x0) ** 2 + (y1 - y0) ** 2 + (z1 - z0) ** 2) ** 0.5 or 1.0
-        # fine enough for 3D printing: follow curvature, cap triangle size relative to the part
-        share, steps = DETAIL.get(option("detail", "normal"), DETAIL["normal"])
-        gmsh.option.setNumber("Mesh.MeshSizeFromCurvature", steps)
-        gmsh.option.setNumber("Mesh.MeshSizeMax", diag / share)
-        gmsh.option.setNumber("Mesh.MeshSizeMin", diag / 5000)
-        gmsh.option.setNumber("Mesh.Binary", 1)
-        gmsh.option.setNumber("Mesh.StlOneSolidPerSurface", 0)
-        gmsh.model.mesh.generate(2)
-        gmsh.write(str(dst))
-    except Exception as exc:
-        if isinstance(exc, ConversionError):
-            raise
-        raise ConversionError(f"Couldn't mesh this CAD file: {exc}") from exc
-    finally:
-        gmsh.finalize()
+        scene = meshport.load(src, src_fmt, detail=detail)
+    except meshport.MeshportError as e:
+        raise ConversionError(str(e)) from None
+    if not any(n.mesh is not None and len(n.mesh.face_sizes) for n, _ in scene.walk()):
+        raise ConversionError("No surfaces found in this CAD file")
+    holes = open_edges(scene)
+    if holes:
+        note(f"Not watertight: {holes:,} edge{'s are' if holes > 1 else ' is'} left open, where the file's faces "
+             "don't meet")
+    return scene
+
+
+def open_edges(scene) -> int:
+    """Edges of exactly one triangle, summed over the scene's meshes (each counted once however often it is
+    used): 0 for closed solids. Corners at the same place count as one, whatever their normals or colours."""
+    total = 0
+    for mesh in {id(n.mesh): n.mesh for n, _ in scene.walk() if n.mesh is not None}.values():
+        if not len(mesh.face_sizes):
+            continue
+        _, weld = np.unique(mesh.positions, axis=0, return_inverse=True)
+        tri = weld.ravel()[mesh.corners[mesh.triangles()]]
+        a = tri.ravel()
+        b = tri[:, [1, 2, 0]].ravel()
+        edges = np.minimum(a, b) * np.int64(len(mesh.positions) + 1) + np.maximum(a, b)
+        _, counts = np.unique(edges[a != b], return_counts=True)
+        total += int((counts == 1).sum())
+    return total
+
+
+# Every 3D format straight from the part: what each can't hold (parts, names, colours) is said by the
+# features in losses.py. OBJ, USD, COLLADA and 3DS may be folders (with textures), so they come last.
+@converter(inputs=CAD, outputs=WRITES, options=("detail",))
+@converter(inputs=CAD, outputs=FOLDERS, options=("detail",), terminal=True)
+def cad_to_mesh(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> Path:
+    scene = read_cad(src, src_fmt, option("detail", "normal"))
+    return save(units(scene, src_fmt, dst_fmt), dst, dst_fmt)
 
 
 @converter(inputs={"dxf"}, outputs={"svg", "png"})
