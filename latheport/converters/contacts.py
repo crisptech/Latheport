@@ -242,7 +242,8 @@ def write_vcards(records: list[dict]) -> str:
         if extra:
             card["Note"] = "\n".join(filter(None, [card.get("Note", "")] + extra))
         full = card.get("Name") or " ".join(card.get(k, "") for k in ("First name", "Last name")).strip()
-        full = full or card.get("Organization") or card.get("Email") or card.get("Phone") or card.get("Mobile")
+        full = full or next((card[k] for k in ("Organization", "Email", "Work email", "Home email", "Phone", "Mobile",
+                                               "Work phone", "Home phone") if card.get(k)), "")
         if not full:
             continue
         lines = ["BEGIN:VCARD", "VERSION:3.0", f"FN:{_escape(full)}"]

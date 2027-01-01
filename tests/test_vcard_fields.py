@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from latheport.assurance import Report
+from latheport.converters import contacts
 from latheport.pipeline import convert
 
 
@@ -42,3 +43,8 @@ def test_control_card_gets_only_name_and_phone(tmp_path):
     lines, report = table(tmp_path, "FN:A B", "TEL;TYPE=cell:+1 555 0100")
     assert lines[0] == "Name,Mobile"
     assert not report.notes
+
+
+def test_a_contact_with_only_a_work_or_home_entry_comes_back():
+    text = contacts.write_vcards([{"Work email": "a@example.com"}, {"Home email": "b@example.com"}, {"Work phone": "1"}])
+    assert [r["Name"] for r in contacts.read_vcards(text)] == ["a@example.com", "b@example.com", "1"]
