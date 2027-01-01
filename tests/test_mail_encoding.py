@@ -1,12 +1,34 @@
-import io
 import struct
-from contextlib import nullcontext
-from unittest.mock import Mock
 
-import olefile
 import pytest
+from packport import cfb
 
 from latheport.converters.email import _read_eml, _read_msg, mht_to_html
+
+
+def _outlook(monkeypatch, streams):
+    """Every .msg opened holds these streams (name, or storage/name, -> bytes)."""
+    class File:
+        def __init__(self, source):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def is_stream(self, name):
+            return name in streams
+
+        def read(self, name):
+            return streams[name]
+
+        def streams(self):
+            return [name.split("/") for name in streams]
+
+    monkeypatch.setattr(cfb, "is_cfb", lambda source: True)
+    monkeypatch.setattr(cfb, "CompoundFile", File)
 
 
 @pytest.mark.parametrize("charset", ["unknown-8bit", "undefined", "idna"])
@@ -40,12 +62,7 @@ def test_outlook_code_pages(monkeypatch, tmp_path, cp):
         "__substg1.0_0037001E": subject.encode("cp1251" if cp == 1251 else "cp1252"),
         "__substg1.0_10130102": "<p>東京</p>".encode(),
     }
-    ole = Mock()
-    ole.exists.side_effect = streams.__contains__
-    ole.openstream.side_effect = lambda name: io.BytesIO(streams[name])
-    ole.listdir.return_value = []
-    monkeypatch.setattr(olefile, "isOleFile", lambda path: True)
-    monkeypatch.setattr(olefile, "OleFileIO", lambda path: nullcontext(ole))
+    _outlook(monkeypatch, streams)
     mail = _read_msg(tmp_path / "test.msg")
     assert mail.headers["Subject"] == subject
     assert mail.html == "<p>東京</p>"
@@ -91,12 +108,7 @@ def test_outlook_unicode_code_page_preserves_8_bit_streams(monkeypatch, tmp_path
         f"{attachment}/__substg1.0_3704001E": b"REPORT~1.PDF",
         f"{attachment}/__substg1.0_37010102": b"attachment",
     }
-    ole = Mock()
-    ole.exists.side_effect = streams.__contains__
-    ole.openstream.side_effect = lambda name: io.BytesIO(streams[name])
-    ole.listdir.return_value = [[attachment, "__substg1.0_37010102"]]
-    monkeypatch.setattr(olefile, "isOleFile", lambda path: True)
-    monkeypatch.setattr(olefile, "OleFileIO", lambda path: nullcontext(ole))
+    _outlook(monkeypatch, streams)
 
     mail = _read_msg(tmp_path / "test.msg")
 

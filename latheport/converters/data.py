@@ -243,10 +243,7 @@ def load(path: Path, fmt: str):
             )
         return records
     if fmt == "xlsx":
-        from openpyxl import load_workbook
-        wb = load_workbook(path, read_only=True, data_only=True)
-        sheets = {ws.title: _rows_to_records(list(ws.iter_rows(values_only=True))) for ws in wb.worksheets}
-        wb.close()
+        sheets = {name: _rows_to_records(rows) for name, rows in _xlsx_rows(path).items()}
         return next(iter(sheets.values())) if len(sheets) == 1 else sheets
     raise ConversionError(f"Can't read {fmt}")
 
@@ -564,8 +561,8 @@ def dump(data, path: Path, fmt: str) -> None:
     elif fmt == "toml":
         if not isinstance(data, dict):
             data = {"items": data}
-        import tomli_w
-        path.write_text(tomli_w.dumps(_drop_none(data)), encoding="utf-8")
+        from ..tomlwrite import dumps
+        path.write_text(dumps(_drop_none(data)), encoding="utf-8")
     elif fmt == "xml":
         if isinstance(data, dict) and len(data) == 1:
             (tag, val), = data.items()
@@ -600,27 +597,127 @@ def dump(data, path: Path, fmt: str) -> None:
             w.writeheader()
             w.writerows(recs)
     elif fmt == "xlsx":
-        from openpyxl import Workbook
-        wb = Workbook()
         sheets = data if isinstance(data, dict) and data and all(isinstance(v, list) for v in data.values()) \
             and len(data) > 1 else {"Sheet1": data}
-        wb.remove(wb.active)
+        tables = []
         for name, rows in zip(sheet_names(sheets), sheets.values()):
-            ws = wb.create_sheet(name)
             recs = _records(rows)
             fields = list(dict.fromkeys(k for r in recs for k in r))
             wide = [k for k in fields if any(_rounds_in_excel(r.get(k)) for r in recs)]
             if wide:
                 note(f"Whole numbers too large for Excel were stored as text: {_fields(wide)}")
-            ws.append(fields)
-            for r in recs:
-                ws.append([str(r.get(k)) if k in wide and _rounds_in_excel(r.get(k)) else r.get(k)
-                           for k in fields])
-        wb.save(path)
+            tables.append((name, [fields] + [[str(r.get(k)) if k in wide and _rounds_in_excel(r.get(k)) else r.get(k)
+                                              for k in fields] for r in recs]))
+        _xlsx_write(tables, path)
     elif fmt == "sqlite":
         _dump_sqlite(data, path)
     else:
         raise ConversionError(f"Can't write {fmt}")
+
+
+# ---- .xlsx through officeport (no openpyxl) ----
+
+_ELAPSED = re.compile(r"\[(?:h+|m+|s+)\]", re.IGNORECASE)  # a duration format, [h]:mm:ss
+
+
+def _from_serial(x: float, date1904: bool = False):
+    """A date's serial number as a datetime, or as a time of day when it is under a day (what a spreadsheet's
+    reader hands over for a date or time cell)."""
+    day, fraction = divmod(x, 1)
+    diff = dt.timedelta(milliseconds=round(fraction * 86_400_000))
+    if 0 <= x < 1 and diff.days == 0:
+        mins, seconds = divmod(diff.seconds, 60)
+        hours, mins = divmod(mins, 60)
+        return dt.time(hours, mins, seconds, diff.microseconds)
+    if date1904:
+        epoch = dt.datetime(1904, 1, 1)  # noqa: DTZ001 - a spreadsheet's dates carry no time zone
+    else:
+        epoch = dt.datetime(1899, 12, 30)  # noqa: DTZ001
+        if 0 < x < 60:
+            day += 1  # Excel counts a 29 February 1900 that never was
+    return epoch + dt.timedelta(days=day) + diff
+
+
+def _xlsx_rows(path: Path) -> dict[str, list[tuple]]:
+    """Each sheet's rows as tuples (empty cells None; numbers int or float; dates, times and durations as Python
+    values; a formula's last stored result), the way a spreadsheet reader gives them."""
+    from officeport import OfficeportError, sheet
+    from officeport.sheet.model import datetime_to_serial, timedelta_to_days
+    try:
+        wb = sheet.read(path, "xlsx")
+    except OfficeportError as exc:
+        raise ConversionError(str(exc)) from None
+    out = {}
+    for sh in wb.sheets:
+        nrows, ncols = sh.extent()
+        rows = []
+        for r in range(nrows):
+            cells = sh.rows.get(r) or {}
+            row = []
+            for c in range(ncols):
+                cell = cells.get(c)
+                v = None if cell is None else cell.value
+                kind = None if cell is None else cell.kind
+                if kind == "d":
+                    v = _from_serial(datetime_to_serial(v, wb.date1904), wb.date1904)
+                elif kind == "t" and not _ELAPSED.search(wb.styles[cell.style].numfmt.split(";")[0]):
+                    v = _from_serial(timedelta_to_days(v), wb.date1904)  # a time of day (a duration keeps [h]:mm)
+                row.append(v)
+            rows.append(tuple(row))
+        out[sh.name] = rows
+    return out
+
+
+_ILLEGAL_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def _xlsx_cell(v):
+    """A record's value as a workbook cell, or None for no cell. Numbers keep 16 significant digits (as the
+    spreadsheet formats do), NaN, infinity and "" leave the cell empty, a text is cut at the 32,767 characters a
+    cell holds and may not hold control characters."""
+    import math
+
+    from officeport.sheet.model import Cell
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return Cell(v, "b")
+    if isinstance(v, (int, float)):
+        if isinstance(v, float) and not math.isfinite(v):
+            return None
+        s = format(v, ".16g")
+        x = float(s) if any(ch in s for ch in ".eE") else int(s)
+        return Cell(x if math.isfinite(x) else v, "n")  # (16 digits of the largest float round past it)
+    if isinstance(v, bytes):
+        v = str(v, "utf-8")
+    if isinstance(v, str):
+        v = v[:32767]
+        if _ILLEGAL_XML.search(v):
+            raise ValueError(f"{v} cannot be used in worksheets.")
+        return Cell(v, "s") if v else None
+    if isinstance(v, dt.timedelta):
+        return Cell(v, "t", style=1)
+    raise ValueError(f"Cannot convert {v!r} to Excel")
+
+
+def _xlsx_write(tables: list[tuple[str, list[list]]], path: Path) -> None:
+    """tables: (a sheet name from excel.sheet_names, rows of plain values: None, bool, int, float, str, a duration)."""
+    from officeport import OfficeportError, sheet
+    from officeport.sheet.model import Sheet, Style, Workbook
+    wb = Workbook()
+    wb.styles.append(Style(numfmt="[hh]:mm:ss"))  # style 1: a duration
+    for name, rows in tables:
+        sh = Sheet(name)
+        for r, row in enumerate(rows):
+            for c, v in enumerate(row):
+                cell = _xlsx_cell(v)
+                if cell is not None:
+                    sh.set(r, c, cell)
+        wb.sheets.append(sh)
+    try:
+        sheet.write(wb, path, "xlsx")
+    except OfficeportError as exc:
+        raise ConversionError(str(exc)) from None
 
 
 def _sql_type(values) -> str:

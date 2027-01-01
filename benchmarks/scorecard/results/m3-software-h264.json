@@ -1,0 +1,2184 @@
+{
+ "scorecard": "M3 software H.264",
+ "date": "2026-11-12T19:37:20-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.639,
+  "python": "3.13.2"
+ },
+ "frames": {
+  "method": "rp_decode_frames with flag 2048 (reelport's software decoder, frames as tightly packed NV12) against `ffmpeg -ss S -i FILE -frames:v N -pix_fmt nv12` byte for byte; FFmpeg as a black box",
+  "segments": [
+   {
+    "file": "h264-1080p30.mp4",
+    "start_s": 0.0,
+    "frames_asked": 300,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 300,
+    "frames_differing": 0,
+    "next_frame_min_diff": 242,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 6.45,
+    "frames_delivered": 300,
+    "ok": true
+   },
+   {
+    "file": "h264-1080p30.mp4",
+    "start_s": 13.4,
+    "frames_asked": 60,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 60,
+    "frames_differing": 0,
+    "next_frame_min_diff": 243,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 1.54,
+    "frames_delivered": 60,
+    "ok": true
+   },
+   {
+    "file": "h264-1080p30.mp4",
+    "start_s": 27.0,
+    "frames_asked": 60,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 60,
+    "frames_differing": 0,
+    "next_frame_min_diff": 243,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 1.49,
+    "frames_delivered": 60,
+    "ok": true
+   },
+   {
+    "file": "h264-1080p30.mp4",
+    "start_s": 41.3,
+    "frames_asked": 60,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 60,
+    "frames_differing": 0,
+    "next_frame_min_diff": 243,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 1.5,
+    "frames_delivered": 60,
+    "ok": true
+   },
+   {
+    "file": "h264-1080p60.mp4",
+    "start_s": 0.0,
+    "frames_asked": 600,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 600,
+    "frames_differing": 0,
+    "next_frame_min_diff": 244,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 10.8,
+    "frames_delivered": 600,
+    "ok": true
+   },
+   {
+    "file": "h264-1080p60.mp4",
+    "start_s": 13.4,
+    "frames_asked": 120,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 120,
+    "frames_differing": 0,
+    "next_frame_min_diff": 244,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 2.39,
+    "frames_delivered": 120,
+    "ok": true
+   },
+   {
+    "file": "h264-1080p60.mp4",
+    "start_s": 27.0,
+    "frames_asked": 120,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 120,
+    "frames_differing": 0,
+    "next_frame_min_diff": 244,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 2.34,
+    "frames_delivered": 120,
+    "ok": true
+   },
+   {
+    "file": "h264-1080p60.mp4",
+    "start_s": 41.3,
+    "frames_asked": 120,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 120,
+    "frames_differing": 0,
+    "next_frame_min_diff": 242,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 2.37,
+    "frames_delivered": 120,
+    "ok": true
+   },
+   {
+    "file": "h264-2160p60.mp4",
+    "start_s": 0.0,
+    "frames_asked": 600,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 600,
+    "frames_differing": 0,
+    "next_frame_min_diff": 244,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 50.18,
+    "frames_delivered": 600,
+    "ok": true
+   },
+   {
+    "file": "h264-2160p60.mp4",
+    "start_s": 13.4,
+    "frames_asked": 120,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 120,
+    "frames_differing": 0,
+    "next_frame_min_diff": 244,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 9.96,
+    "frames_delivered": 120,
+    "ok": true
+   },
+   {
+    "file": "h264-2160p60.mp4",
+    "start_s": 27.0,
+    "frames_asked": 120,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 120,
+    "frames_differing": 0,
+    "next_frame_min_diff": 244,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 9.19,
+    "frames_delivered": 120,
+    "ok": true
+   },
+   {
+    "file": "h264-2160p60.mp4",
+    "start_s": 41.3,
+    "frames_asked": 120,
+    "flags": 2048,
+    "max_diff": 0,
+    "frames_compared": 120,
+    "frames_differing": 0,
+    "next_frame_min_diff": 244,
+    "timecode_mismatches": [],
+    "pts_mismatches": [],
+    "size_mismatches": 0,
+    "seconds": 9.79,
+    "frames_delivered": 120,
+    "ok": true
+   }
+  ],
+  "controls": [
+   {
+    "name": "software_frames_equal_ffmpeg",
+    "status": "pass",
+    "detail": "2400 frames, 0 differing, max abs difference 0 (want 0)"
+   },
+   {
+    "name": "comparison_against_the_next_frame_fails",
+    "status": "pass",
+    "detail": "smallest max difference against the following frame 242 (want > 0)"
+   },
+   {
+    "name": "time_codes_match_timestamps",
+    "status": "pass",
+    "detail": "0 frames whose own time code or timestamp is off (display order and timestamps)"
+   },
+   {
+    "name": "no_hardware_decoder_falls_back_to_software",
+    "status": "pass",
+    "detail": "WARP device (no video decoder), no software flag: 30 frames, max diff 0  (want the frames, equal to FFmpeg's)"
+   }
+  ],
+  "frames_compared": 2400,
+  "frames_differing": 0,
+  "max_diff": 0
+ },
+ "controls_summary": {
+  "pass": 18,
+  "FAIL": 0,
+  "not tested": 0
+ },
+ "wall_s_last": 309.2,
+ "decode": {
+  "method": "whole-process wall time decoding the first N frames to memory; reelport: `h264soft bench FILE --frames N --threads T [--scalar]`; FFmpeg: `ffmpeg -hwaccel none -threads T -i FILE -frames:v N -an -f null -`; the runs take turns and the order flips each round; medians",
+  "runs": 5,
+  "best_threads": 8,
+  "files": {
+   "h264-1080p30.mp4": {
+    "frames": 900,
+    "simd": "avx2",
+    "reelport_1_thread": {
+     "median_s": 3.518,
+     "fps": 255.8,
+     "min_s": 3.484,
+     "max_s": 3.531
+    },
+    "reelport_4_threads": {
+     "median_s": 1.792,
+     "fps": 502.3,
+     "min_s": 1.769,
+     "max_s": 1.82
+    },
+    "reelport_8_threads": {
+     "median_s": 1.576,
+     "fps": 570.9,
+     "min_s": 1.553,
+     "max_s": 1.618
+    },
+    "reelport_1_thread_scalar": {
+     "median_s": 7.554,
+     "fps": 119.1,
+     "min_s": 7.526,
+     "max_s": 7.592
+    },
+    "ffmpeg_1_thread": {
+     "median_s": 2.61,
+     "fps": 344.9,
+     "min_s": 2.598,
+     "max_s": 2.692
+    },
+    "ffmpeg_4_threads": {
+     "median_s": 0.865,
+     "fps": 1040.4,
+     "min_s": 0.807,
+     "max_s": 0.869
+    },
+    "ratio_1_thread": 0.74,
+    "ratio_4_threads": 0.48,
+    "simd_over_scalar": 2.15
+   },
+   "h264-1080p60.mp4": {
+    "frames": 900,
+    "simd": "avx2",
+    "reelport_1_thread": {
+     "median_s": 3.012,
+     "fps": 298.8,
+     "min_s": 2.996,
+     "max_s": 3.021
+    },
+    "reelport_4_threads": {
+     "median_s": 1.33,
+     "fps": 676.8,
+     "min_s": 1.316,
+     "max_s": 1.399
+    },
+    "reelport_8_threads": {
+     "median_s": 1.012,
+     "fps": 889.0,
+     "min_s": 0.986,
+     "max_s": 1.073
+    },
+    "reelport_1_thread_scalar": {
+     "median_s": 6.788,
+     "fps": 132.6,
+     "min_s": 6.781,
+     "max_s": 6.819
+    },
+    "ffmpeg_1_thread": {
+     "median_s": 2.236,
+     "fps": 402.5,
+     "min_s": 2.224,
+     "max_s": 2.253
+    },
+    "ffmpeg_4_threads": {
+     "median_s": 0.717,
+     "fps": 1256.0,
+     "min_s": 0.701,
+     "max_s": 0.773
+    },
+    "ratio_1_thread": 0.74,
+    "ratio_4_threads": 0.54,
+    "simd_over_scalar": 2.25
+   },
+   "h264-2160p60.mp4": {
+    "frames": 450,
+    "simd": "avx2",
+    "reelport_1_thread": {
+     "median_s": 5.234,
+     "fps": 86.0,
+     "min_s": 5.207,
+     "max_s": 5.274
+    },
+    "reelport_4_threads": {
+     "median_s": 3.144,
+     "fps": 143.1,
+     "min_s": 3.118,
+     "max_s": 3.191
+    },
+    "reelport_8_threads": {
+     "median_s": 3.113,
+     "fps": 144.5,
+     "min_s": 3.096,
+     "max_s": 3.135
+    },
+    "reelport_1_thread_scalar": {
+     "median_s": 12.72,
+     "fps": 35.4,
+     "min_s": 12.69,
+     "max_s": 12.74
+    },
+    "ffmpeg_1_thread": {
+     "median_s": 3.838,
+     "fps": 117.2,
+     "min_s": 3.823,
+     "max_s": 3.885
+    },
+    "ffmpeg_4_threads": {
+     "median_s": 1.226,
+     "fps": 367.0,
+     "min_s": 1.188,
+     "max_s": 1.318
+    },
+    "ratio_1_thread": 0.73,
+    "ratio_4_threads": 0.39,
+    "simd_over_scalar": 2.43
+   }
+  }
+ },
+ "players": {
+  "vlc-sw": {
+   "version": "3.0.24",
+   "doc": "VLC 3 as above with hardware decoding off (--avcodec-hw=none): FFmpeg's software decoder in VLC."
+  },
+  "reelport-sw": {
+   "version": "0.0.1 (M2 zero-copy)",
+   "doc": "reelport as above with its own software H.264 decoder (rp_quickstart flag 2048): decoding on the\nprocessor, each picture shown copied to a texture for the same renderer."
+  },
+  "reelport": {
+   "version": "0.0.1 (M2 zero-copy)",
+   "doc": "reelport M2 in host A (PyInstaller + PySide6, the DLL called on its first line): H.264 in MP4 decoded on\nthe graphics card (D3D11VA), pictures sampled in place by the renderer, shown on vsync against the sound\ndevice's clock (a stream of silence: sound is not decoded in M2). Driven through the C interface over host\nA's --control port (seek, stats, position)."
+  }
+ },
+ "vlc_args": [
+  "--ignore-config",
+  "--config=.\\work\\vlc-config\\vlcrc",
+  "--no-qt-privacy-ask",
+  "--no-qt-updates-notif",
+  "--no-one-instance",
+  "--no-one-instance-when-started-from-file",
+  "--no-qt-recentplay",
+  "--qt-continue=0",
+  "--no-media-library",
+  "--no-metadata-network-access",
+  "--no-auto-preparse",
+  "--no-qt-video-autoresize",
+  "--no-qt-system-tray",
+  "--qt-notification=0",
+  "--no-video-title-show",
+  "--no-osd",
+  "--no-snapshot-preview",
+  "--no-loop",
+  "--no-repeat",
+  "--gain=0",
+  "--extraintf=rc",
+  "--avcodec-hw=none",
+  "--rc-host=127.0.0.1:<free port>",
+  "--rc-quiet"
+ ],
+ "settings": {
+  "runs": 5,
+  "seconds": 30,
+  "order": "first frame: players take turns run by run, the order flipping each run, one untimed launch each first; steady sessions follow one another per file (order flips per file)",
+  "backdrop": "a black window covers the screen behind the players for the whole run",
+  "window": "first-frame runs keep each player's own start-up window; steady runs draw into 1280x720"
+ },
+ "not_included": "sound decoding: reelport does not decode AAC yet; it plays silence on the sound device to run its clock. VLC decodes the AAC track (played at volume 0), so its CPU and memory figures include sound decoding and reelport's do not.",
+ "sizes_bytes": {
+  "reelport.dll": 634880
+ },
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "98.14% of a core, want 90..110"
+  },
+  {
+   "name": "software_flag_uses_the_software_decoder",
+   "status": "pass",
+   "detail": "flag 2048: picture True, decoder 'reelport software H.264 (11 frames), 1 thread' "
+  },
+  {
+   "name": "default_uses_the_graphics_card",
+   "status": "pass",
+   "detail": "no flag: picture True, decoder 'D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place)' "
+  },
+  {
+   "name": "no_hardware_decoder_plays_with_the_software_decoder",
+   "status": "pass",
+   "detail": "WARP device (no video decoder): picture True, decoder 'reelport software H.264 (11 frames), 1 thread' "
+  }
+ ],
+ "files": {
+  "h264-1080p30.mp4": {
+   "vlc-sw": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 1029.8
+      },
+      {
+       "ok": true,
+       "ms": 1048.8
+      },
+      {
+       "ok": true,
+       "ms": 1041.6
+      },
+      {
+       "ok": true,
+       "ms": 1037.8
+      },
+      {
+       "ok": true,
+       "ms": 1042.2
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 1394.7
+     },
+     "median_ms": 1041.6,
+     "p90_ms": 1048.8,
+     "n": 5,
+     "failed": 0
+    },
+    "steady": {
+     "seconds": 30.03,
+     "cpu_pct_of_one_core": 13.84,
+     "cpu_pct_ticks_reference": 11.24,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 179.2,
+     "rss_mb": 260.5,
+     "ok": true,
+     "frames": {
+      "displayed": 908,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 80,
+       "lost": 0,
+       "decoded": 225,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 2993,
+        "input bitrate": 6319,
+        "demux bytes read": 2926,
+        "demux bitrate": 6366,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 225,
+        "frames displayed": 80,
+        "frames lost": 0,
+        "audio decoded": 375,
+        "buffers played": 187,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 988,
+       "lost": 0,
+       "decoded": 2041,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 24484,
+        "input bitrate": 5136,
+        "demux bytes read": 24413,
+        "demux bitrate": 5318,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 2041,
+        "frames displayed": 988,
+        "frames lost": 0,
+        "audio decoded": 3211,
+        "buffers played": 1605,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "reelport-sw": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 346.8,
+       "trace": {
+        "dll entered": 119.344,
+        "file opened": 119.622,
+        "movie read": 120.4,
+        "device start": 120.47,
+        "first sample demuxed": 120.494,
+        "d3d11.dll loaded": 122.787,
+        "window created": 132.822,
+        "sound device ready": 144.946,
+        "window shown": 160.325,
+        "Qt attached": 180.482,
+        "controls shown": 236.675,
+        "device ready": 316.419,
+        "decoder ready": 318.163,
+        "first frame decoded": 325.68,
+        "swap chain ready": 329.312,
+        "first present returned": 331.686
+       }
+      },
+      {
+       "ok": true,
+       "ms": 358.3,
+       "trace": {
+        "dll entered": 120.325,
+        "file opened": 120.598,
+        "movie read": 121.323,
+        "first sample demuxed": 121.384,
+        "device start": 121.394,
+        "d3d11.dll loaded": 123.486,
+        "window created": 125.395,
+        "sound device ready": 146.904,
+        "window shown": 148.293,
+        "Qt attached": 180.384,
+        "controls shown": 216.57,
+        "device ready": 324.842,
+        "decoder ready": 327.17,
+        "first frame decoded": 335.138,
+        "swap chain ready": 338.966,
+        "first present returned": 341.795
+       }
+      },
+      {
+       "ok": true,
+       "ms": 352.8,
+       "trace": {
+        "dll entered": 118.763,
+        "file opened": 119.022,
+        "movie read": 119.747,
+        "first sample demuxed": 119.8,
+        "device start": 119.838,
+        "d3d11.dll loaded": 121.958,
+        "window created": 123.758,
+        "sound device ready": 144.886,
+        "window shown": 147.614,
+        "Qt attached": 177.632,
+        "controls shown": 206.333,
+        "device ready": 318.587,
+        "decoder ready": 320.272,
+        "first frame decoded": 327.365,
+        "swap chain ready": 331.31,
+        "first present returned": 333.88
+       }
+      },
+      {
+       "ok": true,
+       "ms": 344.4,
+       "trace": {
+        "dll entered": 116.186,
+        "file opened": 116.472,
+        "device start": 117.043,
+        "movie read": 117.168,
+        "first sample demuxed": 117.24,
+        "d3d11.dll loaded": 118.744,
+        "window created": 131.174,
+        "window shown": 157.17,
+        "sound device ready": 163.79,
+        "Qt attached": 179.386,
+        "controls shown": 210.496,
+        "device ready": 313.413,
+        "decoder ready": 315.11,
+        "first frame decoded": 322.602,
+        "swap chain ready": 326.757,
+        "first present returned": 329.23
+       }
+      },
+      {
+       "ok": true,
+       "ms": 356.1,
+       "trace": {
+        "dll entered": 119.123,
+        "file opened": 119.462,
+        "movie read": 120.109,
+        "first sample demuxed": 120.17,
+        "device start": 120.328,
+        "d3d11.dll loaded": 122.482,
+        "window created": 125.418,
+        "sound device ready": 146.52,
+        "window shown": 153.045,
+        "Qt attached": 178.565,
+        "controls shown": 211.469,
+        "device ready": 321.122,
+        "decoder ready": 322.894,
+        "first frame decoded": 330.421,
+        "swap chain ready": 334.189,
+        "first present returned": 336.666
+       }
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 384.0,
+      "trace": {
+       "dll entered": 126.486,
+       "file opened": 126.782,
+       "movie read": 127.552,
+       "first sample demuxed": 127.653,
+       "device start": 127.826,
+       "d3d11.dll loaded": 130.571,
+       "sound device ready": 151.688,
+       "window created": 157.573,
+       "window shown": 190.97,
+       "Qt attached": 203.805,
+       "controls shown": 283.437,
+       "device ready": 347.429,
+       "decoder ready": 349.874,
+       "first frame decoded": 359.029,
+       "swap chain ready": 365.322,
+       "first present returned": 368.267
+      }
+     },
+     "median_ms": 352.8,
+     "p90_ms": 358.3,
+     "n": 5,
+     "failed": 0,
+     "trace_median_ms": {
+      "dll entered": 119.1,
+      "file opened": 119.5,
+      "movie read": 120.1,
+      "first sample demuxed": 120.2,
+      "window created": 125.4,
+      "window shown": 153.0,
+      "sound device ready": 146.5,
+      "device ready": 318.6,
+      "decoder ready": 320.3,
+      "first frame decoded": 327.4,
+      "swap chain ready": 331.3,
+      "first present returned": 333.9,
+      "Qt attached": 179.4,
+      "controls shown": 211.5
+     }
+    },
+    "steady": {
+     "seconds": 30.0,
+     "cpu_pct_of_one_core": 14.04,
+     "cpu_pct_ticks_reference": 13.44,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 66.5,
+     "rss_mb": 122.8,
+     "ok": true,
+     "frames": {
+      "displayed": 900,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 90,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 90,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 95,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 2.9701,
+        "shown_pts": 2.9667,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "decoder": "reelport software H.264 (11 frames), 1 thread",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "end": {
+       "displayed": 990,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 990,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 995,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 32.9702,
+        "shown_pts": 32.9667,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "decoder": "reelport software H.264 (11 frames), 1 thread",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "reelport": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 356.5,
+       "trace": {
+        "dll entered": 120.514,
+        "file opened": 120.802,
+        "movie read": 121.602,
+        "device start": 121.702,
+        "first sample demuxed": 121.712,
+        "d3d11.dll loaded": 124.51,
+        "window created": 126.784,
+        "sound device ready": 147.646,
+        "window shown": 148.248,
+        "Qt attached": 180.234,
+        "controls shown": 212.018,
+        "device ready": 316.245,
+        "decoder ready": 322.432,
+        "first frame decoded": 334.662,
+        "swap chain ready": 338.211,
+        "first present returned": 338.997
+       }
+      },
+      {
+       "ok": true,
+       "ms": 362.7,
+       "trace": {
+        "dll entered": 118.205,
+        "file opened": 118.496,
+        "movie read": 119.378,
+        "device start": 119.451,
+        "first sample demuxed": 119.472,
+        "d3d11.dll loaded": 121.642,
+        "window created": 123.482,
+        "window shown": 144.667,
+        "sound device ready": 146.49,
+        "Qt attached": 174.635,
+        "controls shown": 203.965,
+        "device ready": 317.29,
+        "decoder ready": 324.195,
+        "first frame decoded": 338.688,
+        "swap chain ready": 343.696,
+        "first present returned": 344.493
+       }
+      },
+      {
+       "ok": true,
+       "ms": 358.0,
+       "trace": {
+        "dll entered": 118.027,
+        "file opened": 118.294,
+        "movie read": 118.987,
+        "first sample demuxed": 119.03,
+        "device start": 119.074,
+        "d3d11.dll loaded": 120.506,
+        "window created": 123.056,
+        "sound device ready": 143.632,
+        "window shown": 148.331,
+        "Qt attached": 175.998,
+        "controls shown": 216.042,
+        "device ready": 320.318,
+        "decoder ready": 326.403,
+        "first frame decoded": 341.008,
+        "swap chain ready": 345.706,
+        "first present returned": 346.554
+       }
+      },
+      {
+       "ok": true,
+       "ms": 355.0,
+       "trace": {
+        "dll entered": 120.347,
+        "file opened": 120.624,
+        "movie read": 121.363,
+        "device start": 121.43,
+        "first sample demuxed": 121.472,
+        "d3d11.dll loaded": 123.533,
+        "window created": 125.406,
+        "sound device ready": 146.939,
+        "window shown": 147.176,
+        "Qt attached": 178.33,
+        "controls shown": 208.349,
+        "device ready": 317.2,
+        "decoder ready": 323.44,
+        "first frame decoded": 335.365,
+        "swap chain ready": 339.315,
+        "first present returned": 340.131
+       }
+      },
+      {
+       "ok": true,
+       "ms": 350.0,
+       "trace": {
+        "dll entered": 117.403,
+        "file opened": 117.742,
+        "movie read": 118.488,
+        "first sample demuxed": 118.574,
+        "device start": 118.582,
+        "d3d11.dll loaded": 120.741,
+        "window created": 122.68,
+        "sound device ready": 142.949,
+        "window shown": 152.464,
+        "Qt attached": 175.061,
+        "controls shown": 204.48,
+        "device ready": 311.56,
+        "decoder ready": 317.822,
+        "first frame decoded": 330.589,
+        "swap chain ready": 334.13,
+        "first present returned": 335.008
+       }
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 367.4,
+      "trace": {
+       "dll entered": 124.558,
+       "file opened": 124.872,
+       "movie read": 125.739,
+       "first sample demuxed": 125.848,
+       "device start": 125.976,
+       "d3d11.dll loaded": 128.344,
+       "sound device ready": 149.07,
+       "window created": 213.482,
+       "window shown": 250.158,
+       "Qt attached": 257.862,
+       "controls shown": 283.816,
+       "device ready": 325.998,
+       "decoder ready": 332.888,
+       "first frame decoded": 346.994,
+       "swap chain ready": 350.822,
+       "first present returned": 351.624
+      }
+     },
+     "median_ms": 356.5,
+     "p90_ms": 362.7,
+     "n": 5,
+     "failed": 0,
+     "trace_median_ms": {
+      "dll entered": 118.2,
+      "file opened": 118.5,
+      "movie read": 119.4,
+      "first sample demuxed": 119.5,
+      "window created": 123.5,
+      "window shown": 148.2,
+      "sound device ready": 146.5,
+      "device ready": 317.2,
+      "decoder ready": 323.4,
+      "first frame decoded": 335.4,
+      "swap chain ready": 339.3,
+      "first present returned": 340.1,
+      "Qt attached": 176.0,
+      "controls shown": 208.3
+     }
+    },
+    "steady": {
+     "seconds": 30.0,
+     "cpu_pct_of_one_core": 1.99,
+     "cpu_pct_ticks_reference": 1.15,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 49.7,
+     "rss_mb": 106.6,
+     "ok": true,
+     "frames": {
+      "displayed": 900,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 89,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 89,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 94,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 2.9332,
+        "shown_pts": 2.9333,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "decoder": "D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place)",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "end": {
+       "displayed": 989,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 989,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 994,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 32.9332,
+        "shown_pts": 32.9333,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "decoder": "D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place)",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "wall_s": 102.7
+  },
+  "h264-1080p60.mp4": {
+   "vlc-sw": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 1037.3
+      },
+      {
+       "ok": true,
+       "ms": 1030.2
+      },
+      {
+       "ok": true,
+       "ms": 1014.4
+      },
+      {
+       "ok": true,
+       "ms": 1076.0
+      },
+      {
+       "ok": true,
+       "ms": 1065.4
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 1035.0
+     },
+     "median_ms": 1037.3,
+     "p90_ms": 1076.0,
+     "n": 5,
+     "failed": 0
+    },
+    "steady": {
+     "seconds": 30.03,
+     "cpu_pct_of_one_core": 23.58,
+     "cpu_pct_ticks_reference": 22.73,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 184.1,
+     "rss_mb": 265.3,
+     "ok": true,
+     "frames": {
+      "displayed": 1800,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 174,
+       "lost": 0,
+       "decoded": 415,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 4226,
+        "input bitrate": 8609,
+        "demux bytes read": 4123,
+        "demux bitrate": 8535,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 415,
+        "frames displayed": 174,
+        "frames lost": 0,
+        "audio decoded": 399,
+        "buffers played": 199,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 1974,
+       "lost": 0,
+       "decoded": 4015,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 32888,
+        "input bitrate": 6823,
+        "demux bytes read": 32780,
+        "demux bitrate": 6834,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 4015,
+        "frames displayed": 1974,
+        "frames lost": 0,
+        "audio decoded": 3211,
+        "buffers played": 1605,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "reelport-sw": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 350.4,
+       "trace": {
+        "dll entered": 119.349,
+        "file opened": 119.616,
+        "device start": 120.464,
+        "movie read": 120.627,
+        "first sample demuxed": 120.71,
+        "d3d11.dll loaded": 122.557,
+        "window created": 126.507,
+        "sound device ready": 145.314,
+        "window shown": 150.594,
+        "Qt attached": 175.584,
+        "controls shown": 201.821,
+        "device ready": 318.253,
+        "decoder ready": 320.078,
+        "first frame decoded": 320.462,
+        "swap chain ready": 324.443,
+        "first present returned": 330.259
+       }
+      },
+      {
+       "ok": true,
+       "ms": 345.7,
+       "trace": {
+        "dll entered": 121.482,
+        "file opened": 121.806,
+        "device start": 122.558,
+        "movie read": 122.842,
+        "first sample demuxed": 122.941,
+        "d3d11.dll loaded": 124.717,
+        "window created": 126.821,
+        "window shown": 150.003,
+        "sound device ready": 150.528,
+        "Qt attached": 179.101,
+        "controls shown": 214.232,
+        "device ready": 321.435,
+        "decoder ready": 323.222,
+        "first frame decoded": 323.59,
+        "swap chain ready": 327.685,
+        "first present returned": 333.653
+       }
+      },
+      {
+       "ok": true,
+       "ms": 333.8,
+       "trace": {
+        "dll entered": 116.206,
+        "file opened": 116.506,
+        "device start": 117.259,
+        "movie read": 117.826,
+        "first sample demuxed": 117.898,
+        "d3d11.dll loaded": 118.65,
+        "window created": 129.589,
+        "sound device ready": 145.59,
+        "window shown": 155.555,
+        "Qt attached": 176.533,
+        "controls shown": 200.467,
+        "device ready": 311.435,
+        "decoder ready": 312.912,
+        "first frame decoded": 313.163,
+        "swap chain ready": 317.12,
+        "first present returned": 322.086
+       }
+      },
+      {
+       "ok": true,
+       "ms": 343.1,
+       "trace": {
+        "dll entered": 117.277,
+        "file opened": 117.533,
+        "device start": 118.514,
+        "movie read": 118.547,
+        "first sample demuxed": 118.637,
+        "d3d11.dll loaded": 120.659,
+        "window created": 122.595,
+        "sound device ready": 141.693,
+        "window shown": 151.259,
+        "Qt attached": 173.789,
+        "controls shown": 200.846,
+        "device ready": 316.288,
+        "decoder ready": 317.931,
+        "first frame decoded": 318.208,
+        "swap chain ready": 321.822,
+        "first present returned": 327.435
+       }
+      },
+      {
+       "ok": true,
+       "ms": 370.1,
+       "trace": {
+        "dll entered": 129.125,
+        "file opened": 129.424,
+        "device start": 130.171,
+        "movie read": 130.472,
+        "first sample demuxed": 130.549,
+        "d3d11.dll loaded": 132.486,
+        "window created": 137.966,
+        "sound device ready": 156.034,
+        "window shown": 160.091,
+        "Qt attached": 190.944,
+        "controls shown": 226.002,
+        "device ready": 338.352,
+        "decoder ready": 340.182,
+        "first frame decoded": 340.522,
+        "swap chain ready": 344.51,
+        "first present returned": 350.341
+       }
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 338.5,
+      "trace": {
+       "dll entered": 118.221,
+       "file opened": 118.506,
+       "device start": 119.432,
+       "movie read": 119.648,
+       "first sample demuxed": 119.712,
+       "d3d11.dll loaded": 121.562,
+       "window created": 123.302,
+       "sound device ready": 145.13,
+       "window shown": 151.629,
+       "Qt attached": 171.96,
+       "controls shown": 205.043,
+       "device ready": 315.024,
+       "decoder ready": 316.675,
+       "first frame decoded": 316.958,
+       "swap chain ready": 320.802,
+       "first present returned": 327.222
+      }
+     },
+     "median_ms": 345.7,
+     "p90_ms": 370.1,
+     "n": 5,
+     "failed": 0,
+     "trace_median_ms": {
+      "dll entered": 119.3,
+      "file opened": 119.6,
+      "movie read": 120.6,
+      "first sample demuxed": 120.7,
+      "window created": 126.8,
+      "window shown": 151.3,
+      "sound device ready": 145.6,
+      "device ready": 318.3,
+      "decoder ready": 320.1,
+      "first frame decoded": 320.5,
+      "swap chain ready": 324.4,
+      "first present returned": 330.3,
+      "Qt attached": 176.5,
+      "controls shown": 201.8
+     }
+    },
+    "steady": {
+     "seconds": 30.0,
+     "cpu_pct_of_one_core": 24.62,
+     "cpu_pct_ticks_reference": 21.61,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 68.1,
+     "rss_mb": 124.4,
+     "ok": true,
+     "frames": {
+      "displayed": 1800,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 178,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 178,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 183,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 2.9509,
+        "shown_pts": 2.95,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "decoder": "reelport software H.264 (11 frames), 2 threads",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "end": {
+       "displayed": 1978,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 1978,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 1983,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 32.9506,
+        "shown_pts": 32.95,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "decoder": "reelport software H.264 (11 frames), 2 threads",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "reelport": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 373.9,
+       "trace": {
+        "dll entered": 123.258,
+        "file opened": 123.534,
+        "device start": 124.406,
+        "movie read": 124.541,
+        "first sample demuxed": 124.613,
+        "d3d11.dll loaded": 126.736,
+        "window created": 128.856,
+        "sound device ready": 150.691,
+        "window shown": 155.15,
+        "Qt attached": 184.946,
+        "controls shown": 218.522,
+        "device ready": 329.011,
+        "decoder ready": 335.408,
+        "first frame decoded": 348.994,
+        "swap chain ready": 352.979,
+        "first present returned": 354.077
+       }
+      },
+      {
+       "ok": true,
+       "ms": 366.7,
+       "trace": {
+        "dll entered": 121.131,
+        "file opened": 121.437,
+        "device start": 122.25,
+        "movie read": 122.445,
+        "first sample demuxed": 122.526,
+        "d3d11.dll loaded": 124.176,
+        "window created": 126.557,
+        "sound device ready": 152.043,
+        "window shown": 155.538,
+        "Qt attached": 180.31,
+        "controls shown": 209.805,
+        "device ready": 325.469,
+        "decoder ready": 332.242,
+        "first frame decoded": 345.613,
+        "swap chain ready": 349.501,
+        "first present returned": 350.331
+       }
+      },
+      {
+       "ok": true,
+       "ms": 366.7,
+       "trace": {
+        "dll entered": 118.435,
+        "file opened": 118.714,
+        "device start": 119.704,
+        "movie read": 119.725,
+        "first sample demuxed": 119.816,
+        "d3d11.dll loaded": 121.963,
+        "window created": 124.098,
+        "window shown": 146.291,
+        "sound device ready": 146.448,
+        "Qt attached": 175.678,
+        "controls shown": 200.616,
+        "device ready": 326.355,
+        "decoder ready": 332.28,
+        "first frame decoded": 345.005,
+        "swap chain ready": 348.646,
+        "first present returned": 349.539
+       }
+      },
+      {
+       "ok": true,
+       "ms": 375.2,
+       "trace": {
+        "dll entered": 145.166,
+        "file opened": 145.464,
+        "device start": 146.224,
+        "movie read": 146.509,
+        "first sample demuxed": 146.571,
+        "d3d11.dll loaded": 147.614,
+        "window created": 155.946,
+        "sound device ready": 170.978,
+        "window shown": 185.534,
+        "Qt attached": 205.059,
+        "controls shown": 233.139,
+        "device ready": 339.262,
+        "decoder ready": 345.187,
+        "first frame decoded": 358.043,
+        "swap chain ready": 361.698,
+        "first present returned": 362.48
+       }
+      },
+      {
+       "ok": true,
+       "ms": 374.3,
+       "trace": {
+        "dll entered": 123.522,
+        "file opened": 123.826,
+        "device start": 124.715,
+        "movie read": 124.843,
+        "first sample demuxed": 124.904,
+        "d3d11.dll loaded": 127.728,
+        "window created": 129.472,
+        "sound device ready": 149.619,
+        "window shown": 152.789,
+        "Qt attached": 181.354,
+        "controls shown": 206.893,
+        "device ready": 326.565,
+        "decoder ready": 333.053,
+        "first frame decoded": 346.088,
+        "swap chain ready": 351.022,
+        "first present returned": 351.941,
+        "vertical blank every 5.88 ms": 371.187
+       }
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 369.4,
+      "trace": {
+       "dll entered": 118.136,
+       "file opened": 118.443,
+       "device start": 119.16,
+       "movie read": 119.44,
+       "first sample demuxed": 119.517,
+       "d3d11.dll loaded": 121.298,
+       "window created": 123.416,
+       "sound device ready": 148.261,
+       "window shown": 151.397,
+       "Qt attached": 171.651,
+       "controls shown": 207.35,
+       "device ready": 324.149,
+       "decoder ready": 336.594,
+       "first frame decoded": 349.118,
+       "swap chain ready": 352.635,
+       "first present returned": 353.398
+      }
+     },
+     "median_ms": 373.9,
+     "p90_ms": 375.2,
+     "n": 5,
+     "failed": 0,
+     "trace_median_ms": {
+      "dll entered": 123.3,
+      "file opened": 123.5,
+      "movie read": 124.5,
+      "first sample demuxed": 124.6,
+      "window created": 128.9,
+      "window shown": 155.2,
+      "sound device ready": 150.7,
+      "device ready": 326.6,
+      "decoder ready": 333.1,
+      "first frame decoded": 346.1,
+      "swap chain ready": 351.0,
+      "first present returned": 351.9,
+      "Qt attached": 181.4,
+      "controls shown": 209.8
+     }
+    },
+    "steady": {
+     "seconds": 30.0,
+     "cpu_pct_of_one_core": 3.41,
+     "cpu_pct_ticks_reference": 3.54,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 49.7,
+     "rss_mb": 106.7,
+     "ok": true,
+     "frames": {
+      "displayed": 1800,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 179,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 179,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 184,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 2.9757,
+        "shown_pts": 2.9667,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "decoder": "D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place)",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "end": {
+       "displayed": 1979,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 1979,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 1984,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 32.9757,
+        "shown_pts": 32.9667,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 1920,
+        "height": 1080,
+        "decoder": "D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place)",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "wall_s": 102.6
+  },
+  "h264-2160p60.mp4": {
+   "vlc-sw": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 1059.8
+      },
+      {
+       "ok": true,
+       "ms": 1046.1
+      },
+      {
+       "ok": true,
+       "ms": 1094.0
+      },
+      {
+       "ok": true,
+       "ms": 1100.1
+      },
+      {
+       "ok": true,
+       "ms": 1068.7
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 1103.2
+     },
+     "median_ms": 1068.7,
+     "p90_ms": 1100.1,
+     "n": 5,
+     "failed": 0
+    },
+    "steady": {
+     "seconds": 30.04,
+     "cpu_pct_of_one_core": 65.61,
+     "cpu_pct_ticks_reference": 64.51,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 598.0,
+     "rss_mb": 679.3,
+     "ok": true,
+     "frames": {
+      "displayed": 1800,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 174,
+       "lost": 0,
+       "decoded": 415,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 14826,
+        "input bitrate": 25590,
+        "demux bytes read": 14715,
+        "demux bitrate": 25548,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 415,
+        "frames displayed": 174,
+        "frames lost": 0,
+        "audio decoded": 399,
+        "buffers played": 199,
+        "buffers lost": 0
+       }
+      },
+      "end": {
+       "displayed": 1974,
+       "lost": 0,
+       "decoded": 4015,
+       "audio_lost": 0,
+       "raw": {
+        "input bytes read": 117703,
+        "input bitrate": 26931,
+        "demux bytes read": 117593,
+        "demux bitrate": 26971,
+        "demux corrupted": 0,
+        "discontinuities": 2,
+        "video decoded": 4015,
+        "frames displayed": 1974,
+        "frames lost": 0,
+        "audio decoded": 3211,
+        "buffers played": 1605,
+        "buffers lost": 0
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "reelport-sw": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 368.9,
+       "trace": {
+        "dll entered": 118.213,
+        "file opened": 118.56,
+        "device start": 119.4,
+        "movie read": 119.6,
+        "first sample demuxed": 119.693,
+        "d3d11.dll loaded": 121.494,
+        "window created": 124.894,
+        "window shown": 144.269,
+        "sound device ready": 153.416,
+        "Qt attached": 174.448,
+        "controls shown": 205.718,
+        "device ready": 320.712,
+        "decoder ready": 322.267,
+        "first frame decoded": 322.666,
+        "swap chain ready": 326.398,
+        "first present returned": 352.917
+       }
+      },
+      {
+       "ok": true,
+       "ms": 365.0,
+       "trace": {
+        "dll entered": 117.222,
+        "file opened": 117.534,
+        "device start": 118.309,
+        "movie read": 118.563,
+        "first sample demuxed": 118.688,
+        "d3d11.dll loaded": 120.483,
+        "window created": 132.331,
+        "sound device ready": 142.443,
+        "window shown": 158.646,
+        "Qt attached": 178.757,
+        "controls shown": 206.811,
+        "device ready": 322.373,
+        "decoder ready": 324.158,
+        "first frame decoded": 324.616,
+        "swap chain ready": 328.546,
+        "first present returned": 352.845
+       }
+      },
+      {
+       "ok": true,
+       "ms": 366.5,
+       "trace": {
+        "dll entered": 121.394,
+        "file opened": 121.664,
+        "device start": 122.448,
+        "movie read": 122.661,
+        "first sample demuxed": 122.776,
+        "d3d11.dll loaded": 124.582,
+        "window created": 126.677,
+        "sound device ready": 147.944,
+        "window shown": 152.16,
+        "Qt attached": 177.437,
+        "controls shown": 209.195,
+        "device ready": 317.278,
+        "decoder ready": 319.293,
+        "first frame decoded": 319.686,
+        "swap chain ready": 323.494,
+        "first present returned": 349.205
+       }
+      },
+      {
+       "ok": true,
+       "ms": 370.9,
+       "trace": {
+        "dll entered": 121.883,
+        "file opened": 122.226,
+        "device start": 122.763,
+        "movie read": 123.266,
+        "first sample demuxed": 123.365,
+        "d3d11.dll loaded": 124.632,
+        "window created": 128.718,
+        "sound device ready": 149.326,
+        "window shown": 151.174,
+        "Qt attached": 178.027,
+        "controls shown": 203.614,
+        "device ready": 325.077,
+        "decoder ready": 326.746,
+        "first frame decoded": 327.091,
+        "swap chain ready": 331.234,
+        "first present returned": 355.73
+       }
+      },
+      {
+       "ok": true,
+       "ms": 363.5,
+       "trace": {
+        "dll entered": 121.514,
+        "file opened": 121.794,
+        "device start": 122.629,
+        "movie read": 122.802,
+        "first sample demuxed": 122.89,
+        "d3d11.dll loaded": 124.714,
+        "window created": 126.694,
+        "sound device ready": 149.651,
+        "window shown": 150.606,
+        "Qt attached": 177.379,
+        "controls shown": 204.338,
+        "device ready": 314.811,
+        "decoder ready": 316.925,
+        "first frame decoded": 317.4,
+        "swap chain ready": 321.272,
+        "first present returned": 345.734
+       }
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 366.0,
+      "trace": {
+       "dll entered": 124.309,
+       "file opened": 124.613,
+       "device start": 125.467,
+       "movie read": 125.672,
+       "first sample demuxed": 125.786,
+       "d3d11.dll loaded": 127.771,
+       "window created": 131.486,
+       "sound device ready": 150.971,
+       "window shown": 154.659,
+       "Qt attached": 183.131,
+       "controls shown": 215.595,
+       "device ready": 324.144,
+       "decoder ready": 325.886,
+       "first frame decoded": 326.285,
+       "swap chain ready": 330.627,
+       "first present returned": 354.971
+      }
+     },
+     "median_ms": 366.5,
+     "p90_ms": 370.9,
+     "n": 5,
+     "failed": 0,
+     "trace_median_ms": {
+      "dll entered": 121.4,
+      "file opened": 121.7,
+      "movie read": 122.7,
+      "first sample demuxed": 122.8,
+      "window created": 126.7,
+      "window shown": 151.2,
+      "sound device ready": 149.3,
+      "device ready": 320.7,
+      "decoder ready": 322.3,
+      "first frame decoded": 322.7,
+      "swap chain ready": 326.4,
+      "first present returned": 352.8,
+      "Qt attached": 177.4,
+      "controls shown": 205.7
+     }
+    },
+    "steady": {
+     "seconds": 30.0,
+     "cpu_pct_of_one_core": 76.04,
+     "cpu_pct_ticks_reference": 73.64,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 190.8,
+     "rss_mb": 247.1,
+     "ok": true,
+     "frames": {
+      "displayed": 1800,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 178,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 178,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 183,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 2.9609,
+        "shown_pts": 2.95,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 3840,
+        "height": 2160,
+        "decoder": "reelport software H.264 (11 frames), 4 threads",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "end": {
+       "displayed": 1978,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 1978,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 1983,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 32.9608,
+        "shown_pts": 32.95,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 3840,
+        "height": 2160,
+        "decoder": "reelport software H.264 (11 frames), 4 threads",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "reelport": {
+    "first_frame": {
+     "samples": [
+      {
+       "ok": true,
+       "ms": 365.8,
+       "trace": {
+        "dll entered": 119.8,
+        "file opened": 120.059,
+        "device start": 120.869,
+        "movie read": 121.101,
+        "first sample demuxed": 121.213,
+        "d3d11.dll loaded": 122.984,
+        "window created": 125.155,
+        "window shown": 148.2,
+        "sound device ready": 148.461,
+        "Qt attached": 176.864,
+        "controls shown": 202.166,
+        "device ready": 319.462,
+        "decoder ready": 326.544,
+        "first frame decoded": 338.339,
+        "swap chain ready": 342.499,
+        "first present returned": 343.28,
+        "vertical blank every 5.87 ms": 363.73
+       }
+      },
+      {
+       "ok": true,
+       "ms": 365.1,
+       "trace": {
+        "dll entered": 122.59,
+        "file opened": 122.874,
+        "device start": 123.709,
+        "movie read": 123.925,
+        "first sample demuxed": 124.062,
+        "d3d11.dll loaded": 125.726,
+        "window created": 127.494,
+        "window shown": 149.896,
+        "sound device ready": 150.389,
+        "Qt attached": 180.406,
+        "controls shown": 206.614,
+        "device ready": 316.76,
+        "decoder ready": 323.882,
+        "first frame decoded": 337.182,
+        "swap chain ready": 340.901,
+        "first present returned": 341.578
+       }
+      },
+      {
+       "ok": true,
+       "ms": 372.1,
+       "trace": {
+        "dll entered": 119.523,
+        "file opened": 119.805,
+        "device start": 120.682,
+        "movie read": 120.848,
+        "first sample demuxed": 120.963,
+        "d3d11.dll loaded": 122.962,
+        "window created": 124.939,
+        "sound device ready": 145.147,
+        "window shown": 152.472,
+        "Qt attached": 181.714,
+        "controls shown": 213.962,
+        "device ready": 326.65,
+        "decoder ready": 333.832,
+        "first frame decoded": 347.795,
+        "swap chain ready": 351.79,
+        "first present returned": 352.794
+       }
+      },
+      {
+       "ok": true,
+       "ms": 364.0,
+       "trace": {
+        "dll entered": 119.347,
+        "file opened": 119.64,
+        "device start": 120.464,
+        "movie read": 120.966,
+        "first sample demuxed": 121.11,
+        "d3d11.dll loaded": 122.766,
+        "window created": 124.738,
+        "sound device ready": 146.554,
+        "window shown": 147.19,
+        "Qt attached": 175.752,
+        "controls shown": 207.69,
+        "device ready": 317.485,
+        "decoder ready": 324.734,
+        "first frame decoded": 337.166,
+        "swap chain ready": 341.539,
+        "first present returned": 342.317,
+        "vertical blank every 5.88 ms": 361.883
+       }
+      },
+      {
+       "ok": true,
+       "ms": 350.1,
+       "trace": {
+        "dll entered": 117.339,
+        "file opened": 117.614,
+        "device start": 118.477,
+        "movie read": 118.611,
+        "first sample demuxed": 118.698,
+        "d3d11.dll loaded": 120.622,
+        "window created": 123.485,
+        "sound device ready": 142.866,
+        "window shown": 146.878,
+        "Qt attached": 172.85,
+        "controls shown": 204.013,
+        "device ready": 311.541,
+        "decoder ready": 318.55,
+        "first frame decoded": 330.744,
+        "swap chain ready": 334.254,
+        "first present returned": 335.341
+       }
+      }
+     ],
+     "warmup": {
+      "ok": true,
+      "ms": 378.7,
+      "trace": {
+       "dll entered": 118.438,
+       "file opened": 118.706,
+       "device start": 119.496,
+       "movie read": 119.731,
+       "first sample demuxed": 119.837,
+       "d3d11.dll loaded": 121.734,
+       "window created": 125.144,
+       "sound device ready": 145.002,
+       "window shown": 152.306,
+       "Qt attached": 178.152,
+       "controls shown": 282.32,
+       "device ready": 330.528,
+       "decoder ready": 337.986,
+       "first frame decoded": 351.123,
+       "swap chain ready": 355.362,
+       "first present returned": 356.146,
+       "vertical blank every 5.87 ms": 376.226
+      }
+     },
+     "median_ms": 365.1,
+     "p90_ms": 372.1,
+     "n": 5,
+     "failed": 0,
+     "trace_median_ms": {
+      "dll entered": 119.5,
+      "file opened": 119.8,
+      "movie read": 121.0,
+      "first sample demuxed": 121.1,
+      "window created": 124.9,
+      "window shown": 148.2,
+      "sound device ready": 146.6,
+      "device ready": 317.5,
+      "decoder ready": 324.7,
+      "first frame decoded": 337.2,
+      "swap chain ready": 341.5,
+      "first present returned": 342.3,
+      "Qt attached": 176.9,
+      "controls shown": 206.6
+     }
+    },
+    "steady": {
+     "seconds": 30.0,
+     "cpu_pct_of_one_core": 3.64,
+     "cpu_pct_ticks_reference": 4.37,
+     "processes_seen": 1,
+     "processes_at_end": 1,
+     "private_mb": 65.2,
+     "rss_mb": 122.2,
+     "ok": true,
+     "frames": {
+      "displayed": 1800,
+      "dropped_or_late": 0,
+      "start": {
+       "displayed": 179,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 179,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 184,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 2.9746,
+        "shown_pts": 2.9667,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 3840,
+        "height": 2160,
+        "decoder": "D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place)",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "end": {
+       "displayed": 1979,
+       "lost": 0,
+       "late": 0,
+       "raw": {
+        "shown": 1979,
+        "late": 0,
+        "dropped": 0,
+        "decoded": 1984,
+        "skipped": 0,
+        "order_errors": 0,
+        "position": 32.9778,
+        "shown_pts": 32.9667,
+        "duration": 60.0,
+        "paused": false,
+        "ended": false,
+        "seeks": 0,
+        "seek_first_ms": 0.0,
+        "seek_exact_ms": 0.0,
+        "seek_landed": 0.0,
+        "width": 3840,
+        "height": 2160,
+        "decoder": "D3D11VA H.264 VLD on NVIDIA GeForce RTX 4060 (short slices, 11 NV12 surfaces sampled in place)",
+        "clock": "sound device (WASAPI, silence)"
+       }
+      },
+      "control_count_matches_clock": "pass"
+     }
+    }
+   },
+   "wall_s": 102.6
+  }
+ },
+ "table": [
+  {
+   "file": "h264-1080p30.mp4",
+   "player": "vlc-sw",
+   "first_median_ms": 1041.6,
+   "cpu_pct_of_core": 13.84,
+   "private_mb": 179.2,
+   "dropped": 0,
+   "shown": 908
+  },
+  {
+   "file": "h264-1080p30.mp4",
+   "player": "reelport-sw",
+   "first_median_ms": 352.8,
+   "cpu_pct_of_core": 14.04,
+   "private_mb": 66.5,
+   "dropped": 0,
+   "shown": 900,
+   "cpu_vs_vlc_software": "tie",
+   "meets_at_least_as_fast_as_vlc_software": false
+  },
+  {
+   "file": "h264-1080p30.mp4",
+   "player": "reelport",
+   "first_median_ms": 356.5,
+   "cpu_pct_of_core": 1.99,
+   "private_mb": 49.7,
+   "dropped": 0,
+   "shown": 900
+  },
+  {
+   "file": "h264-1080p60.mp4",
+   "player": "vlc-sw",
+   "first_median_ms": 1037.3,
+   "cpu_pct_of_core": 23.58,
+   "private_mb": 184.1,
+   "dropped": 0,
+   "shown": 1800
+  },
+  {
+   "file": "h264-1080p60.mp4",
+   "player": "reelport-sw",
+   "first_median_ms": 345.7,
+   "cpu_pct_of_core": 24.62,
+   "private_mb": 68.1,
+   "dropped": 0,
+   "shown": 1800,
+   "cpu_vs_vlc_software": "tie",
+   "meets_at_least_as_fast_as_vlc_software": false
+  },
+  {
+   "file": "h264-1080p60.mp4",
+   "player": "reelport",
+   "first_median_ms": 373.9,
+   "cpu_pct_of_core": 3.41,
+   "private_mb": 49.7,
+   "dropped": 0,
+   "shown": 1800
+  },
+  {
+   "file": "h264-2160p60.mp4",
+   "player": "vlc-sw",
+   "first_median_ms": 1068.7,
+   "cpu_pct_of_core": 65.61,
+   "private_mb": 598.0,
+   "dropped": 0,
+   "shown": 1800
+  },
+  {
+   "file": "h264-2160p60.mp4",
+   "player": "reelport-sw",
+   "first_median_ms": 366.5,
+   "cpu_pct_of_core": 76.04,
+   "private_mb": 190.8,
+   "dropped": 0,
+   "shown": 1800,
+   "cpu_vs_vlc_software": "lose",
+   "meets_at_least_as_fast_as_vlc_software": false
+  },
+  {
+   "file": "h264-2160p60.mp4",
+   "player": "reelport",
+   "first_median_ms": 365.1,
+   "cpu_pct_of_core": 3.64,
+   "private_mb": 65.2,
+   "dropped": 0,
+   "shown": 1800
+  }
+ ]
+}

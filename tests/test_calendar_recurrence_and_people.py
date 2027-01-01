@@ -60,7 +60,7 @@ def test_all_day_exclusions_and_plain_event():
     event = {"UID": "all-day", "Start": "2026-06-01", "Subject": "Planning"}
     plain = contacts.write_events([event])
     assert re.sub(r"DTSTAMP:\d{8}T\d{6}Z", "DTSTAMP:<now>", plain) == (
-        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pure Tech//Latheport//EN\r\n"
+        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Crisp Tech//Latheport//EN\r\n"
         "CALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:all-day\r\nDTSTAMP:<now>\r\n"
         "DTSTART;VALUE=DATE:20260601\r\nDTEND;VALUE=DATE:20260602\r\nSUMMARY:Planning\r\n"
         "END:VEVENT\r\nEND:VCALENDAR\r\n"

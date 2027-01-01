@@ -1,5 +1,6 @@
-"""Raster images via Pillow (+ pillow-heif for HEIC), small writers for what Pillow can only read
-(PSD, CUR, XPM), and tracing pictures into SVG vectors (vtracer)."""
+"""Raster images via Pillow (HEIC read by pixport-native's own decoder where it's installed, written
+by pillow-heif), small writers for what Pillow can only read (PSD, CUR, XPM), and tracing pictures
+into SVG vectors (vtracer)."""
 
 import contextlib
 import functools
@@ -32,10 +33,16 @@ if importlib.util.find_spec("pillow_heif"):  # without it, HEIC just isn't offer
 
 @functools.cache
 def enable_heif() -> None:
-    """Teach Pillow HEIC on first use; importing pillow-heif up front would slow every run."""
+    """Teach Pillow HEIC on first use; importing it up front would slow every run. pillow-heif
+    writes HEIC; reading goes to pixport's opener first where pixport-native has its HEVC decoder
+    (faster, and it opens pictures too big for libde265), and to pillow-heif for anything pixport
+    leaves (4:4:4, AVC or overlay pictures)."""
     if "heic" in PIL_FORMAT:
         import pillow_heif
         pillow_heif.register_heif_opener()
+        with contextlib.suppress(ImportError):
+            from pixport import heif
+            heif.register_pillow()
 
 
 
@@ -483,9 +490,11 @@ def photo_info(src: Image.Image, out: Image.Image, fmt: str) -> dict:
 
 
 def _opens(path: Path) -> bool:
+    """Whether libde265 (pillow-heif's decoder, which many apps share) decodes the file. This asks
+    pillow-heif itself: pixport reading it says nothing about other apps."""
+    import pillow_heif
     try:
-        with Image.open(path) as img:
-            img.load()
+        len(pillow_heif.open_heif(path).data)  # .data decodes the picture
     except ValueError:
         return False
     return True
@@ -500,6 +509,57 @@ def _heic_for_every_reader(img: Image.Image, dst: Path, opts: dict) -> None:
         img.save(dst, PIL_FORMAT["heic"], **dict(opts, quality=quality))
     if quality != start:
         note(f"Quality lowered to {quality} from {start}: at a higher quality this picture is too much data for many HEIC readers to open")
+
+
+def _own_png(img: Image.Image, dst: Path, opts: dict) -> bool:
+    """Writes a PNG with pixport, whose compiled part packs on several threads. False: Pillow has to do it."""
+    if img.mode not in ("RGB", "RGBA", "L", "LA") or opts.keys() - {"optimize", "exif", "icc_profile", "dpi"}:
+        return False
+    try:
+        from pixport import _accel, png
+    except ImportError:
+        return False
+    if not _accel.has("png_decode"):
+        return False
+    exif, dpi = opts.get("exif"), opts.get("dpi")
+    dst.write_bytes(png.encode(np.asarray(img), exif=exif.removeprefix(b"Exif\0\0") if exif else None,
+                               icc=opts.get("icc_profile"), dpi=float(dpi[0]) if dpi else None))
+    return True
+
+
+def _smooth(img: Image.Image) -> bool:
+    """Whether a TIFF of this packs smaller as differences between neighbours, as photos do and drawings don't: tried on
+    rows from the middle."""
+    y = max(0, img.height // 2 - 64)
+    band = img.crop((0, y, img.width, min(img.height, y + 128)))
+    sizes = []
+    for info in ({}, {317: 2}):
+        out = io.BytesIO()
+        band.save(out, "TIFF", compression="tiff_lzw", tiffinfo=info)
+        sizes.append(out.tell())
+    return sizes[1] < sizes[0]
+
+
+WEBP_FIRST_PART = 510 << 10  # bytes; libwebp encodes a picture again, up to eight times, until its first part fits
+
+
+def _webp_overflows(img: Image.Image, quality: int) -> bool:
+    """Whether a WebP's first part (how each block is predicted) would be too large with the thorough methods, guessed
+    from a dozen pieces of the picture (within 15 % on photos). Then a grainy picture of 24 megapixels takes 23 s
+    instead of 3, for a file a seventh smaller."""
+    w, h = img.size
+    if w * h < 8_000_000:
+        return False
+    wide, n = min(w // 16, 64) * 16, max(1, min(12, h // 64))
+    some = Image.new("RGB", (wide, 64 * n))
+    for i in range(n):
+        x, y = int((w - wide) * (i * 0.618 % 1)) // 16 * 16, int(max(h - 64, 0) * (i + 0.5) / n) // 16 * 16
+        some.paste(img.crop((x, y, x + wide, y + 64)).convert("RGB"), (0, 64 * i))
+    b = io.BytesIO()
+    some.save(b, "WEBP", quality=quality, method=6)
+    data = b.getvalue()
+    at = data.index(b"VP8 ") + 8
+    return (int.from_bytes(data[at:at + 3], "little") >> 5) * w * h / (some.width * some.height) > WEBP_FIRST_PART
 
 
 def save_image(img: Image.Image, dst: Path, fmt: str, frames: list[Image.Image] | None = None,
@@ -522,6 +582,17 @@ def save_image(img: Image.Image, dst: Path, fmt: str, frames: list[Image.Image] 
             sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
             sq.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
             img = sq
+    alone = not (frames and len(frames) > 1)
+    if fmt == "png" and alone and _own_png(img, dst, opts):
+        return
+    if fmt == "tiff" and alone and img.mode in ("RGB", "RGBA", "L") and _smooth(img):
+        details = Image.Exif()
+        if opts.get("exif"):
+            details.load(opts["exif"])
+        details[317] = 2  # each sample as its difference from the pixel before
+        opts["exif"] = details  # not `tiffinfo`: with it Pillow leaves the photo's details out
+    if fmt == "webp" and alone and _webp_overflows(img, opts["quality"]):
+        opts["method"] = 2
     img.save(dst, PIL_FORMAT[fmt], **opts)
     if fmt == "heic":
         _heic_for_every_reader(img, dst, opts)

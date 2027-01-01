@@ -507,7 +507,7 @@ def _excluded_dates(cell: str) -> list[str]:
 
 def write_events(records: list[dict]) -> str:
     now = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pure Tech//Latheport//EN", "CALSCALE:GREGORIAN"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Crisp Tech//Latheport//EN", "CALSCALE:GREGORIAN"]
     count = 0
 
     def when_cell(rec: dict, *names: str) -> str:

@@ -1,0 +1,11258 @@
+{
+ "scorecard": "M1 start-up spike",
+ "date": "2026-11-12T12:56:58-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.643,
+  "python": "3.13.2"
+ },
+ "players": {
+  "vlc": {
+   "version": "3.0.24",
+   "doc": "VLC 3 as a user starts it (Qt interface, default decoding and output), driven over its rc interface on a\nlocalhost port. Plays silently (--gain=0, so the system volume is left alone)."
+  },
+  "reelport-a": {
+   "version": "0.0.1 (M1 spike)",
+   "doc": "Host A: a one-folder windowed PyInstaller app with PySide6 bundled. Its first lines load reelport.dll\nwith ctypes and call rp_quickstart; then it imports PySide6, makes the QApplication and lays a translucent\nQt bar (the controls stand-in) over the bottom of the video window."
+  },
+  "reelport-b": {
+   "version": "0.0.1 (M1 spike)",
+   "doc": "Host B: a small native exe that calls rp_quickstart first thing (no Python): the floor for a native\nlauncher."
+  }
+ },
+ "not_included": "demuxing and decoding: the spike's first frame is read from a raw NV12 file (<stem>.first.nv12) made with FFmpeg",
+ "gate": "first-frame median <= 0.7 x VLC's on the same file, taking turns",
+ "settings": {
+  "runs": 9,
+  "exp_runs": 9,
+  "probe_runs": 5,
+  "picture_rule": "mean > 40 and std dev > 40 (B, G, R samples)",
+  "order": "main: VLC, host A, host B take turns run by run, the order rotating through all six permutations; experiments: variants take turns, order flipping each run; one untimed launch of each first",
+  "window": "first-frame runs keep each player's own start-up window (video_area per sample)",
+  "backdrop": "a black window covers the screen behind the players for the whole run, so a window that is up but not yet drawn cannot show bright desktop content to the detector"
+ },
+ "sizes_bytes": {
+  "reelport.dll": 207360,
+  "reelport-host.exe": 116224,
+  "hostA folder": 121343018
+ },
+ "cold_start": {
+  "status": "not tested",
+  "why": "needs the files and players out of the OS cache (reboot or standby-list purge, which needs administrator rights); all launches here are warm"
+ },
+ "controls": [
+  {
+   "name": "detector_black_window",
+   "status": "pass",
+   "detail": "timed out on a black window, want a timeout"
+  },
+  {
+   "name": "detector_flat_grey_window",
+   "status": "pass",
+   "detail": "timed out on a flat_grey window, want a timeout"
+  },
+  {
+   "name": "detector_colour_bars_window",
+   "status": "pass",
+   "detail": "0.009930800006259233 on a colour_bars window, want a detection"
+  },
+  {
+   "name": "black_frame_times_out_reelport-b",
+   "status": "pass",
+   "detail": "picture None, first present at 224.147 ms, want no picture and a present"
+  },
+  {
+   "name": "missing_frame_fails_reelport-b",
+   "status": "pass",
+   "detail": "gave {'ok': False, 'kind': 'player_error', 'error': 'reelport-b: frame read failed on h264-1080p30.mp4', 'after_ms': 617}, want a player error"
+  },
+  {
+   "name": "black_frame_times_out_reelport-a",
+   "status": "pass",
+   "detail": "picture None, first present at 318.67 ms, want no picture and a present"
+  },
+  {
+   "name": "missing_frame_fails_reelport-a",
+   "status": "pass",
+   "detail": "gave {'ok': False, 'kind': 'player_error', 'error': 'reelport-a: frame read failed on h264-1080p30.mp4', 'after_ms': 734}, want a player error"
+  },
+  {
+   "name": "timecode_reads_first_frame_h264-1080p30.mp4",
+   "status": "pass",
+   "detail": "read [0, 0] from the first frame, want [0, 0]"
+  },
+  {
+   "name": "timecode_reads_5s_frame_h264-1080p30.mp4",
+   "status": "pass",
+   "detail": "read [5, 0] from the frame at 5 s, want second 5 (the reader can fail)"
+  },
+  {
+   "name": "pixels_match_first_frame_h264-1080p30.mp4",
+   "status": "pass",
+   "detail": "screen vs FFmpeg's first frame 1.5, vs its 5 s frame 7.5 (mean abs diff per channel, 1280x720); want the first well below the second"
+  },
+  {
+   "name": "pixels_tell_the_5s_frame_h264-1080p30.mp4",
+   "status": "pass",
+   "detail": "5 s raw on screen vs FFmpeg's 5 s frame 1.5, vs its first frame 7.5; want the first well below the second (the comparison can fail)"
+  },
+  {
+   "name": "timecode_reads_first_frame_hevc-2160p60.mkv",
+   "status": "pass",
+   "detail": "read [0, 0] from the first frame, want [0, 0]"
+  },
+  {
+   "name": "timecode_reads_5s_frame_hevc-2160p60.mkv",
+   "status": "pass",
+   "detail": "read [5, 0] from the frame at 5 s, want second 5 (the reader can fail)"
+  },
+  {
+   "name": "pixels_match_first_frame_hevc-2160p60.mkv",
+   "status": "pass",
+   "detail": "screen vs FFmpeg's first frame 1.8, vs its 5 s frame 5.8 (mean abs diff per channel, 1280x720); want the first well below the second"
+  },
+  {
+   "name": "pixels_tell_the_5s_frame_hevc-2160p60.mkv",
+   "status": "pass",
+   "detail": "5 s raw on screen vs FFmpeg's 5 s frame 1.8, vs its first frame 5.8; want the first well below the second (the comparison can fail)"
+  },
+  {
+   "name": "timecode_first_frame_vlc",
+   "status": "pass",
+   "detail": "9/9 samples read [0, 0]; others []"
+  },
+  {
+   "name": "timecode_first_frame_reelport-a",
+   "status": "pass",
+   "detail": "9/9 samples read [0, 0]; others []"
+  },
+  {
+   "name": "trace_present_before_screen_reelport-a",
+   "status": "pass",
+   "detail": "9/9 samples with screen read 0..100 ms after the first present returned (lags [8.1, 8.4, 9.7] .. [17.7, 20.5])"
+  },
+  {
+   "name": "timecode_first_frame_reelport-b",
+   "status": "pass",
+   "detail": "9/9 samples read [0, 0]; others []"
+  },
+  {
+   "name": "trace_present_before_screen_reelport-b",
+   "status": "pass",
+   "detail": "9/9 samples with screen read 0..100 ms after the first present returned (lags [12.3, 12.3, 13.2] .. [14.7, 19.6])"
+  },
+  {
+   "name": "timecode_first_frame_vlc",
+   "status": "pass",
+   "detail": "9/9 samples read [0, 0]; others []"
+  },
+  {
+   "name": "timecode_first_frame_reelport-a",
+   "status": "pass",
+   "detail": "9/9 samples read [0, 0]; others []"
+  },
+  {
+   "name": "trace_present_before_screen_reelport-a",
+   "status": "pass",
+   "detail": "9/9 samples with screen read 0..100 ms after the first present returned (lags [12.2, 16.5, 16.9] .. [20.1, 21.6])"
+  },
+  {
+   "name": "timecode_first_frame_reelport-b",
+   "status": "pass",
+   "detail": "9/9 samples read [0, 0]; others []"
+  },
+  {
+   "name": "trace_present_before_screen_reelport-b",
+   "status": "pass",
+   "detail": "9/9 samples with screen read 0..100 ms after the first present returned (lags [9.3, 10.6, 13.0] .. [17.0, 19.4])"
+  }
+ ],
+ "experiments": {
+  "file": "h264-1080p30.mp4",
+  "variants": {
+   "default (device and window in parallel)": {
+    "flags": 0,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 232.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.91,
+      "screen_since_create_ms": 231.2,
+      "trace": {
+       "dll entered": 7.437,
+       "device start": 7.587,
+       "frame read": 8.659,
+       "d3d11.dll loaded": 9.17,
+       "window created": 16.045,
+       "window shown": 43.144,
+       "device ready": 205.05,
+       "frame uploaded": 209.077,
+       "swap chain ready": 213.013,
+       "first present returned": 214.813
+      }
+     },
+     {
+      "ok": true,
+      "ms": 232.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.29,
+      "screen_since_create_ms": 231.3,
+      "trace": {
+       "dll entered": 6.466,
+       "device start": 6.597,
+       "d3d11.dll loaded": 8.08,
+       "frame read": 9.163,
+       "window created": 14.944,
+       "window shown": 47.083,
+       "device ready": 209.067,
+       "frame uploaded": 213.15,
+       "swap chain ready": 217.378,
+       "first present returned": 218.822
+      }
+     },
+     {
+      "ok": true,
+      "ms": 237.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 236.7,
+      "trace": {
+       "dll entered": 6.387,
+       "device start": 6.538,
+       "d3d11.dll loaded": 7.992,
+       "frame read": 9.126,
+       "window created": 12.138,
+       "window shown": 39.146,
+       "device ready": 211.715,
+       "frame uploaded": 216.326,
+       "swap chain ready": 220.494,
+       "first present returned": 222.08
+      }
+     },
+     {
+      "ok": true,
+      "ms": 244.0,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 243.0,
+      "trace": {
+       "dll entered": 6.573,
+       "device start": 6.726,
+       "frame read": 8.085,
+       "d3d11.dll loaded": 8.33,
+       "window created": 15.154,
+       "window shown": 35.126,
+       "device ready": 212.117,
+       "frame uploaded": 216.552,
+       "swap chain ready": 220.994,
+       "first present returned": 222.352
+      }
+     },
+     {
+      "ok": true,
+      "ms": 231.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 230.5,
+      "trace": {
+       "dll entered": 6.354,
+       "device start": 6.512,
+       "frame read": 7.688,
+       "d3d11.dll loaded": 8.022,
+       "window created": 15.37,
+       "window shown": 43.176,
+       "device ready": 205.16,
+       "frame uploaded": 209.184,
+       "swap chain ready": 213.189,
+       "first present returned": 214.757
+      }
+     },
+     {
+      "ok": true,
+      "ms": 235.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.96,
+      "screen_since_create_ms": 234.6,
+      "trace": {
+       "dll entered": 7.157,
+       "device start": 7.358,
+       "frame read": 8.435,
+       "d3d11.dll loaded": 8.934,
+       "window created": 24.067,
+       "window shown": 46.827,
+       "device ready": 207.045,
+       "frame uploaded": 211.141,
+       "swap chain ready": 216.77,
+       "first present returned": 218.498
+      }
+     },
+     {
+      "ok": true,
+      "ms": 235.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 234.2,
+      "trace": {
+       "dll entered": 6.474,
+       "device start": 6.63,
+       "frame read": 7.72,
+       "d3d11.dll loaded": 8.12,
+       "window created": 19.227,
+       "window shown": 41.174,
+       "device ready": 202.362,
+       "frame uploaded": 207.45,
+       "swap chain ready": 211.437,
+       "first present returned": 213.003
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 229.5,
+      "trace": {
+       "dll entered": 6.302,
+       "device start": 6.424,
+       "frame read": 7.486,
+       "d3d11.dll loaded": 7.845,
+       "window created": 13.32,
+       "window shown": 34.939,
+       "device ready": 200.178,
+       "frame uploaded": 203.971,
+       "swap chain ready": 208.054,
+       "first present returned": 209.746
+      }
+     },
+     {
+      "ok": true,
+      "ms": 225.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 224.6,
+      "trace": {
+       "dll entered": 6.018,
+       "device start": 6.13,
+       "d3d11.dll loaded": 7.515,
+       "frame read": 8.712,
+       "window created": 11.435,
+       "window shown": 35.288,
+       "device ready": 199.285,
+       "frame uploaded": 203.253,
+       "swap chain ready": 207.571,
+       "first present returned": 209.125
+      }
+     }
+    ],
+    "median_ms": 232.5,
+    "p90_ms": 237.6,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.5,
+     "window created": 15.2,
+     "window shown": 41.2,
+     "device start": 6.6,
+     "d3d11.dll loaded": 8.1,
+     "device ready": 205.2,
+     "frame read": 8.4,
+     "frame uploaded": 209.2,
+     "swap chain ready": 213.2,
+     "first present returned": 214.8
+    },
+    "device_create_median_ms": 198.6,
+    "screen_after_present_median_ms": 16.1
+   },
+   "device after window shown (sequential)": {
+    "flags": 2,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 266.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 265.6,
+      "trace": {
+       "dll entered": 6.387,
+       "frame read": 7.685,
+       "window created": 14.507,
+       "window shown": 37.198,
+       "device start": 37.208,
+       "d3d11.dll loaded": 38.64,
+       "device ready": 234.605,
+       "frame uploaded": 238.79,
+       "swap chain ready": 243.227,
+       "first present returned": 245.005
+      }
+     },
+     {
+      "ok": true,
+      "ms": 254.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 253.6,
+      "trace": {
+       "dll entered": 6.486,
+       "frame read": 7.862,
+       "window created": 12.891,
+       "window shown": 33.578,
+       "device start": 33.587,
+       "d3d11.dll loaded": 35.002,
+       "device ready": 225.25,
+       "frame uploaded": 229.099,
+       "swap chain ready": 233.147,
+       "first present returned": 234.95
+      }
+     },
+     {
+      "ok": true,
+      "ms": 249.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 248.7,
+      "trace": {
+       "dll entered": 6.059,
+       "frame read": 7.315,
+       "window created": 12.584,
+       "window shown": 37.87,
+       "device start": 37.883,
+       "d3d11.dll loaded": 39.248,
+       "device ready": 226.998,
+       "frame uploaded": 231.445,
+       "swap chain ready": 235.846,
+       "first present returned": 237.206
+      }
+     },
+     {
+      "ok": true,
+      "ms": 243.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 242.6,
+      "trace": {
+       "dll entered": 6.44,
+       "frame read": 7.65,
+       "window created": 11.568,
+       "window shown": 32.456,
+       "device start": 32.469,
+       "d3d11.dll loaded": 33.928,
+       "device ready": 220.962,
+       "frame uploaded": 225.043,
+       "swap chain ready": 229.238,
+       "first present returned": 230.811
+      }
+     },
+     {
+      "ok": true,
+      "ms": 249.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 248.8,
+      "trace": {
+       "dll entered": 6.282,
+       "frame read": 7.566,
+       "window created": 11.11,
+       "window shown": 36.829,
+       "device start": 36.834,
+       "d3d11.dll loaded": 38.405,
+       "device ready": 222.92,
+       "frame uploaded": 226.598,
+       "swap chain ready": 230.742,
+       "first present returned": 232.51
+      }
+     },
+     {
+      "ok": true,
+      "ms": 254.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 253.7,
+      "trace": {
+       "dll entered": 6.258,
+       "frame read": 7.67,
+       "window created": 13.285,
+       "window shown": 33.597,
+       "device start": 33.606,
+       "d3d11.dll loaded": 35.078,
+       "device ready": 228.466,
+       "frame uploaded": 232.717,
+       "swap chain ready": 236.843,
+       "first present returned": 238.832
+      }
+     },
+     {
+      "ok": true,
+      "ms": 243.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.85,
+      "screen_since_create_ms": 242.5,
+      "trace": {
+       "dll entered": 6.035,
+       "frame read": 7.322,
+       "window created": 11.027,
+       "window shown": 31.648,
+       "device start": 31.659,
+       "d3d11.dll loaded": 33.042,
+       "device ready": 216.923,
+       "frame uploaded": 221.965,
+       "swap chain ready": 225.963,
+       "first present returned": 227.242
+      }
+     },
+     {
+      "ok": true,
+      "ms": 253.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 252.9,
+      "trace": {
+       "dll entered": 6.28,
+       "frame read": 7.55,
+       "window created": 13.581,
+       "window shown": 35.845,
+       "device start": 35.856,
+       "d3d11.dll loaded": 37.421,
+       "device ready": 231.456,
+       "frame uploaded": 235.81,
+       "swap chain ready": 240.16,
+       "first present returned": 241.579
+      }
+     },
+     {
+      "ok": true,
+      "ms": 247.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 246.8,
+      "trace": {
+       "dll entered": 6.306,
+       "frame read": 7.536,
+       "window created": 10.635,
+       "window shown": 37.288,
+       "device start": 37.298,
+       "d3d11.dll loaded": 38.696,
+       "device ready": 223.173,
+       "frame uploaded": 226.933,
+       "swap chain ready": 231.461,
+       "first present returned": 232.806
+      }
+     }
+    ],
+    "median_ms": 249.7,
+    "p90_ms": 254.7,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.3,
+     "window created": 12.6,
+     "window shown": 35.8,
+     "device start": 35.9,
+     "d3d11.dll loaded": 37.4,
+     "device ready": 225.2,
+     "frame read": 7.6,
+     "frame uploaded": 229.1,
+     "swap chain ready": 233.1,
+     "first present returned": 234.9
+    },
+    "device_create_median_ms": 189.1,
+    "screen_after_present_median_ms": 14.9
+   },
+   "window after device ready (device first)": {
+    "flags": 512,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 246.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 245.2,
+      "trace": {
+       "dll entered": 5.978,
+       "device start": 6.128,
+       "frame read": 7.115,
+       "d3d11.dll loaded": 7.592,
+       "device ready": 193.821,
+       "window created": 196.376,
+       "frame uploaded": 207.794,
+       "swap chain ready": 215.035,
+       "first present returned": 217.238,
+       "window shown": 221.226
+      }
+     },
+     {
+      "ok": true,
+      "ms": 246.0,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.91,
+      "screen_since_create_ms": 245.1,
+      "trace": {
+       "dll entered": 6.338,
+       "device start": 6.458,
+       "frame read": 7.6,
+       "d3d11.dll loaded": 7.982,
+       "device ready": 201.445,
+       "window created": 203.706,
+       "frame uploaded": 211.614,
+       "swap chain ready": 217.68,
+       "first present returned": 219.709,
+       "window shown": 226.642
+      }
+     },
+     {
+      "ok": true,
+      "ms": 250.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 249.9,
+      "trace": {
+       "dll entered": 6.166,
+       "device start": 6.32,
+       "frame read": 7.485,
+       "d3d11.dll loaded": 7.837,
+       "device ready": 196.872,
+       "window created": 199.206,
+       "frame uploaded": 210.882,
+       "swap chain ready": 217.912,
+       "first present returned": 220.054,
+       "window shown": 222.134
+      }
+     },
+     {
+      "ok": true,
+      "ms": 239.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 238.9,
+      "trace": {
+       "dll entered": 6.24,
+       "device start": 6.358,
+       "frame read": 7.482,
+       "d3d11.dll loaded": 7.91,
+       "device ready": 196.782,
+       "window created": 199.304,
+       "frame uploaded": 213.928,
+       "swap chain ready": 221.454,
+       "first present returned": 222.934,
+       "window shown": 229.968
+      }
+     },
+     {
+      "ok": true,
+      "ms": 240.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 239.5,
+      "trace": {
+       "dll entered": 5.722,
+       "device start": 5.853,
+       "frame read": 6.856,
+       "d3d11.dll loaded": 7.115,
+       "device ready": 197.899,
+       "window created": 200.326,
+       "frame uploaded": 213.49,
+       "swap chain ready": 221.974,
+       "first present returned": 223.864,
+       "window shown": 230.834
+      }
+     },
+     {
+      "ok": true,
+      "ms": 238.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 237.7,
+      "trace": {
+       "dll entered": 6.213,
+       "device start": 6.373,
+       "frame read": 7.474,
+       "d3d11.dll loaded": 7.835,
+       "device ready": 198.787,
+       "window created": 201.445,
+       "frame uploaded": 215.722,
+       "swap chain ready": 221.184,
+       "first present returned": 223.256,
+       "window shown": 227.493
+      }
+     },
+     {
+      "ok": true,
+      "ms": 262.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.12,
+      "screen_since_create_ms": 261.2,
+      "trace": {
+       "dll entered": 5.995,
+       "device start": 6.154,
+       "frame read": 7.37,
+       "d3d11.dll loaded": 7.61,
+       "device ready": 204.76,
+       "window created": 207.008,
+       "frame uploaded": 218.552,
+       "swap chain ready": 227.83,
+       "first present returned": 229.973,
+       "window shown": 233.36
+      }
+     },
+     {
+      "ok": true,
+      "ms": 255.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 255.0,
+      "trace": {
+       "dll entered": 6.226,
+       "device start": 6.37,
+       "d3d11.dll loaded": 7.746,
+       "frame read": 8.898,
+       "device ready": 209.064,
+       "window created": 210.843,
+       "frame uploaded": 222.939,
+       "swap chain ready": 229.23,
+       "first present returned": 231.13,
+       "window shown": 234.746
+      }
+     },
+     {
+      "ok": true,
+      "ms": 256.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.91,
+      "screen_since_create_ms": 255.8,
+      "trace": {
+       "dll entered": 6.011,
+       "device start": 6.166,
+       "d3d11.dll loaded": 7.595,
+       "frame read": 8.707,
+       "device ready": 213.146,
+       "window created": 215.907,
+       "frame uploaded": 227.661,
+       "swap chain ready": 234.051,
+       "first present returned": 236.341,
+       "window shown": 241.469
+      }
+     }
+    ],
+    "median_ms": 246.1,
+    "p90_ms": 256.7,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.2,
+     "window created": 201.4,
+     "window shown": 230.0,
+     "device start": 6.3,
+     "d3d11.dll loaded": 7.7,
+     "device ready": 198.8,
+     "frame read": 7.5,
+     "frame uploaded": 213.9,
+     "swap chain ready": 221.5,
+     "first present returned": 223.3
+    },
+    "device_create_median_ms": 192.4,
+    "screen_after_present_median_ms": 23.9
+   },
+   "show window after first present": {
+    "flags": 4,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 257.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.13,
+      "screen_since_create_ms": 256.4,
+      "trace": {
+       "dll entered": 6.342,
+       "device start": 6.509,
+       "frame read": 7.738,
+       "d3d11.dll loaded": 8.046,
+       "window created": 17.416,
+       "device ready": 194.675,
+       "frame uploaded": 199.264,
+       "swap chain ready": 203.288,
+       "first present returned": 204.787,
+       "window shown": 226.469
+      }
+     },
+     {
+      "ok": true,
+      "ms": 244.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 243.9,
+      "trace": {
+       "dll entered": 6.379,
+       "device start": 6.49,
+       "frame read": 7.597,
+       "d3d11.dll loaded": 7.786,
+       "window created": 13.104,
+       "device ready": 192.866,
+       "frame uploaded": 196.846,
+       "swap chain ready": 201.155,
+       "first present returned": 202.466,
+       "window shown": 223.074
+      }
+     },
+     {
+      "ok": true,
+      "ms": 256.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.08,
+      "screen_since_create_ms": 255.3,
+      "trace": {
+       "dll entered": 6.51,
+       "device start": 6.661,
+       "frame read": 7.754,
+       "d3d11.dll loaded": 8.178,
+       "window created": 13.939,
+       "device ready": 201.213,
+       "frame uploaded": 206.083,
+       "swap chain ready": 210.782,
+       "first present returned": 212.64,
+       "window shown": 236.997
+      }
+     },
+     {
+      "ok": true,
+      "ms": 257.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.87,
+      "screen_since_create_ms": 256.6,
+      "trace": {
+       "dll entered": 6.24,
+       "device start": 6.382,
+       "frame read": 7.408,
+       "d3d11.dll loaded": 8.251,
+       "window created": 12.53,
+       "device ready": 202.49,
+       "frame uploaded": 206.544,
+       "swap chain ready": 211.195,
+       "first present returned": 212.662,
+       "window shown": 232.077
+      }
+     },
+     {
+      "ok": true,
+      "ms": 251.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 250.2,
+      "trace": {
+       "dll entered": 6.149,
+       "device start": 6.32,
+       "frame read": 7.435,
+       "d3d11.dll loaded": 7.949,
+       "window created": 12.357,
+       "device ready": 195.366,
+       "frame uploaded": 200.059,
+       "swap chain ready": 204.717,
+       "first present returned": 206.229,
+       "window shown": 226.666
+      }
+     },
+     {
+      "ok": true,
+      "ms": 247.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 246.1,
+      "trace": {
+       "dll entered": 6.378,
+       "device start": 6.498,
+       "d3d11.dll loaded": 7.842,
+       "frame read": 9.002,
+       "window created": 12.246,
+       "device ready": 195.053,
+       "frame uploaded": 199.432,
+       "swap chain ready": 203.526,
+       "first present returned": 204.965,
+       "window shown": 228.285
+      }
+     },
+     {
+      "ok": true,
+      "ms": 257.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 256.2,
+      "trace": {
+       "dll entered": 6.443,
+       "device start": 6.611,
+       "frame read": 7.693,
+       "d3d11.dll loaded": 8.144,
+       "window created": 15.763,
+       "device ready": 204.894,
+       "frame uploaded": 209.362,
+       "swap chain ready": 213.528,
+       "first present returned": 214.746,
+       "window shown": 236.09
+      }
+     },
+     {
+      "ok": true,
+      "ms": 250.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 249.9,
+      "trace": {
+       "dll entered": 6.083,
+       "device start": 6.23,
+       "frame read": 7.213,
+       "d3d11.dll loaded": 7.595,
+       "window created": 17.376,
+       "device ready": 190.739,
+       "frame uploaded": 194.883,
+       "swap chain ready": 199.067,
+       "first present returned": 200.867,
+       "window shown": 219.426
+      }
+     },
+     {
+      "ok": true,
+      "ms": 251.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 250.2,
+      "trace": {
+       "dll entered": 6.432,
+       "device start": 6.592,
+       "frame read": 7.723,
+       "d3d11.dll loaded": 8.037,
+       "window created": 14.269,
+       "device ready": 197.709,
+       "frame uploaded": 201.942,
+       "swap chain ready": 206.381,
+       "first present returned": 207.784,
+       "window shown": 227.365
+      }
+     }
+    ],
+    "median_ms": 251.1,
+    "p90_ms": 257.5,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.4,
+     "window created": 13.9,
+     "window shown": 227.4,
+     "device start": 6.5,
+     "d3d11.dll loaded": 8.0,
+     "device ready": 195.4,
+     "frame read": 7.7,
+     "frame uploaded": 200.1,
+     "swap chain ready": 204.7,
+     "first present returned": 206.2
+    },
+    "device_create_median_ms": 189.0,
+    "screen_after_present_median_ms": 42.7
+   },
+   "no VIDEO_SUPPORT flag": {
+    "flags": 8,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 220.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 219.2,
+      "trace": {
+       "dll entered": 6.186,
+       "device start": 6.304,
+       "d3d11.dll loaded": 7.949,
+       "frame read": 9.022,
+       "window created": 12.47,
+       "window shown": 32.595,
+       "device ready": 199.454,
+       "frame uploaded": 203.955,
+       "swap chain ready": 208.243,
+       "first present returned": 209.738
+      }
+     },
+     {
+      "ok": true,
+      "ms": 226.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 225.4,
+      "trace": {
+       "dll entered": 6.43,
+       "device start": 6.597,
+       "frame read": 7.675,
+       "d3d11.dll loaded": 8.024,
+       "window created": 12.226,
+       "window shown": 39.818,
+       "device ready": 204.125,
+       "frame uploaded": 207.722,
+       "swap chain ready": 211.954,
+       "first present returned": 213.342
+      }
+     },
+     {
+      "ok": true,
+      "ms": 227.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 226.4,
+      "trace": {
+       "dll entered": 6.059,
+       "device start": 6.253,
+       "frame read": 7.33,
+       "d3d11.dll loaded": 7.659,
+       "window created": 13.422,
+       "window shown": 42.379,
+       "device ready": 205.76,
+       "frame uploaded": 209.277,
+       "swap chain ready": 213.178,
+       "first present returned": 214.618
+      }
+     },
+     {
+      "ok": true,
+      "ms": 226.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.87,
+      "screen_since_create_ms": 225.6,
+      "trace": {
+       "dll entered": 6.114,
+       "device start": 6.254,
+       "frame read": 7.354,
+       "d3d11.dll loaded": 7.552,
+       "window created": 14.317,
+       "window shown": 38.594,
+       "device ready": 196.226,
+       "frame uploaded": 200.552,
+       "swap chain ready": 205.31,
+       "first present returned": 207.197
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.99,
+      "screen_since_create_ms": 229.7,
+      "trace": {
+       "dll entered": 6.093,
+       "device start": 6.227,
+       "frame read": 7.251,
+       "d3d11.dll loaded": 7.683,
+       "window created": 13.302,
+       "window shown": 33.306,
+       "device ready": 208.632,
+       "frame uploaded": 212.912,
+       "swap chain ready": 216.989,
+       "first present returned": 218.846
+      }
+     },
+     {
+      "ok": true,
+      "ms": 224.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 224.0,
+      "trace": {
+       "dll entered": 6.418,
+       "device start": 6.531,
+       "d3d11.dll loaded": 7.906,
+       "frame read": 8.91,
+       "window created": 11.394,
+       "window shown": 37.576,
+       "device ready": 199.232,
+       "frame uploaded": 203.054,
+       "swap chain ready": 206.869,
+       "first present returned": 208.253
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.05,
+      "screen_since_create_ms": 229.2,
+      "trace": {
+       "dll entered": 6.582,
+       "device start": 6.709,
+       "frame read": 7.798,
+       "d3d11.dll loaded": 8.12,
+       "window created": 12.702,
+       "window shown": 38.627,
+       "device ready": 204.25,
+       "frame uploaded": 208.298,
+       "swap chain ready": 212.365,
+       "first present returned": 213.786
+      }
+     },
+     {
+      "ok": true,
+      "ms": 225.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 224.3,
+      "trace": {
+       "dll entered": 5.997,
+       "device start": 6.131,
+       "d3d11.dll loaded": 7.32,
+       "frame read": 8.389,
+       "window created": 12.574,
+       "window shown": 31.504,
+       "device ready": 197.885,
+       "frame uploaded": 201.733,
+       "swap chain ready": 205.704,
+       "first present returned": 207.278
+      }
+     },
+     {
+      "ok": true,
+      "ms": 231.0,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 230.1,
+      "trace": {
+       "dll entered": 6.779,
+       "device start": 6.901,
+       "frame read": 8.026,
+       "d3d11.dll loaded": 8.358,
+       "window created": 14.717,
+       "window shown": 38.488,
+       "device ready": 201.294,
+       "frame uploaded": 205.101,
+       "swap chain ready": 209.088,
+       "first present returned": 210.805
+      }
+     }
+    ],
+    "median_ms": 226.5,
+    "p90_ms": 230.7,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.2,
+     "window created": 12.7,
+     "window shown": 38.5,
+     "device start": 6.3,
+     "d3d11.dll loaded": 7.9,
+     "device ready": 201.3,
+     "frame read": 7.8,
+     "frame uploaded": 205.1,
+     "swap chain ready": 209.1,
+     "first present returned": 210.8
+    },
+    "device_create_median_ms": 194.4,
+    "screen_after_present_median_ms": 15.4
+   },
+   "SINGLETHREADED + PREVENT_INTERNAL_THREADING": {
+    "flags": 16,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 230.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 229.4,
+      "trace": {
+       "dll entered": 6.477,
+       "device start": 6.605,
+       "d3d11.dll loaded": 7.978,
+       "frame read": 9.054,
+       "window created": 12.894,
+       "window shown": 37.544,
+       "device ready": 199.904,
+       "frame uploaded": 203.784,
+       "swap chain ready": 207.96,
+       "first present returned": 208.741
+      }
+     },
+     {
+      "ok": true,
+      "ms": 224.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.08,
+      "screen_since_create_ms": 223.4,
+      "trace": {
+       "dll entered": 6.682,
+       "device start": 6.832,
+       "frame read": 7.947,
+       "d3d11.dll loaded": 8.304,
+       "window created": 15.637,
+       "window shown": 39.458,
+       "device ready": 201.882,
+       "frame uploaded": 205.39,
+       "swap chain ready": 209.613,
+       "first present returned": 210.574
+      }
+     },
+     {
+      "ok": true,
+      "ms": 237.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 236.7,
+      "trace": {
+       "dll entered": 6.432,
+       "device start": 6.586,
+       "frame read": 7.685,
+       "d3d11.dll loaded": 8.17,
+       "window created": 12.728,
+       "window shown": 38.939,
+       "device ready": 210.642,
+       "frame uploaded": 214.714,
+       "swap chain ready": 218.877,
+       "first present returned": 220.133
+      }
+     },
+     {
+      "ok": true,
+      "ms": 237.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.85,
+      "screen_since_create_ms": 237.1,
+      "trace": {
+       "dll entered": 7.048,
+       "device start": 7.168,
+       "frame read": 8.458,
+       "d3d11.dll loaded": 9.098,
+       "window created": 13.773,
+       "window shown": 41.526,
+       "device ready": 216.027,
+       "frame uploaded": 219.344,
+       "swap chain ready": 223.312,
+       "first present returned": 224.054
+      }
+     },
+     {
+      "ok": true,
+      "ms": 226.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 225.3,
+      "trace": {
+       "dll entered": 6.309,
+       "device start": 6.434,
+       "d3d11.dll loaded": 8.037,
+       "frame read": 9.19,
+       "window created": 12.502,
+       "window shown": 36.32,
+       "device ready": 203.638,
+       "frame uploaded": 207.69,
+       "swap chain ready": 212.456,
+       "first present returned": 213.381
+      }
+     },
+     {
+      "ok": true,
+      "ms": 220.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.03,
+      "screen_since_create_ms": 219.5,
+      "trace": {
+       "dll entered": 6.12,
+       "device start": 6.254,
+       "frame read": 7.253,
+       "d3d11.dll loaded": 7.589,
+       "window created": 11.366,
+       "window shown": 40.01,
+       "device ready": 196.805,
+       "frame uploaded": 200.443,
+       "swap chain ready": 204.482,
+       "first present returned": 205.208
+      }
+     },
+     {
+      "ok": true,
+      "ms": 226.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 225.6,
+      "trace": {
+       "dll entered": 5.706,
+       "device start": 5.826,
+       "d3d11.dll loaded": 7.216,
+       "frame read": 8.248,
+       "window created": 13.523,
+       "window shown": 46.813,
+       "device ready": 200.902,
+       "frame uploaded": 204.734,
+       "swap chain ready": 208.738,
+       "first present returned": 209.518
+      }
+     },
+     {
+      "ok": true,
+      "ms": 226.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.87,
+      "screen_since_create_ms": 225.8,
+      "trace": {
+       "dll entered": 6.294,
+       "device start": 6.429,
+       "d3d11.dll loaded": 7.813,
+       "frame read": 8.862,
+       "window created": 11.485,
+       "window shown": 39.675,
+       "device ready": 204.656,
+       "frame uploaded": 208.27,
+       "swap chain ready": 212.304,
+       "first present returned": 213.184
+      }
+     },
+     {
+      "ok": true,
+      "ms": 227.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 226.7,
+      "trace": {
+       "dll entered": 6.128,
+       "device start": 6.291,
+       "frame read": 7.392,
+       "d3d11.dll loaded": 7.68,
+       "window created": 11.885,
+       "window shown": 31.592,
+       "device ready": 201.563,
+       "frame uploaded": 205.427,
+       "swap chain ready": 209.546,
+       "first present returned": 210.709
+      }
+     }
+    ],
+    "median_ms": 226.7,
+    "p90_ms": 237.6,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.3,
+     "window created": 12.7,
+     "window shown": 39.5,
+     "device start": 6.4,
+     "d3d11.dll loaded": 8.0,
+     "device ready": 201.9,
+     "frame read": 8.2,
+     "frame uploaded": 205.4,
+     "swap chain ready": 209.6,
+     "first present returned": 210.7
+    },
+    "device_create_median_ms": 195.3,
+    "screen_after_present_median_ms": 14.3
+   },
+   "feature level 11_0 only": {
+    "flags": 32,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 238.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 237.9,
+      "trace": {
+       "dll entered": 6.288,
+       "device start": 6.438,
+       "d3d11.dll loaded": 7.888,
+       "frame read": 8.97,
+       "window created": 12.352,
+       "window shown": 36.17,
+       "device ready": 208.115,
+       "frame uploaded": 212.07,
+       "swap chain ready": 216.259,
+       "first present returned": 217.61
+      }
+     },
+     {
+      "ok": true,
+      "ms": 221.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 220.7,
+      "trace": {
+       "dll entered": 6.067,
+       "device start": 6.226,
+       "frame read": 7.218,
+       "d3d11.dll loaded": 7.778,
+       "window created": 12.477,
+       "window shown": 29.459,
+       "device ready": 198.904,
+       "frame uploaded": 203.923,
+       "swap chain ready": 208.664,
+       "first present returned": 210.413
+      }
+     },
+     {
+      "ok": true,
+      "ms": 229.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.91,
+      "screen_since_create_ms": 228.9,
+      "trace": {
+       "dll entered": 6.149,
+       "device start": 6.283,
+       "d3d11.dll loaded": 7.634,
+       "frame read": 8.824,
+       "window created": 13.12,
+       "window shown": 41.786,
+       "device ready": 203.278,
+       "frame uploaded": 207.355,
+       "swap chain ready": 211.424,
+       "first present returned": 212.875
+      }
+     },
+     {
+      "ok": true,
+      "ms": 225.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 224.5,
+      "trace": {
+       "dll entered": 5.72,
+       "device start": 5.854,
+       "d3d11.dll loaded": 7.12,
+       "frame read": 8.104,
+       "window created": 12.029,
+       "window shown": 36.938,
+       "device ready": 198.674,
+       "frame uploaded": 202.539,
+       "swap chain ready": 206.592,
+       "first present returned": 207.96
+      }
+     },
+     {
+      "ok": true,
+      "ms": 226.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.0,
+      "screen_since_create_ms": 225.1,
+      "trace": {
+       "dll entered": 6.318,
+       "device start": 6.474,
+       "frame read": 7.462,
+       "d3d11.dll loaded": 7.829,
+       "window created": 13.998,
+       "window shown": 38.357,
+       "device ready": 204.445,
+       "frame uploaded": 208.21,
+       "swap chain ready": 212.214,
+       "first present returned": 213.55
+      }
+     },
+     {
+      "ok": true,
+      "ms": 227.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.91,
+      "screen_since_create_ms": 226.4,
+      "trace": {
+       "dll entered": 6.253,
+       "device start": 6.413,
+       "frame read": 7.518,
+       "d3d11.dll loaded": 7.816,
+       "window created": 12.101,
+       "window shown": 36.218,
+       "device ready": 201.608,
+       "frame uploaded": 205.843,
+       "swap chain ready": 210.333,
+       "first present returned": 212.058
+      }
+     },
+     {
+      "ok": true,
+      "ms": 226.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.95,
+      "screen_since_create_ms": 226.0,
+      "trace": {
+       "dll entered": 6.73,
+       "device start": 6.896,
+       "frame read": 7.997,
+       "d3d11.dll loaded": 8.408,
+       "window created": 12.501,
+       "window shown": 39.429,
+       "device ready": 203.546,
+       "frame uploaded": 207.973,
+       "swap chain ready": 212.035,
+       "first present returned": 213.413
+      }
+     },
+     {
+      "ok": true,
+      "ms": 220.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.87,
+      "screen_since_create_ms": 219.5,
+      "trace": {
+       "dll entered": 6.35,
+       "device start": 6.506,
+       "d3d11.dll loaded": 7.843,
+       "frame read": 8.901,
+       "window created": 13.163,
+       "window shown": 35.746,
+       "device ready": 197.347,
+       "frame uploaded": 200.958,
+       "swap chain ready": 204.814,
+       "first present returned": 206.029
+      }
+     },
+     {
+      "ok": true,
+      "ms": 229.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 228.9,
+      "trace": {
+       "dll entered": 6.179,
+       "device start": 6.346,
+       "frame read": 7.398,
+       "d3d11.dll loaded": 7.848,
+       "window created": 14.715,
+       "window shown": 40.614,
+       "device ready": 209.533,
+       "frame uploaded": 213.483,
+       "swap chain ready": 218.65,
+       "first present returned": 219.936
+      }
+     }
+    ],
+    "median_ms": 226.9,
+    "p90_ms": 229.8,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.3,
+     "window created": 12.5,
+     "window shown": 36.9,
+     "device start": 6.4,
+     "d3d11.dll loaded": 7.8,
+     "device ready": 203.3,
+     "frame read": 8.0,
+     "frame uploaded": 207.4,
+     "swap chain ready": 211.4,
+     "first present returned": 212.9
+    },
+    "device_create_median_ms": 196.7,
+    "screen_after_present_median_ms": 13.5
+   },
+   "explicit adapter (DXGI factory first)": {
+    "flags": 64,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 227.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.99,
+      "screen_since_create_ms": 226.5,
+      "trace": {
+       "dll entered": 6.605,
+       "device start": 6.768,
+       "frame read": 7.995,
+       "d3d11.dll loaded": 8.373,
+       "window created": 13.256,
+       "adapter found": 24.245,
+       "window shown": 38.814,
+       "device ready": 203.368,
+       "frame uploaded": 207.277,
+       "swap chain ready": 212.014,
+       "first present returned": 213.96
+      }
+     },
+     {
+      "ok": true,
+      "ms": 229.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.86,
+      "screen_since_create_ms": 229.1,
+      "trace": {
+       "dll entered": 5.955,
+       "device start": 6.093,
+       "frame read": 7.202,
+       "d3d11.dll loaded": 7.533,
+       "window created": 11.507,
+       "adapter found": 25.155,
+       "window shown": 37.221,
+       "device ready": 199.238,
+       "frame uploaded": 203.134,
+       "swap chain ready": 207.045,
+       "first present returned": 208.307
+      }
+     },
+     {
+      "ok": true,
+      "ms": 219.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.83,
+      "screen_since_create_ms": 218.4,
+      "trace": {
+       "dll entered": 5.699,
+       "device start": 5.826,
+       "d3d11.dll loaded": 7.114,
+       "frame read": 8.141,
+       "window created": 11.133,
+       "adapter found": 21.41,
+       "window shown": 39.485,
+       "device ready": 197.419,
+       "frame uploaded": 200.91,
+       "swap chain ready": 204.994,
+       "first present returned": 206.448
+      }
+     },
+     {
+      "ok": true,
+      "ms": 226.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.86,
+      "screen_since_create_ms": 225.3,
+      "trace": {
+       "dll entered": 6.373,
+       "device start": 6.534,
+       "frame read": 7.598,
+       "d3d11.dll loaded": 8.181,
+       "window created": 12.456,
+       "adapter found": 22.902,
+       "window shown": 37.874,
+       "device ready": 197.634,
+       "frame uploaded": 201.344,
+       "swap chain ready": 205.158,
+       "first present returned": 206.538
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.91,
+      "screen_since_create_ms": 229.9,
+      "trace": {
+       "dll entered": 6.016,
+       "device start": 6.147,
+       "d3d11.dll loaded": 7.52,
+       "frame read": 8.667,
+       "window created": 12.81,
+       "adapter found": 24.07,
+       "window shown": 39.835,
+       "device ready": 202.918,
+       "frame uploaded": 207.018,
+       "swap chain ready": 211.048,
+       "first present returned": 212.888
+      }
+     },
+     {
+      "ok": true,
+      "ms": 236.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 235.9,
+      "trace": {
+       "dll entered": 6.414,
+       "device start": 6.534,
+       "frame read": 7.589,
+       "d3d11.dll loaded": 7.97,
+       "window created": 12.029,
+       "adapter found": 23.018,
+       "window shown": 41.693,
+       "device ready": 212.629,
+       "frame uploaded": 216.254,
+       "swap chain ready": 219.941,
+       "first present returned": 221.234
+      }
+     },
+     {
+      "ok": true,
+      "ms": 231.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 230.2,
+      "trace": {
+       "dll entered": 6.374,
+       "device start": 6.534,
+       "frame read": 7.691,
+       "d3d11.dll loaded": 8.018,
+       "window created": 13.466,
+       "adapter found": 24.069,
+       "window shown": 37.677,
+       "device ready": 201.48,
+       "frame uploaded": 205.133,
+       "swap chain ready": 209.322,
+       "first present returned": 211.144
+      }
+     },
+     {
+      "ok": true,
+      "ms": 224.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.83,
+      "screen_since_create_ms": 223.9,
+      "trace": {
+       "dll entered": 5.814,
+       "device start": 5.962,
+       "frame read": 7.098,
+       "d3d11.dll loaded": 7.386,
+       "window created": 11.621,
+       "adapter found": 22.122,
+       "window shown": 36.968,
+       "device ready": 201.392,
+       "frame uploaded": 205.222,
+       "swap chain ready": 209.034,
+       "first present returned": 210.357
+      }
+     },
+     {
+      "ok": true,
+      "ms": 225.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 224.5,
+      "trace": {
+       "dll entered": 6.163,
+       "device start": 6.331,
+       "d3d11.dll loaded": 7.762,
+       "frame read": 8.872,
+       "window created": 12.037,
+       "adapter found": 22.066,
+       "window shown": 35.174,
+       "device ready": 198.787,
+       "frame uploaded": 202.778,
+       "swap chain ready": 206.8,
+       "first present returned": 208.179
+      }
+     }
+    ],
+    "median_ms": 227.5,
+    "p90_ms": 231.1,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.2,
+     "window created": 12.0,
+     "window shown": 37.9,
+     "device start": 6.3,
+     "d3d11.dll loaded": 7.8,
+     "device ready": 201.4,
+     "frame read": 7.7,
+     "frame uploaded": 205.1,
+     "swap chain ready": 209.0,
+     "first present returned": 210.4
+    },
+    "device_create_median_ms": 194.9,
+    "screen_after_present_median_ms": 16.3
+   },
+   "WARP (software, no GPU driver)": {
+    "flags": 128,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 63.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 62.8,
+      "trace": {
+       "dll entered": 5.931,
+       "device start": 6.075,
+       "frame read": 7.205,
+       "d3d11.dll loaded": 7.621,
+       "window created": 11.678,
+       "device ready": 24.509,
+       "frame uploaded": 25.55,
+       "swap chain ready": 31.342,
+       "first present returned": 32.128,
+       "window shown": 39.128
+      }
+     },
+     {
+      "ok": true,
+      "ms": 52.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 51.7,
+      "trace": {
+       "dll entered": 5.874,
+       "device start": 5.994,
+       "frame read": 7.078,
+       "d3d11.dll loaded": 7.379,
+       "window created": 11.606,
+       "device ready": 25.136,
+       "frame uploaded": 25.898,
+       "swap chain ready": 33.309,
+       "first present returned": 34.326,
+       "window shown": 41.576
+      }
+     },
+     {
+      "ok": true,
+      "ms": 52.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.95,
+      "screen_since_create_ms": 51.9,
+      "trace": {
+       "dll entered": 6.24,
+       "device start": 6.402,
+       "frame read": 7.517,
+       "d3d11.dll loaded": 7.712,
+       "window created": 11.68,
+       "device ready": 30.56,
+       "frame uploaded": 31.482,
+       "swap chain ready": 35.531,
+       "first present returned": 36.384,
+       "window shown": 39.115
+      }
+     },
+     {
+      "ok": true,
+      "ms": 64.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 63.3,
+      "trace": {
+       "dll entered": 5.869,
+       "device start": 6.018,
+       "frame read": 7.024,
+       "d3d11.dll loaded": 7.456,
+       "window created": 13.178,
+       "device ready": 25.576,
+       "frame uploaded": 26.312,
+       "swap chain ready": 32.253,
+       "first present returned": 33.178,
+       "window shown": 41.542
+      }
+     },
+     {
+      "ok": true,
+      "ms": 63.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 62.6,
+      "trace": {
+       "dll entered": 6.2,
+       "device start": 6.349,
+       "frame read": 7.365,
+       "d3d11.dll loaded": 7.699,
+       "window created": 12.13,
+       "device ready": 27.374,
+       "frame uploaded": 28.163,
+       "swap chain ready": 32.795,
+       "first present returned": 33.864,
+       "window shown": 40.587
+      }
+     },
+     {
+      "ok": true,
+      "ms": 50.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 49.5,
+      "trace": {
+       "dll entered": 5.64,
+       "device start": 5.752,
+       "d3d11.dll loaded": 7.013,
+       "frame read": 8.174,
+       "window created": 11.926,
+       "device ready": 23.59,
+       "frame uploaded": 24.342,
+       "swap chain ready": 28.416,
+       "first present returned": 29.262,
+       "window shown": 36.925
+      }
+     },
+     {
+      "ok": true,
+      "ms": 64.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 63.8,
+      "trace": {
+       "dll entered": 5.896,
+       "device start": 6.091,
+       "frame read": 7.112,
+       "d3d11.dll loaded": 7.499,
+       "window created": 13.245,
+       "device ready": 26.024,
+       "frame uploaded": 26.88,
+       "swap chain ready": 33.15,
+       "first present returned": 34.315,
+       "window shown": 43.034
+      }
+     },
+     {
+      "ok": true,
+      "ms": 52.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.97,
+      "screen_since_create_ms": 51.8,
+      "trace": {
+       "dll entered": 5.979,
+       "device start": 6.102,
+       "frame read": 7.114,
+       "d3d11.dll loaded": 7.542,
+       "window created": 12.358,
+       "device ready": 25.618,
+       "frame uploaded": 26.486,
+       "swap chain ready": 32.742,
+       "first present returned": 33.747,
+       "window shown": 39.178
+      }
+     },
+     {
+      "ok": true,
+      "ms": 64.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 63.3,
+      "trace": {
+       "dll entered": 6.304,
+       "device start": 6.462,
+       "d3d11.dll loaded": 7.899,
+       "frame read": 8.949,
+       "window created": 12.451,
+       "device ready": 29.661,
+       "frame uploaded": 30.486,
+       "swap chain ready": 34.859,
+       "first present returned": 35.747,
+       "window shown": 36.616
+      }
+     }
+    ],
+    "median_ms": 63.5,
+    "p90_ms": 64.3,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 5.9,
+     "window created": 12.1,
+     "window shown": 39.2,
+     "device start": 6.1,
+     "d3d11.dll loaded": 7.5,
+     "device ready": 25.6,
+     "frame read": 7.2,
+     "frame uploaded": 26.5,
+     "swap chain ready": 32.8,
+     "first present returned": 33.9
+    },
+    "device_create_median_ms": 19.6,
+    "screen_after_present_median_ms": 27.6
+   },
+   "WS_EX_NOREDIRECTIONBITMAP": {
+    "flags": 256,
+    "samples": [
+     {
+      "ok": true,
+      "ms": 224.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.04,
+      "screen_since_create_ms": 223.5,
+      "trace": {
+       "dll entered": 6.168,
+       "device start": 6.288,
+       "frame read": 7.448,
+       "d3d11.dll loaded": 7.714,
+       "window created": 12.592,
+       "window shown": 33.981,
+       "device ready": 201.294,
+       "frame uploaded": 204.763,
+       "swap chain ready": 208.725,
+       "first present returned": 210.082
+      }
+     },
+     {
+      "ok": true,
+      "ms": 227.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 226.2,
+      "trace": {
+       "dll entered": 6.024,
+       "device start": 6.173,
+       "frame read": 7.202,
+       "d3d11.dll loaded": 7.632,
+       "window created": 11.586,
+       "window shown": 37.422,
+       "device ready": 201.56,
+       "frame uploaded": 205.578,
+       "swap chain ready": 209.651,
+       "first present returned": 211.099
+      }
+     },
+     {
+      "ok": true,
+      "ms": 225.0,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 224.1,
+      "trace": {
+       "dll entered": 6.742,
+       "device start": 6.894,
+       "d3d11.dll loaded": 8.248,
+       "frame read": 9.254,
+       "window created": 14.867,
+       "window shown": 42.677,
+       "device ready": 201.557,
+       "frame uploaded": 205.659,
+       "swap chain ready": 209.83,
+       "first present returned": 211.157
+      }
+     },
+     {
+      "ok": true,
+      "ms": 220.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.85,
+      "screen_since_create_ms": 219.3,
+      "trace": {
+       "dll entered": 6.042,
+       "device start": 6.189,
+       "d3d11.dll loaded": 7.422,
+       "frame read": 8.696,
+       "window created": 12.187,
+       "window shown": 32.312,
+       "device ready": 195.557,
+       "frame uploaded": 202.331,
+       "swap chain ready": 206.429,
+       "first present returned": 207.786
+      }
+     },
+     {
+      "ok": true,
+      "ms": 225.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 224.2,
+      "trace": {
+       "dll entered": 6.422,
+       "device start": 6.542,
+       "frame read": 7.683,
+       "d3d11.dll loaded": 8.157,
+       "window created": 14.117,
+       "window shown": 44.414,
+       "device ready": 200.021,
+       "frame uploaded": 203.691,
+       "swap chain ready": 207.565,
+       "first present returned": 208.909
+      }
+     },
+     {
+      "ok": true,
+      "ms": 215.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.8,
+      "screen_since_create_ms": 214.8,
+      "trace": {
+       "dll entered": 5.893,
+       "device start": 6.008,
+       "d3d11.dll loaded": 7.31,
+       "frame read": 8.397,
+       "window created": 24.765,
+       "window shown": 44.275,
+       "device ready": 194.222,
+       "frame uploaded": 198.141,
+       "swap chain ready": 201.938,
+       "first present returned": 203.645
+      }
+     },
+     {
+      "ok": true,
+      "ms": 225.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 224.5,
+      "trace": {
+       "dll entered": 5.973,
+       "device start": 6.123,
+       "frame read": 7.136,
+       "d3d11.dll loaded": 7.646,
+       "window created": 14.667,
+       "window shown": 41.282,
+       "device ready": 196.592,
+       "frame uploaded": 200.392,
+       "swap chain ready": 204.27,
+       "first present returned": 205.613
+      }
+     },
+     {
+      "ok": true,
+      "ms": 228.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 227.3,
+      "trace": {
+       "dll entered": 6.261,
+       "device start": 6.418,
+       "frame read": 7.507,
+       "d3d11.dll loaded": 7.782,
+       "window created": 11.571,
+       "window shown": 32.573,
+       "device ready": 200.141,
+       "frame uploaded": 204.008,
+       "swap chain ready": 207.92,
+       "first present returned": 209.466
+      }
+     },
+     {
+      "ok": true,
+      "ms": 237.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.86,
+      "screen_since_create_ms": 236.6,
+      "trace": {
+       "dll entered": 5.638,
+       "device start": 5.752,
+       "frame read": 6.787,
+       "d3d11.dll loaded": 7.029,
+       "window created": 12.659,
+       "window shown": 38.029,
+       "device ready": 211.269,
+       "frame uploaded": 215.638,
+       "swap chain ready": 219.515,
+       "first present returned": 220.966
+      }
+     }
+    ],
+    "median_ms": 225.1,
+    "p90_ms": 228.2,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.0,
+     "window created": 12.7,
+     "window shown": 38.0,
+     "device start": 6.2,
+     "d3d11.dll loaded": 7.6,
+     "device ready": 200.1,
+     "frame read": 7.5,
+     "frame uploaded": 204.0,
+     "swap chain ready": 207.9,
+     "first present returned": 209.5
+    },
+    "device_create_median_ms": 193.7,
+    "screen_after_present_median_ms": 15.1
+   }
+  }
+ },
+ "files": {
+  "h264-1080p30.mp4": {
+   "vlc": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 621.0,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 617.2,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 621.6,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 626.5,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 611.4,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 622.2,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 614.8,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 616.4,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 627.4,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 625.0,
+     "video_area": [
+      100,
+      100,
+      1280,
+      720
+     ],
+     "timecode": [
+      0,
+      0
+     ]
+    },
+    "median_ms": 621.0,
+    "p90_ms": 626.5,
+    "n": 9,
+    "failed": 0,
+    "ratio_to_vlc": 1.0,
+    "gate": null
+   },
+   "reelport-a": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 329.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 328.8,
+      "trace": {
+       "dll entered": 110.533,
+       "device start": 110.71,
+       "frame read": 111.789,
+       "d3d11.dll loaded": 112.166,
+       "window created": 115.402,
+       "window shown": 138.778,
+       "Qt attached": 162.698,
+       "controls shown": 185.85,
+       "device ready": 298.982,
+       "frame uploaded": 303.267,
+       "swap chain ready": 306.955,
+       "first present returned": 308.309
+      }
+     },
+     {
+      "ok": true,
+      "ms": 342.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.89,
+      "screen_since_create_ms": 341.6,
+      "trace": {
+       "dll entered": 118.23,
+       "device start": 118.408,
+       "frame read": 119.461,
+       "d3d11.dll loaded": 119.806,
+       "window created": 124.834,
+       "window shown": 153.872,
+       "Qt attached": 173.95,
+       "controls shown": 199.706,
+       "device ready": 315.139,
+       "frame uploaded": 319.198,
+       "swap chain ready": 322.603,
+       "first present returned": 323.998
+      }
+     },
+     {
+      "ok": true,
+      "ms": 331.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 331.0,
+      "trace": {
+       "dll entered": 113.104,
+       "device start": 113.31,
+       "frame read": 114.477,
+       "d3d11.dll loaded": 114.886,
+       "window created": 118.57,
+       "window shown": 138.842,
+       "Qt attached": 165.858,
+       "controls shown": 195.891,
+       "device ready": 313.608,
+       "frame uploaded": 317.554,
+       "swap chain ready": 321.307,
+       "first present returned": 322.634
+      }
+     },
+     {
+      "ok": true,
+      "ms": 331.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 330.7,
+      "trace": {
+       "dll entered": 115.134,
+       "device start": 115.307,
+       "d3d11.dll loaded": 116.776,
+       "frame read": 117.958,
+       "window created": 121.674,
+       "window shown": 144.275,
+       "Qt attached": 165.922,
+       "controls shown": 189.798,
+       "device ready": 308.629,
+       "frame uploaded": 313.102,
+       "swap chain ready": 316.894,
+       "first present returned": 318.318
+      }
+     },
+     {
+      "ok": true,
+      "ms": 326.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 326.0,
+      "trace": {
+       "dll entered": 116.126,
+       "device start": 116.294,
+       "d3d11.dll loaded": 117.744,
+       "frame read": 118.898,
+       "window created": 121.85,
+       "window shown": 148.259,
+       "Qt attached": 172.555,
+       "controls shown": 203.754,
+       "device ready": 308.744,
+       "frame uploaded": 312.776,
+       "swap chain ready": 316.469,
+       "first present returned": 317.867
+      }
+     },
+     {
+      "ok": true,
+      "ms": 337.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.95,
+      "screen_since_create_ms": 336.8,
+      "trace": {
+       "dll entered": 115.312,
+       "device start": 115.482,
+       "frame read": 116.563,
+       "d3d11.dll loaded": 116.922,
+       "window created": 120.701,
+       "window shown": 141.942,
+       "Qt attached": 168.8,
+       "controls shown": 192.917,
+       "device ready": 309.47,
+       "frame uploaded": 313.989,
+       "swap chain ready": 317.622,
+       "first present returned": 319.117
+      }
+     },
+     {
+      "ok": true,
+      "ms": 340.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 339.3,
+      "trace": {
+       "dll entered": 115.744,
+       "device start": 115.912,
+       "frame read": 117.016,
+       "d3d11.dll loaded": 117.389,
+       "window created": 121.029,
+       "window shown": 145.576,
+       "Qt attached": 167.494,
+       "controls shown": 195.462,
+       "device ready": 312.89,
+       "frame uploaded": 317.258,
+       "swap chain ready": 320.856,
+       "first present returned": 322.837
+      }
+     },
+     {
+      "ok": true,
+      "ms": 332.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 331.7,
+      "trace": {
+       "dll entered": 116.525,
+       "device start": 116.698,
+       "frame read": 117.707,
+       "d3d11.dll loaded": 118.198,
+       "window created": 122.016,
+       "window shown": 151.563,
+       "Qt attached": 177.626,
+       "controls shown": 209.483,
+       "device ready": 310.917,
+       "frame uploaded": 314.76,
+       "swap chain ready": 318.189,
+       "first present returned": 319.494
+      }
+     },
+     {
+      "ok": true,
+      "ms": 332.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.02,
+      "screen_since_create_ms": 331.8,
+      "trace": {
+       "dll entered": 118.464,
+       "device start": 118.65,
+       "frame read": 119.803,
+       "d3d11.dll loaded": 120.168,
+       "window created": 123.438,
+       "window shown": 147.563,
+       "Qt attached": 172.07,
+       "controls shown": 199.422,
+       "device ready": 313.496,
+       "frame uploaded": 317.152,
+       "swap chain ready": 320.765,
+       "first present returned": 322.074
+      }
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 341.8,
+     "video_area": [
+      320,
+      167,
+      1280,
+      720
+     ],
+     "timecode": [
+      0,
+      0
+     ],
+     "spawn_ms": 1.08,
+     "screen_since_create_ms": 340.8,
+     "trace": {
+      "dll entered": 118.189,
+      "device start": 118.366,
+      "frame read": 119.467,
+      "d3d11.dll loaded": 119.837,
+      "window created": 123.562,
+      "window shown": 143.405,
+      "Qt attached": 167.837,
+      "controls shown": 195.922,
+      "device ready": 313.31,
+      "frame uploaded": 318.154,
+      "swap chain ready": 321.851,
+      "first present returned": 323.242
+     }
+    },
+    "median_ms": 332.6,
+    "p90_ms": 340.1,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 115.7,
+     "window created": 121.7,
+     "window shown": 145.6,
+     "device start": 115.9,
+     "d3d11.dll loaded": 117.4,
+     "device ready": 310.9,
+     "frame read": 117.7,
+     "frame uploaded": 314.8,
+     "swap chain ready": 318.2,
+     "first present returned": 319.5,
+     "Qt attached": 168.8,
+     "controls shown": 195.9
+    },
+    "device_create_median_ms": 194.2,
+    "screen_after_present_median_ms": 12.4,
+    "ratio_to_vlc": 0.536,
+    "gate": "pass"
+   },
+   "reelport-b": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 227.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.86,
+      "screen_since_create_ms": 226.2,
+      "trace": {
+       "dll entered": 6.114,
+       "device start": 6.237,
+       "frame read": 7.245,
+       "d3d11.dll loaded": 7.542,
+       "window created": 21.274,
+       "window shown": 43.117,
+       "device ready": 200.81,
+       "frame uploaded": 204.869,
+       "swap chain ready": 209.078,
+       "first present returned": 211.888
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.96,
+      "screen_since_create_ms": 229.7,
+      "trace": {
+       "dll entered": 6.525,
+       "device start": 6.68,
+       "frame read": 7.76,
+       "d3d11.dll loaded": 8.096,
+       "window created": 16.238,
+       "window shown": 40.362,
+       "device ready": 207.736,
+       "frame uploaded": 211.675,
+       "swap chain ready": 216.005,
+       "first present returned": 217.44
+      }
+     },
+     {
+      "ok": true,
+      "ms": 232.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 231.4,
+      "trace": {
+       "dll entered": 6.174,
+       "device start": 6.322,
+       "d3d11.dll loaded": 7.856,
+       "frame read": 9.01,
+       "window created": 14.766,
+       "window shown": 40.755,
+       "device ready": 208.043,
+       "frame uploaded": 212.4,
+       "swap chain ready": 216.757,
+       "first present returned": 218.168
+      }
+     },
+     {
+      "ok": true,
+      "ms": 225.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.96,
+      "screen_since_create_ms": 224.8,
+      "trace": {
+       "dll entered": 6.208,
+       "device start": 6.792,
+       "frame read": 8.237,
+       "d3d11.dll loaded": 8.651,
+       "window created": 13.059,
+       "window shown": 38.326,
+       "device ready": 200.859,
+       "frame uploaded": 204.81,
+       "swap chain ready": 208.872,
+       "first present returned": 210.381
+      }
+     },
+     {
+      "ok": true,
+      "ms": 228.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.99,
+      "screen_since_create_ms": 227.8,
+      "trace": {
+       "dll entered": 6.075,
+       "device start": 6.235,
+       "frame read": 7.312,
+       "d3d11.dll loaded": 7.621,
+       "window created": 13.518,
+       "window shown": 44.467,
+       "device ready": 204.402,
+       "frame uploaded": 208.634,
+       "swap chain ready": 212.626,
+       "first present returned": 214.165
+      }
+     },
+     {
+      "ok": true,
+      "ms": 224.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.9,
+      "screen_since_create_ms": 223.7,
+      "trace": {
+       "dll entered": 6.19,
+       "device start": 6.314,
+       "frame read": 7.326,
+       "d3d11.dll loaded": 7.674,
+       "window created": 11.502,
+       "window shown": 34.306,
+       "device ready": 202.605,
+       "frame uploaded": 206.211,
+       "swap chain ready": 210.059,
+       "first present returned": 211.421
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.4,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 229.5,
+      "trace": {
+       "dll entered": 6.339,
+       "device start": 6.462,
+       "frame read": 7.682,
+       "d3d11.dll loaded": 7.832,
+       "window created": 12.477,
+       "window shown": 40.546,
+       "device ready": 204.821,
+       "frame uploaded": 208.946,
+       "swap chain ready": 213.234,
+       "first present returned": 214.77
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.0,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 229.0,
+      "trace": {
+       "dll entered": 6.416,
+       "device start": 6.549,
+       "d3d11.dll loaded": 7.925,
+       "frame read": 9.077,
+       "window created": 12.536,
+       "window shown": 38.157,
+       "device ready": 199.634,
+       "frame uploaded": 203.683,
+       "swap chain ready": 207.661,
+       "first present returned": 209.41
+      }
+     },
+     {
+      "ok": true,
+      "ms": 229.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.98,
+      "screen_since_create_ms": 228.8,
+      "trace": {
+       "dll entered": 6.334,
+       "device start": 6.458,
+       "frame read": 7.611,
+       "d3d11.dll loaded": 8.038,
+       "window created": 13.69,
+       "window shown": 38.194,
+       "device ready": 205.163,
+       "frame uploaded": 208.901,
+       "swap chain ready": 213.15,
+       "first present returned": 214.478
+      }
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 225.6,
+     "video_area": [
+      320,
+      167,
+      1280,
+      720
+     ],
+     "timecode": [
+      0,
+      0
+     ],
+     "spawn_ms": 0.85,
+     "screen_since_create_ms": 224.8,
+     "trace": {
+      "dll entered": 6.149,
+      "device start": 6.331,
+      "frame read": 7.459,
+      "d3d11.dll loaded": 7.867,
+      "window created": 12.022,
+      "window shown": 40.614,
+      "device ready": 201.222,
+      "frame uploaded": 204.99,
+      "swap chain ready": 210.376,
+      "first present returned": 211.918
+     }
+    },
+    "median_ms": 229.8,
+    "p90_ms": 230.6,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.2,
+     "window created": 13.5,
+     "window shown": 40.4,
+     "device start": 6.5,
+     "d3d11.dll loaded": 7.9,
+     "device ready": 204.4,
+     "frame read": 7.7,
+     "frame uploaded": 208.6,
+     "swap chain ready": 212.6,
+     "first present returned": 214.2
+    },
+    "device_create_median_ms": 198.2,
+    "screen_after_present_median_ms": 14.3,
+    "ratio_to_vlc": 0.37,
+    "gate": "pass"
+   }
+  },
+  "hevc-2160p60.mkv": {
+   "vlc": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 643.0,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 646.4,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 645.6,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 659.5,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 637.4,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 655.6,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 654.5,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 646.9,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     },
+     {
+      "ok": true,
+      "ms": 629.2,
+      "video_area": [
+       100,
+       100,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ]
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 661.8,
+     "video_area": [
+      100,
+      100,
+      1280,
+      720
+     ],
+     "timecode": [
+      0,
+      0
+     ]
+    },
+    "median_ms": 646.4,
+    "p90_ms": 655.6,
+    "n": 9,
+    "failed": 0,
+    "ratio_to_vlc": 1.0,
+    "gate": null
+   },
+   "reelport-a": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 339.8,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 338.9,
+      "trace": {
+       "dll entered": 115.542,
+       "device start": 115.733,
+       "d3d11.dll loaded": 117.226,
+       "frame read": 119.726,
+       "window created": 120.672,
+       "window shown": 148.586,
+       "Qt attached": 170.352,
+       "controls shown": 193.95,
+       "device ready": 306.87,
+       "frame uploaded": 314.646,
+       "swap chain ready": 318.387,
+       "first present returned": 319.765
+      }
+     },
+     {
+      "ok": true,
+      "ms": 338.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.95,
+      "screen_since_create_ms": 337.4,
+      "trace": {
+       "dll entered": 116.243,
+       "device start": 116.426,
+       "d3d11.dll loaded": 117.824,
+       "frame read": 120.523,
+       "window created": 120.752,
+       "window shown": 148.752,
+       "Qt attached": 169.368,
+       "controls shown": 195.206,
+       "device ready": 312.416,
+       "frame uploaded": 320.002,
+       "swap chain ready": 323.726,
+       "first present returned": 325.19
+      }
+     },
+     {
+      "ok": true,
+      "ms": 347.1,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.99,
+      "screen_since_create_ms": 346.1,
+      "trace": {
+       "dll entered": 114.84,
+       "device start": 115.042,
+       "d3d11.dll loaded": 116.533,
+       "frame read": 119.056,
+       "window created": 120.514,
+       "window shown": 149.973,
+       "Qt attached": 168.598,
+       "controls shown": 201.742,
+       "device ready": 313.272,
+       "frame uploaded": 321.093,
+       "swap chain ready": 324.682,
+       "first present returned": 325.987
+      }
+     },
+     {
+      "ok": true,
+      "ms": 342.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.07,
+      "screen_since_create_ms": 341.1,
+      "trace": {
+       "dll entered": 116.266,
+       "device start": 116.437,
+       "d3d11.dll loaded": 117.901,
+       "frame read": 120.517,
+       "window created": 123.019,
+       "window shown": 149.147,
+       "Qt attached": 171.763,
+       "controls shown": 194.899,
+       "device ready": 310.379,
+       "frame uploaded": 318.867,
+       "swap chain ready": 322.651,
+       "first present returned": 323.934
+      }
+     },
+     {
+      "ok": true,
+      "ms": 353.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 352.6,
+      "trace": {
+       "dll entered": 119.994,
+       "device start": 120.182,
+       "d3d11.dll loaded": 121.77,
+       "frame read": 125.848,
+       "window created": 135.643,
+       "window shown": 158.427,
+       "Qt attached": 176.896,
+       "controls shown": 209.112,
+       "device ready": 318.058,
+       "frame uploaded": 325.856,
+       "swap chain ready": 329.602,
+       "first present returned": 331.005
+      }
+     },
+     {
+      "ok": true,
+      "ms": 343.0,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 342.1,
+      "trace": {
+       "dll entered": 116.816,
+       "device start": 117.032,
+       "d3d11.dll loaded": 118.45,
+       "window created": 122.389,
+       "frame read": 122.627,
+       "window shown": 154.038,
+       "Qt attached": 173.797,
+       "controls shown": 198.618,
+       "device ready": 310.118,
+       "frame uploaded": 318.45,
+       "swap chain ready": 322.456,
+       "first present returned": 323.846
+      }
+     },
+     {
+      "ok": true,
+      "ms": 350.0,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 349.1,
+      "trace": {
+       "dll entered": 125.451,
+       "device start": 125.67,
+       "d3d11.dll loaded": 127.251,
+       "frame read": 129.918,
+       "window created": 131.283,
+       "window shown": 158.48,
+       "Qt attached": 183.069,
+       "controls shown": 208.184,
+       "device ready": 319.744,
+       "frame uploaded": 327.262,
+       "swap chain ready": 330.744,
+       "first present returned": 332.19
+      }
+     },
+     {
+      "ok": true,
+      "ms": 347.0,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.93,
+      "screen_since_create_ms": 346.1,
+      "trace": {
+       "dll entered": 117.88,
+       "device start": 118.066,
+       "d3d11.dll loaded": 119.582,
+       "frame read": 122.341,
+       "window created": 127.28,
+       "window shown": 151.085,
+       "Qt attached": 172.218,
+       "controls shown": 202.408,
+       "device ready": 314.0,
+       "frame uploaded": 324.336,
+       "swap chain ready": 328.101,
+       "first present returned": 329.579
+      }
+     },
+     {
+      "ok": true,
+      "ms": 357.2,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 356.2,
+      "trace": {
+       "dll entered": 117.104,
+       "device start": 117.285,
+       "d3d11.dll loaded": 118.854,
+       "frame read": 121.442,
+       "window created": 123.118,
+       "window shown": 155.043,
+       "Qt attached": 178.045,
+       "controls shown": 206.182,
+       "device ready": 325.779,
+       "frame uploaded": 333.184,
+       "swap chain ready": 337.138,
+       "first present returned": 338.736
+      }
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 339.0,
+     "video_area": [
+      320,
+      167,
+      1280,
+      720
+     ],
+     "timecode": [
+      0,
+      0
+     ],
+     "spawn_ms": 0.88,
+     "screen_since_create_ms": 338.1,
+     "trace": {
+      "dll entered": 117.942,
+      "device start": 118.12,
+      "d3d11.dll loaded": 119.654,
+      "frame read": 124.029,
+      "window created": 124.25,
+      "window shown": 154.731,
+      "Qt attached": 172.68,
+      "controls shown": 206.416,
+      "device ready": 307.478,
+      "frame uploaded": 315.134,
+      "swap chain ready": 319.046,
+      "first present returned": 320.442
+     }
+    },
+    "median_ms": 347.0,
+    "p90_ms": 353.6,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 116.8,
+     "window created": 123.0,
+     "window shown": 151.1,
+     "device start": 117.0,
+     "d3d11.dll loaded": 118.5,
+     "device ready": 313.3,
+     "frame read": 121.4,
+     "frame uploaded": 321.1,
+     "swap chain ready": 324.7,
+     "first present returned": 326.0,
+     "Qt attached": 172.2,
+     "controls shown": 201.7
+    },
+    "device_create_median_ms": 195.9,
+    "screen_after_present_median_ms": 17.5,
+    "ratio_to_vlc": 0.537,
+    "gate": "pass"
+   },
+   "reelport-b": {
+    "samples": [
+     {
+      "ok": true,
+      "ms": 241.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.91,
+      "screen_since_create_ms": 240.6,
+      "trace": {
+       "dll entered": 6.37,
+       "device start": 6.491,
+       "d3d11.dll loaded": 7.837,
+       "frame read": 10.435,
+       "window created": 13.65,
+       "window shown": 43.486,
+       "device ready": 210.477,
+       "frame uploaded": 221.072,
+       "swap chain ready": 225.306,
+       "first present returned": 226.666
+      }
+     },
+     {
+      "ok": true,
+      "ms": 229.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 228.7,
+      "trace": {
+       "dll entered": 6.349,
+       "device start": 6.477,
+       "d3d11.dll loaded": 7.906,
+       "frame read": 10.606,
+       "window created": 13.963,
+       "window shown": 43.338,
+       "device ready": 201.118,
+       "frame uploaded": 208.925,
+       "swap chain ready": 213.141,
+       "first present returned": 214.789
+      }
+     },
+     {
+      "ok": true,
+      "ms": 236.5,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.02,
+      "screen_since_create_ms": 235.5,
+      "trace": {
+       "dll entered": 6.074,
+       "device start": 6.194,
+       "d3d11.dll loaded": 7.584,
+       "frame read": 10.339,
+       "window created": 11.902,
+       "window shown": 40.245,
+       "device ready": 201.638,
+       "frame uploaded": 210.395,
+       "swap chain ready": 214.656,
+       "first present returned": 216.136
+      }
+     },
+     {
+      "ok": true,
+      "ms": 234.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.94,
+      "screen_since_create_ms": 233.9,
+      "trace": {
+       "dll entered": 6.365,
+       "device start": 6.491,
+       "d3d11.dll loaded": 8.082,
+       "frame read": 10.507,
+       "window created": 13.682,
+       "window shown": 38.632,
+       "device ready": 203.954,
+       "frame uploaded": 212.33,
+       "swap chain ready": 216.315,
+       "first present returned": 217.627
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.91,
+      "screen_since_create_ms": 229.8,
+      "trace": {
+       "dll entered": 6.112,
+       "device start": 6.269,
+       "d3d11.dll loaded": 7.621,
+       "frame read": 11.846,
+       "window created": 13.243,
+       "window shown": 30.677,
+       "device ready": 198.389,
+       "frame uploaded": 206.456,
+       "swap chain ready": 211.187,
+       "first present returned": 212.758
+      }
+     },
+     {
+      "ok": true,
+      "ms": 229.3,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.88,
+      "screen_since_create_ms": 228.4,
+      "trace": {
+       "dll entered": 6.259,
+       "device start": 6.411,
+       "d3d11.dll loaded": 7.808,
+       "frame read": 10.304,
+       "window created": 12.088,
+       "window shown": 36.952,
+       "device ready": 203.608,
+       "frame uploaded": 213.333,
+       "swap chain ready": 217.746,
+       "first present returned": 219.078
+      }
+     },
+     {
+      "ok": true,
+      "ms": 238.7,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.07,
+      "screen_since_create_ms": 237.7,
+      "trace": {
+       "dll entered": 6.637,
+       "device start": 6.8,
+       "d3d11.dll loaded": 8.138,
+       "frame read": 10.93,
+       "window created": 15.0,
+       "window shown": 40.693,
+       "device ready": 210.165,
+       "frame uploaded": 217.656,
+       "swap chain ready": 222.878,
+       "first present returned": 224.685
+      }
+     },
+     {
+      "ok": true,
+      "ms": 221.9,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 0.92,
+      "screen_since_create_ms": 221.0,
+      "trace": {
+       "dll entered": 5.781,
+       "device start": 5.893,
+       "d3d11.dll loaded": 7.381,
+       "frame read": 9.936,
+       "window created": 12.91,
+       "window shown": 40.011,
+       "device ready": 197.533,
+       "frame uploaded": 205.099,
+       "swap chain ready": 209.018,
+       "first present returned": 210.357
+      }
+     },
+     {
+      "ok": true,
+      "ms": 230.6,
+      "video_area": [
+       320,
+       167,
+       1280,
+       720
+      ],
+      "timecode": [
+       0,
+       0
+      ],
+      "spawn_ms": 1.0,
+      "screen_since_create_ms": 229.6,
+      "trace": {
+       "dll entered": 6.299,
+       "device start": 6.424,
+       "d3d11.dll loaded": 7.914,
+       "frame read": 10.571,
+       "window created": 15.398,
+       "window shown": 39.946,
+       "device ready": 200.571,
+       "frame uploaded": 208.838,
+       "swap chain ready": 212.91,
+       "first present returned": 214.306
+      }
+     }
+    ],
+    "warmup": {
+     "ok": true,
+     "ms": 239.6,
+     "video_area": [
+      320,
+      167,
+      1280,
+      720
+     ],
+     "timecode": [
+      0,
+      0
+     ],
+     "spawn_ms": 0.93,
+     "screen_since_create_ms": 238.6,
+     "trace": {
+      "dll entered": 6.397,
+      "device start": 6.53,
+      "d3d11.dll loaded": 7.925,
+      "frame read": 10.547,
+      "window created": 13.002,
+      "window shown": 42.154,
+      "device ready": 205.686,
+      "frame uploaded": 214.389,
+      "swap chain ready": 218.973,
+      "first present returned": 220.379
+     }
+    },
+    "median_ms": 230.7,
+    "p90_ms": 238.7,
+    "n": 9,
+    "failed": 0,
+    "trace_median_ms": {
+     "dll entered": 6.3,
+     "window created": 13.7,
+     "window shown": 40.0,
+     "device start": 6.4,
+     "d3d11.dll loaded": 7.8,
+     "device ready": 201.6,
+     "frame read": 10.5,
+     "frame uploaded": 210.4,
+     "swap chain ready": 214.7,
+     "first present returned": 216.1
+    },
+    "device_create_median_ms": 195.4,
+    "screen_after_present_median_ms": 13.9,
+    "ratio_to_vlc": 0.357,
+    "gate": "pass"
+   }
+  }
+ },
+ "probe": {
+  "normal": {
+   "busy_ms": 0,
+   "samples": [
+    {
+     "pings": [
+      [
+       131.1,
+       12.92,
+       true
+      ],
+      [
+       150.6,
+       0.13,
+       true
+      ],
+      [
+       156.1,
+       0.2,
+       true
+      ],
+      [
+       161.6,
+       0.06,
+       true
+      ],
+      [
+       167.2,
+       0.07,
+       true
+      ],
+      [
+       173.4,
+       0.09,
+       true
+      ],
+      [
+       178.7,
+       0.09,
+       true
+      ],
+      [
+       184.3,
+       0.1,
+       true
+      ],
+      [
+       189.8,
+       0.22,
+       true
+      ],
+      [
+       196.0,
+       0.07,
+       true
+      ],
+      [
+       201.6,
+       0.07,
+       true
+      ],
+      [
+       207.0,
+       0.08,
+       true
+      ],
+      [
+       212.6,
+       0.08,
+       true
+      ],
+      [
+       218.7,
+       0.05,
+       true
+      ],
+      [
+       224.3,
+       0.12,
+       true
+      ],
+      [
+       230.0,
+       0.51,
+       true
+      ],
+      [
+       235.9,
+       0.08,
+       true
+      ],
+      [
+       242.1,
+       0.91,
+       true
+      ],
+      [
+       248.6,
+       0.07,
+       true
+      ],
+      [
+       254.3,
+       0.09,
+       true
+      ],
+      [
+       259.8,
+       0.1,
+       true
+      ],
+      [
+       266.4,
+       0.08,
+       true
+      ],
+      [
+       271.9,
+       0.05,
+       true
+      ],
+      [
+       277.5,
+       0.07,
+       true
+      ],
+      [
+       283.0,
+       0.07,
+       true
+      ],
+      [
+       288.8,
+       0.16,
+       true
+      ],
+      [
+       294.6,
+       0.07,
+       true
+      ],
+      [
+       300.0,
+       0.07,
+       true
+      ],
+      [
+       305.8,
+       0.06,
+       true
+      ],
+      [
+       312.3,
+       0.09,
+       true
+      ],
+      [
+       317.9,
+       0.12,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       144.0,
+       1.04
+      ],
+      [
+       167.2,
+       0.58
+      ],
+      [
+       190.0,
+       0.55
+      ],
+      [
+       212.7,
+       0.52
+      ],
+      [
+       236.0,
+       0.6
+      ],
+      [
+       259.9,
+       1.17
+      ],
+      [
+       283.1,
+       0.56
+      ],
+      [
+       305.8,
+       0.81
+      ]
+     ],
+     "space_posted_ms": 130.7,
+     "trace": {
+      "dll entered": 118.307,
+      "device start": 118.491,
+      "d3d11.dll loaded": 120.083,
+      "frame read": 121.186,
+      "window created": 126.63,
+      "window shown": 143.851,
+      "space": 143.979,
+      "Qt attached": 168.154,
+      "controls shown": 193.23,
+      "device ready": 313.574,
+      "frame uploaded": 317.542,
+      "swap chain ready": 321.214,
+      "first present returned": 322.654
+     },
+     "resize_ms": null,
+     "space_handled_ms": 143.979,
+     "redrawn_ms": null,
+     "esc_to_exit_ms": 70.0,
+     "exit_code": 0,
+     "ok": true
+    },
+    {
+     "pings": [
+      [
+       137.9,
+       18.67,
+       true
+      ],
+      [
+       161.9,
+       0.93,
+       true
+      ],
+      [
+       168.0,
+       0.17,
+       true
+      ],
+      [
+       173.5,
+       0.2,
+       true
+      ],
+      [
+       179.1,
+       0.1,
+       true
+      ],
+      [
+       185.1,
+       0.06,
+       true
+      ],
+      [
+       190.6,
+       0.07,
+       true
+      ],
+      [
+       196.5,
+       1.03,
+       true
+      ],
+      [
+       202.9,
+       0.06,
+       true
+      ],
+      [
+       208.9,
+       0.07,
+       true
+      ],
+      [
+       214.5,
+       0.28,
+       true
+      ],
+      [
+       220.1,
+       0.29,
+       true
+      ],
+      [
+       225.6,
+       0.25,
+       true
+      ],
+      [
+       232.8,
+       0.07,
+       true
+      ],
+      [
+       238.5,
+       0.24,
+       true
+      ],
+      [
+       244.6,
+       0.09,
+       true
+      ],
+      [
+       250.1,
+       0.08,
+       true
+      ],
+      [
+       256.7,
+       0.13,
+       true
+      ],
+      [
+       262.2,
+       0.13,
+       true
+      ],
+      [
+       268.3,
+       0.13,
+       true
+      ],
+      [
+       273.8,
+       0.95,
+       true
+      ],
+      [
+       281.8,
+       0.07,
+       true
+      ],
+      [
+       287.6,
+       0.1,
+       true
+      ],
+      [
+       293.2,
+       0.09,
+       true
+      ],
+      [
+       298.9,
+       0.06,
+       true
+      ],
+      [
+       305.0,
+       0.12,
+       true
+      ],
+      [
+       310.5,
+       0.12,
+       true
+      ],
+      [
+       316.0,
+       0.06,
+       true
+      ],
+      [
+       321.6,
+       0.06,
+       true
+      ],
+      [
+       327.6,
+       0.07,
+       true
+      ],
+      [
+       333.2,
+       0.1,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       156.5,
+       0.19
+      ],
+      [
+       179.2,
+       0.63
+      ],
+      [
+       203.0,
+       0.56
+      ],
+      [
+       225.9,
+       1.35
+      ],
+      [
+       250.2,
+       0.8
+      ],
+      [
+       274.7,
+       1.9
+      ],
+      [
+       299.0,
+       0.53
+      ],
+      [
+       321.7,
+       0.66
+      ]
+     ],
+     "space_posted_ms": 137.3,
+     "trace": {
+      "dll entered": 119.414,
+      "device start": 119.638,
+      "frame read": 120.818,
+      "d3d11.dll loaded": 121.235,
+      "window created": 134.832,
+      "window shown": 156.445,
+      "space": 156.71,
+      "Qt attached": 174.488,
+      "controls shown": 202.242,
+      "device ready": 325.202,
+      "frame uploaded": 328.88,
+      "swap chain ready": 332.373,
+      "first present returned": 333.811
+     },
+     "resize_ms": null,
+     "space_handled_ms": 156.71,
+     "redrawn_ms": null,
+     "esc_to_exit_ms": 70.4,
+     "exit_code": 0,
+     "ok": true
+    },
+    {
+     "pings": [
+      [
+       124.5,
+       24.01,
+       true
+      ],
+      [
+       154.3,
+       0.6,
+       true
+      ],
+      [
+       160.1,
+       0.16,
+       true
+      ],
+      [
+       165.7,
+       0.06,
+       true
+      ],
+      [
+       171.2,
+       1.05,
+       true
+      ],
+      [
+       178.7,
+       0.07,
+       true
+      ],
+      [
+       184.3,
+       0.12,
+       true
+      ],
+      [
+       190.0,
+       0.07,
+       true
+      ],
+      [
+       195.6,
+       0.07,
+       true
+      ],
+      [
+       201.4,
+       0.07,
+       true
+      ],
+      [
+       206.9,
+       0.06,
+       true
+      ],
+      [
+       212.5,
+       0.06,
+       true
+      ],
+      [
+       218.2,
+       0.05,
+       true
+      ],
+      [
+       224.0,
+       0.06,
+       true
+      ],
+      [
+       229.7,
+       0.06,
+       true
+      ],
+      [
+       235.2,
+       0.05,
+       true
+      ],
+      [
+       241.0,
+       0.36,
+       true
+      ],
+      [
+       248.3,
+       0.06,
+       true
+      ],
+      [
+       253.9,
+       0.06,
+       true
+      ],
+      [
+       259.8,
+       0.06,
+       true
+      ],
+      [
+       265.3,
+       0.07,
+       true
+      ],
+      [
+       272.0,
+       0.45,
+       true
+      ],
+      [
+       278.0,
+       0.08,
+       true
+      ],
+      [
+       283.5,
+       0.09,
+       true
+      ],
+      [
+       289.3,
+       0.07,
+       true
+      ],
+      [
+       295.3,
+       0.07,
+       true
+      ],
+      [
+       300.9,
+       0.07,
+       true
+      ],
+      [
+       306.4,
+       0.07,
+       true
+      ],
+      [
+       311.9,
+       0.11,
+       true
+      ],
+      [
+       317.9,
+       0.19,
+       true
+      ],
+      [
+       323.4,
+       0.06,
+       true
+      ],
+      [
+       328.8,
+       0.06,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       148.5,
+       0.36
+      ],
+      [
+       172.3,
+       1.05
+      ],
+      [
+       195.7,
+       0.54
+      ],
+      [
+       218.2,
+       0.52
+      ],
+      [
+       241.3,
+       1.63
+      ],
+      [
+       265.4,
+       0.76
+      ],
+      [
+       289.4,
+       0.54
+      ],
+      [
+       312.0,
+       0.57
+      ]
+     ],
+     "space_posted_ms": 124.1,
+     "trace": {
+      "dll entered": 114.862,
+      "device start": 115.07,
+      "frame read": 116.099,
+      "d3d11.dll loaded": 116.574,
+      "window created": 121.95,
+      "window shown": 148.371,
+      "space": 148.88,
+      "Qt attached": 169.803,
+      "controls shown": 197.643,
+      "device ready": 319.978,
+      "frame uploaded": 323.877,
+      "swap chain ready": 327.49,
+      "first present returned": 329.291
+     },
+     "resize_ms": null,
+     "space_handled_ms": 148.88,
+     "redrawn_ms": null,
+     "esc_to_exit_ms": 57.8,
+     "exit_code": 0,
+     "ok": true
+    },
+    {
+     "pings": [
+      [
+       128.8,
+       17.22,
+       true
+      ],
+      [
+       151.3,
+       0.15,
+       true
+      ],
+      [
+       157.1,
+       0.24,
+       true
+      ],
+      [
+       162.8,
+       0.05,
+       true
+      ],
+      [
+       168.1,
+       0.06,
+       true
+      ],
+      [
+       173.9,
+       0.2,
+       true
+      ],
+      [
+       179.7,
+       0.08,
+       true
+      ],
+      [
+       185.2,
+       0.1,
+       true
+      ],
+      [
+       190.7,
+       0.08,
+       true
+      ],
+      [
+       196.8,
+       0.08,
+       true
+      ],
+      [
+       202.4,
+       0.07,
+       true
+      ],
+      [
+       207.9,
+       0.06,
+       true
+      ],
+      [
+       213.5,
+       0.07,
+       true
+      ],
+      [
+       219.3,
+       0.07,
+       true
+      ],
+      [
+       224.9,
+       0.07,
+       true
+      ],
+      [
+       230.6,
+       0.57,
+       true
+      ],
+      [
+       236.5,
+       0.06,
+       true
+      ],
+      [
+       242.7,
+       0.06,
+       true
+      ],
+      [
+       248.2,
+       0.07,
+       true
+      ],
+      [
+       253.7,
+       0.07,
+       true
+      ],
+      [
+       259.3,
+       0.07,
+       true
+      ],
+      [
+       265.1,
+       0.05,
+       true
+      ],
+      [
+       270.8,
+       0.13,
+       true
+      ],
+      [
+       276.4,
+       0.09,
+       true
+      ],
+      [
+       282.1,
+       0.09,
+       true
+      ],
+      [
+       288.7,
+       0.11,
+       true
+      ],
+      [
+       294.2,
+       0.09,
+       true
+      ],
+      [
+       299.7,
+       0.08,
+       true
+      ],
+      [
+       305.2,
+       0.09,
+       true
+      ],
+      [
+       311.5,
+       0.07,
+       true
+      ],
+      [
+       317.3,
+       0.1,
+       true
+      ],
+      [
+       322.8,
+       0.15,
+       true
+      ],
+      [
+       328.3,
+       0.06,
+       true
+      ],
+      [
+       334.4,
+       0.08,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       146.0,
+       0.1
+      ],
+      [
+       168.1,
+       0.59
+      ],
+      [
+       190.8,
+       0.8
+      ],
+      [
+       213.5,
+       0.54
+      ],
+      [
+       236.5,
+       0.59
+      ],
+      [
+       259.4,
+       0.6
+      ],
+      [
+       282.2,
+       0.71
+      ],
+      [
+       305.3,
+       0.79
+      ],
+      [
+       328.4,
+       0.56
+      ]
+     ],
+     "space_posted_ms": 128.5,
+     "trace": {
+      "dll entered": 118.776,
+      "device start": 118.954,
+      "frame read": 120.062,
+      "d3d11.dll loaded": 120.44,
+      "window created": 125.598,
+      "window shown": 145.938,
+      "space": 146.03,
+      "Qt attached": 169.426,
+      "controls shown": 194.27,
+      "device ready": 323.418,
+      "frame uploaded": 327.205,
+      "swap chain ready": 332.403,
+      "first present returned": 333.845
+     },
+     "resize_ms": null,
+     "space_handled_ms": 146.03,
+     "redrawn_ms": null,
+     "esc_to_exit_ms": 60.6,
+     "exit_code": 0,
+     "ok": true
+    },
+    {
+     "pings": [
+      [
+       123.1,
+       17.66,
+       true
+      ],
+      [
+       146.1,
+       0.33,
+       true
+      ],
+      [
+       151.7,
+       0.45,
+       true
+      ],
+      [
+       157.4,
+       0.07,
+       true
+      ],
+      [
+       162.8,
+       0.06,
+       true
+      ],
+      [
+       168.9,
+       0.05,
+       true
+      ],
+      [
+       174.4,
+       0.09,
+       true
+      ],
+      [
+       180.3,
+       0.1,
+       true
+      ],
+      [
+       185.7,
+       0.06,
+       true
+      ],
+      [
+       191.9,
+       0.06,
+       true
+      ],
+      [
+       197.6,
+       0.06,
+       true
+      ],
+      [
+       203.1,
+       0.06,
+       true
+      ],
+      [
+       208.6,
+       0.31,
+       true
+      ],
+      [
+       214.7,
+       0.06,
+       true
+      ],
+      [
+       220.5,
+       0.05,
+       true
+      ],
+      [
+       226.0,
+       0.05,
+       true
+      ],
+      [
+       231.5,
+       0.06,
+       true
+      ],
+      [
+       237.4,
+       3.4,
+       true
+      ],
+      [
+       246.0,
+       0.09,
+       true
+      ],
+      [
+       251.5,
+       0.09,
+       true
+      ],
+      [
+       257.1,
+       0.06,
+       true
+      ],
+      [
+       263.2,
+       0.11,
+       true
+      ],
+      [
+       268.7,
+       0.09,
+       true
+      ],
+      [
+       274.5,
+       0.16,
+       true
+      ],
+      [
+       280.0,
+       0.06,
+       true
+      ],
+      [
+       286.3,
+       0.09,
+       true
+      ],
+      [
+       291.7,
+       0.09,
+       true
+      ],
+      [
+       297.5,
+       0.14,
+       true
+      ],
+      [
+       303.0,
+       0.07,
+       true
+      ],
+      [
+       309.0,
+       0.14,
+       true
+      ],
+      [
+       314.5,
+       0.07,
+       true
+      ],
+      [
+       320.0,
+       0.08,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       140.8,
+       0.14
+      ],
+      [
+       162.9,
+       0.48
+      ],
+      [
+       185.8,
+       0.84
+      ],
+      [
+       208.9,
+       0.52
+      ],
+      [
+       231.5,
+       0.54
+      ],
+      [
+       257.2,
+       0.54
+      ],
+      [
+       280.0,
+       0.51
+      ],
+      [
+       303.1,
+       0.62
+      ]
+     ],
+     "space_posted_ms": 122.8,
+     "trace": {
+      "dll entered": 115.688,
+      "device start": 115.846,
+      "d3d11.dll loaded": 117.195,
+      "frame read": 118.381,
+      "window created": 120.648,
+      "window shown": 140.675,
+      "space": 140.882,
+      "Qt attached": 163.773,
+      "controls shown": 186.886,
+      "device ready": 310.936,
+      "frame uploaded": 314.557,
+      "swap chain ready": 318.003,
+      "first present returned": 319.35
+     },
+     "resize_ms": null,
+     "space_handled_ms": 140.882,
+     "redrawn_ms": null,
+     "esc_to_exit_ms": 58.5,
+     "exit_code": 0,
+     "ok": true
+    }
+   ],
+   "pings": 160,
+   "pings_failed": 0,
+   "ping_ms_while_host_busy_or_importing": {
+    "median": 0.15,
+    "max": 0.93,
+    "n": 18
+   },
+   "ping_ms_before_first_present": {
+    "median": 0.08,
+    "max": 24.01,
+    "n": 158
+   },
+   "move_ms_while_host_busy_or_importing": {
+    "median": 0.42,
+    "max": 1.04,
+    "n": 8
+   },
+   "space_lag_ms": [
+    13.3,
+    19.4,
+    24.8,
+    17.5,
+    18.1
+   ],
+   "space_handled_while_host_busy": 5,
+   "redrawn_after_resize_ms": [],
+   "redrawn_while_host_busy": 0,
+   "esc_to_exit_ms": [
+    70.0,
+    70.4,
+    57.8,
+    60.6,
+    58.5
+   ],
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "runs_ok": 5
+  },
+  "busy_1000_ms": {
+   "busy_ms": 1000,
+   "samples": [
+    {
+     "pings": [
+      [
+       128.4,
+       19.08,
+       true
+      ],
+      [
+       152.9,
+       0.21,
+       true
+      ],
+      [
+       158.5,
+       0.11,
+       true
+      ],
+      [
+       164.0,
+       0.08,
+       true
+      ],
+      [
+       169.6,
+       0.1,
+       true
+      ],
+      [
+       176.1,
+       0.06,
+       true
+      ],
+      [
+       181.7,
+       0.09,
+       true
+      ],
+      [
+       187.3,
+       0.09,
+       true
+      ],
+      [
+       192.8,
+       0.1,
+       true
+      ],
+      [
+       199.3,
+       0.1,
+       true
+      ],
+      [
+       204.8,
+       0.06,
+       true
+      ],
+      [
+       210.3,
+       0.06,
+       true
+      ],
+      [
+       215.8,
+       0.05,
+       true
+      ],
+      [
+       222.1,
+       0.06,
+       true
+      ],
+      [
+       227.6,
+       0.11,
+       true
+      ],
+      [
+       233.1,
+       0.06,
+       true
+      ],
+      [
+       238.8,
+       0.06,
+       true
+      ],
+      [
+       244.6,
+       0.06,
+       true
+      ],
+      [
+       250.4,
+       0.06,
+       true
+      ],
+      [
+       255.7,
+       0.08,
+       true
+      ],
+      [
+       261.6,
+       0.08,
+       true
+      ],
+      [
+       267.7,
+       0.06,
+       true
+      ],
+      [
+       273.4,
+       0.06,
+       true
+      ],
+      [
+       278.8,
+       0.07,
+       true
+      ],
+      [
+       284.3,
+       0.06,
+       true
+      ],
+      [
+       290.1,
+       0.15,
+       true
+      ],
+      [
+       295.7,
+       0.06,
+       true
+      ],
+      [
+       301.5,
+       0.07,
+       true
+      ],
+      [
+       307.0,
+       0.09,
+       true
+      ],
+      [
+       313.1,
+       0.08,
+       true
+      ],
+      [
+       318.7,
+       0.11,
+       true
+      ],
+      [
+       324.6,
+       0.11,
+       true
+      ],
+      [
+       330.7,
+       0.12,
+       true
+      ],
+      [
+       337.3,
+       0.09,
+       true
+      ],
+      [
+       343.0,
+       0.06,
+       true
+      ],
+      [
+       350.1,
+       0.06,
+       true
+      ],
+      [
+       355.5,
+       0.06,
+       true
+      ],
+      [
+       361.8,
+       0.06,
+       true
+      ],
+      [
+       367.6,
+       0.1,
+       true
+      ],
+      [
+       373.4,
+       0.11,
+       true
+      ],
+      [
+       378.9,
+       0.06,
+       true
+      ],
+      [
+       385.1,
+       0.11,
+       true
+      ],
+      [
+       390.9,
+       0.11,
+       true
+      ],
+      [
+       396.8,
+       0.06,
+       true
+      ],
+      [
+       402.2,
+       0.07,
+       true
+      ],
+      [
+       408.2,
+       0.06,
+       true
+      ],
+      [
+       413.8,
+       0.06,
+       true
+      ],
+      [
+       419.5,
+       0.08,
+       true
+      ],
+      [
+       425.5,
+       0.06,
+       true
+      ],
+      [
+       431.9,
+       0.06,
+       true
+      ],
+      [
+       437.5,
+       0.07,
+       true
+      ],
+      [
+       442.9,
+       0.06,
+       true
+      ],
+      [
+       448.6,
+       0.06,
+       true
+      ],
+      [
+       456.2,
+       0.05,
+       true
+      ],
+      [
+       462.1,
+       0.08,
+       true
+      ],
+      [
+       467.8,
+       0.06,
+       true
+      ],
+      [
+       473.3,
+       0.06,
+       true
+      ],
+      [
+       479.6,
+       0.05,
+       true
+      ],
+      [
+       485.4,
+       0.07,
+       true
+      ],
+      [
+       490.9,
+       0.06,
+       true
+      ],
+      [
+       496.6,
+       0.13,
+       true
+      ],
+      [
+       503.6,
+       0.06,
+       true
+      ],
+      [
+       509.3,
+       0.08,
+       true
+      ],
+      [
+       514.9,
+       0.06,
+       true
+      ],
+      [
+       520.5,
+       0.05,
+       true
+      ],
+      [
+       526.6,
+       0.06,
+       true
+      ],
+      [
+       532.3,
+       0.06,
+       true
+      ],
+      [
+       538.1,
+       0.06,
+       true
+      ],
+      [
+       543.6,
+       0.08,
+       true
+      ],
+      [
+       549.6,
+       0.05,
+       true
+      ],
+      [
+       555.1,
+       0.06,
+       true
+      ],
+      [
+       561.0,
+       0.08,
+       true
+      ],
+      [
+       566.4,
+       0.09,
+       true
+      ],
+      [
+       572.9,
+       0.08,
+       true
+      ],
+      [
+       578.5,
+       0.06,
+       true
+      ],
+      [
+       584.0,
+       0.06,
+       true
+      ],
+      [
+       589.6,
+       0.07,
+       true
+      ],
+      [
+       596.1,
+       0.04,
+       true
+      ],
+      [
+       601.6,
+       0.07,
+       true
+      ],
+      [
+       607.1,
+       0.06,
+       true
+      ],
+      [
+       612.6,
+       0.09,
+       true
+      ],
+      [
+       619.2,
+       0.07,
+       true
+      ],
+      [
+       624.6,
+       0.07,
+       true
+      ],
+      [
+       630.2,
+       0.06,
+       true
+      ],
+      [
+       635.8,
+       0.12,
+       true
+      ],
+      [
+       642.3,
+       0.06,
+       true
+      ],
+      [
+       647.8,
+       0.08,
+       true
+      ],
+      [
+       653.3,
+       0.08,
+       true
+      ],
+      [
+       659.0,
+       0.08,
+       true
+      ],
+      [
+       665.6,
+       0.06,
+       true
+      ],
+      [
+       671.4,
+       0.1,
+       true
+      ],
+      [
+       677.3,
+       0.11,
+       true
+      ],
+      [
+       683.1,
+       0.07,
+       true
+      ],
+      [
+       689.5,
+       0.2,
+       true
+      ],
+      [
+       695.0,
+       0.07,
+       true
+      ],
+      [
+       700.6,
+       0.11,
+       true
+      ],
+      [
+       706.5,
+       0.1,
+       true
+      ],
+      [
+       713.0,
+       0.72,
+       true
+      ],
+      [
+       719.1,
+       0.06,
+       true
+      ],
+      [
+       725.1,
+       0.07,
+       true
+      ],
+      [
+       730.7,
+       0.08,
+       true
+      ],
+      [
+       736.7,
+       0.11,
+       true
+      ],
+      [
+       742.6,
+       0.09,
+       true
+      ],
+      [
+       748.2,
+       0.07,
+       true
+      ],
+      [
+       753.7,
+       0.07,
+       true
+      ],
+      [
+       759.6,
+       0.08,
+       true
+      ],
+      [
+       765.4,
+       0.09,
+       true
+      ],
+      [
+       771.5,
+       0.08,
+       true
+      ],
+      [
+       777.3,
+       0.06,
+       true
+      ],
+      [
+       783.2,
+       0.09,
+       true
+      ],
+      [
+       788.8,
+       0.06,
+       true
+      ],
+      [
+       794.6,
+       0.13,
+       true
+      ],
+      [
+       800.2,
+       0.08,
+       true
+      ],
+      [
+       806.6,
+       0.06,
+       true
+      ],
+      [
+       812.2,
+       0.08,
+       true
+      ],
+      [
+       818.1,
+       0.06,
+       true
+      ],
+      [
+       823.9,
+       0.07,
+       true
+      ],
+      [
+       830.6,
+       0.08,
+       true
+      ],
+      [
+       836.6,
+       0.05,
+       true
+      ],
+      [
+       842.1,
+       0.07,
+       true
+      ],
+      [
+       848.2,
+       0.06,
+       true
+      ],
+      [
+       854.5,
+       0.06,
+       true
+      ],
+      [
+       860.0,
+       0.06,
+       true
+      ],
+      [
+       865.6,
+       0.09,
+       true
+      ],
+      [
+       871.0,
+       0.07,
+       true
+      ],
+      [
+       877.0,
+       0.06,
+       true
+      ],
+      [
+       882.6,
+       0.06,
+       true
+      ],
+      [
+       888.4,
+       0.09,
+       true
+      ],
+      [
+       894.0,
+       0.07,
+       true
+      ],
+      [
+       900.0,
+       0.07,
+       true
+      ],
+      [
+       905.9,
+       0.11,
+       true
+      ],
+      [
+       911.5,
+       0.07,
+       true
+      ],
+      [
+       917.0,
+       0.07,
+       true
+      ],
+      [
+       923.1,
+       0.06,
+       true
+      ],
+      [
+       928.6,
+       0.06,
+       true
+      ],
+      [
+       934.1,
+       0.07,
+       true
+      ],
+      [
+       939.6,
+       0.08,
+       true
+      ],
+      [
+       946.0,
+       0.06,
+       true
+      ],
+      [
+       951.7,
+       0.06,
+       true
+      ],
+      [
+       957.4,
+       0.1,
+       true
+      ],
+      [
+       963.0,
+       0.05,
+       true
+      ],
+      [
+       969.2,
+       0.1,
+       true
+      ],
+      [
+       975.0,
+       0.09,
+       true
+      ],
+      [
+       980.9,
+       0.07,
+       true
+      ],
+      [
+       986.5,
+       0.1,
+       true
+      ],
+      [
+       992.6,
+       0.08,
+       true
+      ],
+      [
+       998.4,
+       0.09,
+       true
+      ],
+      [
+       1004.2,
+       0.09,
+       true
+      ],
+      [
+       1009.8,
+       0.1,
+       true
+      ],
+      [
+       1016.3,
+       0.09,
+       true
+      ],
+      [
+       1021.9,
+       0.07,
+       true
+      ],
+      [
+       1027.4,
+       0.11,
+       true
+      ],
+      [
+       1032.8,
+       0.06,
+       true
+      ],
+      [
+       1039.2,
+       0.11,
+       true
+      ],
+      [
+       1045.1,
+       0.11,
+       true
+      ],
+      [
+       1050.7,
+       0.05,
+       true
+      ],
+      [
+       1056.3,
+       0.06,
+       true
+      ],
+      [
+       1062.6,
+       0.06,
+       true
+      ],
+      [
+       1068.5,
+       0.06,
+       true
+      ],
+      [
+       1074.0,
+       0.09,
+       true
+      ],
+      [
+       1079.5,
+       0.05,
+       true
+      ],
+      [
+       1085.5,
+       0.05,
+       true
+      ],
+      [
+       1091.1,
+       0.05,
+       true
+      ],
+      [
+       1096.7,
+       0.07,
+       true
+      ],
+      [
+       1102.2,
+       0.06,
+       true
+      ],
+      [
+       1108.7,
+       0.1,
+       true
+      ],
+      [
+       1114.3,
+       0.06,
+       true
+      ],
+      [
+       1119.8,
+       0.07,
+       true
+      ],
+      [
+       1125.9,
+       0.09,
+       true
+      ],
+      [
+       1133.2,
+       0.06,
+       true
+      ],
+      [
+       1138.7,
+       0.07,
+       true
+      ],
+      [
+       1144.2,
+       0.06,
+       true
+      ],
+      [
+       1149.6,
+       0.14,
+       true
+      ],
+      [
+       1155.7,
+       0.07,
+       true
+      ],
+      [
+       1161.6,
+       0.05,
+       true
+      ],
+      [
+       1167.6,
+       0.08,
+       true
+      ],
+      [
+       1173.4,
+       0.79,
+       true
+      ],
+      [
+       1180.6,
+       0.06,
+       true
+      ],
+      [
+       1186.1,
+       0.07,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       147.5,
+       0.11
+      ],
+      [
+       169.7,
+       0.81
+      ],
+      [
+       192.9,
+       0.8
+      ],
+      [
+       215.9,
+       0.54
+      ],
+      [
+       238.9,
+       0.53
+      ],
+      [
+       261.7,
+       0.54
+      ],
+      [
+       284.4,
+       0.54
+      ],
+      [
+       307.1,
+       0.77
+      ],
+      [
+       330.8,
+       0.97
+      ],
+      [
+       355.6,
+       0.88
+      ],
+      [
+       379.0,
+       0.72
+      ],
+      [
+       402.3,
+       0.6
+      ],
+      [
+       425.6,
+       0.81
+      ],
+      [
+       448.7,
+       2.11
+      ],
+      [
+       473.3,
+       0.79
+      ],
+      [
+       496.7,
+       0.97
+      ],
+      [
+       520.5,
+       0.53
+      ],
+      [
+       543.7,
+       0.58
+      ],
+      [
+       566.5,
+       0.64
+      ],
+      [
+       589.7,
+       0.55
+      ],
+      [
+       612.7,
+       0.77
+      ],
+      [
+       635.9,
+       0.56
+      ],
+      [
+       659.1,
+       0.85
+      ],
+      [
+       683.2,
+       0.81
+      ],
+      [
+       706.6,
+       0.56
+      ],
+      [
+       730.8,
+       0.6
+      ],
+      [
+       753.8,
+       0.54
+      ],
+      [
+       777.4,
+       0.52
+      ],
+      [
+       800.3,
+       0.89
+      ],
+      [
+       824.0,
+       0.83
+      ],
+      [
+       848.2,
+       0.67
+      ],
+      [
+       871.1,
+       0.55
+      ],
+      [
+       894.1,
+       0.57
+      ],
+      [
+       917.0,
+       0.53
+      ],
+      [
+       939.7,
+       0.53
+      ],
+      [
+       963.1,
+       0.53
+      ],
+      [
+       986.6,
+       0.51
+      ],
+      [
+       1009.9,
+       0.62
+      ],
+      [
+       1032.9,
+       0.56
+      ],
+      [
+       1056.3,
+       0.53
+      ],
+      [
+       1079.6,
+       0.55
+      ],
+      [
+       1102.2,
+       0.89
+      ],
+      [
+       1126.0,
+       1.47
+      ],
+      [
+       1149.8,
+       0.59
+      ],
+      [
+       1174.2,
+       0.71
+      ]
+     ],
+     "space_posted_ms": 128.2,
+     "trace": {
+      "dll entered": 120.683,
+      "busy start": 120.845,
+      "device start": 120.866,
+      "frame read": 122.0,
+      "d3d11.dll loaded": 122.362,
+      "window created": 125.771,
+      "window shown": 147.43,
+      "space": 147.57,
+      "device ready": 315.968,
+      "frame uploaded": 319.547,
+      "swap chain ready": 323.683,
+      "first present returned": 325.133,
+      "redrawn 1440x810": 346.43,
+      "busy end": 1120.858,
+      "Qt attached": 1162.898,
+      "controls shown": 1189.563
+     },
+     "resize_ms": 343.2,
+     "space_handled_ms": 147.57,
+     "redrawn_ms": 346.43,
+     "esc_to_exit_ms": 62.2,
+     "exit_code": 0,
+     "ok": true
+    },
+    {
+     "pings": [
+      [
+       133.3,
+       17.61,
+       true
+      ],
+      [
+       156.2,
+       0.53,
+       true
+      ],
+      [
+       161.9,
+       0.07,
+       true
+      ],
+      [
+       167.8,
+       0.09,
+       true
+      ],
+      [
+       173.4,
+       0.1,
+       true
+      ],
+      [
+       180.0,
+       0.13,
+       true
+      ],
+      [
+       185.3,
+       0.07,
+       true
+      ],
+      [
+       190.9,
+       0.07,
+       true
+      ],
+      [
+       196.4,
+       0.59,
+       true
+      ],
+      [
+       203.0,
+       0.08,
+       true
+      ],
+      [
+       208.5,
+       0.06,
+       true
+      ],
+      [
+       214.0,
+       0.06,
+       true
+      ],
+      [
+       219.5,
+       0.07,
+       true
+      ],
+      [
+       225.7,
+       0.98,
+       true
+      ],
+      [
+       232.1,
+       0.07,
+       true
+      ],
+      [
+       237.5,
+       0.06,
+       true
+      ],
+      [
+       243.2,
+       0.12,
+       true
+      ],
+      [
+       249.7,
+       0.07,
+       true
+      ],
+      [
+       255.2,
+       0.06,
+       true
+      ],
+      [
+       261.7,
+       0.07,
+       true
+      ],
+      [
+       267.5,
+       0.07,
+       true
+      ],
+      [
+       273.5,
+       0.77,
+       true
+      ],
+      [
+       280.0,
+       0.08,
+       true
+      ],
+      [
+       285.5,
+       0.06,
+       true
+      ],
+      [
+       291.0,
+       0.07,
+       true
+      ],
+      [
+       296.8,
+       0.06,
+       true
+      ],
+      [
+       302.4,
+       0.07,
+       true
+      ],
+      [
+       308.0,
+       0.08,
+       true
+      ],
+      [
+       313.8,
+       0.06,
+       true
+      ],
+      [
+       319.6,
+       0.06,
+       true
+      ],
+      [
+       325.1,
+       0.06,
+       true
+      ],
+      [
+       330.7,
+       0.07,
+       true
+      ],
+      [
+       336.2,
+       0.09,
+       true
+      ],
+      [
+       342.6,
+       0.09,
+       true
+      ],
+      [
+       348.0,
+       0.06,
+       true
+      ],
+      [
+       355.3,
+       0.14,
+       true
+      ],
+      [
+       361.0,
+       0.13,
+       true
+      ],
+      [
+       367.5,
+       0.11,
+       true
+      ],
+      [
+       373.6,
+       0.08,
+       true
+      ],
+      [
+       379.6,
+       0.08,
+       true
+      ],
+      [
+       385.5,
+       0.12,
+       true
+      ],
+      [
+       392.0,
+       0.08,
+       true
+      ],
+      [
+       397.6,
+       0.06,
+       true
+      ],
+      [
+       403.1,
+       0.06,
+       true
+      ],
+      [
+       408.6,
+       0.06,
+       true
+      ],
+      [
+       414.7,
+       0.07,
+       true
+      ],
+      [
+       420.2,
+       0.06,
+       true
+      ],
+      [
+       425.7,
+       0.06,
+       true
+      ],
+      [
+       431.6,
+       0.08,
+       true
+      ],
+      [
+       437.9,
+       0.08,
+       true
+      ],
+      [
+       443.6,
+       0.08,
+       true
+      ],
+      [
+       449.2,
+       0.06,
+       true
+      ],
+      [
+       455.0,
+       0.08,
+       true
+      ],
+      [
+       461.7,
+       0.06,
+       true
+      ],
+      [
+       467.2,
+       0.06,
+       true
+      ],
+      [
+       472.8,
+       0.08,
+       true
+      ],
+      [
+       478.2,
+       0.07,
+       true
+      ],
+      [
+       484.4,
+       0.09,
+       true
+      ],
+      [
+       490.0,
+       0.06,
+       true
+      ],
+      [
+       495.5,
+       0.06,
+       true
+      ],
+      [
+       501.0,
+       0.05,
+       true
+      ],
+      [
+       506.9,
+       0.06,
+       true
+      ],
+      [
+       512.6,
+       0.05,
+       true
+      ],
+      [
+       518.2,
+       0.06,
+       true
+      ],
+      [
+       523.7,
+       0.06,
+       true
+      ],
+      [
+       529.7,
+       0.06,
+       true
+      ],
+      [
+       535.2,
+       0.06,
+       true
+      ],
+      [
+       540.7,
+       0.07,
+       true
+      ],
+      [
+       546.3,
+       0.09,
+       true
+      ],
+      [
+       552.8,
+       0.05,
+       true
+      ],
+      [
+       558.2,
+       0.05,
+       true
+      ],
+      [
+       563.8,
+       0.18,
+       true
+      ],
+      [
+       569.8,
+       0.06,
+       true
+      ],
+      [
+       575.8,
+       0.09,
+       true
+      ],
+      [
+       581.5,
+       0.15,
+       true
+      ],
+      [
+       587.5,
+       0.08,
+       true
+      ],
+      [
+       593.2,
+       0.06,
+       true
+      ],
+      [
+       599.5,
+       0.1,
+       true
+      ],
+      [
+       605.2,
+       0.05,
+       true
+      ],
+      [
+       610.7,
+       0.07,
+       true
+      ],
+      [
+       616.2,
+       0.1,
+       true
+      ],
+      [
+       622.8,
+       0.11,
+       true
+      ],
+      [
+       628.7,
+       0.07,
+       true
+      ],
+      [
+       634.4,
+       0.05,
+       true
+      ],
+      [
+       639.7,
+       0.06,
+       true
+      ],
+      [
+       646.4,
+       0.12,
+       true
+      ],
+      [
+       652.1,
+       0.1,
+       true
+      ],
+      [
+       658.1,
+       0.07,
+       true
+      ],
+      [
+       663.4,
+       0.07,
+       true
+      ],
+      [
+       670.0,
+       0.08,
+       true
+      ],
+      [
+       675.6,
+       0.1,
+       true
+      ],
+      [
+       681.7,
+       0.06,
+       true
+      ],
+      [
+       687.6,
+       1.06,
+       true
+      ],
+      [
+       695.8,
+       0.08,
+       true
+      ],
+      [
+       701.5,
+       0.06,
+       true
+      ],
+      [
+       707.3,
+       0.06,
+       true
+      ],
+      [
+       712.8,
+       0.06,
+       true
+      ],
+      [
+       719.2,
+       0.17,
+       true
+      ],
+      [
+       724.7,
+       0.05,
+       true
+      ],
+      [
+       730.2,
+       0.06,
+       true
+      ],
+      [
+       735.9,
+       0.09,
+       true
+      ],
+      [
+       742.0,
+       0.06,
+       true
+      ],
+      [
+       747.7,
+       0.08,
+       true
+      ],
+      [
+       753.5,
+       0.06,
+       true
+      ],
+      [
+       759.1,
+       0.05,
+       true
+      ],
+      [
+       765.0,
+       0.15,
+       true
+      ],
+      [
+       770.7,
+       0.05,
+       true
+      ],
+      [
+       776.3,
+       0.1,
+       true
+      ],
+      [
+       782.2,
+       0.09,
+       true
+      ],
+      [
+       788.1,
+       0.06,
+       true
+      ],
+      [
+       794.0,
+       0.09,
+       true
+      ],
+      [
+       799.5,
+       0.08,
+       true
+      ],
+      [
+       805.1,
+       0.07,
+       true
+      ],
+      [
+       811.1,
+       0.58,
+       true
+      ],
+      [
+       817.0,
+       0.06,
+       true
+      ],
+      [
+       822.9,
+       0.07,
+       true
+      ],
+      [
+       828.6,
+       0.09,
+       true
+      ],
+      [
+       835.1,
+       0.05,
+       true
+      ],
+      [
+       840.5,
+       0.06,
+       true
+      ],
+      [
+       846.0,
+       0.12,
+       true
+      ],
+      [
+       851.5,
+       0.06,
+       true
+      ],
+      [
+       858.1,
+       0.07,
+       true
+      ],
+      [
+       863.6,
+       0.06,
+       true
+      ],
+      [
+       869.1,
+       0.09,
+       true
+      ],
+      [
+       874.8,
+       0.09,
+       true
+      ],
+      [
+       881.2,
+       0.05,
+       true
+      ],
+      [
+       887.0,
+       0.11,
+       true
+      ],
+      [
+       892.5,
+       0.06,
+       true
+      ],
+      [
+       898.1,
+       0.09,
+       true
+      ],
+      [
+       904.5,
+       0.08,
+       true
+      ],
+      [
+       910.2,
+       0.06,
+       true
+      ],
+      [
+       915.8,
+       0.12,
+       true
+      ],
+      [
+       921.7,
+       0.06,
+       true
+      ],
+      [
+       927.7,
+       0.07,
+       true
+      ],
+      [
+       933.2,
+       0.06,
+       true
+      ],
+      [
+       938.7,
+       0.06,
+       true
+      ],
+      [
+       944.3,
+       0.07,
+       true
+      ],
+      [
+       950.3,
+       0.05,
+       true
+      ],
+      [
+       955.7,
+       0.07,
+       true
+      ],
+      [
+       961.6,
+       0.06,
+       true
+      ],
+      [
+       967.2,
+       0.07,
+       true
+      ],
+      [
+       973.4,
+       0.09,
+       true
+      ],
+      [
+       979.0,
+       0.06,
+       true
+      ],
+      [
+       984.7,
+       0.08,
+       true
+      ],
+      [
+       990.6,
+       0.06,
+       true
+      ],
+      [
+       996.7,
+       0.51,
+       true
+      ],
+      [
+       1002.8,
+       0.06,
+       true
+      ],
+      [
+       1008.4,
+       0.07,
+       true
+      ],
+      [
+       1013.9,
+       0.06,
+       true
+      ],
+      [
+       1019.9,
+       0.06,
+       true
+      ],
+      [
+       1025.6,
+       0.07,
+       true
+      ],
+      [
+       1031.7,
+       0.06,
+       true
+      ],
+      [
+       1037.1,
+       0.06,
+       true
+      ],
+      [
+       1043.1,
+       0.56,
+       true
+      ],
+      [
+       1049.3,
+       0.1,
+       true
+      ],
+      [
+       1054.9,
+       0.11,
+       true
+      ],
+      [
+       1060.3,
+       0.09,
+       true
+      ],
+      [
+       1066.3,
+       0.08,
+       true
+      ],
+      [
+       1072.3,
+       0.06,
+       true
+      ],
+      [
+       1078.2,
+       0.07,
+       true
+      ],
+      [
+       1083.7,
+       0.06,
+       true
+      ],
+      [
+       1089.9,
+       0.62,
+       true
+      ],
+      [
+       1096.3,
+       0.07,
+       true
+      ],
+      [
+       1101.8,
+       0.06,
+       true
+      ],
+      [
+       1107.3,
+       0.11,
+       true
+      ],
+      [
+       1113.5,
+       0.09,
+       true
+      ],
+      [
+       1119.0,
+       0.06,
+       true
+      ],
+      [
+       1124.7,
+       0.1,
+       true
+      ],
+      [
+       1130.6,
+       0.14,
+       true
+      ],
+      [
+       1137.0,
+       0.5,
+       true
+      ],
+      [
+       1142.8,
+       0.06,
+       true
+      ],
+      [
+       1148.5,
+       0.11,
+       true
+      ],
+      [
+       1154.4,
+       0.23,
+       true
+      ],
+      [
+       1160.9,
+       0.35,
+       true
+      ],
+      [
+       1166.9,
+       0.37,
+       true
+      ],
+      [
+       1173.0,
+       0.24,
+       true
+      ],
+      [
+       1179.0,
+       0.08,
+       true
+      ],
+      [
+       1185.1,
+       0.09,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       150.9,
+       0.1
+      ],
+      [
+       173.5,
+       0.76
+      ],
+      [
+       197.0,
+       0.59
+      ],
+      [
+       219.6,
+       0.51
+      ],
+      [
+       243.3,
+       0.74
+      ],
+      [
+       267.5,
+       0.52
+      ],
+      [
+       291.0,
+       0.62
+      ],
+      [
+       313.8,
+       0.59
+      ],
+      [
+       336.3,
+       0.57
+      ],
+      [
+       361.1,
+       0.62
+      ],
+      [
+       385.7,
+       0.81
+      ],
+      [
+       408.7,
+       0.55
+      ],
+      [
+       431.6,
+       0.54
+      ],
+      [
+       455.1,
+       0.9
+      ],
+      [
+       478.3,
+       0.61
+      ],
+      [
+       501.0,
+       0.57
+      ],
+      [
+       523.7,
+       0.55
+      ],
+      [
+       546.4,
+       0.56
+      ],
+      [
+       569.9,
+       0.54
+      ],
+      [
+       593.3,
+       0.6
+      ],
+      [
+       616.3,
+       0.81
+      ],
+      [
+       639.8,
+       0.98
+      ],
+      [
+       663.5,
+       0.74
+      ],
+      [
+       688.7,
+       1.2
+      ],
+      [
+       712.9,
+       0.62
+      ],
+      [
+       736.0,
+       0.6
+      ],
+      [
+       759.1,
+       0.55
+      ],
+      [
+       782.3,
+       0.53
+      ],
+      [
+       805.1,
+       0.52
+      ],
+      [
+       828.7,
+       0.6
+      ],
+      [
+       851.6,
+       0.77
+      ],
+      [
+       874.9,
+       0.62
+      ],
+      [
+       898.1,
+       0.59
+      ],
+      [
+       921.8,
+       0.51
+      ],
+      [
+       944.4,
+       0.51
+      ],
+      [
+       967.3,
+       0.52
+      ],
+      [
+       990.7,
+       0.51
+      ],
+      [
+       1014.0,
+       0.51
+      ],
+      [
+       1037.1,
+       0.52
+      ],
+      [
+       1060.4,
+       0.53
+      ],
+      [
+       1083.8,
+       0.53
+      ],
+      [
+       1107.5,
+       0.53
+      ],
+      [
+       1130.7,
+       0.63
+      ],
+      [
+       1154.6,
+       0.53
+      ],
+      [
+       1179.1,
+       0.55
+      ]
+     ],
+     "space_posted_ms": 132.9,
+     "trace": {
+      "dll entered": 122.616,
+      "busy start": 122.766,
+      "device start": 122.789,
+      "frame read": 123.894,
+      "d3d11.dll loaded": 124.251,
+      "window created": 129.826,
+      "window shown": 150.835,
+      "space": 151.021,
+      "device ready": 328.013,
+      "frame uploaded": 332.416,
+      "swap chain ready": 336.824,
+      "first present returned": 338.422,
+      "redrawn 1440x810": 351.586,
+      "busy end": 1122.781,
+      "Qt attached": 1164.077,
+      "controls shown": 1188.526
+     },
+     "resize_ms": 348.2,
+     "space_handled_ms": 151.021,
+     "redrawn_ms": 351.586,
+     "esc_to_exit_ms": 61.5,
+     "exit_code": 0,
+     "ok": true
+    },
+    {
+     "pings": [
+      [
+       130.2,
+       19.52,
+       true
+      ],
+      [
+       155.3,
+       1.64,
+       true
+      ],
+      [
+       162.2,
+       0.05,
+       true
+      ],
+      [
+       168.0,
+       0.07,
+       true
+      ],
+      [
+       173.7,
+       0.08,
+       true
+      ],
+      [
+       180.0,
+       0.07,
+       true
+      ],
+      [
+       185.6,
+       0.17,
+       true
+      ],
+      [
+       191.5,
+       0.09,
+       true
+      ],
+      [
+       197.2,
+       0.07,
+       true
+      ],
+      [
+       203.7,
+       0.08,
+       true
+      ],
+      [
+       209.1,
+       0.08,
+       true
+      ],
+      [
+       214.7,
+       0.08,
+       true
+      ],
+      [
+       220.6,
+       0.07,
+       true
+      ],
+      [
+       226.9,
+       0.05,
+       true
+      ],
+      [
+       232.5,
+       0.43,
+       true
+      ],
+      [
+       238.3,
+       0.05,
+       true
+      ],
+      [
+       244.2,
+       0.08,
+       true
+      ],
+      [
+       250.5,
+       0.08,
+       true
+      ],
+      [
+       256.0,
+       0.08,
+       true
+      ],
+      [
+       261.5,
+       0.07,
+       true
+      ],
+      [
+       267.1,
+       0.06,
+       true
+      ],
+      [
+       272.9,
+       0.05,
+       true
+      ],
+      [
+       278.3,
+       0.09,
+       true
+      ],
+      [
+       283.9,
+       0.06,
+       true
+      ],
+      [
+       289.4,
+       0.06,
+       true
+      ],
+      [
+       295.4,
+       0.34,
+       true
+      ],
+      [
+       301.0,
+       0.08,
+       true
+      ],
+      [
+       306.5,
+       0.09,
+       true
+      ],
+      [
+       312.1,
+       0.09,
+       true
+      ],
+      [
+       318.4,
+       0.08,
+       true
+      ],
+      [
+       323.9,
+       0.07,
+       true
+      ],
+      [
+       329.9,
+       0.08,
+       true
+      ],
+      [
+       335.7,
+       0.14,
+       true
+      ],
+      [
+       342.1,
+       0.06,
+       true
+      ],
+      [
+       347.8,
+       0.08,
+       true
+      ],
+      [
+       355.5,
+       0.09,
+       true
+      ],
+      [
+       361.3,
+       0.06,
+       true
+      ],
+      [
+       367.8,
+       0.07,
+       true
+      ],
+      [
+       373.6,
+       0.12,
+       true
+      ],
+      [
+       379.0,
+       0.09,
+       true
+      ],
+      [
+       384.7,
+       0.1,
+       true
+      ],
+      [
+       391.6,
+       0.05,
+       true
+      ],
+      [
+       397.4,
+       0.06,
+       true
+      ],
+      [
+       403.0,
+       0.06,
+       true
+      ],
+      [
+       408.7,
+       0.06,
+       true
+      ],
+      [
+       415.2,
+       0.06,
+       true
+      ],
+      [
+       420.7,
+       0.06,
+       true
+      ],
+      [
+       426.4,
+       0.05,
+       true
+      ],
+      [
+       432.0,
+       0.05,
+       true
+      ],
+      [
+       438.5,
+       0.05,
+       true
+      ],
+      [
+       444.1,
+       0.05,
+       true
+      ],
+      [
+       449.8,
+       0.14,
+       true
+      ],
+      [
+       455.7,
+       0.14,
+       true
+      ],
+      [
+       462.2,
+       0.05,
+       true
+      ],
+      [
+       467.7,
+       0.06,
+       true
+      ],
+      [
+       473.2,
+       0.06,
+       true
+      ],
+      [
+       478.8,
+       0.16,
+       true
+      ],
+      [
+       485.4,
+       0.07,
+       true
+      ],
+      [
+       491.1,
+       0.17,
+       true
+      ],
+      [
+       496.9,
+       0.08,
+       true
+      ],
+      [
+       502.5,
+       0.06,
+       true
+      ],
+      [
+       508.8,
+       0.05,
+       true
+      ],
+      [
+       514.4,
+       0.14,
+       true
+      ],
+      [
+       519.9,
+       0.12,
+       true
+      ],
+      [
+       525.8,
+       0.06,
+       true
+      ],
+      [
+       531.7,
+       0.05,
+       true
+      ],
+      [
+       537.3,
+       0.08,
+       true
+      ],
+      [
+       542.8,
+       0.07,
+       true
+      ],
+      [
+       548.2,
+       0.06,
+       true
+      ],
+      [
+       554.1,
+       0.06,
+       true
+      ],
+      [
+       560.0,
+       0.06,
+       true
+      ],
+      [
+       565.5,
+       0.08,
+       true
+      ],
+      [
+       571.2,
+       0.06,
+       true
+      ],
+      [
+       577.4,
+       0.06,
+       true
+      ],
+      [
+       582.8,
+       0.09,
+       true
+      ],
+      [
+       588.5,
+       0.06,
+       true
+      ],
+      [
+       594.1,
+       0.06,
+       true
+      ],
+      [
+       600.7,
+       0.11,
+       true
+      ],
+      [
+       606.6,
+       0.06,
+       true
+      ],
+      [
+       612.0,
+       0.09,
+       true
+      ],
+      [
+       617.9,
+       0.06,
+       true
+      ],
+      [
+       623.8,
+       0.07,
+       true
+      ],
+      [
+       629.9,
+       0.08,
+       true
+      ],
+      [
+       635.8,
+       0.06,
+       true
+      ],
+      [
+       641.2,
+       0.06,
+       true
+      ],
+      [
+       647.1,
+       0.06,
+       true
+      ],
+      [
+       653.0,
+       0.06,
+       true
+      ],
+      [
+       658.6,
+       0.06,
+       true
+      ],
+      [
+       664.2,
+       0.09,
+       true
+      ],
+      [
+       670.6,
+       0.06,
+       true
+      ],
+      [
+       676.2,
+       0.06,
+       true
+      ],
+      [
+       681.9,
+       0.11,
+       true
+      ],
+      [
+       687.9,
+       0.12,
+       true
+      ],
+      [
+       694.1,
+       0.06,
+       true
+      ],
+      [
+       699.7,
+       0.06,
+       true
+      ],
+      [
+       705.3,
+       0.06,
+       true
+      ],
+      [
+       711.0,
+       0.14,
+       true
+      ],
+      [
+       717.5,
+       0.07,
+       true
+      ],
+      [
+       723.3,
+       0.06,
+       true
+      ],
+      [
+       728.8,
+       0.06,
+       true
+      ],
+      [
+       734.5,
+       0.08,
+       true
+      ],
+      [
+       740.8,
+       0.06,
+       true
+      ],
+      [
+       746.4,
+       0.07,
+       true
+      ],
+      [
+       752.2,
+       0.1,
+       true
+      ],
+      [
+       757.8,
+       0.06,
+       true
+      ],
+      [
+       764.0,
+       0.06,
+       true
+      ],
+      [
+       769.8,
+       0.06,
+       true
+      ],
+      [
+       775.3,
+       0.14,
+       true
+      ],
+      [
+       780.8,
+       0.09,
+       true
+      ],
+      [
+       787.0,
+       0.09,
+       true
+      ],
+      [
+       792.9,
+       0.06,
+       true
+      ],
+      [
+       798.4,
+       0.07,
+       true
+      ],
+      [
+       804.0,
+       0.05,
+       true
+      ],
+      [
+       810.6,
+       0.05,
+       true
+      ],
+      [
+       816.0,
+       0.08,
+       true
+      ],
+      [
+       821.8,
+       0.06,
+       true
+      ],
+      [
+       827.4,
+       0.08,
+       true
+      ],
+      [
+       833.4,
+       0.05,
+       true
+      ],
+      [
+       839.0,
+       0.06,
+       true
+      ],
+      [
+       844.8,
+       0.06,
+       true
+      ],
+      [
+       850.4,
+       0.06,
+       true
+      ],
+      [
+       856.4,
+       0.06,
+       true
+      ],
+      [
+       861.9,
+       0.1,
+       true
+      ],
+      [
+       867.6,
+       0.43,
+       true
+      ],
+      [
+       873.4,
+       0.05,
+       true
+      ],
+      [
+       880.1,
+       0.05,
+       true
+      ],
+      [
+       885.5,
+       0.09,
+       true
+      ],
+      [
+       891.2,
+       0.05,
+       true
+      ],
+      [
+       896.6,
+       0.11,
+       true
+      ],
+      [
+       903.2,
+       0.08,
+       true
+      ],
+      [
+       909.1,
+       0.12,
+       true
+      ],
+      [
+       914.8,
+       0.06,
+       true
+      ],
+      [
+       920.3,
+       0.05,
+       true
+      ],
+      [
+       927.1,
+       0.07,
+       true
+      ],
+      [
+       932.9,
+       0.09,
+       true
+      ],
+      [
+       938.7,
+       0.06,
+       true
+      ],
+      [
+       944.2,
+       0.06,
+       true
+      ],
+      [
+       950.3,
+       0.05,
+       true
+      ],
+      [
+       955.8,
+       0.08,
+       true
+      ],
+      [
+       961.3,
+       0.41,
+       true
+      ],
+      [
+       967.4,
+       0.09,
+       true
+      ],
+      [
+       973.9,
+       0.05,
+       true
+      ],
+      [
+       979.4,
+       0.06,
+       true
+      ],
+      [
+       985.3,
+       0.11,
+       true
+      ],
+      [
+       991.2,
+       0.05,
+       true
+      ],
+      [
+       998.3,
+       0.11,
+       true
+      ],
+      [
+       1004.3,
+       0.11,
+       true
+      ],
+      [
+       1010.2,
+       0.06,
+       true
+      ],
+      [
+       1015.9,
+       0.11,
+       true
+      ],
+      [
+       1022.3,
+       0.06,
+       true
+      ],
+      [
+       1028.2,
+       0.09,
+       true
+      ],
+      [
+       1033.7,
+       0.06,
+       true
+      ],
+      [
+       1039.3,
+       0.09,
+       true
+      ],
+      [
+       1046.0,
+       0.06,
+       true
+      ],
+      [
+       1051.5,
+       0.07,
+       true
+      ],
+      [
+       1057.4,
+       0.06,
+       true
+      ],
+      [
+       1063.1,
+       0.08,
+       true
+      ],
+      [
+       1069.6,
+       0.62,
+       true
+      ],
+      [
+       1075.5,
+       0.06,
+       true
+      ],
+      [
+       1081.1,
+       0.06,
+       true
+      ],
+      [
+       1086.8,
+       0.05,
+       true
+      ],
+      [
+       1093.2,
+       0.06,
+       true
+      ],
+      [
+       1098.7,
+       0.06,
+       true
+      ],
+      [
+       1104.3,
+       0.08,
+       true
+      ],
+      [
+       1110.2,
+       0.06,
+       true
+      ],
+      [
+       1116.2,
+       0.78,
+       true
+      ],
+      [
+       1122.8,
+       0.06,
+       true
+      ],
+      [
+       1128.2,
+       0.1,
+       true
+      ],
+      [
+       1133.7,
+       0.07,
+       true
+      ],
+      [
+       1139.7,
+       0.06,
+       true
+      ],
+      [
+       1145.2,
+       0.06,
+       true
+      ],
+      [
+       1150.9,
+       0.07,
+       true
+      ],
+      [
+       1156.8,
+       0.08,
+       true
+      ],
+      [
+       1163.2,
+       0.28,
+       true
+      ],
+      [
+       1169.4,
+       0.08,
+       true
+      ],
+      [
+       1175.2,
+       0.12,
+       true
+      ],
+      [
+       1181.0,
+       0.06,
+       true
+      ],
+      [
+       1187.2,
+       0.08,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       149.7,
+       0.15
+      ],
+      [
+       173.8,
+       0.78
+      ],
+      [
+       197.3,
+       0.73
+      ],
+      [
+       220.6,
+       0.61
+      ],
+      [
+       244.3,
+       0.64
+      ],
+      [
+       267.1,
+       0.55
+      ],
+      [
+       289.5,
+       0.51
+      ],
+      [
+       312.2,
+       0.71
+      ],
+      [
+       335.8,
+       0.82
+      ],
+      [
+       361.3,
+       0.88
+      ],
+      [
+       384.8,
+       0.86
+      ],
+      [
+       408.8,
+       0.82
+      ],
+      [
+       432.1,
+       0.83
+      ],
+      [
+       455.9,
+       0.69
+      ],
+      [
+       479.0,
+       1.06
+      ],
+      [
+       502.5,
+       0.66
+      ],
+      [
+       525.8,
+       0.55
+      ],
+      [
+       548.3,
+       0.51
+      ],
+      [
+       571.3,
+       0.79
+      ],
+      [
+       594.2,
+       0.53
+      ],
+      [
+       618.0,
+       0.51
+      ],
+      [
+       641.3,
+       0.53
+      ],
+      [
+       664.3,
+       0.55
+      ],
+      [
+       688.0,
+       0.79
+      ],
+      [
+       711.1,
+       0.54
+      ],
+      [
+       734.6,
+       0.78
+      ],
+      [
+       757.9,
+       0.55
+      ],
+      [
+       780.9,
+       0.7
+      ],
+      [
+       804.1,
+       0.51
+      ],
+      [
+       827.5,
+       0.52
+      ],
+      [
+       850.5,
+       0.51
+      ],
+      [
+       873.5,
+       0.75
+      ],
+      [
+       896.7,
+       0.6
+      ],
+      [
+       920.4,
+       0.74
+      ],
+      [
+       944.3,
+       0.62
+      ],
+      [
+       967.5,
+       0.65
+      ],
+      [
+       991.3,
+       1.62
+      ],
+      [
+       1016.0,
+       0.72
+      ],
+      [
+       1039.4,
+       0.78
+      ],
+      [
+       1063.2,
+       0.81
+      ],
+      [
+       1086.9,
+       0.49
+      ],
+      [
+       1110.2,
+       0.51
+      ],
+      [
+       1133.8,
+       0.55
+      ],
+      [
+       1156.9,
+       0.88
+      ],
+      [
+       1181.1,
+       0.55
+      ]
+     ],
+     "space_posted_ms": 129.7,
+     "trace": {
+      "dll entered": 120.784,
+      "busy start": 120.95,
+      "device start": 120.965,
+      "d3d11.dll loaded": 122.461,
+      "frame read": 123.694,
+      "window created": 127.523,
+      "window shown": 149.606,
+      "space": 149.835,
+      "device ready": 318.15,
+      "frame uploaded": 321.917,
+      "swap chain ready": 326.651,
+      "first present returned": 328.006,
+      "redrawn 1440x810": 351.442,
+      "busy end": 1120.962,
+      "Qt attached": 1163.533,
+      "controls shown": 1188.243
+     },
+     "resize_ms": 348.1,
+     "space_handled_ms": 149.835,
+     "redrawn_ms": 351.442,
+     "esc_to_exit_ms": 58.4,
+     "exit_code": 0,
+     "ok": true
+    },
+    {
+     "pings": [
+      [
+       127.0,
+       13.81,
+       true
+      ],
+      [
+       146.3,
+       0.06,
+       true
+      ],
+      [
+       152.0,
+       0.67,
+       true
+      ],
+      [
+       158.1,
+       0.12,
+       true
+      ],
+      [
+       163.6,
+       0.11,
+       true
+      ],
+      [
+       169.8,
+       0.11,
+       true
+      ],
+      [
+       175.3,
+       0.06,
+       true
+      ],
+      [
+       180.8,
+       0.08,
+       true
+      ],
+      [
+       186.5,
+       0.12,
+       true
+      ],
+      [
+       192.6,
+       0.11,
+       true
+      ],
+      [
+       198.1,
+       0.11,
+       true
+      ],
+      [
+       203.6,
+       0.06,
+       true
+      ],
+      [
+       209.2,
+       0.07,
+       true
+      ],
+      [
+       215.2,
+       0.17,
+       true
+      ],
+      [
+       221.0,
+       0.08,
+       true
+      ],
+      [
+       226.7,
+       0.11,
+       true
+      ],
+      [
+       232.2,
+       0.07,
+       true
+      ],
+      [
+       237.9,
+       0.08,
+       true
+      ],
+      [
+       243.7,
+       0.07,
+       true
+      ],
+      [
+       249.4,
+       0.7,
+       true
+      ],
+      [
+       255.3,
+       0.1,
+       true
+      ],
+      [
+       261.4,
+       0.43,
+       true
+      ],
+      [
+       267.5,
+       0.06,
+       true
+      ],
+      [
+       273.0,
+       0.06,
+       true
+      ],
+      [
+       278.6,
+       0.11,
+       true
+      ],
+      [
+       285.0,
+       0.07,
+       true
+      ],
+      [
+       290.6,
+       0.26,
+       true
+      ],
+      [
+       296.5,
+       0.11,
+       true
+      ],
+      [
+       302.0,
+       0.07,
+       true
+      ],
+      [
+       308.2,
+       0.07,
+       true
+      ],
+      [
+       313.8,
+       0.09,
+       true
+      ],
+      [
+       319.3,
+       0.09,
+       true
+      ],
+      [
+       324.8,
+       0.09,
+       true
+      ],
+      [
+       330.7,
+       0.08,
+       true
+      ],
+      [
+       336.8,
+       0.06,
+       true
+      ],
+      [
+       343.8,
+       0.1,
+       true
+      ],
+      [
+       349.4,
+       0.1,
+       true
+      ],
+      [
+       355.4,
+       0.07,
+       true
+      ],
+      [
+       361.0,
+       0.08,
+       true
+      ],
+      [
+       366.7,
+       0.06,
+       true
+      ],
+      [
+       372.3,
+       0.06,
+       true
+      ],
+      [
+       378.8,
+       0.07,
+       true
+      ],
+      [
+       384.2,
+       0.06,
+       true
+      ],
+      [
+       389.7,
+       0.05,
+       true
+      ],
+      [
+       395.3,
+       0.06,
+       true
+      ],
+      [
+       401.4,
+       0.1,
+       true
+      ],
+      [
+       406.9,
+       0.19,
+       true
+      ],
+      [
+       412.4,
+       0.06,
+       true
+      ],
+      [
+       418.2,
+       0.06,
+       true
+      ],
+      [
+       424.4,
+       0.05,
+       true
+      ],
+      [
+       429.9,
+       0.09,
+       true
+      ],
+      [
+       435.5,
+       0.07,
+       true
+      ],
+      [
+       441.2,
+       0.17,
+       true
+      ],
+      [
+       447.7,
+       0.09,
+       true
+      ],
+      [
+       453.3,
+       0.07,
+       true
+      ],
+      [
+       458.9,
+       0.11,
+       true
+      ],
+      [
+       464.5,
+       0.07,
+       true
+      ],
+      [
+       470.8,
+       0.06,
+       true
+      ],
+      [
+       476.4,
+       0.06,
+       true
+      ],
+      [
+       481.9,
+       0.06,
+       true
+      ],
+      [
+       487.4,
+       0.07,
+       true
+      ],
+      [
+       493.5,
+       0.06,
+       true
+      ],
+      [
+       499.0,
+       0.06,
+       true
+      ],
+      [
+       504.4,
+       0.06,
+       true
+      ],
+      [
+       510.2,
+       0.06,
+       true
+      ],
+      [
+       516.2,
+       0.08,
+       true
+      ],
+      [
+       522.2,
+       0.05,
+       true
+      ],
+      [
+       527.8,
+       0.07,
+       true
+      ],
+      [
+       533.3,
+       0.05,
+       true
+      ],
+      [
+       539.1,
+       0.26,
+       true
+      ],
+      [
+       545.0,
+       0.06,
+       true
+      ],
+      [
+       550.5,
+       0.07,
+       true
+      ],
+      [
+       556.0,
+       0.06,
+       true
+      ],
+      [
+       562.1,
+       0.06,
+       true
+      ],
+      [
+       567.6,
+       0.07,
+       true
+      ],
+      [
+       573.2,
+       0.06,
+       true
+      ],
+      [
+       578.9,
+       0.08,
+       true
+      ],
+      [
+       585.2,
+       0.19,
+       true
+      ],
+      [
+       591.0,
+       0.11,
+       true
+      ],
+      [
+       596.9,
+       0.07,
+       true
+      ],
+      [
+       603.0,
+       0.11,
+       true
+      ],
+      [
+       609.8,
+       0.06,
+       true
+      ],
+      [
+       615.3,
+       0.06,
+       true
+      ],
+      [
+       621.1,
+       0.11,
+       true
+      ],
+      [
+       627.0,
+       0.06,
+       true
+      ],
+      [
+       633.5,
+       0.06,
+       true
+      ],
+      [
+       639.6,
+       0.11,
+       true
+      ],
+      [
+       645.4,
+       0.08,
+       true
+      ],
+      [
+       651.3,
+       0.09,
+       true
+      ],
+      [
+       657.9,
+       0.1,
+       true
+      ],
+      [
+       663.5,
+       0.06,
+       true
+      ],
+      [
+       668.9,
+       0.08,
+       true
+      ],
+      [
+       674.5,
+       0.08,
+       true
+      ],
+      [
+       680.5,
+       0.07,
+       true
+      ],
+      [
+       686.1,
+       0.06,
+       true
+      ],
+      [
+       691.6,
+       0.09,
+       true
+      ],
+      [
+       697.1,
+       0.06,
+       true
+      ],
+      [
+       703.2,
+       0.06,
+       true
+      ],
+      [
+       708.8,
+       0.05,
+       true
+      ],
+      [
+       714.3,
+       0.06,
+       true
+      ],
+      [
+       719.8,
+       0.06,
+       true
+      ],
+      [
+       725.8,
+       0.23,
+       true
+      ],
+      [
+       731.8,
+       0.06,
+       true
+      ],
+      [
+       737.3,
+       0.06,
+       true
+      ],
+      [
+       742.9,
+       0.09,
+       true
+      ],
+      [
+       749.3,
+       0.06,
+       true
+      ],
+      [
+       754.6,
+       0.06,
+       true
+      ],
+      [
+       760.4,
+       0.05,
+       true
+      ],
+      [
+       766.2,
+       0.04,
+       true
+      ],
+      [
+       772.3,
+       0.05,
+       true
+      ],
+      [
+       777.9,
+       0.05,
+       true
+      ],
+      [
+       783.3,
+       0.06,
+       true
+      ],
+      [
+       788.8,
+       0.07,
+       true
+      ],
+      [
+       795.4,
+       0.08,
+       true
+      ],
+      [
+       801.3,
+       0.08,
+       true
+      ],
+      [
+       807.1,
+       0.06,
+       true
+      ],
+      [
+       812.9,
+       0.19,
+       true
+      ],
+      [
+       819.7,
+       0.05,
+       true
+      ],
+      [
+       825.2,
+       0.07,
+       true
+      ],
+      [
+       830.8,
+       0.05,
+       true
+      ],
+      [
+       836.4,
+       0.14,
+       true
+      ],
+      [
+       843.1,
+       0.05,
+       true
+      ],
+      [
+       848.8,
+       0.09,
+       true
+      ],
+      [
+       854.7,
+       0.07,
+       true
+      ],
+      [
+       860.3,
+       0.05,
+       true
+      ],
+      [
+       866.2,
+       0.06,
+       true
+      ],
+      [
+       872.0,
+       0.07,
+       true
+      ],
+      [
+       877.6,
+       0.05,
+       true
+      ],
+      [
+       883.0,
+       0.06,
+       true
+      ],
+      [
+       889.6,
+       0.05,
+       true
+      ],
+      [
+       895.1,
+       0.07,
+       true
+      ],
+      [
+       900.6,
+       0.06,
+       true
+      ],
+      [
+       906.2,
+       0.06,
+       true
+      ],
+      [
+       912.7,
+       0.05,
+       true
+      ],
+      [
+       918.2,
+       0.07,
+       true
+      ],
+      [
+       923.8,
+       0.06,
+       true
+      ],
+      [
+       929.6,
+       0.06,
+       true
+      ],
+      [
+       935.9,
+       0.11,
+       true
+      ],
+      [
+       941.7,
+       0.08,
+       true
+      ],
+      [
+       947.5,
+       0.06,
+       true
+      ],
+      [
+       953.5,
+       0.06,
+       true
+      ],
+      [
+       960.8,
+       0.07,
+       true
+      ],
+      [
+       966.3,
+       0.06,
+       true
+      ],
+      [
+       972.1,
+       0.08,
+       true
+      ],
+      [
+       977.8,
+       0.32,
+       true
+      ],
+      [
+       984.7,
+       0.06,
+       true
+      ],
+      [
+       990.3,
+       0.08,
+       true
+      ],
+      [
+       996.0,
+       0.11,
+       true
+      ],
+      [
+       1001.6,
+       0.31,
+       true
+      ],
+      [
+       1008.0,
+       0.06,
+       true
+      ],
+      [
+       1013.5,
+       0.05,
+       true
+      ],
+      [
+       1019.5,
+       0.07,
+       true
+      ],
+      [
+       1025.2,
+       0.06,
+       true
+      ],
+      [
+       1032.0,
+       0.07,
+       true
+      ],
+      [
+       1037.5,
+       0.11,
+       true
+      ],
+      [
+       1042.9,
+       0.12,
+       true
+      ],
+      [
+       1048.6,
+       0.16,
+       true
+      ],
+      [
+       1054.9,
+       0.07,
+       true
+      ],
+      [
+       1060.4,
+       0.08,
+       true
+      ],
+      [
+       1066.3,
+       0.05,
+       true
+      ],
+      [
+       1071.9,
+       0.06,
+       true
+      ],
+      [
+       1077.9,
+       0.05,
+       true
+      ],
+      [
+       1083.3,
+       0.1,
+       true
+      ],
+      [
+       1088.9,
+       0.09,
+       true
+      ],
+      [
+       1094.6,
+       0.13,
+       true
+      ],
+      [
+       1101.0,
+       0.05,
+       true
+      ],
+      [
+       1106.5,
+       0.07,
+       true
+      ],
+      [
+       1112.2,
+       0.06,
+       true
+      ],
+      [
+       1117.9,
+       0.06,
+       true
+      ],
+      [
+       1124.5,
+       0.05,
+       true
+      ],
+      [
+       1129.9,
+       0.06,
+       true
+      ],
+      [
+       1135.4,
+       0.06,
+       true
+      ],
+      [
+       1141.0,
+       0.06,
+       true
+      ],
+      [
+       1147.5,
+       0.06,
+       true
+      ],
+      [
+       1153.2,
+       0.08,
+       true
+      ],
+      [
+       1158.6,
+       0.51,
+       true
+      ],
+      [
+       1164.7,
+       0.16,
+       true
+      ],
+      [
+       1171.1,
+       0.24,
+       true
+      ],
+      [
+       1176.9,
+       0.06,
+       true
+      ],
+      [
+       1182.7,
+       0.06,
+       true
+      ],
+      [
+       1188.3,
+       0.13,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       140.8,
+       0.08
+      ],
+      [
+       163.8,
+       0.69
+      ],
+      [
+       186.6,
+       0.69
+      ],
+      [
+       209.3,
+       0.55
+      ],
+      [
+       232.2,
+       0.52
+      ],
+      [
+       255.4,
+       0.69
+      ],
+      [
+       278.7,
+       0.81
+      ],
+      [
+       302.1,
+       0.56
+      ],
+      [
+       324.9,
+       0.58
+      ],
+      [
+       349.5,
+       0.53
+      ],
+      [
+       372.4,
+       0.61
+      ],
+      [
+       395.3,
+       0.61
+      ],
+      [
+       418.3,
+       0.58
+      ],
+      [
+       441.3,
+       0.58
+      ],
+      [
+       464.5,
+       0.74
+      ],
+      [
+       487.5,
+       0.54
+      ],
+      [
+       510.3,
+       0.53
+      ],
+      [
+       533.3,
+       0.51
+      ],
+      [
+       556.1,
+       0.61
+      ],
+      [
+       579.0,
+       0.85
+      ],
+      [
+       603.1,
+       0.87
+      ],
+      [
+       627.1,
+       0.59
+      ],
+      [
+       651.4,
+       0.76
+      ],
+      [
+       674.6,
+       0.5
+      ],
+      [
+       697.2,
+       0.59
+      ],
+      [
+       719.9,
+       0.53
+      ],
+      [
+       743.0,
+       0.52
+      ],
+      [
+       766.2,
+       0.52
+      ],
+      [
+       788.9,
+       0.89
+      ],
+      [
+       813.1,
+       0.87
+      ],
+      [
+       836.5,
+       0.7
+      ],
+      [
+       860.3,
+       0.53
+      ],
+      [
+       883.1,
+       0.9
+      ],
+      [
+       906.3,
+       0.74
+      ],
+      [
+       929.6,
+       0.93
+      ],
+      [
+       953.6,
+       1.86
+      ],
+      [
+       978.1,
+       1.01
+      ],
+      [
+       1001.9,
+       0.59
+      ],
+      [
+       1025.2,
+       0.87
+      ],
+      [
+       1048.8,
+       0.7
+      ],
+      [
+       1072.0,
+       0.52
+      ],
+      [
+       1094.7,
+       0.95
+      ],
+      [
+       1118.0,
+       0.58
+      ],
+      [
+       1141.1,
+       0.8
+      ],
+      [
+       1164.8,
+       0.97
+      ],
+      [
+       1188.4,
+       0.78
+      ]
+     ],
+     "space_posted_ms": 126.6,
+     "trace": {
+      "dll entered": 118.482,
+      "busy start": 118.64,
+      "device start": 118.662,
+      "frame read": 119.829,
+      "d3d11.dll loaded": 120.141,
+      "window created": 123.936,
+      "window shown": 140.656,
+      "space": 140.835,
+      "device ready": 325.608,
+      "frame uploaded": 329.36,
+      "swap chain ready": 333.666,
+      "first present returned": 335.101,
+      "redrawn 1440x810": 339.805,
+      "busy end": 1118.654,
+      "Qt attached": 1161.747,
+      "controls shown": 1187.643
+     },
+     "resize_ms": 337.0,
+     "space_handled_ms": 140.835,
+     "redrawn_ms": 339.805,
+     "esc_to_exit_ms": 60.9,
+     "exit_code": 0,
+     "ok": true
+    },
+    {
+     "pings": [
+      [
+       127.8,
+       19.67,
+       true
+      ],
+      [
+       152.9,
+       1.07,
+       true
+      ],
+      [
+       159.5,
+       0.17,
+       true
+      ],
+      [
+       165.1,
+       0.08,
+       true
+      ],
+      [
+       170.9,
+       0.1,
+       true
+      ],
+      [
+       177.4,
+       0.06,
+       true
+      ],
+      [
+       183.1,
+       0.11,
+       true
+      ],
+      [
+       188.5,
+       0.07,
+       true
+      ],
+      [
+       194.3,
+       0.08,
+       true
+      ],
+      [
+       200.3,
+       0.18,
+       true
+      ],
+      [
+       205.9,
+       0.09,
+       true
+      ],
+      [
+       211.5,
+       0.12,
+       true
+      ],
+      [
+       217.0,
+       0.06,
+       true
+      ],
+      [
+       222.7,
+       0.1,
+       true
+      ],
+      [
+       228.3,
+       0.07,
+       true
+      ],
+      [
+       233.8,
+       0.06,
+       true
+      ],
+      [
+       239.4,
+       0.07,
+       true
+      ],
+      [
+       245.7,
+       0.59,
+       true
+      ],
+      [
+       251.5,
+       0.06,
+       true
+      ],
+      [
+       257.0,
+       0.06,
+       true
+      ],
+      [
+       262.3,
+       0.05,
+       true
+      ],
+      [
+       268.4,
+       0.06,
+       true
+      ],
+      [
+       273.9,
+       0.06,
+       true
+      ],
+      [
+       279.6,
+       0.07,
+       true
+      ],
+      [
+       285.2,
+       0.05,
+       true
+      ],
+      [
+       291.2,
+       0.56,
+       true
+      ],
+      [
+       297.0,
+       0.07,
+       true
+      ],
+      [
+       302.7,
+       0.09,
+       true
+      ],
+      [
+       308.4,
+       0.07,
+       true
+      ],
+      [
+       314.7,
+       0.07,
+       true
+      ],
+      [
+       320.0,
+       0.06,
+       true
+      ],
+      [
+       325.6,
+       0.05,
+       true
+      ],
+      [
+       331.0,
+       0.09,
+       true
+      ],
+      [
+       337.8,
+       0.37,
+       true
+      ],
+      [
+       343.9,
+       0.06,
+       true
+      ],
+      [
+       351.2,
+       0.06,
+       true
+      ],
+      [
+       356.9,
+       0.11,
+       true
+      ],
+      [
+       363.5,
+       0.11,
+       true
+      ],
+      [
+       369.3,
+       0.09,
+       true
+      ],
+      [
+       375.1,
+       0.1,
+       true
+      ],
+      [
+       380.8,
+       0.12,
+       true
+      ],
+      [
+       387.3,
+       0.12,
+       true
+      ],
+      [
+       393.2,
+       0.09,
+       true
+      ],
+      [
+       398.7,
+       0.06,
+       true
+      ],
+      [
+       404.2,
+       0.05,
+       true
+      ],
+      [
+       410.2,
+       0.06,
+       true
+      ],
+      [
+       415.9,
+       0.06,
+       true
+      ],
+      [
+       421.4,
+       0.06,
+       true
+      ],
+      [
+       427.0,
+       0.06,
+       true
+      ],
+      [
+       433.3,
+       0.06,
+       true
+      ],
+      [
+       439.2,
+       0.06,
+       true
+      ],
+      [
+       444.8,
+       0.05,
+       true
+      ],
+      [
+       450.7,
+       0.09,
+       true
+      ],
+      [
+       456.6,
+       0.06,
+       true
+      ],
+      [
+       462.4,
+       0.08,
+       true
+      ],
+      [
+       468.2,
+       0.07,
+       true
+      ],
+      [
+       473.9,
+       0.05,
+       true
+      ],
+      [
+       480.3,
+       0.08,
+       true
+      ],
+      [
+       485.7,
+       0.06,
+       true
+      ],
+      [
+       491.4,
+       0.1,
+       true
+      ],
+      [
+       497.1,
+       0.11,
+       true
+      ],
+      [
+       503.5,
+       0.06,
+       true
+      ],
+      [
+       509.1,
+       0.08,
+       true
+      ],
+      [
+       514.9,
+       0.11,
+       true
+      ],
+      [
+       520.8,
+       0.1,
+       true
+      ],
+      [
+       527.0,
+       0.06,
+       true
+      ],
+      [
+       532.9,
+       0.11,
+       true
+      ],
+      [
+       538.4,
+       0.09,
+       true
+      ],
+      [
+       544.0,
+       0.06,
+       true
+      ],
+      [
+       549.9,
+       0.06,
+       true
+      ],
+      [
+       555.7,
+       0.05,
+       true
+      ],
+      [
+       561.3,
+       0.08,
+       true
+      ],
+      [
+       566.8,
+       0.05,
+       true
+      ],
+      [
+       573.2,
+       0.05,
+       true
+      ],
+      [
+       579.1,
+       0.12,
+       true
+      ],
+      [
+       584.6,
+       0.06,
+       true
+      ],
+      [
+       590.1,
+       0.06,
+       true
+      ],
+      [
+       596.4,
+       0.35,
+       true
+      ],
+      [
+       602.3,
+       0.07,
+       true
+      ],
+      [
+       607.8,
+       0.06,
+       true
+      ],
+      [
+       613.3,
+       0.13,
+       true
+      ],
+      [
+       619.7,
+       0.09,
+       true
+      ],
+      [
+       625.2,
+       0.09,
+       true
+      ],
+      [
+       630.7,
+       0.06,
+       true
+      ],
+      [
+       636.4,
+       0.09,
+       true
+      ],
+      [
+       642.9,
+       0.07,
+       true
+      ],
+      [
+       648.9,
+       0.07,
+       true
+      ],
+      [
+       654.3,
+       0.09,
+       true
+      ],
+      [
+       659.9,
+       0.07,
+       true
+      ],
+      [
+       666.7,
+       0.12,
+       true
+      ],
+      [
+       672.5,
+       0.07,
+       true
+      ],
+      [
+       678.1,
+       0.07,
+       true
+      ],
+      [
+       684.0,
+       0.09,
+       true
+      ],
+      [
+       690.6,
+       0.05,
+       true
+      ],
+      [
+       696.1,
+       0.06,
+       true
+      ],
+      [
+       701.6,
+       0.14,
+       true
+      ],
+      [
+       707.1,
+       0.06,
+       true
+      ],
+      [
+       713.1,
+       0.05,
+       true
+      ],
+      [
+       718.7,
+       0.07,
+       true
+      ],
+      [
+       724.3,
+       0.07,
+       true
+      ],
+      [
+       729.7,
+       0.06,
+       true
+      ],
+      [
+       735.7,
+       0.23,
+       true
+      ],
+      [
+       741.6,
+       0.07,
+       true
+      ],
+      [
+       747.1,
+       0.06,
+       true
+      ],
+      [
+       752.6,
+       0.06,
+       true
+      ],
+      [
+       759.0,
+       0.06,
+       true
+      ],
+      [
+       764.5,
+       0.08,
+       true
+      ],
+      [
+       770.2,
+       0.11,
+       true
+      ],
+      [
+       775.8,
+       0.06,
+       true
+      ],
+      [
+       782.1,
+       0.27,
+       true
+      ],
+      [
+       788.2,
+       0.06,
+       true
+      ],
+      [
+       794.0,
+       0.08,
+       true
+      ],
+      [
+       799.7,
+       0.06,
+       true
+      ],
+      [
+       806.2,
+       0.06,
+       true
+      ],
+      [
+       812.0,
+       0.09,
+       true
+      ],
+      [
+       817.8,
+       0.07,
+       true
+      ],
+      [
+       823.3,
+       0.06,
+       true
+      ],
+      [
+       829.5,
+       0.06,
+       true
+      ],
+      [
+       835.0,
+       0.06,
+       true
+      ],
+      [
+       840.5,
+       0.06,
+       true
+      ],
+      [
+       846.1,
+       0.08,
+       true
+      ],
+      [
+       852.1,
+       0.06,
+       true
+      ],
+      [
+       857.7,
+       0.06,
+       true
+      ],
+      [
+       863.3,
+       0.06,
+       true
+      ],
+      [
+       868.9,
+       0.05,
+       true
+      ],
+      [
+       875.1,
+       0.2,
+       true
+      ],
+      [
+       880.6,
+       0.06,
+       true
+      ],
+      [
+       886.1,
+       0.09,
+       true
+      ],
+      [
+       891.7,
+       0.06,
+       true
+      ],
+      [
+       897.7,
+       0.09,
+       true
+      ],
+      [
+       903.6,
+       0.06,
+       true
+      ],
+      [
+       909.1,
+       0.06,
+       true
+      ],
+      [
+       914.6,
+       0.07,
+       true
+      ],
+      [
+       920.5,
+       0.05,
+       true
+      ],
+      [
+       926.0,
+       0.06,
+       true
+      ],
+      [
+       931.5,
+       0.06,
+       true
+      ],
+      [
+       937.1,
+       0.09,
+       true
+      ],
+      [
+       943.7,
+       0.06,
+       true
+      ],
+      [
+       949.2,
+       0.06,
+       true
+      ],
+      [
+       954.7,
+       0.05,
+       true
+      ],
+      [
+       960.6,
+       0.09,
+       true
+      ],
+      [
+       967.1,
+       0.05,
+       true
+      ],
+      [
+       972.6,
+       0.06,
+       true
+      ],
+      [
+       978.5,
+       0.05,
+       true
+      ],
+      [
+       984.1,
+       0.06,
+       true
+      ],
+      [
+       990.6,
+       0.05,
+       true
+      ],
+      [
+       996.1,
+       0.05,
+       true
+      ],
+      [
+       1001.7,
+       0.06,
+       true
+      ],
+      [
+       1007.2,
+       0.08,
+       true
+      ],
+      [
+       1013.9,
+       0.3,
+       true
+      ],
+      [
+       1019.8,
+       0.06,
+       true
+      ],
+      [
+       1025.7,
+       0.06,
+       true
+      ],
+      [
+       1031.2,
+       0.06,
+       true
+      ],
+      [
+       1037.2,
+       0.06,
+       true
+      ],
+      [
+       1043.1,
+       0.06,
+       true
+      ],
+      [
+       1048.6,
+       0.06,
+       true
+      ],
+      [
+       1054.3,
+       0.07,
+       true
+      ],
+      [
+       1060.5,
+       0.43,
+       true
+      ],
+      [
+       1066.5,
+       0.05,
+       true
+      ],
+      [
+       1072.1,
+       0.05,
+       true
+      ],
+      [
+       1077.9,
+       0.07,
+       true
+      ],
+      [
+       1084.4,
+       0.1,
+       true
+      ],
+      [
+       1090.3,
+       0.06,
+       true
+      ],
+      [
+       1095.9,
+       0.06,
+       true
+      ],
+      [
+       1101.3,
+       0.08,
+       true
+      ],
+      [
+       1107.3,
+       0.05,
+       true
+      ],
+      [
+       1113.2,
+       0.06,
+       true
+      ],
+      [
+       1118.7,
+       0.06,
+       true
+      ],
+      [
+       1124.8,
+       0.07,
+       true
+      ],
+      [
+       1130.8,
+       0.05,
+       true
+      ],
+      [
+       1136.3,
+       0.07,
+       true
+      ],
+      [
+       1142.1,
+       0.06,
+       true
+      ],
+      [
+       1147.7,
+       0.06,
+       true
+      ],
+      [
+       1153.6,
+       0.66,
+       true
+      ],
+      [
+       1159.9,
+       0.87,
+       true
+      ],
+      [
+       1166.5,
+       0.38,
+       true
+      ],
+      [
+       1172.8,
+       0.22,
+       true
+      ],
+      [
+       1179.1,
+       0.06,
+       true
+      ],
+      [
+       1184.9,
+       0.06,
+       true
+      ]
+     ],
+     "moves": [
+      [
+       147.5,
+       0.06
+      ],
+      [
+       171.0,
+       0.85
+      ],
+      [
+       194.3,
+       0.7
+      ],
+      [
+       217.0,
+       0.53
+      ],
+      [
+       239.5,
+       0.54
+      ],
+      [
+       262.3,
+       0.51
+      ],
+      [
+       285.2,
+       0.54
+      ],
+      [
+       308.5,
+       0.75
+      ],
+      [
+       331.1,
+       0.77
+      ],
+      [
+       357.0,
+       0.83
+      ],
+      [
+       380.9,
+       0.78
+      ],
+      [
+       404.2,
+       0.54
+      ],
+      [
+       427.0,
+       0.53
+      ],
+      [
+       450.8,
+       0.59
+      ],
+      [
+       473.9,
+       0.63
+      ],
+      [
+       497.2,
+       0.79
+      ],
+      [
+       520.9,
+       0.77
+      ],
+      [
+       544.0,
+       0.53
+      ],
+      [
+       566.8,
+       0.72
+      ],
+      [
+       590.2,
+       0.55
+      ],
+      [
+       613.5,
+       0.77
+      ],
+      [
+       636.5,
+       0.86
+      ],
+      [
+       660.0,
+       0.82
+      ],
+      [
+       684.1,
+       0.6
+      ],
+      [
+       707.2,
+       0.62
+      ],
+      [
+       729.7,
+       0.71
+      ],
+      [
+       752.6,
+       0.66
+      ],
+      [
+       775.9,
+       0.88
+      ],
+      [
+       799.7,
+       0.66
+      ],
+      [
+       823.4,
+       0.54
+      ],
+      [
+       846.2,
+       0.56
+      ],
+      [
+       868.9,
+       0.5
+      ],
+      [
+       891.8,
+       0.53
+      ],
+      [
+       914.6,
+       0.54
+      ],
+      [
+       937.2,
+       0.64
+      ],
+      [
+       960.7,
+       0.57
+      ],
+      [
+       984.1,
+       1.02
+      ],
+      [
+       1007.3,
+       0.85
+      ],
+      [
+       1031.2,
+       0.59
+      ],
+      [
+       1054.3,
+       0.61
+      ],
+      [
+       1078.0,
+       0.6
+      ],
+      [
+       1101.4,
+       0.6
+      ],
+      [
+       1124.8,
+       0.65
+      ],
+      [
+       1147.7,
+       0.61
+      ],
+      [
+       1173.0,
+       0.63
+      ]
+     ],
+     "space_posted_ms": 127.2,
+     "trace": {
+      "dll entered": 119.658,
+      "busy start": 119.802,
+      "device start": 119.824,
+      "frame read": 120.866,
+      "d3d11.dll loaded": 121.31,
+      "window created": 124.819,
+      "window shown": 147.43,
+      "space": 147.512,
+      "device ready": 323.448,
+      "frame uploaded": 327.36,
+      "swap chain ready": 331.832,
+      "first present returned": 333.382,
+      "redrawn 1440x810": 347.21,
+      "busy end": 1119.814,
+      "Qt attached": 1163.474,
+      "controls shown": 1189.147
+     },
+     "resize_ms": 344.1,
+     "space_handled_ms": 147.512,
+     "redrawn_ms": 347.21,
+     "esc_to_exit_ms": 58.7,
+     "exit_code": 0,
+     "ok": true
+    }
+   ],
+   "pings": 895,
+   "pings_failed": 0,
+   "ping_ms_while_host_busy_or_importing": {
+    "median": 0.07,
+    "max": 1.64,
+    "n": 833
+   },
+   "ping_ms_before_first_present": {
+    "median": 0.08,
+    "max": 19.67,
+    "n": 163
+   },
+   "move_ms_while_host_busy_or_importing": {
+    "median": 0.6,
+    "max": 2.11,
+    "n": 211
+   },
+   "space_lag_ms": [
+    19.4,
+    18.1,
+    20.1,
+    14.2,
+    20.3
+   ],
+   "space_handled_while_host_busy": 5,
+   "redrawn_after_resize_ms": [
+    3.2,
+    3.4,
+    3.3,
+    2.8,
+    3.1
+   ],
+   "redrawn_while_host_busy": 5,
+   "esc_to_exit_ms": [
+    62.2,
+    61.5,
+    58.4,
+    60.9,
+    58.7
+   ],
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "runs_ok": 5
+  }
+ },
+ "controls_summary": {
+  "pass": 25,
+  "FAIL": 0,
+  "not tested": 0
+ },
+ "wall_s": 156.8
+}

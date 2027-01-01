@@ -65,7 +65,7 @@ def test_a_notebook_page_runs_nothing_and_fetches_nothing(tmp_path):
     page = dst.read_text(encoding="utf-8")
     _assert_safe(page)
     _assert_kept(page)
-    assert "<h1>Title</h1>" in page
+    assert '<h1 id="title">Title</h1>' in page  # GitHub's Markdown: headings carry their anchor
 
 
 def _mht(tmp_path: Path) -> Path:
@@ -113,16 +113,32 @@ def test_plain_fragments_are_left_as_they_are(fragment):
 
 @pytest.mark.parametrize("fragment", TRICKS)
 def test_tricks_are_never_taken_as_plain_and_come_out_inert(fragment):
-    from bs4 import BeautifulSoup
+    from latheport import htmltree
     assert not mail._plainly_safe(fragment)
-    out = BeautifulSoup(mail.clean_fragment(fragment), "html.parser")
-    handlers = [(t.name, a) for t in out.find_all(True) for a in t.attrs if a.lower().startswith("on")]
+    out = htmltree.parse(mail.clean_fragment(fragment))
+    handlers = [(t.name, a) for t in out.find_all() for a in t.attrs if a.lower().startswith("on")]
     assert not handlers
-    assert not out.find_all(["script", "svg"]) or not out.find_all("script")
+    assert not out.find("script")
     assert "javascript:" not in str(out).lower() and "t.example" not in str(out)
 
 
-@pytest.mark.parametrize("make", [_notebook, _mht])
+def _markdown(tmp_path: Path) -> Path:
+    src = tmp_path / "hostile.md"
+    src.write_bytes(f"# Title\n\n{HOSTILE}\n\n{KEEP}\n\n![own](data:image/png;base64,{PNG})\n".encode())
+    return src
+
+
+def test_a_markdown_page_runs_nothing_and_fetches_nothing(tmp_path):
+    from latheport.converters import markup
+    dst = tmp_path / "out.html"
+    markup.markdown_to_html(_markdown(tmp_path), dst, "md", "html")
+    page = dst.read_text(encoding="utf-8")
+    _assert_safe(page)
+    _assert_kept(page)
+    assert '<h1 id="title">Title</h1>' in page
+
+
+@pytest.mark.parametrize("make", [_notebook, _mht, _markdown])
 def test_the_hostile_parts_were_really_in_the_files(tmp_path, make):
     """The control for both: the files hold every hostile part these tests look for."""
     raw = make(tmp_path).read_bytes().decode("utf-8", "replace").lower()
