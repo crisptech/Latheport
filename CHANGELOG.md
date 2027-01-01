@@ -2,6 +2,10 @@
 
 Newest first. Each entry is dated by when it landed.
 
+## Unreleased
+
+- HTML to Markdown keeps table cells and rows separate when their closing tags are omitted.
+
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 
 ### The big things

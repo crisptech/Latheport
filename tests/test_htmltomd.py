@@ -235,3 +235,20 @@ def test_a_word_equation_reaches_markdown_and_comes_back(tmp_path):
     markup.docx_to_html(src, tmp_path / "e.html", "docx", "html")
     markup.html_to_markdown(tmp_path / "e.html", tmp_path / "e.md", "html", "md")
     assert (tmp_path / "e.md").read_text(encoding="utf-8") == "$$\\frac{a}{2}$$\n\nso $\\frac{a}{2}$\n"
+
+
+@pytest.mark.parametrize("page", [
+    "<table><tr><th>a<th>b<tr><td>1<td>2</table>",
+    "<table><tr><th>a<th>b<tr><td><p>1<td>2</table>",
+    "<table><thead><tr><th>a<th>b</thead><tbody><tr><td>1<td>2</tbody></table>",
+    "<table><thead><tr><th>a<th>b<tbody><tr><td>1<td>2</table>",
+])
+def test_optional_table_end_tags(page):
+    closed = "<table><tr><th>a</th><th>b</th></tr><tr><td>1</td><td>2</td></tr></table>"
+    assert to_md(page) == to_md(closed)
+
+
+def test_inner_rows_do_not_close_the_outer_cell():
+    page = "<table><tr><td><table><tr><td>x<td>y</table><td>z</table>"
+    outer = htmltree.parse(page).find("tr")
+    assert [cell.text() for cell in outer.children] == ["xy", "z"]
