@@ -4,9 +4,25 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+### Changed
+
+- Folder to comic links its pages instead of copying them where the drive allows, so it needs no extra space while it works. Contributed by [@AbuzaidXA](https://github.com/AbuzaidXA) in [#93](https://github.com/crisptech/Latheport/pull/93).
+
 ### Fixed
 
 - Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
+- SRT to WebVTT places subtitles by their position codes instead of showing the codes. Contributed by [@nandu-p](https://github.com/nandu-p) in [#121](https://github.com/crisptech/Latheport/pull/121).
+- HTML to Markdown keeps table cells and rows apart when their closing tags are left out. Contributed by [@wddwdw212](https://github.com/wddwdw212) in [#122](https://github.com/crisptech/Latheport/pull/122).
+- Repeating events keep their excluded dates when the time zone's name holds brackets and a comma. Contributed by [@cangen185-sudo](https://github.com/cangen185-sudo) in [#101](https://github.com/crisptech/Latheport/pull/101).
+- Outlook messages whose formatted body is only in compressed RTF keep it, with the HTML it wraps. Contributed by [@dongheun89](https://github.com/dongheun89) in [#90](https://github.com/crisptech/Latheport/pull/90).
+- GPX files keep heart rate, cadence, comments and symbols, and a note names what a map can't hold. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#76](https://github.com/crisptech/Latheport/pull/76).
+- Notebooks show a cell's JSON result when it has no other form. Contributed by [@cangen185-sudo](https://github.com/cangen185-sudo) in [#102](https://github.com/crisptech/Latheport/pull/102).
+- CSV files that begin with Excel's `sep=` line are read with that separator, tabs included. Contributed by [@DushsK](https://github.com/DushsK) in [#123](https://github.com/crisptech/Latheport/pull/123).
+- Google's and Outlook's contact CSVs keep an address's parts, a phone's kind, the organization and the labels. Contributed by [@dongheun89](https://github.com/dongheun89) in [#87](https://github.com/crisptech/Latheport/pull/87).
+- Excel formulas without a saved result show their text (`=A2+B2`) instead of an empty cell, and the note counts them. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#79](https://github.com/crisptech/Latheport/pull/79).
+- vCard contacts keep their role, anniversary and work or home e-mail types as columns, and a note names what has no column. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#75](https://github.com/crisptech/Latheport/pull/75).
+- Areas with holes keep them between KML and GeoJSON. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#73](https://github.com/crisptech/Latheport/pull/73).
+- An FFmpeg file that is damaged or no program can no longer close Latheport while it looks for the graphics card's video encoders.
 - YAML files with several documents convert to a list of all of them, instead of stopping with an error. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#70](https://github.com/crisptech/Latheport/pull/70).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install

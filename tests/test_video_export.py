@@ -674,6 +674,15 @@ def test_the_card_encoders_are_found_once_and_a_broken_ffmpeg_is_no_error(tmp_pa
     assert ex.encoders(str(tmp_path / "none.exe")) == set()
 
 
+def test_a_file_that_is_no_program_is_started_only_once(tmp_path, monkeypatch):
+    """Nine failed starts at the same moment ended the whole program on Windows Server 2025, without a word."""
+    started, run = [], ex.subprocess.run
+    monkeypatch.setattr(ex.subprocess, "run", lambda *a, **k: (started.append(a[0][0]), run(*a, **k))[1])
+    fake = tmp_path / "ffmpeg.exe"
+    fake.write_bytes(b"not a program")
+    assert ex.encoders(str(fake)) == set() and started == [str(fake)]
+
+
 def test_two_who_ask_for_the_encoders_at_once_try_them_once(monkeypatch):
     tried = []
     monkeypatch.setattr(ex, "_found", {})

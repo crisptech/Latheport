@@ -102,21 +102,23 @@ _finding = threading.Lock()  # the Export window asks ahead, while the settings 
 
 
 def _tries(ffmpeg: str, name: str, wait: float = 6) -> bool | None:
-    """Whether FFmpeg can encode with it here. None: no answer in that many seconds."""
+    """Whether FFmpeg can encode with it here. None: no answer in that many seconds. OSError: it can't even be started."""
     cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin", "-f", "lavfi", "-i", "color=c=gray:s=640x360:r=10", "-frames:v", "5",
            "-c:v", name, "-f", "null", "-"]
     try:
         p = subprocess.run(cmd, capture_output=True, timeout=wait, creationflags=engines.NO_WINDOW, stdin=subprocess.DEVNULL, check=False)
     except subprocess.TimeoutExpired:
         return None
-    except (OSError, subprocess.SubprocessError):
+    except subprocess.SubprocessError:
         return False
     return p.returncode == 0
 
 
 def encoders(ffmpeg: str | None = None) -> set[str]:
     """The graphics card's encoders (h264_nvenc, hevc_amf, av1_qsv ...) that really work here: each is tried on a few tiny frames,
-    all at once, the first time only, and once more by itself when the PC was too busy to answer. Never an error: a card without one, or an FFmpeg that fails, gives an empty set."""
+    the first by itself and then all others at once, the first time only, and once more by itself when the PC was too busy to answer.
+    The first is alone because Windows can end the program when several starts of a file that is no program fail together (seen
+    on Windows Server 2025, in its own code for such files): a file that doesn't start once isn't tried again. Never an error: a card without one, or an FFmpeg that fails, gives an empty set."""
     try:
         exe = ffmpeg or engines.find("ffmpeg")
         if not exe:
@@ -124,8 +126,13 @@ def encoders(ffmpeg: str | None = None) -> set[str]:
         with _finding:
             if exe not in _found:
                 names = [n for group in CARDS.values() for n in group]
-                with ThreadPoolExecutor(len(names)) as pool:
-                    said = dict(zip(names, pool.map(lambda n: _tries(exe, n), names), strict=True))
+                try:
+                    said = {names[0]: _tries(exe, names[0])}
+                except OSError:
+                    _found[exe] = set()
+                    return set()
+                with ThreadPoolExecutor(len(names) - 1) as pool:
+                    said.update(zip(names[1:], pool.map(lambda n: _tries(exe, n), names[1:]), strict=True))
                 _found[exe] = {n for n, ok in said.items() if (_tries(exe, n, 20) if ok is None else ok)}
             return set(_found[exe])
     except Exception:  # noqa: BLE001 - a card that can't be asked is a card that isn't used

@@ -1,8 +1,8 @@
 """A small page tree on the standard library's tokeniser (html.parser): parse a page, walk it, write it back out.
 
-Text is a plain str, a comment is a Comment, a <!DOCTYPE ...> is a Doctype. Tags are never closed on their own
-(only void tags like <br>, and an end tag closes everything open inside the tag it names), so a tag left open
-holds the rest of the page, as in the parser this replaced. Writing out is safe by construction: text and
+Text is a plain str, a comment is a Comment, a <!DOCTYPE ...> is a Doctype. A new table cell, row or section can end
+the preceding one. Otherwise an end tag closes everything open inside the tag it names, and a tag left open
+holds the rest of the page (except for void tags like <br>). Writing out is safe by construction: text and
 attribute values are escaped, tag and attribute names that couldn't be written as one name are left out, a
 comment can't end early or hold markup, and the text of <style> and <script> can't close its own tag or hold
 a tag a browser might read in SVG (where <style> is not raw text)."""
@@ -70,13 +70,31 @@ class _Builder(HTMLParser):
     def _add(self, node) -> None:
         self.open[-1].children.append(node)
 
+    def _close_table_tags(self, tag: str) -> None:
+        # Only unwind the trailing table elements. A nested table starts its own rows and cells.
+        if tag not in ("td", "th", "tr", "thead", "tbody", "tfoot"):
+            return
+        # A final paragraph can omit its end tag at the end of a cell too.
+        if self.open[-1].name == "p" and self.open[-2].name in ("td", "th"):
+            self.open.pop()
+        if self.open[-1].name in ("td", "th"):
+            self.open.pop()
+        if tag in ("td", "th"):
+            return
+        if self.open[-1].name == "tr":
+            self.open.pop()
+        if tag != "tr" and self.open[-1].name in ("thead", "tbody", "tfoot"):
+            self.open.pop()
+
     def handle_starttag(self, tag, attrs):
+        self._close_table_tags(tag)
         el = Element(tag, {k: "" if v is None else v.replace("\x00", "") for k, v in attrs})
         self._add(el)
         if tag not in VOID:
             self.open.append(el)
 
     def handle_startendtag(self, tag, attrs):
+        self._close_table_tags(tag)
         el = Element(tag, {k: "" if v is None else v.replace("\x00", "") for k, v in attrs})
         self._add(el)
 
