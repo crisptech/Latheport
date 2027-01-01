@@ -4,7 +4,9 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
-- SRT to WebVTT places subtitles using position codes instead of showing them on screen. Other unsupported overrides are removed with a note.
+### Fixed
+
+- SRT to WebVTT places subtitles by their position codes instead of showing the codes. Contributed by [@nandu-p](https://github.com/nandu-p) in [#121](https://github.com/crisptech/Latheport/pull/121).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 
