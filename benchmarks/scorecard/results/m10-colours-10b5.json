@@ -1,0 +1,2923 @@
+{
+ "scorecard": "M10 stage 10b2: one matrix rule for untagged video (before and after, taking turns)",
+ "date": "2026-11-25T00:12:32-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.637,
+  "python": "3.13.2"
+ },
+ "frame": 45,
+ "rounds": 2,
+ "colours": [
+  {
+   "file": "hd.mp4",
+   "what": "untagged 1280x720",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 32.12,
+   "reelport_vs_ffmpeg_other": 23.67,
+   "png_s": 4.093,
+   "webp_s": 1.627,
+   "png_frame": 45,
+   "png_vs_reelport": 31.66,
+   "png_ctl_reelport_n30": 17.46,
+   "png_ctl_ffmpeg_other": 24.26,
+   "png_vs_reelport_blocks8": 43.39,
+   "png_ctl_reelport_n30_blocks8": 18.55,
+   "png_ctl_ffmpeg_other_blocks8": 24.48,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.92,
+   "webp_ctl_reelport_n30": 17.75,
+   "webp_ctl_ffmpeg_other": 23.02,
+   "webp_vs_reelport_blocks8": 42.53,
+   "webp_ctl_reelport_n30_blocks8": 18.62,
+   "webp_ctl_ffmpeg_other_blocks8": 24.26,
+   "saved_frame": 45,
+   "saved_vs_reelport": 32.12,
+   "saved_ctl_reelport_n30": 17.44,
+   "saved_ctl_ffmpeg_other": 24.35,
+   "saved_vs_reelport_blocks8": 43.89,
+   "saved_ctl_reelport_n30_blocks8": 18.52,
+   "saved_ctl_ffmpeg_other_blocks8": 24.49,
+   "png_vs_saved": 41.0,
+   "png_vs_saved_blocks8": 51.61,
+   "webp_vs_saved": 29.46,
+   "webp_vs_saved_blocks8": 39.6,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd.mp4",
+   "what": "untagged 1280x720",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 32.12,
+   "reelport_vs_ffmpeg_other": 23.67,
+   "png_s": 4.087,
+   "webp_s": 1.638,
+   "png_frame": 45,
+   "png_vs_reelport": 31.66,
+   "png_ctl_reelport_n30": 17.46,
+   "png_ctl_ffmpeg_other": 24.26,
+   "png_vs_reelport_blocks8": 43.39,
+   "png_ctl_reelport_n30_blocks8": 18.55,
+   "png_ctl_ffmpeg_other_blocks8": 24.48,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.92,
+   "webp_ctl_reelport_n30": 17.75,
+   "webp_ctl_ffmpeg_other": 23.02,
+   "webp_vs_reelport_blocks8": 42.53,
+   "webp_ctl_reelport_n30_blocks8": 18.62,
+   "webp_ctl_ffmpeg_other_blocks8": 24.26,
+   "saved_frame": 45,
+   "saved_vs_reelport": 32.12,
+   "saved_ctl_reelport_n30": 17.44,
+   "saved_ctl_ffmpeg_other": 24.35,
+   "saved_vs_reelport_blocks8": 43.89,
+   "saved_ctl_reelport_n30_blocks8": 18.52,
+   "saved_ctl_ffmpeg_other_blocks8": 24.49,
+   "png_vs_saved": 41.0,
+   "png_vs_saved_blocks8": 51.61,
+   "webp_vs_saved": 29.46,
+   "webp_vs_saved_blocks8": 39.6,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "sd.mp4",
+   "what": "untagged 640x360",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    640,
+    360
+   ],
+   "reelport_vs_ffmpeg_rule": 29.38,
+   "reelport_vs_ffmpeg_other": 23.33,
+   "png_s": 1.374,
+   "webp_s": 0.545,
+   "png_frame": 45,
+   "png_vs_reelport": 28.94,
+   "png_ctl_reelport_n30": 14.29,
+   "png_ctl_ffmpeg_other": 24.33,
+   "png_vs_reelport_blocks8": 40.9,
+   "png_ctl_reelport_n30_blocks8": 15.31,
+   "png_ctl_ffmpeg_other_blocks8": 24.7,
+   "webp_frame": 45,
+   "webp_vs_reelport": 33.53,
+   "webp_ctl_reelport_n30": 14.55,
+   "webp_ctl_ffmpeg_other": 22.61,
+   "webp_vs_reelport_blocks8": 39.98,
+   "webp_ctl_reelport_n30_blocks8": 15.38,
+   "webp_ctl_ffmpeg_other_blocks8": 24.43,
+   "saved_frame": 45,
+   "saved_vs_reelport": 29.38,
+   "saved_ctl_reelport_n30": 14.28,
+   "saved_ctl_ffmpeg_other": 24.48,
+   "saved_vs_reelport_blocks8": 41.34,
+   "saved_ctl_reelport_n30_blocks8": 15.28,
+   "saved_ctl_ffmpeg_other_blocks8": 24.69,
+   "png_vs_saved": 38.2,
+   "png_vs_saved_blocks8": 47.97,
+   "webp_vs_saved": 26.6,
+   "webp_vs_saved_blocks8": 35.37,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "sd.mp4",
+   "what": "untagged 640x360",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    640,
+    360
+   ],
+   "reelport_vs_ffmpeg_rule": 29.38,
+   "reelport_vs_ffmpeg_other": 23.33,
+   "png_s": 1.336,
+   "webp_s": 0.551,
+   "png_frame": 45,
+   "png_vs_reelport": 28.94,
+   "png_ctl_reelport_n30": 14.29,
+   "png_ctl_ffmpeg_other": 24.33,
+   "png_vs_reelport_blocks8": 40.9,
+   "png_ctl_reelport_n30_blocks8": 15.31,
+   "png_ctl_ffmpeg_other_blocks8": 24.7,
+   "webp_frame": 45,
+   "webp_vs_reelport": 33.53,
+   "webp_ctl_reelport_n30": 14.55,
+   "webp_ctl_ffmpeg_other": 22.61,
+   "webp_vs_reelport_blocks8": 39.98,
+   "webp_ctl_reelport_n30_blocks8": 15.38,
+   "webp_ctl_ffmpeg_other_blocks8": 24.43,
+   "saved_frame": 45,
+   "saved_vs_reelport": 29.38,
+   "saved_ctl_reelport_n30": 14.28,
+   "saved_ctl_ffmpeg_other": 24.48,
+   "saved_vs_reelport_blocks8": 41.34,
+   "saved_ctl_reelport_n30_blocks8": 15.28,
+   "saved_ctl_ffmpeg_other_blocks8": 24.69,
+   "png_vs_saved": 38.2,
+   "png_vs_saved_blocks8": 47.97,
+   "webp_vs_saved": 26.6,
+   "webp_vs_saved_blocks8": 35.37,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd601.mp4",
+   "what": "BT.601 named, 1280x720",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 31.48,
+   "reelport_vs_ffmpeg_other": 23.59,
+   "png_s": 4.247,
+   "webp_s": 1.684,
+   "png_frame": 45,
+   "png_vs_reelport": 30.96,
+   "png_ctl_reelport_n30": 17.14,
+   "png_ctl_ffmpeg_other": 24.24,
+   "png_vs_reelport_blocks8": 43.28,
+   "png_ctl_reelport_n30_blocks8": 18.25,
+   "png_ctl_ffmpeg_other_blocks8": 24.49,
+   "webp_frame": 45,
+   "webp_vs_reelport": 36.52,
+   "webp_ctl_reelport_n30": 17.41,
+   "webp_ctl_ffmpeg_other": 23.13,
+   "webp_vs_reelport_blocks8": 44.66,
+   "webp_ctl_reelport_n30_blocks8": 18.28,
+   "webp_ctl_ffmpeg_other_blocks8": 24.32,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.48,
+   "saved_ctl_reelport_n30": 17.12,
+   "saved_ctl_ffmpeg_other": 24.35,
+   "saved_vs_reelport_blocks8": 44.04,
+   "saved_ctl_reelport_n30_blocks8": 18.21,
+   "saved_ctl_ffmpeg_other_blocks8": 24.49,
+   "png_vs_saved": 39.71,
+   "png_vs_saved_blocks8": 49.38,
+   "webp_vs_saved": 28.9,
+   "webp_vs_saved_blocks8": 39.21,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd601.mp4",
+   "what": "BT.601 named, 1280x720",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 31.48,
+   "reelport_vs_ffmpeg_other": 23.59,
+   "png_s": 4.18,
+   "webp_s": 1.665,
+   "png_frame": 45,
+   "png_vs_reelport": 30.96,
+   "png_ctl_reelport_n30": 17.14,
+   "png_ctl_ffmpeg_other": 24.24,
+   "png_vs_reelport_blocks8": 43.28,
+   "png_ctl_reelport_n30_blocks8": 18.25,
+   "png_ctl_ffmpeg_other_blocks8": 24.49,
+   "webp_frame": 45,
+   "webp_vs_reelport": 36.52,
+   "webp_ctl_reelport_n30": 17.41,
+   "webp_ctl_ffmpeg_other": 23.13,
+   "webp_vs_reelport_blocks8": 44.66,
+   "webp_ctl_reelport_n30_blocks8": 18.28,
+   "webp_ctl_ffmpeg_other_blocks8": 24.32,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.48,
+   "saved_ctl_reelport_n30": 17.12,
+   "saved_ctl_ffmpeg_other": 24.35,
+   "saved_vs_reelport_blocks8": 44.04,
+   "saved_ctl_reelport_n30_blocks8": 18.21,
+   "saved_ctl_ffmpeg_other_blocks8": 24.49,
+   "png_vs_saved": 39.71,
+   "png_vs_saved_blocks8": 49.38,
+   "webp_vs_saved": 28.9,
+   "webp_vs_saved_blocks8": 39.21,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "sd709.mp4",
+   "what": "BT.709 named, 640x360",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    640,
+    360
+   ],
+   "reelport_vs_ffmpeg_rule": 28.82,
+   "reelport_vs_ffmpeg_other": 25.94,
+   "png_s": 1.4,
+   "webp_s": 0.542,
+   "png_frame": 45,
+   "png_vs_reelport": 28.46,
+   "png_ctl_reelport_n30": 14.32,
+   "png_ctl_ffmpeg_other": 27.89,
+   "png_vs_reelport_blocks8": 40.57,
+   "png_ctl_reelport_n30_blocks8": 15.35,
+   "png_ctl_ffmpeg_other_blocks8": 28.55,
+   "webp_frame": 45,
+   "webp_vs_reelport": 34.06,
+   "webp_ctl_reelport_n30": 14.62,
+   "webp_ctl_ffmpeg_other": 25.41,
+   "webp_vs_reelport_blocks8": 39.96,
+   "webp_ctl_reelport_n30_blocks8": 15.45,
+   "webp_ctl_ffmpeg_other_blocks8": 28.95,
+   "saved_frame": 45,
+   "saved_vs_reelport": 28.82,
+   "saved_ctl_reelport_n30": 14.3,
+   "saved_ctl_ffmpeg_other": 28.21,
+   "saved_vs_reelport_blocks8": 40.8,
+   "saved_ctl_reelport_n30_blocks8": 15.33,
+   "saved_ctl_ffmpeg_other_blocks8": 28.52,
+   "png_vs_saved": 38.29,
+   "png_vs_saved_blocks8": 49.27,
+   "webp_vs_saved": 26.83,
+   "webp_vs_saved_blocks8": 36.06,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "FAIL"
+  },
+  {
+   "file": "sd709.mp4",
+   "what": "BT.709 named, 640x360",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    640,
+    360
+   ],
+   "reelport_vs_ffmpeg_rule": 28.82,
+   "reelport_vs_ffmpeg_other": 25.94,
+   "png_s": 1.403,
+   "webp_s": 0.551,
+   "png_frame": 45,
+   "png_vs_reelport": 28.46,
+   "png_ctl_reelport_n30": 14.32,
+   "png_ctl_ffmpeg_other": 27.89,
+   "png_vs_reelport_blocks8": 40.57,
+   "png_ctl_reelport_n30_blocks8": 15.35,
+   "png_ctl_ffmpeg_other_blocks8": 28.55,
+   "webp_frame": 45,
+   "webp_vs_reelport": 34.06,
+   "webp_ctl_reelport_n30": 14.62,
+   "webp_ctl_ffmpeg_other": 25.41,
+   "webp_vs_reelport_blocks8": 39.96,
+   "webp_ctl_reelport_n30_blocks8": 15.45,
+   "webp_ctl_ffmpeg_other_blocks8": 28.95,
+   "saved_frame": 45,
+   "saved_vs_reelport": 28.82,
+   "saved_ctl_reelport_n30": 14.3,
+   "saved_ctl_ffmpeg_other": 28.21,
+   "saved_vs_reelport_blocks8": 40.8,
+   "saved_ctl_reelport_n30_blocks8": 15.33,
+   "saved_ctl_ffmpeg_other_blocks8": 28.52,
+   "png_vs_saved": 38.29,
+   "png_vs_saved_blocks8": 49.27,
+   "webp_vs_saved": 26.83,
+   "webp_vs_saved_blocks8": 36.06,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "FAIL"
+  },
+  {
+   "file": "hd709.mp4",
+   "what": "BT.709 named, 1280x720",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 30.83,
+   "reelport_vs_ffmpeg_other": 26.51,
+   "png_s": 4.173,
+   "webp_s": 1.672,
+   "png_frame": 45,
+   "png_vs_reelport": 30.45,
+   "png_ctl_reelport_n30": 17.17,
+   "png_ctl_ffmpeg_other": 27.94,
+   "png_vs_reelport_blocks8": 43.07,
+   "png_ctl_reelport_n30_blocks8": 18.31,
+   "png_ctl_ffmpeg_other_blocks8": 28.35,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.4,
+   "webp_ctl_reelport_n30": 17.48,
+   "webp_ctl_ffmpeg_other": 26.28,
+   "webp_vs_reelport_blocks8": 40.95,
+   "webp_ctl_reelport_n30_blocks8": 18.36,
+   "webp_ctl_ffmpeg_other_blocks8": 28.81,
+   "saved_frame": 45,
+   "saved_vs_reelport": 30.83,
+   "saved_ctl_reelport_n30": 17.15,
+   "saved_ctl_ffmpeg_other": 28.15,
+   "saved_vs_reelport_blocks8": 43.62,
+   "saved_ctl_reelport_n30_blocks8": 18.27,
+   "saved_ctl_ffmpeg_other_blocks8": 28.34,
+   "png_vs_saved": 40.02,
+   "png_vs_saved_blocks8": 50.23,
+   "webp_vs_saved": 28.82,
+   "webp_vs_saved_blocks8": 38.78,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd709.mp4",
+   "what": "BT.709 named, 1280x720",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 30.83,
+   "reelport_vs_ffmpeg_other": 26.51,
+   "png_s": 4.193,
+   "webp_s": 1.689,
+   "png_frame": 45,
+   "png_vs_reelport": 30.45,
+   "png_ctl_reelport_n30": 17.17,
+   "png_ctl_ffmpeg_other": 27.94,
+   "png_vs_reelport_blocks8": 43.07,
+   "png_ctl_reelport_n30_blocks8": 18.31,
+   "png_ctl_ffmpeg_other_blocks8": 28.35,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.4,
+   "webp_ctl_reelport_n30": 17.48,
+   "webp_ctl_ffmpeg_other": 26.28,
+   "webp_vs_reelport_blocks8": 40.95,
+   "webp_ctl_reelport_n30_blocks8": 18.36,
+   "webp_ctl_ffmpeg_other_blocks8": 28.81,
+   "saved_frame": 45,
+   "saved_vs_reelport": 30.83,
+   "saved_ctl_reelport_n30": 17.15,
+   "saved_ctl_ffmpeg_other": 28.15,
+   "saved_vs_reelport_blocks8": 43.62,
+   "saved_ctl_reelport_n30_blocks8": 18.27,
+   "saved_ctl_ffmpeg_other_blocks8": 28.34,
+   "png_vs_saved": 40.02,
+   "png_vs_saved_blocks8": 50.23,
+   "webp_vs_saved": 28.82,
+   "webp_vs_saved_blocks8": 38.78,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1280h544.mp4",
+   "what": "untagged 1280x544",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    544
+   ],
+   "reelport_vs_ffmpeg_rule": 31.97,
+   "reelport_vs_ffmpeg_other": 23.65,
+   "png_s": 3.106,
+   "webp_s": 1.266,
+   "png_frame": 45,
+   "png_vs_reelport": 31.51,
+   "png_ctl_reelport_n30": 16.43,
+   "png_ctl_ffmpeg_other": 24.26,
+   "png_vs_reelport_blocks8": 42.97,
+   "png_ctl_reelport_n30_blocks8": 17.32,
+   "png_ctl_ffmpeg_other_blocks8": 24.5,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.83,
+   "webp_ctl_reelport_n30": 16.7,
+   "webp_ctl_ffmpeg_other": 22.99,
+   "webp_vs_reelport_blocks8": 42.36,
+   "webp_ctl_reelport_n30_blocks8": 17.41,
+   "webp_ctl_ffmpeg_other_blocks8": 24.26,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.97,
+   "saved_ctl_reelport_n30": 16.42,
+   "saved_ctl_ffmpeg_other": 24.36,
+   "saved_vs_reelport_blocks8": 43.26,
+   "saved_ctl_reelport_n30_blocks8": 17.3,
+   "saved_ctl_ffmpeg_other_blocks8": 24.5,
+   "png_vs_saved": 40.74,
+   "png_vs_saved_blocks8": 52.86,
+   "webp_vs_saved": 29.32,
+   "webp_vs_saved_blocks8": 39.15,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1280h544.mp4",
+   "what": "untagged 1280x544",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    544
+   ],
+   "reelport_vs_ffmpeg_rule": 31.97,
+   "reelport_vs_ffmpeg_other": 23.65,
+   "png_s": 3.189,
+   "webp_s": 1.267,
+   "png_frame": 45,
+   "png_vs_reelport": 31.51,
+   "png_ctl_reelport_n30": 16.43,
+   "png_ctl_ffmpeg_other": 24.26,
+   "png_vs_reelport_blocks8": 42.97,
+   "png_ctl_reelport_n30_blocks8": 17.32,
+   "png_ctl_ffmpeg_other_blocks8": 24.5,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.83,
+   "webp_ctl_reelport_n30": 16.7,
+   "webp_ctl_ffmpeg_other": 22.99,
+   "webp_vs_reelport_blocks8": 42.36,
+   "webp_ctl_reelport_n30_blocks8": 17.41,
+   "webp_ctl_ffmpeg_other_blocks8": 24.26,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.97,
+   "saved_ctl_reelport_n30": 16.42,
+   "saved_ctl_ffmpeg_other": 24.36,
+   "saved_vs_reelport_blocks8": 43.26,
+   "saved_ctl_reelport_n30_blocks8": 17.3,
+   "saved_ctl_ffmpeg_other_blocks8": 24.5,
+   "png_vs_saved": 40.74,
+   "png_vs_saved_blocks8": 52.86,
+   "webp_vs_saved": 29.32,
+   "webp_vs_saved_blocks8": 39.15,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1024h768.mp4",
+   "what": "untagged 1024x768",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1024,
+    768
+   ],
+   "reelport_vs_ffmpeg_rule": 31.58,
+   "reelport_vs_ffmpeg_other": 23.6,
+   "png_s": 3.504,
+   "webp_s": 1.429,
+   "png_frame": 45,
+   "png_vs_reelport": 31.19,
+   "png_ctl_reelport_n30": 17.51,
+   "png_ctl_ffmpeg_other": 24.3,
+   "png_vs_reelport_blocks8": 41.42,
+   "png_ctl_reelport_n30_blocks8": 18.54,
+   "png_ctl_ffmpeg_other_blocks8": 24.51,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.5,
+   "webp_ctl_reelport_n30": 17.84,
+   "webp_ctl_ffmpeg_other": 22.89,
+   "webp_vs_reelport_blocks8": 41.1,
+   "webp_ctl_reelport_n30_blocks8": 18.63,
+   "webp_ctl_ffmpeg_other_blocks8": 24.12,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.58,
+   "saved_ctl_reelport_n30": 17.51,
+   "saved_ctl_ffmpeg_other": 24.39,
+   "saved_vs_reelport_blocks8": 41.54,
+   "saved_ctl_reelport_n30_blocks8": 18.52,
+   "saved_ctl_ffmpeg_other_blocks8": 24.52,
+   "png_vs_saved": 41.12,
+   "png_vs_saved_blocks8": 53.86,
+   "webp_vs_saved": 28.93,
+   "webp_vs_saved_blocks8": 36.9,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1024h768.mp4",
+   "what": "untagged 1024x768",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1024,
+    768
+   ],
+   "reelport_vs_ffmpeg_rule": 31.58,
+   "reelport_vs_ffmpeg_other": 23.6,
+   "png_s": 3.411,
+   "webp_s": 1.426,
+   "png_frame": 45,
+   "png_vs_reelport": 31.19,
+   "png_ctl_reelport_n30": 17.51,
+   "png_ctl_ffmpeg_other": 24.3,
+   "png_vs_reelport_blocks8": 41.42,
+   "png_ctl_reelport_n30_blocks8": 18.54,
+   "png_ctl_ffmpeg_other_blocks8": 24.51,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.5,
+   "webp_ctl_reelport_n30": 17.84,
+   "webp_ctl_ffmpeg_other": 22.89,
+   "webp_vs_reelport_blocks8": 41.1,
+   "webp_ctl_reelport_n30_blocks8": 18.63,
+   "webp_ctl_ffmpeg_other_blocks8": 24.12,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.58,
+   "saved_ctl_reelport_n30": 17.51,
+   "saved_ctl_ffmpeg_other": 24.39,
+   "saved_vs_reelport_blocks8": 41.54,
+   "saved_ctl_reelport_n30_blocks8": 18.52,
+   "saved_ctl_ffmpeg_other_blocks8": 24.52,
+   "png_vs_saved": 41.12,
+   "png_vs_saved_blocks8": 53.86,
+   "webp_vs_saved": 28.93,
+   "webp_vs_saved_blocks8": 36.9,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1024h576.mp4",
+   "what": "untagged 1024x576",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    1024,
+    576
+   ],
+   "reelport_vs_ffmpeg_rule": 30.74,
+   "reelport_vs_ffmpeg_other": 23.52,
+   "png_s": 2.861,
+   "webp_s": 1.102,
+   "png_frame": 45,
+   "png_vs_reelport": 30.31,
+   "png_ctl_reelport_n30": 16.22,
+   "png_ctl_ffmpeg_other": 24.28,
+   "png_vs_reelport_blocks8": 41.05,
+   "png_ctl_reelport_n30_blocks8": 17.19,
+   "png_ctl_ffmpeg_other_blocks8": 24.52,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.02,
+   "webp_ctl_reelport_n30": 16.49,
+   "webp_ctl_ffmpeg_other": 22.94,
+   "webp_vs_reelport_blocks8": 41.04,
+   "webp_ctl_reelport_n30_blocks8": 17.25,
+   "webp_ctl_ffmpeg_other_blocks8": 24.27,
+   "saved_frame": 45,
+   "saved_vs_reelport": 30.74,
+   "saved_ctl_reelport_n30": 16.21,
+   "saved_ctl_ffmpeg_other": 24.4,
+   "saved_vs_reelport_blocks8": 41.28,
+   "saved_ctl_reelport_n30_blocks8": 17.16,
+   "saved_ctl_ffmpeg_other_blocks8": 24.53,
+   "png_vs_saved": 39.97,
+   "png_vs_saved_blocks8": 50.85,
+   "webp_vs_saved": 27.95,
+   "webp_vs_saved_blocks8": 35.8,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1024h576.mp4",
+   "what": "untagged 1024x576",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    1024,
+    576
+   ],
+   "reelport_vs_ffmpeg_rule": 30.74,
+   "reelport_vs_ffmpeg_other": 23.52,
+   "png_s": 2.819,
+   "webp_s": 1.109,
+   "png_frame": 45,
+   "png_vs_reelport": 30.31,
+   "png_ctl_reelport_n30": 16.22,
+   "png_ctl_ffmpeg_other": 24.28,
+   "png_vs_reelport_blocks8": 41.05,
+   "png_ctl_reelport_n30_blocks8": 17.19,
+   "png_ctl_ffmpeg_other_blocks8": 24.52,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.02,
+   "webp_ctl_reelport_n30": 16.49,
+   "webp_ctl_ffmpeg_other": 22.94,
+   "webp_vs_reelport_blocks8": 41.04,
+   "webp_ctl_reelport_n30_blocks8": 17.25,
+   "webp_ctl_ffmpeg_other_blocks8": 24.27,
+   "saved_frame": 45,
+   "saved_vs_reelport": 30.74,
+   "saved_ctl_reelport_n30": 16.21,
+   "saved_ctl_ffmpeg_other": 24.4,
+   "saved_vs_reelport_blocks8": 41.28,
+   "saved_ctl_reelport_n30_blocks8": 17.16,
+   "saved_ctl_ffmpeg_other_blocks8": 24.53,
+   "png_vs_saved": 39.97,
+   "png_vs_saved_blocks8": 50.85,
+   "webp_vs_saved": 27.95,
+   "webp_vs_saved_blocks8": 35.8,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w720h480.mp4",
+   "what": "untagged 720x480",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    720,
+    480
+   ],
+   "reelport_vs_ffmpeg_rule": 29.82,
+   "reelport_vs_ffmpeg_other": 23.38,
+   "png_s": 1.859,
+   "webp_s": 0.728,
+   "png_frame": 45,
+   "png_vs_reelport": 29.41,
+   "png_ctl_reelport_n30": 15.37,
+   "png_ctl_ffmpeg_other": 24.32,
+   "png_vs_reelport_blocks8": 40.81,
+   "png_ctl_reelport_n30_blocks8": 16.33,
+   "png_ctl_ffmpeg_other_blocks8": 24.57,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.18,
+   "webp_ctl_reelport_n30": 15.65,
+   "webp_ctl_ffmpeg_other": 22.76,
+   "webp_vs_reelport_blocks8": 42.21,
+   "webp_ctl_reelport_n30_blocks8": 16.4,
+   "webp_ctl_ffmpeg_other_blocks8": 24.36,
+   "saved_frame": 45,
+   "saved_vs_reelport": 29.82,
+   "saved_ctl_reelport_n30": 15.36,
+   "saved_ctl_ffmpeg_other": 24.43,
+   "saved_vs_reelport_blocks8": 41.08,
+   "saved_ctl_reelport_n30_blocks8": 16.3,
+   "saved_ctl_ffmpeg_other_blocks8": 24.57,
+   "png_vs_saved": 39.3,
+   "png_vs_saved_blocks8": 50.48,
+   "webp_vs_saved": 27.26,
+   "webp_vs_saved_blocks8": 35.97,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w720h480.mp4",
+   "what": "untagged 720x480",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    720,
+    480
+   ],
+   "reelport_vs_ffmpeg_rule": 29.82,
+   "reelport_vs_ffmpeg_other": 23.38,
+   "png_s": 1.917,
+   "webp_s": 0.736,
+   "png_frame": 45,
+   "png_vs_reelport": 29.41,
+   "png_ctl_reelport_n30": 15.37,
+   "png_ctl_ffmpeg_other": 24.32,
+   "png_vs_reelport_blocks8": 40.81,
+   "png_ctl_reelport_n30_blocks8": 16.33,
+   "png_ctl_ffmpeg_other_blocks8": 24.57,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.18,
+   "webp_ctl_reelport_n30": 15.65,
+   "webp_ctl_ffmpeg_other": 22.76,
+   "webp_vs_reelport_blocks8": 42.21,
+   "webp_ctl_reelport_n30_blocks8": 16.4,
+   "webp_ctl_ffmpeg_other_blocks8": 24.36,
+   "saved_frame": 45,
+   "saved_vs_reelport": 29.82,
+   "saved_ctl_reelport_n30": 15.36,
+   "saved_ctl_ffmpeg_other": 24.43,
+   "saved_vs_reelport_blocks8": 41.08,
+   "saved_ctl_reelport_n30_blocks8": 16.3,
+   "saved_ctl_ffmpeg_other_blocks8": 24.57,
+   "png_vs_saved": 39.3,
+   "png_vs_saved_blocks8": 50.48,
+   "webp_vs_saved": 27.26,
+   "webp_vs_saved_blocks8": 35.97,
+   "side": "after",
+   "dll": "release",
+   "round": 0,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd.mp4",
+   "what": "untagged 1280x720",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 32.12,
+   "reelport_vs_ffmpeg_other": 23.67,
+   "png_s": 4.031,
+   "webp_s": 1.659,
+   "png_frame": 45,
+   "png_vs_reelport": 31.66,
+   "png_ctl_reelport_n30": 17.46,
+   "png_ctl_ffmpeg_other": 24.26,
+   "png_vs_reelport_blocks8": 43.39,
+   "png_ctl_reelport_n30_blocks8": 18.55,
+   "png_ctl_ffmpeg_other_blocks8": 24.48,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.92,
+   "webp_ctl_reelport_n30": 17.75,
+   "webp_ctl_ffmpeg_other": 23.02,
+   "webp_vs_reelport_blocks8": 42.53,
+   "webp_ctl_reelport_n30_blocks8": 18.62,
+   "webp_ctl_ffmpeg_other_blocks8": 24.26,
+   "saved_frame": 45,
+   "saved_vs_reelport": 32.12,
+   "saved_ctl_reelport_n30": 17.44,
+   "saved_ctl_ffmpeg_other": 24.35,
+   "saved_vs_reelport_blocks8": 43.89,
+   "saved_ctl_reelport_n30_blocks8": 18.52,
+   "saved_ctl_ffmpeg_other_blocks8": 24.49,
+   "png_vs_saved": 41.0,
+   "png_vs_saved_blocks8": 51.61,
+   "webp_vs_saved": 29.46,
+   "webp_vs_saved_blocks8": 39.6,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd.mp4",
+   "what": "untagged 1280x720",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 32.12,
+   "reelport_vs_ffmpeg_other": 23.67,
+   "png_s": 4.161,
+   "webp_s": 1.645,
+   "png_frame": 45,
+   "png_vs_reelport": 31.66,
+   "png_ctl_reelport_n30": 17.46,
+   "png_ctl_ffmpeg_other": 24.26,
+   "png_vs_reelport_blocks8": 43.39,
+   "png_ctl_reelport_n30_blocks8": 18.55,
+   "png_ctl_ffmpeg_other_blocks8": 24.48,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.92,
+   "webp_ctl_reelport_n30": 17.75,
+   "webp_ctl_ffmpeg_other": 23.02,
+   "webp_vs_reelport_blocks8": 42.53,
+   "webp_ctl_reelport_n30_blocks8": 18.62,
+   "webp_ctl_ffmpeg_other_blocks8": 24.26,
+   "saved_frame": 45,
+   "saved_vs_reelport": 32.12,
+   "saved_ctl_reelport_n30": 17.44,
+   "saved_ctl_ffmpeg_other": 24.35,
+   "saved_vs_reelport_blocks8": 43.89,
+   "saved_ctl_reelport_n30_blocks8": 18.52,
+   "saved_ctl_ffmpeg_other_blocks8": 24.49,
+   "png_vs_saved": 41.0,
+   "png_vs_saved_blocks8": 51.61,
+   "webp_vs_saved": 29.46,
+   "webp_vs_saved_blocks8": 39.6,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "sd.mp4",
+   "what": "untagged 640x360",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    640,
+    360
+   ],
+   "reelport_vs_ffmpeg_rule": 29.38,
+   "reelport_vs_ffmpeg_other": 23.33,
+   "png_s": 1.376,
+   "webp_s": 0.571,
+   "png_frame": 45,
+   "png_vs_reelport": 28.94,
+   "png_ctl_reelport_n30": 14.29,
+   "png_ctl_ffmpeg_other": 24.33,
+   "png_vs_reelport_blocks8": 40.9,
+   "png_ctl_reelport_n30_blocks8": 15.31,
+   "png_ctl_ffmpeg_other_blocks8": 24.7,
+   "webp_frame": 45,
+   "webp_vs_reelport": 33.53,
+   "webp_ctl_reelport_n30": 14.55,
+   "webp_ctl_ffmpeg_other": 22.61,
+   "webp_vs_reelport_blocks8": 39.98,
+   "webp_ctl_reelport_n30_blocks8": 15.38,
+   "webp_ctl_ffmpeg_other_blocks8": 24.43,
+   "saved_frame": 45,
+   "saved_vs_reelport": 29.38,
+   "saved_ctl_reelport_n30": 14.28,
+   "saved_ctl_ffmpeg_other": 24.48,
+   "saved_vs_reelport_blocks8": 41.34,
+   "saved_ctl_reelport_n30_blocks8": 15.28,
+   "saved_ctl_ffmpeg_other_blocks8": 24.69,
+   "png_vs_saved": 38.2,
+   "png_vs_saved_blocks8": 47.97,
+   "webp_vs_saved": 26.6,
+   "webp_vs_saved_blocks8": 35.37,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "sd.mp4",
+   "what": "untagged 640x360",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    640,
+    360
+   ],
+   "reelport_vs_ffmpeg_rule": 29.38,
+   "reelport_vs_ffmpeg_other": 23.33,
+   "png_s": 1.409,
+   "webp_s": 0.529,
+   "png_frame": 45,
+   "png_vs_reelport": 28.94,
+   "png_ctl_reelport_n30": 14.29,
+   "png_ctl_ffmpeg_other": 24.33,
+   "png_vs_reelport_blocks8": 40.9,
+   "png_ctl_reelport_n30_blocks8": 15.31,
+   "png_ctl_ffmpeg_other_blocks8": 24.7,
+   "webp_frame": 45,
+   "webp_vs_reelport": 33.53,
+   "webp_ctl_reelport_n30": 14.55,
+   "webp_ctl_ffmpeg_other": 22.61,
+   "webp_vs_reelport_blocks8": 39.98,
+   "webp_ctl_reelport_n30_blocks8": 15.38,
+   "webp_ctl_ffmpeg_other_blocks8": 24.43,
+   "saved_frame": 45,
+   "saved_vs_reelport": 29.38,
+   "saved_ctl_reelport_n30": 14.28,
+   "saved_ctl_ffmpeg_other": 24.48,
+   "saved_vs_reelport_blocks8": 41.34,
+   "saved_ctl_reelport_n30_blocks8": 15.28,
+   "saved_ctl_ffmpeg_other_blocks8": 24.69,
+   "png_vs_saved": 38.2,
+   "png_vs_saved_blocks8": 47.97,
+   "webp_vs_saved": 26.6,
+   "webp_vs_saved_blocks8": 35.37,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd601.mp4",
+   "what": "BT.601 named, 1280x720",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 31.48,
+   "reelport_vs_ffmpeg_other": 23.59,
+   "png_s": 4.299,
+   "webp_s": 1.651,
+   "png_frame": 45,
+   "png_vs_reelport": 30.96,
+   "png_ctl_reelport_n30": 17.14,
+   "png_ctl_ffmpeg_other": 24.24,
+   "png_vs_reelport_blocks8": 43.28,
+   "png_ctl_reelport_n30_blocks8": 18.25,
+   "png_ctl_ffmpeg_other_blocks8": 24.49,
+   "webp_frame": 45,
+   "webp_vs_reelport": 36.52,
+   "webp_ctl_reelport_n30": 17.41,
+   "webp_ctl_ffmpeg_other": 23.13,
+   "webp_vs_reelport_blocks8": 44.66,
+   "webp_ctl_reelport_n30_blocks8": 18.28,
+   "webp_ctl_ffmpeg_other_blocks8": 24.32,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.48,
+   "saved_ctl_reelport_n30": 17.12,
+   "saved_ctl_ffmpeg_other": 24.35,
+   "saved_vs_reelport_blocks8": 44.04,
+   "saved_ctl_reelport_n30_blocks8": 18.21,
+   "saved_ctl_ffmpeg_other_blocks8": 24.49,
+   "png_vs_saved": 39.71,
+   "png_vs_saved_blocks8": 49.38,
+   "webp_vs_saved": 28.9,
+   "webp_vs_saved_blocks8": 39.21,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd601.mp4",
+   "what": "BT.601 named, 1280x720",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 31.48,
+   "reelport_vs_ffmpeg_other": 23.59,
+   "png_s": 4.219,
+   "webp_s": 1.651,
+   "png_frame": 45,
+   "png_vs_reelport": 30.96,
+   "png_ctl_reelport_n30": 17.14,
+   "png_ctl_ffmpeg_other": 24.24,
+   "png_vs_reelport_blocks8": 43.28,
+   "png_ctl_reelport_n30_blocks8": 18.25,
+   "png_ctl_ffmpeg_other_blocks8": 24.49,
+   "webp_frame": 45,
+   "webp_vs_reelport": 36.52,
+   "webp_ctl_reelport_n30": 17.41,
+   "webp_ctl_ffmpeg_other": 23.13,
+   "webp_vs_reelport_blocks8": 44.66,
+   "webp_ctl_reelport_n30_blocks8": 18.28,
+   "webp_ctl_ffmpeg_other_blocks8": 24.32,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.48,
+   "saved_ctl_reelport_n30": 17.12,
+   "saved_ctl_ffmpeg_other": 24.35,
+   "saved_vs_reelport_blocks8": 44.04,
+   "saved_ctl_reelport_n30_blocks8": 18.21,
+   "saved_ctl_ffmpeg_other_blocks8": 24.49,
+   "png_vs_saved": 39.71,
+   "png_vs_saved_blocks8": 49.38,
+   "webp_vs_saved": 28.9,
+   "webp_vs_saved_blocks8": 39.21,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "sd709.mp4",
+   "what": "BT.709 named, 640x360",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    640,
+    360
+   ],
+   "reelport_vs_ffmpeg_rule": 28.82,
+   "reelport_vs_ffmpeg_other": 25.94,
+   "png_s": 1.467,
+   "webp_s": 0.543,
+   "png_frame": 45,
+   "png_vs_reelport": 28.46,
+   "png_ctl_reelport_n30": 14.32,
+   "png_ctl_ffmpeg_other": 27.89,
+   "png_vs_reelport_blocks8": 40.57,
+   "png_ctl_reelport_n30_blocks8": 15.35,
+   "png_ctl_ffmpeg_other_blocks8": 28.55,
+   "webp_frame": 45,
+   "webp_vs_reelport": 34.06,
+   "webp_ctl_reelport_n30": 14.62,
+   "webp_ctl_ffmpeg_other": 25.41,
+   "webp_vs_reelport_blocks8": 39.96,
+   "webp_ctl_reelport_n30_blocks8": 15.45,
+   "webp_ctl_ffmpeg_other_blocks8": 28.95,
+   "saved_frame": 45,
+   "saved_vs_reelport": 28.82,
+   "saved_ctl_reelport_n30": 14.3,
+   "saved_ctl_ffmpeg_other": 28.21,
+   "saved_vs_reelport_blocks8": 40.8,
+   "saved_ctl_reelport_n30_blocks8": 15.33,
+   "saved_ctl_ffmpeg_other_blocks8": 28.52,
+   "png_vs_saved": 38.29,
+   "png_vs_saved_blocks8": 49.27,
+   "webp_vs_saved": 26.83,
+   "webp_vs_saved_blocks8": 36.06,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "FAIL"
+  },
+  {
+   "file": "sd709.mp4",
+   "what": "BT.709 named, 640x360",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    640,
+    360
+   ],
+   "reelport_vs_ffmpeg_rule": 28.82,
+   "reelport_vs_ffmpeg_other": 25.94,
+   "png_s": 1.378,
+   "webp_s": 0.571,
+   "png_frame": 45,
+   "png_vs_reelport": 28.46,
+   "png_ctl_reelport_n30": 14.32,
+   "png_ctl_ffmpeg_other": 27.89,
+   "png_vs_reelport_blocks8": 40.57,
+   "png_ctl_reelport_n30_blocks8": 15.35,
+   "png_ctl_ffmpeg_other_blocks8": 28.55,
+   "webp_frame": 45,
+   "webp_vs_reelport": 34.06,
+   "webp_ctl_reelport_n30": 14.62,
+   "webp_ctl_ffmpeg_other": 25.41,
+   "webp_vs_reelport_blocks8": 39.96,
+   "webp_ctl_reelport_n30_blocks8": 15.45,
+   "webp_ctl_ffmpeg_other_blocks8": 28.95,
+   "saved_frame": 45,
+   "saved_vs_reelport": 28.82,
+   "saved_ctl_reelport_n30": 14.3,
+   "saved_ctl_ffmpeg_other": 28.21,
+   "saved_vs_reelport_blocks8": 40.8,
+   "saved_ctl_reelport_n30_blocks8": 15.33,
+   "saved_ctl_ffmpeg_other_blocks8": 28.52,
+   "png_vs_saved": 38.29,
+   "png_vs_saved_blocks8": 49.27,
+   "webp_vs_saved": 26.83,
+   "webp_vs_saved_blocks8": 36.06,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "FAIL"
+  },
+  {
+   "file": "hd709.mp4",
+   "what": "BT.709 named, 1280x720",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 30.83,
+   "reelport_vs_ffmpeg_other": 26.51,
+   "png_s": 4.215,
+   "webp_s": 1.657,
+   "png_frame": 45,
+   "png_vs_reelport": 30.45,
+   "png_ctl_reelport_n30": 17.17,
+   "png_ctl_ffmpeg_other": 27.94,
+   "png_vs_reelport_blocks8": 43.07,
+   "png_ctl_reelport_n30_blocks8": 18.31,
+   "png_ctl_ffmpeg_other_blocks8": 28.35,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.4,
+   "webp_ctl_reelport_n30": 17.48,
+   "webp_ctl_ffmpeg_other": 26.28,
+   "webp_vs_reelport_blocks8": 40.95,
+   "webp_ctl_reelport_n30_blocks8": 18.36,
+   "webp_ctl_ffmpeg_other_blocks8": 28.81,
+   "saved_frame": 45,
+   "saved_vs_reelport": 30.83,
+   "saved_ctl_reelport_n30": 17.15,
+   "saved_ctl_ffmpeg_other": 28.15,
+   "saved_vs_reelport_blocks8": 43.62,
+   "saved_ctl_reelport_n30_blocks8": 18.27,
+   "saved_ctl_ffmpeg_other_blocks8": 28.34,
+   "png_vs_saved": 40.02,
+   "png_vs_saved_blocks8": 50.23,
+   "webp_vs_saved": 28.82,
+   "webp_vs_saved_blocks8": 38.78,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "hd709.mp4",
+   "what": "BT.709 named, 1280x720",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    720
+   ],
+   "reelport_vs_ffmpeg_rule": 30.83,
+   "reelport_vs_ffmpeg_other": 26.51,
+   "png_s": 4.175,
+   "webp_s": 1.654,
+   "png_frame": 45,
+   "png_vs_reelport": 30.45,
+   "png_ctl_reelport_n30": 17.17,
+   "png_ctl_ffmpeg_other": 27.94,
+   "png_vs_reelport_blocks8": 43.07,
+   "png_ctl_reelport_n30_blocks8": 18.31,
+   "png_ctl_ffmpeg_other_blocks8": 28.35,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.4,
+   "webp_ctl_reelport_n30": 17.48,
+   "webp_ctl_ffmpeg_other": 26.28,
+   "webp_vs_reelport_blocks8": 40.95,
+   "webp_ctl_reelport_n30_blocks8": 18.36,
+   "webp_ctl_ffmpeg_other_blocks8": 28.81,
+   "saved_frame": 45,
+   "saved_vs_reelport": 30.83,
+   "saved_ctl_reelport_n30": 17.15,
+   "saved_ctl_ffmpeg_other": 28.15,
+   "saved_vs_reelport_blocks8": 43.62,
+   "saved_ctl_reelport_n30_blocks8": 18.27,
+   "saved_ctl_ffmpeg_other_blocks8": 28.34,
+   "png_vs_saved": 40.02,
+   "png_vs_saved_blocks8": 50.23,
+   "webp_vs_saved": 28.82,
+   "webp_vs_saved_blocks8": 38.78,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1280h544.mp4",
+   "what": "untagged 1280x544",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    544
+   ],
+   "reelport_vs_ffmpeg_rule": 31.97,
+   "reelport_vs_ffmpeg_other": 23.65,
+   "png_s": 3.131,
+   "webp_s": 1.255,
+   "png_frame": 45,
+   "png_vs_reelport": 31.51,
+   "png_ctl_reelport_n30": 16.43,
+   "png_ctl_ffmpeg_other": 24.26,
+   "png_vs_reelport_blocks8": 42.97,
+   "png_ctl_reelport_n30_blocks8": 17.32,
+   "png_ctl_ffmpeg_other_blocks8": 24.5,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.83,
+   "webp_ctl_reelport_n30": 16.7,
+   "webp_ctl_ffmpeg_other": 22.99,
+   "webp_vs_reelport_blocks8": 42.36,
+   "webp_ctl_reelport_n30_blocks8": 17.41,
+   "webp_ctl_ffmpeg_other_blocks8": 24.26,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.97,
+   "saved_ctl_reelport_n30": 16.42,
+   "saved_ctl_ffmpeg_other": 24.36,
+   "saved_vs_reelport_blocks8": 43.26,
+   "saved_ctl_reelport_n30_blocks8": 17.3,
+   "saved_ctl_ffmpeg_other_blocks8": 24.5,
+   "png_vs_saved": 40.74,
+   "png_vs_saved_blocks8": 52.86,
+   "webp_vs_saved": 29.32,
+   "webp_vs_saved_blocks8": 39.15,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1280h544.mp4",
+   "what": "untagged 1280x544",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1280,
+    544
+   ],
+   "reelport_vs_ffmpeg_rule": 31.97,
+   "reelport_vs_ffmpeg_other": 23.65,
+   "png_s": 3.112,
+   "webp_s": 1.263,
+   "png_frame": 45,
+   "png_vs_reelport": 31.51,
+   "png_ctl_reelport_n30": 16.43,
+   "png_ctl_ffmpeg_other": 24.26,
+   "png_vs_reelport_blocks8": 42.97,
+   "png_ctl_reelport_n30_blocks8": 17.32,
+   "png_ctl_ffmpeg_other_blocks8": 24.5,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.83,
+   "webp_ctl_reelport_n30": 16.7,
+   "webp_ctl_ffmpeg_other": 22.99,
+   "webp_vs_reelport_blocks8": 42.36,
+   "webp_ctl_reelport_n30_blocks8": 17.41,
+   "webp_ctl_ffmpeg_other_blocks8": 24.26,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.97,
+   "saved_ctl_reelport_n30": 16.42,
+   "saved_ctl_ffmpeg_other": 24.36,
+   "saved_vs_reelport_blocks8": 43.26,
+   "saved_ctl_reelport_n30_blocks8": 17.3,
+   "saved_ctl_ffmpeg_other_blocks8": 24.5,
+   "png_vs_saved": 40.74,
+   "png_vs_saved_blocks8": 52.86,
+   "webp_vs_saved": 29.32,
+   "webp_vs_saved_blocks8": 39.15,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1024h768.mp4",
+   "what": "untagged 1024x768",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1024,
+    768
+   ],
+   "reelport_vs_ffmpeg_rule": 31.58,
+   "reelport_vs_ffmpeg_other": 23.6,
+   "png_s": 3.344,
+   "webp_s": 1.428,
+   "png_frame": 45,
+   "png_vs_reelport": 31.19,
+   "png_ctl_reelport_n30": 17.51,
+   "png_ctl_ffmpeg_other": 24.3,
+   "png_vs_reelport_blocks8": 41.42,
+   "png_ctl_reelport_n30_blocks8": 18.54,
+   "png_ctl_ffmpeg_other_blocks8": 24.51,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.5,
+   "webp_ctl_reelport_n30": 17.84,
+   "webp_ctl_ffmpeg_other": 22.89,
+   "webp_vs_reelport_blocks8": 41.1,
+   "webp_ctl_reelport_n30_blocks8": 18.63,
+   "webp_ctl_ffmpeg_other_blocks8": 24.12,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.58,
+   "saved_ctl_reelport_n30": 17.51,
+   "saved_ctl_ffmpeg_other": 24.39,
+   "saved_vs_reelport_blocks8": 41.54,
+   "saved_ctl_reelport_n30_blocks8": 18.52,
+   "saved_ctl_ffmpeg_other_blocks8": 24.52,
+   "png_vs_saved": 41.12,
+   "png_vs_saved_blocks8": 53.86,
+   "webp_vs_saved": 28.93,
+   "webp_vs_saved_blocks8": 36.9,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1024h768.mp4",
+   "what": "untagged 1024x768",
+   "rule": "bt709",
+   "engine": "reelport",
+   "size": [
+    1024,
+    768
+   ],
+   "reelport_vs_ffmpeg_rule": 31.58,
+   "reelport_vs_ffmpeg_other": 23.6,
+   "png_s": 3.502,
+   "webp_s": 1.414,
+   "png_frame": 45,
+   "png_vs_reelport": 31.19,
+   "png_ctl_reelport_n30": 17.51,
+   "png_ctl_ffmpeg_other": 24.3,
+   "png_vs_reelport_blocks8": 41.42,
+   "png_ctl_reelport_n30_blocks8": 18.54,
+   "png_ctl_ffmpeg_other_blocks8": 24.51,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.5,
+   "webp_ctl_reelport_n30": 17.84,
+   "webp_ctl_ffmpeg_other": 22.89,
+   "webp_vs_reelport_blocks8": 41.1,
+   "webp_ctl_reelport_n30_blocks8": 18.63,
+   "webp_ctl_ffmpeg_other_blocks8": 24.12,
+   "saved_frame": 45,
+   "saved_vs_reelport": 31.58,
+   "saved_ctl_reelport_n30": 17.51,
+   "saved_ctl_ffmpeg_other": 24.39,
+   "saved_vs_reelport_blocks8": 41.54,
+   "saved_ctl_reelport_n30_blocks8": 18.52,
+   "saved_ctl_ffmpeg_other_blocks8": 24.52,
+   "png_vs_saved": 41.12,
+   "png_vs_saved_blocks8": 53.86,
+   "webp_vs_saved": 28.93,
+   "webp_vs_saved_blocks8": 36.9,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1024h576.mp4",
+   "what": "untagged 1024x576",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    1024,
+    576
+   ],
+   "reelport_vs_ffmpeg_rule": 30.74,
+   "reelport_vs_ffmpeg_other": 23.52,
+   "png_s": 2.874,
+   "webp_s": 1.11,
+   "png_frame": 45,
+   "png_vs_reelport": 30.31,
+   "png_ctl_reelport_n30": 16.22,
+   "png_ctl_ffmpeg_other": 24.28,
+   "png_vs_reelport_blocks8": 41.05,
+   "png_ctl_reelport_n30_blocks8": 17.19,
+   "png_ctl_ffmpeg_other_blocks8": 24.52,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.02,
+   "webp_ctl_reelport_n30": 16.49,
+   "webp_ctl_ffmpeg_other": 22.94,
+   "webp_vs_reelport_blocks8": 41.04,
+   "webp_ctl_reelport_n30_blocks8": 17.25,
+   "webp_ctl_ffmpeg_other_blocks8": 24.27,
+   "saved_frame": 45,
+   "saved_vs_reelport": 30.74,
+   "saved_ctl_reelport_n30": 16.21,
+   "saved_ctl_ffmpeg_other": 24.4,
+   "saved_vs_reelport_blocks8": 41.28,
+   "saved_ctl_reelport_n30_blocks8": 17.16,
+   "saved_ctl_ffmpeg_other_blocks8": 24.53,
+   "png_vs_saved": 39.97,
+   "png_vs_saved_blocks8": 50.85,
+   "webp_vs_saved": 27.95,
+   "webp_vs_saved_blocks8": 35.8,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w1024h576.mp4",
+   "what": "untagged 1024x576",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    1024,
+    576
+   ],
+   "reelport_vs_ffmpeg_rule": 30.74,
+   "reelport_vs_ffmpeg_other": 23.52,
+   "png_s": 2.787,
+   "webp_s": 1.112,
+   "png_frame": 45,
+   "png_vs_reelport": 30.31,
+   "png_ctl_reelport_n30": 16.22,
+   "png_ctl_ffmpeg_other": 24.28,
+   "png_vs_reelport_blocks8": 41.05,
+   "png_ctl_reelport_n30_blocks8": 17.19,
+   "png_ctl_ffmpeg_other_blocks8": 24.52,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.02,
+   "webp_ctl_reelport_n30": 16.49,
+   "webp_ctl_ffmpeg_other": 22.94,
+   "webp_vs_reelport_blocks8": 41.04,
+   "webp_ctl_reelport_n30_blocks8": 17.25,
+   "webp_ctl_ffmpeg_other_blocks8": 24.27,
+   "saved_frame": 45,
+   "saved_vs_reelport": 30.74,
+   "saved_ctl_reelport_n30": 16.21,
+   "saved_ctl_ffmpeg_other": 24.4,
+   "saved_vs_reelport_blocks8": 41.28,
+   "saved_ctl_reelport_n30_blocks8": 17.16,
+   "saved_ctl_ffmpeg_other_blocks8": 24.53,
+   "png_vs_saved": 39.97,
+   "png_vs_saved_blocks8": 50.85,
+   "webp_vs_saved": 27.95,
+   "webp_vs_saved_blocks8": 35.8,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w720h480.mp4",
+   "what": "untagged 720x480",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    720,
+    480
+   ],
+   "reelport_vs_ffmpeg_rule": 29.82,
+   "reelport_vs_ffmpeg_other": 23.38,
+   "png_s": 1.926,
+   "webp_s": 0.739,
+   "png_frame": 45,
+   "png_vs_reelport": 29.41,
+   "png_ctl_reelport_n30": 15.37,
+   "png_ctl_ffmpeg_other": 24.32,
+   "png_vs_reelport_blocks8": 40.81,
+   "png_ctl_reelport_n30_blocks8": 16.33,
+   "png_ctl_ffmpeg_other_blocks8": 24.57,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.18,
+   "webp_ctl_reelport_n30": 15.65,
+   "webp_ctl_ffmpeg_other": 22.76,
+   "webp_vs_reelport_blocks8": 42.21,
+   "webp_ctl_reelport_n30_blocks8": 16.4,
+   "webp_ctl_ffmpeg_other_blocks8": 24.36,
+   "saved_frame": 45,
+   "saved_vs_reelport": 29.82,
+   "saved_ctl_reelport_n30": 15.36,
+   "saved_ctl_ffmpeg_other": 24.43,
+   "saved_vs_reelport_blocks8": 41.08,
+   "saved_ctl_reelport_n30_blocks8": 16.3,
+   "saved_ctl_ffmpeg_other_blocks8": 24.57,
+   "png_vs_saved": 39.3,
+   "png_vs_saved_blocks8": 50.48,
+   "webp_vs_saved": 27.26,
+   "webp_vs_saved_blocks8": 35.97,
+   "side": "after",
+   "dll": "release",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  },
+  {
+   "file": "w720h480.mp4",
+   "what": "untagged 720x480",
+   "rule": "bt601",
+   "engine": "reelport",
+   "size": [
+    720,
+    480
+   ],
+   "reelport_vs_ffmpeg_rule": 29.82,
+   "reelport_vs_ffmpeg_other": 23.38,
+   "png_s": 1.99,
+   "webp_s": 0.731,
+   "png_frame": 45,
+   "png_vs_reelport": 29.41,
+   "png_ctl_reelport_n30": 15.37,
+   "png_ctl_ffmpeg_other": 24.32,
+   "png_vs_reelport_blocks8": 40.81,
+   "png_ctl_reelport_n30_blocks8": 16.33,
+   "png_ctl_ffmpeg_other_blocks8": 24.57,
+   "webp_frame": 45,
+   "webp_vs_reelport": 35.18,
+   "webp_ctl_reelport_n30": 15.65,
+   "webp_ctl_ffmpeg_other": 22.76,
+   "webp_vs_reelport_blocks8": 42.21,
+   "webp_ctl_reelport_n30_blocks8": 16.4,
+   "webp_ctl_ffmpeg_other_blocks8": 24.36,
+   "saved_frame": 45,
+   "saved_vs_reelport": 29.82,
+   "saved_ctl_reelport_n30": 15.36,
+   "saved_ctl_ffmpeg_other": 24.43,
+   "saved_vs_reelport_blocks8": 41.08,
+   "saved_ctl_reelport_n30_blocks8": 16.3,
+   "saved_ctl_ffmpeg_other_blocks8": 24.57,
+   "png_vs_saved": 39.3,
+   "png_vs_saved_blocks8": 50.48,
+   "webp_vs_saved": 27.26,
+   "webp_vs_saved_blocks8": 35.97,
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1,
+   "png_check": "pass",
+   "webp_check": "pass",
+   "saved_check": "pass"
+  }
+ ],
+ "overlay": [
+  {
+   "file": "hd.mp4",
+   "what": "untagged 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 45.42,
+     "inside_mean_error": 0.76,
+     "inside_max_error": 7,
+     "shown": {
+      "(255, 0, 0)": [
+       255.0,
+       0.6,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       1.7,
+       254.8,
+       1.7
+      ],
+      "(0, 0, 255)": [
+       2.1,
+       0.1,
+       253.7
+      ],
+      "(255, 255, 0)": [
+       253.8,
+       254.8,
+       0.4
+      ],
+      "(255, 0, 255)": [
+       253.5,
+       0.0,
+       253.4
+      ],
+      "(0, 255, 255)": [
+       0.6,
+       254.2,
+       255.0
+      ],
+      "(128, 128, 128)": [
+       128.2,
+       127.9,
+       128.6
+      ],
+      "(200, 120, 40)": [
+       200.0,
+       120.4,
+       41.5
+      ]
+     },
+     "outside_vs_source_psnr": 41.85
+    },
+    "watermark+sepia": {
+     "inside_pixels": 2520,
+     "inside_psnr": 46.35,
+     "inside_mean_error": 0.63,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.5,
+       1.1,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       0.7,
+       254.9,
+       1.5
+      ],
+      "(0, 0, 255)": [
+       1.1,
+       0.5,
+       254.8
+      ],
+      "(255, 255, 0)": [
+       254.1,
+       254.9,
+       0.8
+      ],
+      "(255, 0, 255)": [
+       255.0,
+       0.0,
+       253.8
+      ],
+      "(0, 255, 255)": [
+       0.5,
+       254.3,
+       255.0
+      ],
+      "(128, 128, 128)": [
+       128.0,
+       127.7,
+       127.9
+      ],
+      "(200, 120, 40)": [
+       199.9,
+       120.3,
+       41.1
+      ]
+     },
+     "outside_vs_sepia_alone_psnr": 45.43,
+     "outside_vs_sepia_alone_mean_rgb": [
+      0.006,
+      -0.003,
+      0.007
+     ]
+    },
+    "text": {
+     "inside_pixels": 31347,
+     "inside_psnr": 51.3,
+     "inside_mean_error": 0.35,
+     "inside_max_error": 10,
+     "shown": {
+      "(255, 0, 0)": [
+       254.9,
+       0.8,
+       0.1
+      ]
+     },
+     "outside_vs_source_psnr": 41.42
+    }
+   },
+   "side": "after",
+   "dll": "release",
+   "round": 0
+  },
+  {
+   "file": "hd.mp4",
+   "what": "untagged 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 45.42,
+     "inside_mean_error": 0.76,
+     "inside_max_error": 7,
+     "shown": {
+      "(255, 0, 0)": [
+       255.0,
+       0.6,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       1.7,
+       254.8,
+       1.7
+      ],
+      "(0, 0, 255)": [
+       2.1,
+       0.1,
+       253.7
+      ],
+      "(255, 255, 0)": [
+       253.8,
+       254.8,
+       0.4
+      ],
+      "(255, 0, 255)": [
+       253.5,
+       0.0,
+       253.4
+      ],
+      "(0, 255, 255)": [
+       0.6,
+       254.2,
+       255.0
+      ],
+      "(128, 128, 128)": [
+       128.2,
+       127.9,
+       128.6
+      ],
+      "(200, 120, 40)": [
+       200.0,
+       120.4,
+       41.5
+      ]
+     },
+     "outside_vs_source_psnr": 41.85
+    },
+    "watermark+sepia": {
+     "inside_pixels": 2520,
+     "inside_psnr": 46.35,
+     "inside_mean_error": 0.63,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.5,
+       1.1,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       0.7,
+       254.9,
+       1.5
+      ],
+      "(0, 0, 255)": [
+       1.1,
+       0.5,
+       254.8
+      ],
+      "(255, 255, 0)": [
+       254.1,
+       254.9,
+       0.8
+      ],
+      "(255, 0, 255)": [
+       255.0,
+       0.0,
+       253.8
+      ],
+      "(0, 255, 255)": [
+       0.5,
+       254.3,
+       255.0
+      ],
+      "(128, 128, 128)": [
+       128.0,
+       127.7,
+       127.9
+      ],
+      "(200, 120, 40)": [
+       199.9,
+       120.3,
+       41.1
+      ]
+     },
+     "outside_vs_sepia_alone_psnr": 45.43,
+     "outside_vs_sepia_alone_mean_rgb": [
+      0.006,
+      -0.003,
+      0.007
+     ]
+    },
+    "text": {
+     "inside_pixels": 31347,
+     "inside_psnr": 51.3,
+     "inside_mean_error": 0.35,
+     "inside_max_error": 10,
+     "shown": {
+      "(255, 0, 0)": [
+       254.9,
+       0.8,
+       0.1
+      ]
+     },
+     "outside_vs_source_psnr": 41.42
+    }
+   },
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0
+  },
+  {
+   "file": "sd.mp4",
+   "what": "untagged 640x360",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 126,
+     "inside_psnr": 42.74,
+     "inside_mean_error": 1.15,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.7,
+       0.3,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       2.4,
+       254.9,
+       0.0
+      ],
+      "(0, 0, 255)": [
+       0.0,
+       0.6,
+       254.4
+      ],
+      "(255, 255, 0)": [
+       251.7,
+       254.7,
+       0.3
+      ],
+      "(255, 0, 255)": [
+       254.4,
+       2.0,
+       251.3
+      ],
+      "(0, 255, 255)": [
+       2.0,
+       254.1,
+       254.9
+      ],
+      "(128, 128, 128)": [
+       127.2,
+       126.9,
+       126.8
+      ],
+      "(200, 120, 40)": [
+       199.6,
+       118.6,
+       41.5
+      ]
+     },
+     "outside_vs_source_psnr": 42.59
+    }
+   },
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0
+  },
+  {
+   "file": "sd.mp4",
+   "what": "untagged 640x360",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 126,
+     "inside_psnr": 42.74,
+     "inside_mean_error": 1.15,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.7,
+       0.3,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       2.4,
+       254.9,
+       0.0
+      ],
+      "(0, 0, 255)": [
+       0.0,
+       0.6,
+       254.4
+      ],
+      "(255, 255, 0)": [
+       251.7,
+       254.7,
+       0.3
+      ],
+      "(255, 0, 255)": [
+       254.4,
+       2.0,
+       251.3
+      ],
+      "(0, 255, 255)": [
+       2.0,
+       254.1,
+       254.9
+      ],
+      "(128, 128, 128)": [
+       127.2,
+       126.9,
+       126.8
+      ],
+      "(200, 120, 40)": [
+       199.6,
+       118.6,
+       41.5
+      ]
+     },
+     "outside_vs_source_psnr": 42.59
+    }
+   },
+   "side": "after",
+   "dll": "release",
+   "round": 0
+  },
+  {
+   "file": "hd601.mp4",
+   "what": "BT.601 named, 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 46.98,
+     "inside_mean_error": 0.53,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.8,
+       0.3,
+       0.1
+      ],
+      "(0, 255, 0)": [
+       0.7,
+       255.0,
+       0.2
+      ],
+      "(0, 0, 255)": [
+       0.3,
+       0.0,
+       254.0
+      ],
+      "(255, 255, 0)": [
+       253.9,
+       254.9,
+       0.3
+      ],
+      "(255, 0, 255)": [
+       254.1,
+       0.2,
+       254.1
+      ],
+      "(0, 255, 255)": [
+       1.2,
+       254.6,
+       254.7
+      ],
+      "(128, 128, 128)": [
+       128.0,
+       128.0,
+       127.9
+      ],
+      "(200, 120, 40)": [
+       200.3,
+       120.1,
+       40.2
+      ]
+     },
+     "outside_vs_source_psnr": 41.53
+    }
+   },
+   "side": "after",
+   "dll": "release",
+   "round": 0
+  },
+  {
+   "file": "hd601.mp4",
+   "what": "BT.601 named, 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 46.98,
+     "inside_mean_error": 0.53,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.8,
+       0.3,
+       0.1
+      ],
+      "(0, 255, 0)": [
+       0.7,
+       255.0,
+       0.2
+      ],
+      "(0, 0, 255)": [
+       0.3,
+       0.0,
+       254.0
+      ],
+      "(255, 255, 0)": [
+       253.9,
+       254.9,
+       0.3
+      ],
+      "(255, 0, 255)": [
+       254.1,
+       0.2,
+       254.1
+      ],
+      "(0, 255, 255)": [
+       1.2,
+       254.6,
+       254.7
+      ],
+      "(128, 128, 128)": [
+       128.0,
+       128.0,
+       127.9
+      ],
+      "(200, 120, 40)": [
+       200.3,
+       120.1,
+       40.2
+      ]
+     },
+     "outside_vs_source_psnr": 41.53
+    }
+   },
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0
+  },
+  {
+   "file": "hd709.mp4",
+   "what": "BT.709 named, 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 45.26,
+     "inside_mean_error": 0.72,
+     "inside_max_error": 14,
+     "shown": {
+      "(255, 0, 0)": [
+       254.7,
+       0.9,
+       0.1
+      ],
+      "(0, 255, 0)": [
+       0.6,
+       254.9,
+       1.4
+      ],
+      "(0, 0, 255)": [
+       0.5,
+       0.1,
+       254.7
+      ],
+      "(255, 255, 0)": [
+       253.5,
+       254.6,
+       0.6
+      ],
+      "(255, 0, 255)": [
+       253.3,
+       0.0,
+       253.4
+      ],
+      "(0, 255, 255)": [
+       0.1,
+       254.4,
+       254.9
+      ],
+      "(128, 128, 128)": [
+       128.9,
+       127.7,
+       128.0
+      ],
+      "(200, 120, 40)": [
+       198.8,
+       120.8,
+       40.5
+      ]
+     },
+     "outside_vs_source_psnr": 42.76
+    }
+   },
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 0
+  },
+  {
+   "file": "hd709.mp4",
+   "what": "BT.709 named, 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 45.26,
+     "inside_mean_error": 0.72,
+     "inside_max_error": 14,
+     "shown": {
+      "(255, 0, 0)": [
+       254.7,
+       0.9,
+       0.1
+      ],
+      "(0, 255, 0)": [
+       0.6,
+       254.9,
+       1.4
+      ],
+      "(0, 0, 255)": [
+       0.5,
+       0.1,
+       254.7
+      ],
+      "(255, 255, 0)": [
+       253.5,
+       254.6,
+       0.6
+      ],
+      "(255, 0, 255)": [
+       253.3,
+       0.0,
+       253.4
+      ],
+      "(0, 255, 255)": [
+       0.1,
+       254.4,
+       254.9
+      ],
+      "(128, 128, 128)": [
+       128.9,
+       127.7,
+       128.0
+      ],
+      "(200, 120, 40)": [
+       198.8,
+       120.8,
+       40.5
+      ]
+     },
+     "outside_vs_source_psnr": 42.76
+    }
+   },
+   "side": "after",
+   "dll": "release",
+   "round": 0
+  },
+  {
+   "file": "hd.mp4",
+   "what": "untagged 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 45.42,
+     "inside_mean_error": 0.76,
+     "inside_max_error": 7,
+     "shown": {
+      "(255, 0, 0)": [
+       255.0,
+       0.6,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       1.7,
+       254.8,
+       1.7
+      ],
+      "(0, 0, 255)": [
+       2.1,
+       0.1,
+       253.7
+      ],
+      "(255, 255, 0)": [
+       253.8,
+       254.8,
+       0.4
+      ],
+      "(255, 0, 255)": [
+       253.5,
+       0.0,
+       253.4
+      ],
+      "(0, 255, 255)": [
+       0.6,
+       254.2,
+       255.0
+      ],
+      "(128, 128, 128)": [
+       128.2,
+       127.9,
+       128.6
+      ],
+      "(200, 120, 40)": [
+       200.0,
+       120.4,
+       41.5
+      ]
+     },
+     "outside_vs_source_psnr": 41.85
+    },
+    "watermark+sepia": {
+     "inside_pixels": 2520,
+     "inside_psnr": 46.35,
+     "inside_mean_error": 0.63,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.5,
+       1.1,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       0.7,
+       254.9,
+       1.5
+      ],
+      "(0, 0, 255)": [
+       1.1,
+       0.5,
+       254.8
+      ],
+      "(255, 255, 0)": [
+       254.1,
+       254.9,
+       0.8
+      ],
+      "(255, 0, 255)": [
+       255.0,
+       0.0,
+       253.8
+      ],
+      "(0, 255, 255)": [
+       0.5,
+       254.3,
+       255.0
+      ],
+      "(128, 128, 128)": [
+       128.0,
+       127.7,
+       127.9
+      ],
+      "(200, 120, 40)": [
+       199.9,
+       120.3,
+       41.1
+      ]
+     },
+     "outside_vs_sepia_alone_psnr": 45.43,
+     "outside_vs_sepia_alone_mean_rgb": [
+      0.006,
+      -0.003,
+      0.007
+     ]
+    },
+    "text": {
+     "inside_pixels": 31347,
+     "inside_psnr": 51.3,
+     "inside_mean_error": 0.35,
+     "inside_max_error": 10,
+     "shown": {
+      "(255, 0, 0)": [
+       254.9,
+       0.8,
+       0.1
+      ]
+     },
+     "outside_vs_source_psnr": 41.42
+    }
+   },
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1
+  },
+  {
+   "file": "hd.mp4",
+   "what": "untagged 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 45.42,
+     "inside_mean_error": 0.76,
+     "inside_max_error": 7,
+     "shown": {
+      "(255, 0, 0)": [
+       255.0,
+       0.6,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       1.7,
+       254.8,
+       1.7
+      ],
+      "(0, 0, 255)": [
+       2.1,
+       0.1,
+       253.7
+      ],
+      "(255, 255, 0)": [
+       253.8,
+       254.8,
+       0.4
+      ],
+      "(255, 0, 255)": [
+       253.5,
+       0.0,
+       253.4
+      ],
+      "(0, 255, 255)": [
+       0.6,
+       254.2,
+       255.0
+      ],
+      "(128, 128, 128)": [
+       128.2,
+       127.9,
+       128.6
+      ],
+      "(200, 120, 40)": [
+       200.0,
+       120.4,
+       41.5
+      ]
+     },
+     "outside_vs_source_psnr": 41.85
+    },
+    "watermark+sepia": {
+     "inside_pixels": 2520,
+     "inside_psnr": 46.35,
+     "inside_mean_error": 0.63,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.5,
+       1.1,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       0.7,
+       254.9,
+       1.5
+      ],
+      "(0, 0, 255)": [
+       1.1,
+       0.5,
+       254.8
+      ],
+      "(255, 255, 0)": [
+       254.1,
+       254.9,
+       0.8
+      ],
+      "(255, 0, 255)": [
+       255.0,
+       0.0,
+       253.8
+      ],
+      "(0, 255, 255)": [
+       0.5,
+       254.3,
+       255.0
+      ],
+      "(128, 128, 128)": [
+       128.0,
+       127.7,
+       127.9
+      ],
+      "(200, 120, 40)": [
+       199.9,
+       120.3,
+       41.1
+      ]
+     },
+     "outside_vs_sepia_alone_psnr": 45.43,
+     "outside_vs_sepia_alone_mean_rgb": [
+      0.006,
+      -0.003,
+      0.007
+     ]
+    },
+    "text": {
+     "inside_pixels": 31347,
+     "inside_psnr": 51.3,
+     "inside_mean_error": 0.35,
+     "inside_max_error": 10,
+     "shown": {
+      "(255, 0, 0)": [
+       254.9,
+       0.8,
+       0.1
+      ]
+     },
+     "outside_vs_source_psnr": 41.42
+    }
+   },
+   "side": "after",
+   "dll": "release",
+   "round": 1
+  },
+  {
+   "file": "sd.mp4",
+   "what": "untagged 640x360",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 126,
+     "inside_psnr": 42.74,
+     "inside_mean_error": 1.15,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.7,
+       0.3,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       2.4,
+       254.9,
+       0.0
+      ],
+      "(0, 0, 255)": [
+       0.0,
+       0.6,
+       254.4
+      ],
+      "(255, 255, 0)": [
+       251.7,
+       254.7,
+       0.3
+      ],
+      "(255, 0, 255)": [
+       254.4,
+       2.0,
+       251.3
+      ],
+      "(0, 255, 255)": [
+       2.0,
+       254.1,
+       254.9
+      ],
+      "(128, 128, 128)": [
+       127.2,
+       126.9,
+       126.8
+      ],
+      "(200, 120, 40)": [
+       199.6,
+       118.6,
+       41.5
+      ]
+     },
+     "outside_vs_source_psnr": 42.59
+    }
+   },
+   "side": "after",
+   "dll": "release",
+   "round": 1
+  },
+  {
+   "file": "sd.mp4",
+   "what": "untagged 640x360",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 126,
+     "inside_psnr": 42.74,
+     "inside_mean_error": 1.15,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.7,
+       0.3,
+       0.2
+      ],
+      "(0, 255, 0)": [
+       2.4,
+       254.9,
+       0.0
+      ],
+      "(0, 0, 255)": [
+       0.0,
+       0.6,
+       254.4
+      ],
+      "(255, 255, 0)": [
+       251.7,
+       254.7,
+       0.3
+      ],
+      "(255, 0, 255)": [
+       254.4,
+       2.0,
+       251.3
+      ],
+      "(0, 255, 255)": [
+       2.0,
+       254.1,
+       254.9
+      ],
+      "(128, 128, 128)": [
+       127.2,
+       126.9,
+       126.8
+      ],
+      "(200, 120, 40)": [
+       199.6,
+       118.6,
+       41.5
+      ]
+     },
+     "outside_vs_source_psnr": 42.59
+    }
+   },
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1
+  },
+  {
+   "file": "hd601.mp4",
+   "what": "BT.601 named, 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 46.98,
+     "inside_mean_error": 0.53,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.8,
+       0.3,
+       0.1
+      ],
+      "(0, 255, 0)": [
+       0.7,
+       255.0,
+       0.2
+      ],
+      "(0, 0, 255)": [
+       0.3,
+       0.0,
+       254.0
+      ],
+      "(255, 255, 0)": [
+       253.9,
+       254.9,
+       0.3
+      ],
+      "(255, 0, 255)": [
+       254.1,
+       0.2,
+       254.1
+      ],
+      "(0, 255, 255)": [
+       1.2,
+       254.6,
+       254.7
+      ],
+      "(128, 128, 128)": [
+       128.0,
+       128.0,
+       127.9
+      ],
+      "(200, 120, 40)": [
+       200.3,
+       120.1,
+       40.2
+      ]
+     },
+     "outside_vs_source_psnr": 41.53
+    }
+   },
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1
+  },
+  {
+   "file": "hd601.mp4",
+   "what": "BT.601 named, 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 46.98,
+     "inside_mean_error": 0.53,
+     "inside_max_error": 8,
+     "shown": {
+      "(255, 0, 0)": [
+       253.8,
+       0.3,
+       0.1
+      ],
+      "(0, 255, 0)": [
+       0.7,
+       255.0,
+       0.2
+      ],
+      "(0, 0, 255)": [
+       0.3,
+       0.0,
+       254.0
+      ],
+      "(255, 255, 0)": [
+       253.9,
+       254.9,
+       0.3
+      ],
+      "(255, 0, 255)": [
+       254.1,
+       0.2,
+       254.1
+      ],
+      "(0, 255, 255)": [
+       1.2,
+       254.6,
+       254.7
+      ],
+      "(128, 128, 128)": [
+       128.0,
+       128.0,
+       127.9
+      ],
+      "(200, 120, 40)": [
+       200.3,
+       120.1,
+       40.2
+      ]
+     },
+     "outside_vs_source_psnr": 41.53
+    }
+   },
+   "side": "after",
+   "dll": "release",
+   "round": 1
+  },
+  {
+   "file": "hd709.mp4",
+   "what": "BT.709 named, 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 45.26,
+     "inside_mean_error": 0.72,
+     "inside_max_error": 14,
+     "shown": {
+      "(255, 0, 0)": [
+       254.7,
+       0.9,
+       0.1
+      ],
+      "(0, 255, 0)": [
+       0.6,
+       254.9,
+       1.4
+      ],
+      "(0, 0, 255)": [
+       0.5,
+       0.1,
+       254.7
+      ],
+      "(255, 255, 0)": [
+       253.5,
+       254.6,
+       0.6
+      ],
+      "(255, 0, 255)": [
+       253.3,
+       0.0,
+       253.4
+      ],
+      "(0, 255, 255)": [
+       0.1,
+       254.4,
+       254.9
+      ],
+      "(128, 128, 128)": [
+       128.9,
+       127.7,
+       128.0
+      ],
+      "(200, 120, 40)": [
+       198.8,
+       120.8,
+       40.5
+      ]
+     },
+     "outside_vs_source_psnr": 42.76
+    }
+   },
+   "side": "after",
+   "dll": "release",
+   "round": 1
+  },
+  {
+   "file": "hd709.mp4",
+   "what": "BT.709 named, 1280x720",
+   "cases": {
+    "watermark": {
+     "inside_pixels": 2520,
+     "inside_psnr": 45.26,
+     "inside_mean_error": 0.72,
+     "inside_max_error": 14,
+     "shown": {
+      "(255, 0, 0)": [
+       254.7,
+       0.9,
+       0.1
+      ],
+      "(0, 255, 0)": [
+       0.6,
+       254.9,
+       1.4
+      ],
+      "(0, 0, 255)": [
+       0.5,
+       0.1,
+       254.7
+      ],
+      "(255, 255, 0)": [
+       253.5,
+       254.6,
+       0.6
+      ],
+      "(255, 0, 255)": [
+       253.3,
+       0.0,
+       253.4
+      ],
+      "(0, 255, 255)": [
+       0.1,
+       254.4,
+       254.9
+      ],
+      "(128, 128, 128)": [
+       128.9,
+       127.7,
+       128.0
+      ],
+      "(200, 120, 40)": [
+       198.8,
+       120.8,
+       40.5
+      ]
+     },
+     "outside_vs_source_psnr": 42.76
+    }
+   },
+   "side": "before",
+   "dll": "dll-e41bf84",
+   "round": 1
+  }
+ ],
+ "overlay_outside_after_vs_before": [
+  {
+   "round": 0,
+   "file": "hd.mp4",
+   "case": "watermark",
+   "psnr": 99.0
+  },
+  {
+   "round": 0,
+   "file": "hd.mp4",
+   "case": "watermark-sepia",
+   "psnr": 99.0
+  },
+  {
+   "round": 0,
+   "file": "hd.mp4",
+   "case": "text",
+   "psnr": 99.0
+  },
+  {
+   "round": 0,
+   "file": "sd.mp4",
+   "case": "watermark",
+   "psnr": 99.0
+  },
+  {
+   "round": 0,
+   "file": "hd601.mp4",
+   "case": "watermark",
+   "psnr": 99.0
+  },
+  {
+   "round": 0,
+   "file": "hd709.mp4",
+   "case": "watermark",
+   "psnr": 99.0
+  },
+  {
+   "round": 1,
+   "file": "hd.mp4",
+   "case": "watermark",
+   "psnr": 99.0
+  },
+  {
+   "round": 1,
+   "file": "hd.mp4",
+   "case": "watermark-sepia",
+   "psnr": 99.0
+  },
+  {
+   "round": 1,
+   "file": "hd.mp4",
+   "case": "text",
+   "psnr": 99.0
+  },
+  {
+   "round": 1,
+   "file": "sd.mp4",
+   "case": "watermark",
+   "psnr": 99.0
+  },
+  {
+   "round": 1,
+   "file": "hd601.mp4",
+   "case": "watermark",
+   "psnr": 99.0
+  },
+  {
+   "round": 1,
+   "file": "hd709.mp4",
+   "case": "watermark",
+   "psnr": 99.0
+  }
+ ],
+ "kept": "m10colours-80was377",
+ "wall_s": 394
+}

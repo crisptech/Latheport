@@ -1,6 +1,6 @@
 param([string]$Out, [string]$Cab)
 # A small Windows Installer database, made by Windows Installer itself: summary information, one
-# table and a CAB stream (where an installer keeps its files), for ConvertAll's MSI tests.
+# table and a CAB stream (where an installer keeps its files), for Latheport's MSI tests.
 $ErrorActionPreference = "Stop"
 $installer = New-Object -ComObject WindowsInstaller.Installer
 
@@ -13,7 +13,7 @@ function Set-Prop($obj, [string]$name, [object[]]$params) {
 
 $db = Call $installer "OpenDatabase" @($Out, 3)  # create
 $info = $db.GetType().InvokeMember("SummaryInformation", [Reflection.BindingFlags]::GetProperty, $null, $db, @(4))
-Set-Prop $info "Property" @(2, "ConvertAll sample")  # the title
+Set-Prop $info "Property" @(2, "Latheport sample")  # the title
 Call $info "Persist" @() | Out-Null
 
 $sql = 'CREATE TABLE `File` (`File` CHAR(72) NOT NULL, `FileName` CHAR(255) NOT NULL PRIMARY KEY `File`)'

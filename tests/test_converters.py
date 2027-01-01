@@ -1,6 +1,7 @@
 import json
 import zipfile
 
+import numpy as np
 import pymupdf
 import pytest
 import yaml
@@ -36,6 +37,29 @@ def test_a_big_heic_gives_up_some_quality_to_open_again(tmp_path):
     assert len(pillow_heif.open_heif(out).data) == 3450 * 3450 * 3
     assert not report.warnings, report.lines()
     assert any("Quality lowered to" in n for n in report.notes), report.lines()
+
+
+def test_heic_is_read_through_pixport(heic, pixport_heif, tmp_path, monkeypatch):
+    """HEIC is decoded by pixport-native's own HEVC decoder (pillow-heif only writes it): the conversion goes through
+    pixport's reader and gives pillow-heif's picture, but for the colours: pillow-heif repeats each over 2 x 2 pixels,
+    pixport looks them up between their samples, so they differ only where colours change."""
+    import numpy as np
+    import pillow_heif
+    calls = []
+    real = pixport_heif.decode_parts
+    monkeypatch.setattr(pixport_heif, "decode_parts", lambda data, bits=0: calls.append(len(data)) or real(data, bits))
+    out = convert(heic, "png", out_dir=tmp_path)
+    assert calls, "the HEIC wasn't read by pixport"
+    ref = np.asarray(pillow_heif.open_heif(heic).to_pillow().convert("RGB"), dtype=np.int16)
+    with Image.open(out) as img:
+        got = np.asarray(img.convert("RGB"), dtype=np.int16)
+    assert got.shape == ref.shape
+    # the picture the heic fixture encoded: pixport's is nearer to it than pillow-heif's, and the light is the same
+    y, x = np.mgrid[0:96, 0:144].astype(np.float32)
+    made = np.stack([128 + 90 * np.sin(x / 11), 128 + 80 * np.cos(y / 9), 128 + 60 * np.sin((x + y) / 17)], -1).astype(np.uint8)
+    off = lambda a: np.abs(a - made.astype(np.int16)).mean()
+    luma = lambda a: a @ np.array([0.2126, 0.7152, 0.0722])
+    assert off(got) < 0.8 * off(ref) and np.abs(luma(got) - luma(ref)).max() <= 3, (off(got), off(ref))
 
 
 def test_jpg_flattens_alpha_on_white(png):
@@ -245,32 +269,16 @@ def test_audio_and_video(tmp_path):
         convert(silent, "mp3")
 
 
-@needs("libreoffice")
 def test_office_documents(tmp_path):
     txt = tmp_path / "letter.txt"
-    txt.write_text("Dear reader,\nthis came from LibreOffice.\n", encoding="utf-8")
-    docx = convert(txt, "odt")
-    with pymupdf.open(convert(docx, "pdf")) as doc:
-        assert "LibreOffice" in doc[0].get_text()
+    txt.write_text("Dear reader,\nthis came from a text file.\n", encoding="utf-8")
+    odt = convert(txt, "odt")
+    with pymupdf.open(convert(odt, "pdf")) as doc:
+        assert "came from a text file" in doc[0].get_text()
+    with pymupdf.open(convert(txt, "pdf", out_dir=tmp_path / "direct")) as doc:  # 16n: officeport, line by line
+        assert doc[0].get_text().splitlines()[:2] == ["Dear reader,", "this came from a text file."]
 
 
-@needs("libreoffice")
-def test_office_documents_from_two_processes_at_once(tmp_path):
-    """Two Latheport processes share one LibreOffice profile; the second used to fail (exit 1)."""
-    import subprocess
-    import sys
-    procs = []
-    for i in range(2):
-        (tmp_path / f"d{i}.txt").write_text(f"Document {i}\n" * 40, encoding="utf-8")
-        procs.append(subprocess.Popen([sys.executable, "-m", "latheport", str(tmp_path / f"d{i}.txt"), "--to", "pdf",
-                                       "-o", str(tmp_path / f"o{i}")], stdout=subprocess.PIPE, stderr=subprocess.PIPE))
-    for i, p in enumerate(procs):
-        _out, err = p.communicate(timeout=300)
-        assert p.returncode == 0, err.decode(errors="replace")[-300:]
-        assert (tmp_path / f"o{i}" / f"d{i}.pdf").exists()
-
-
-@needs("libreoffice")
 def test_markdown_word_roundtrip(tmp_path):
     md = tmp_path / "r.md"
     md.write_text("# Report\n\nBody *text*.\n\n- one\n- two\n", encoding="utf-8")
@@ -289,10 +297,9 @@ def test_html_to_markdown(tmp_path):
     assert md.startswith("## Hi") and "[link](https://example.com)" in md and "x{}" not in md
 
 
-@needs("libreoffice")
 @pytest.mark.parametrize("fmt", ["md", "org", "rst", "wiki", "adoc", "tex", "typ", "dbk", "textile", "man"])
 def test_pdf_to_markup_keeps_the_text(tmp_path, fmt):
-    """LibreOffice opens a PDF as positioned text boxes: routes through ODT used to come out empty.
+    """A PDF rebuilt as editable text on the way to markup: routes through ODT used to come out empty.
     The text of both pages must arrive (a markup file with pictures comes back as a folder)."""
     from latheport import Report
 
@@ -321,3 +328,75 @@ def test_tiny_pictures_make_an_ogv_that_plays(tmp_path, size):
     assert facts["width"] / facts["height"] == pytest.approx(size[0] / size[1], rel=0.15)
     assert not report.warnings, report.lines()
     assert any("18 pixels" in n for n in report.notes)
+
+
+def _grain(h, w, c=3, seed=4):
+    import numpy as np
+    y, x = np.mgrid[0:h, 0:w]
+    a = np.stack([np.sin(x / 40 + k) * 60 + np.cos(y / 31) * 50 + 128 for k in range(c)], -1)
+    return Image.fromarray(np.clip(a + np.random.default_rng(seed).normal(0, 3, a.shape), 0, 255).astype(np.uint8))
+
+
+@pytest.mark.parametrize("mode", ["RGB", "RGBA", "L", "LA"])
+def test_a_png_keeps_every_pixel_and_the_photos_details(tmp_path, monkeypatch, mode):
+    import numpy as np
+
+    from latheport.converters import images
+    img = _grain(120, 170, 4).convert(mode)
+    exif = Image.Exif()
+    exif[0x010F] = "Camera Co"
+    more = {"exif": exif.tobytes(), "icc_profile": b"a profile", "dpi": (300, 300)}
+    used = []
+    real = images._own_png
+    monkeypatch.setattr(images, "_own_png", lambda *a: used.append(real(*a)) or used[-1])
+    images.save_image(img, tmp_path / "a.png", "png", info=more)
+    with Image.open(tmp_path / "a.png") as got:
+        assert (np.asarray(got.convert("RGBA")) == np.asarray(img.convert("RGBA"))).all()
+        assert got.getexif()[0x010F] == "Camera Co" and got.info["icc_profile"] == b"a profile"
+        assert round(got.info["dpi"][0]) == 300
+    monkeypatch.setattr(images, "_own_png", lambda *a: False)  # Pillow's way, as before
+    images.save_image(img, tmp_path / "b.png", "png", info=more)
+    if used == [True]:
+        assert (tmp_path / "a.png").stat().st_size < (tmp_path / "b.png").stat().st_size * 1.03
+
+
+def test_a_tiff_is_packed_the_way_that_suits_it(tmp_path):
+    import numpy as np
+
+    from latheport.converters import images
+    photo = _grain(300, 400)
+    flat = np.zeros((300, 400, 3), np.uint8) + 255
+    flat[::9, ::2] = 0
+    exif = Image.Exif()
+    exif[0x010F] = "Camera Co"
+    for img, way in ((photo, 2), (Image.fromarray(flat), 1)):
+        for info in ({}, {"exif": exif.tobytes(), "icc_profile": b"a profile"}):
+            images.save_image(img, tmp_path / "a.tiff", "tiff", info=info)
+            with Image.open(tmp_path / "a.tiff") as got:
+                assert (np.asarray(got) == np.asarray(img)).all() and got.tag_v2.get(317, 1) == way
+                assert not info or (got.getexif()[0x010F], got.info["icc_profile"]) == ("Camera Co", b"a profile")
+    img = photo
+    img.save(tmp_path / "plain.tiff", compression="tiff_lzw")
+    images.save_image(img, tmp_path / "a.tiff", "tiff")
+    assert (tmp_path / "a.tiff").stat().st_size < (tmp_path / "plain.tiff").stat().st_size * 0.85
+
+
+def test_a_webp_that_would_be_encoded_again_and_again_is_made_the_fast_way(tmp_path, monkeypatch):
+    """libwebp starts over while its first part is over 512 KB, which takes a large grainy picture 23 s instead of 3."""
+    from latheport.converters import images
+    y, x = np.mgrid[:1000, :1000]
+    tile = 128 + 60 * np.sin(x / 90) + 40 * np.sin(y / 70) + np.random.default_rng(1).normal(0, 8, (1000, 1000))
+    grain = Image.fromarray(np.tile(tile.clip(0, 255).astype(np.uint8)[..., None].repeat(3, 2), (5, 5, 1)))
+    plain = Image.new("RGB", grain.size, (90, 120, 200))
+    assert images._webp_overflows(grain, 92) and not images._webp_overflows(plain, 92)
+    assert not images._webp_overflows(grain, 30)  # few bits, small first part
+    assert not images._webp_overflows(grain.crop((0, 0, 5000, 2000)), 92)
+    half = plain.copy()
+    half.paste(grain.crop((0, 0, 5000, 1500)), (0, 0))
+    assert not images._webp_overflows(half, 92)  # all of the picture is looked at, not its top
+    seen = []
+    monkeypatch.setattr(Image.Image, "save", lambda self, dst, kind, **o: seen.append((kind, o.get("method"))))
+    monkeypatch.setattr(images, "_webp_overflows", lambda img, quality: img is grain and quality in (90, 92))
+    for img, fmt, frames in ((grain, "webp", None), (plain, "webp", None), (grain, "webp", [grain, grain]), (grain, "jpg", None)):
+        images.save_image(img, tmp_path / "a", fmt, frames)
+    assert seen == [("WEBP", 2), ("WEBP", 6), ("WEBP", 6), ("JPEG", None)]

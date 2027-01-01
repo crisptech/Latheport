@@ -1,0 +1,776 @@
+{
+ "stage": "14d",
+ "date": "2026-12-04",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.661,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "players": [
+  "vlc",
+  "reelport"
+ ],
+ "runs": 5,
+ "seconds": 20,
+ "capture": "PrintWindow (PW_RENDERFULLCONTENT) of VLC's video window and of reelport's window's client area",
+ "discs": [
+  {
+   "disc": "dvd-ntsc",
+   "form": "folder",
+   "sessions": {
+    "vlc": [
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 639.8,
+      "button_ms": 11.5,
+      "menu_to_title_ms": 125.4,
+      "menu_key_ms": 104.8,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     },
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 618.5,
+      "button_ms": 9.4,
+      "menu_to_title_ms": 107.0,
+      "menu_key_ms": 114.4,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     },
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 652.8,
+      "button_ms": 9.6,
+      "menu_to_title_ms": 103.9,
+      "menu_key_ms": 98.6,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     },
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 639.5,
+      "button_ms": 11.1,
+      "menu_to_title_ms": 101.8,
+      "menu_key_ms": 108.9,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     },
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 659.0,
+      "button_ms": 10.1,
+      "menu_to_title_ms": 104.2,
+      "menu_key_ms": 104.4,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     }
+    ],
+    "reelport": [
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 515.5,
+      "button_ms": 13.9,
+      "menu_to_title_ms": 83.4,
+      "menu_key_ms": 58.2,
+      "resume_ms": 83.7,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     },
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 484.2,
+      "button_ms": 11.2,
+      "menu_to_title_ms": 80.0,
+      "menu_key_ms": 48.6,
+      "resume_ms": 80.4,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     },
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 513.9,
+      "button_ms": 12.3,
+      "menu_to_title_ms": 77.3,
+      "menu_key_ms": 48.8,
+      "resume_ms": 73.1,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     },
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 525.8,
+      "button_ms": 10.4,
+      "menu_to_title_ms": 71.8,
+      "menu_key_ms": 48.2,
+      "resume_ms": 70.3,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     },
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 504.4,
+      "button_ms": 11.7,
+      "menu_to_title_ms": 90.1,
+      "menu_key_ms": 47.3,
+      "resume_ms": 81.3,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     }
+    ]
+   },
+   "lines": {
+    "first_menu_ms": {
+     "vlc": {
+      "median_ms": 639.8,
+      "p90_ms": 659.0,
+      "n": 5,
+      "failed": 0
+     },
+     "reelport": {
+      "median_ms": 513.9,
+      "p90_ms": 525.8,
+      "n": 5,
+      "failed": 0
+     }
+    },
+    "button_ms": {
+     "vlc": {
+      "median_ms": 10.1,
+      "p90_ms": 11.5,
+      "n": 5,
+      "failed": 0
+     },
+     "reelport": {
+      "median_ms": 11.7,
+      "p90_ms": 13.9,
+      "n": 5,
+      "failed": 0
+     }
+    },
+    "menu_to_title_ms": {
+     "vlc": {
+      "median_ms": 104.2,
+      "p90_ms": 125.4,
+      "n": 5,
+      "failed": 0
+     },
+     "reelport": {
+      "median_ms": 80.0,
+      "p90_ms": 90.1,
+      "n": 5,
+      "failed": 0
+     }
+    },
+    "menu_key_ms": {
+     "vlc": {
+      "median_ms": 104.8,
+      "p90_ms": 114.4,
+      "n": 5,
+      "failed": 0
+     },
+     "reelport": {
+      "median_ms": 48.6,
+      "p90_ms": 58.2,
+      "n": 5,
+      "failed": 0
+     }
+    },
+    "resume_ms": {
+     "vlc": {
+      "median_ms": null,
+      "p90_ms": null,
+      "n": 0,
+      "failed": 5
+     },
+     "reelport": {
+      "median_ms": 80.4,
+      "p90_ms": 83.7,
+      "n": 5,
+      "failed": 0
+     }
+    }
+   },
+   "steady": {
+    "moving_menu": {
+     "vlc": [
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 15.18,
+       "cpu_pct_ticks_reference": 15.0,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.6,
+       "rss_mb": 136.3,
+       "ok": true
+      },
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 15.78,
+       "cpu_pct_ticks_reference": 16.41,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.7,
+       "rss_mb": 136.4,
+       "ok": true
+      }
+     ],
+     "reelport": [
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 2.39,
+       "cpu_pct_ticks_reference": 2.34,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 55.5,
+       "rss_mb": 95.1,
+       "ok": true
+      },
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 2.4,
+       "cpu_pct_ticks_reference": 2.42,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.8,
+       "rss_mb": 94.4,
+       "ok": true
+      }
+     ]
+    },
+    "still_menu": {
+     "vlc": [
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 1.87,
+       "cpu_pct_ticks_reference": 2.66,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 55.3,
+       "rss_mb": 139.6,
+       "ok": true
+      },
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 1.85,
+       "cpu_pct_ticks_reference": 1.8,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.7,
+       "rss_mb": 135.8,
+       "ok": true
+      }
+     ],
+     "reelport": [
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 0.39,
+       "cpu_pct_ticks_reference": 0.16,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 48.0,
+       "rss_mb": 87.6,
+       "ok": true
+      },
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 0.39,
+       "cpu_pct_ticks_reference": 0.55,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 48.0,
+       "rss_mb": 87.6,
+       "ok": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "disc": "dvd-ntsc",
+   "form": "image",
+   "sessions": {
+    "vlc": [
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 622.4,
+      "button_ms": 11.4,
+      "menu_to_title_ms": 102.1,
+      "menu_key_ms": 86.5,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     },
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 636.5,
+      "button_ms": 9.8,
+      "menu_to_title_ms": 101.1,
+      "menu_key_ms": 92.5,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     },
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 618.2,
+      "button_ms": 9.6,
+      "menu_to_title_ms": 111.4,
+      "menu_key_ms": 92.5,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     },
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 641.6,
+      "button_ms": 10.4,
+      "menu_to_title_ms": 101.4,
+      "menu_key_ms": 92.5,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     },
+     {
+      "player": "vlc",
+      "controls": [
+       {
+        "name": "vlc_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 620.9,
+      "button_ms": 12.4,
+      "menu_to_title_ms": 103.4,
+      "menu_key_ms": 80.9,
+      "ok": true,
+      "resume_ms": null,
+      "resume": "not available in VLC 3.0.24",
+      "left_second": 20
+     }
+    ],
+    "reelport": [
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 501.2,
+      "button_ms": 11.2,
+      "menu_to_title_ms": 80.4,
+      "menu_key_ms": 48.7,
+      "resume_ms": 81.2,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     },
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 484.9,
+      "button_ms": 9.3,
+      "menu_to_title_ms": 81.2,
+      "menu_key_ms": 47.5,
+      "resume_ms": 87.4,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     },
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 516.7,
+      "button_ms": 13.8,
+      "menu_to_title_ms": 80.7,
+      "menu_key_ms": 47.3,
+      "resume_ms": 75.1,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     },
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 486.0,
+      "button_ms": 11.9,
+      "menu_to_title_ms": 71.6,
+      "menu_key_ms": 48.1,
+      "resume_ms": 80.6,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     },
+     {
+      "player": "reelport",
+      "controls": [
+       {
+        "name": "reelport_button_wrong_target",
+        "status": "pass",
+        "detail": "button 4 lit: None"
+       }
+      ],
+      "first_menu_ms": 596.2,
+      "button_ms": 12.1,
+      "menu_to_title_ms": 87.4,
+      "menu_key_ms": 47.5,
+      "resume_ms": 81.8,
+      "resume_second": 19,
+      "left_second": 20,
+      "ok": true
+     }
+    ]
+   },
+   "lines": {
+    "first_menu_ms": {
+     "vlc": {
+      "median_ms": 622.4,
+      "p90_ms": 641.6,
+      "n": 5,
+      "failed": 0
+     },
+     "reelport": {
+      "median_ms": 501.2,
+      "p90_ms": 596.2,
+      "n": 5,
+      "failed": 0
+     }
+    },
+    "button_ms": {
+     "vlc": {
+      "median_ms": 10.4,
+      "p90_ms": 12.4,
+      "n": 5,
+      "failed": 0
+     },
+     "reelport": {
+      "median_ms": 11.9,
+      "p90_ms": 13.8,
+      "n": 5,
+      "failed": 0
+     }
+    },
+    "menu_to_title_ms": {
+     "vlc": {
+      "median_ms": 102.1,
+      "p90_ms": 111.4,
+      "n": 5,
+      "failed": 0
+     },
+     "reelport": {
+      "median_ms": 80.7,
+      "p90_ms": 87.4,
+      "n": 5,
+      "failed": 0
+     }
+    },
+    "menu_key_ms": {
+     "vlc": {
+      "median_ms": 92.5,
+      "p90_ms": 92.5,
+      "n": 5,
+      "failed": 0
+     },
+     "reelport": {
+      "median_ms": 47.5,
+      "p90_ms": 48.7,
+      "n": 5,
+      "failed": 0
+     }
+    },
+    "resume_ms": {
+     "vlc": {
+      "median_ms": null,
+      "p90_ms": null,
+      "n": 0,
+      "failed": 5
+     },
+     "reelport": {
+      "median_ms": 81.2,
+      "p90_ms": 87.4,
+      "n": 5,
+      "failed": 0
+     }
+    }
+   },
+   "steady": {
+    "moving_menu": {
+     "vlc": [
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 15.56,
+       "cpu_pct_ticks_reference": 14.69,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.9,
+       "rss_mb": 136.7,
+       "ok": true
+      },
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 15.56,
+       "cpu_pct_ticks_reference": 13.05,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.6,
+       "rss_mb": 136.4,
+       "ok": true
+      }
+     ],
+     "reelport": [
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 2.44,
+       "cpu_pct_ticks_reference": 1.64,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 55.1,
+       "rss_mb": 94.8,
+       "ok": true
+      },
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 2.43,
+       "cpu_pct_ticks_reference": 1.87,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.4,
+       "rss_mb": 94.0,
+       "ok": true
+      }
+     ]
+    },
+    "still_menu": {
+     "vlc": [
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 1.86,
+       "cpu_pct_ticks_reference": 1.72,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.6,
+       "rss_mb": 135.7,
+       "ok": true
+      },
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 1.85,
+       "cpu_pct_ticks_reference": 2.11,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 54.4,
+       "rss_mb": 135.5,
+       "ok": true
+      }
+     ],
+     "reelport": [
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 0.41,
+       "cpu_pct_ticks_reference": 0.31,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 48.3,
+       "rss_mb": 88.0,
+       "ok": true
+      },
+      {
+       "seconds": 20.0,
+       "cpu_pct_of_one_core": 0.4,
+       "cpu_pct_ticks_reference": 0.39,
+       "processes_seen": 1,
+       "processes_at_end": 1,
+       "private_mb": 48.3,
+       "rss_mb": 88.0,
+       "ok": true
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "98.35% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.3 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "printwindow_detector_black_window",
+   "status": "pass",
+   "detail": "no picture on a black window, want none"
+  },
+  {
+   "name": "printwindow_detector_flat_grey_window",
+   "status": "pass",
+   "detail": "no picture on a flat_grey window, want none"
+  },
+  {
+   "name": "printwindow_detector_colour_bars_window",
+   "status": "pass",
+   "detail": "picture after 0.008 s on a colour_bars window, want a picture"
+  }
+ ],
+ "minutes": 16.3
+}

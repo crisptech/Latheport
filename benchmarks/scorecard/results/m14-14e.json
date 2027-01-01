@@ -1,0 +1,3316 @@
+{
+ "stage": "14e",
+ "date": "2026-12-04",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.636,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "players": [
+  "vlc",
+  "reelport"
+ ],
+ "runs": 5,
+ "nav_runs": 3,
+ "seconds": 20,
+ "capture": "PrintWindow (PW_RENDERFULLCONTENT) of VLC's video window and of reelport's window's client area",
+ "discs": [
+  {
+   "disc": "bd-h264",
+   "form": "folder",
+   "path": "work/m14/discs/bd-h264",
+   "lists": {
+    "vlc": {
+     "ok": true,
+     "count": 3,
+     "titles": [
+      {
+       "index": 0,
+       "chapters": 4,
+       "length_s": 60
+      },
+      {
+       "index": 1,
+       "chapters": 4,
+       "length_s": 60
+      },
+      {
+       "index": 2,
+       "chapters": 4,
+       "length_s": 60
+      }
+     ],
+     "compare": {
+      "status": "FAIL",
+      "titles_truth": 4,
+      "titles_vlc": 3,
+      "rows": [
+       {
+        "truth": 0,
+        "length": 60,
+        "vlc_index": 0,
+        "vlc_length": 60,
+        "chapters_truth": 4,
+        "chapters_vlc": 4,
+        "chapters_match": true
+       },
+       {
+        "truth": 1,
+        "length": 30,
+        "found": null
+       },
+       {
+        "truth": 2,
+        "length": 8,
+        "found": null
+       },
+       {
+        "truth": 3,
+        "length": 40,
+        "found": null
+       }
+      ],
+      "vlc_extra": [
+       {
+        "index": 1,
+        "chapters": 4,
+        "length_s": 60
+       },
+       {
+        "index": 2,
+        "chapters": 4,
+        "length_s": 60
+       }
+      ]
+     }
+    },
+    "reelport": {
+     "playlists": [
+      {
+       "n": 0,
+       "length": 60.018,
+       "chapters": 4
+      },
+      {
+       "n": 1,
+       "length": 30.03,
+       "chapters": 2
+      },
+      {
+       "n": 2,
+       "length": 8.008,
+       "chapters": 1
+      },
+      {
+       "n": 3,
+       "length": 40.04,
+       "chapters": 2
+      }
+     ],
+     "main": 0,
+     "list": [
+      0,
+      3,
+      1
+     ],
+     "navigation": "hdmv",
+     "menus": false
+    },
+    "playlists": 4,
+    "reelport_reached": 4,
+    "vlc_reached": 1
+   },
+   "first_picture": {
+    "vlc_index": 0,
+    "vlc_target": "its title",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 673.6,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 625.9,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 662.5,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 649.6,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 629.8,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 623.6,
+       "second": 1
+      }
+     ],
+     "median_ms": 629.8,
+     "p90_ms": 662.5,
+     "n": 5,
+     "failed": 0
+    },
+    "reelport": {
+     "warmup": {
+      "ok": true,
+      "ms": 578.6,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 518.2,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 541.1,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 519.9,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 523.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 517.0,
+       "second": 0
+      }
+     ],
+     "median_ms": 519.9,
+     "p90_ms": 541.1,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "reelport_bd-h264_folder_first_wrong_target",
+     "status": "pass",
+     "detail": "seconds (90, 95): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "sessions": {
+     "vlc": [
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 1545.6,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 1464.0,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 1545.6,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 1545.5,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 1481.6,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 1547.1,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 1549.1,
+         "landed_second": 15
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 1458.4,
+         "landed_second": 15,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 1533.8,
+         "landed_second": 36,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "vlc_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ],
+     "reelport": [
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 40.4,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 24.7,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 24.4,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 82.4,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 32.5,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 24.4,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 25.8,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 73.9,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 34.0,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 22.7,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 23.1,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 69.4,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-h264_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ]
+    },
+    "lines": {
+     "chapter_next": {
+      "vlc": {
+       "median_ms": 1545.6,
+       "p90_ms": 1549.1,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 34.0,
+       "p90_ms": 40.4,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        14,
+        14,
+        14
+       ],
+       "not_tested": []
+      }
+     },
+     "chapter_prev": {
+      "vlc": {
+       "median_ms": 1464.0,
+       "p90_ms": 1481.6,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        15,
+        15,
+        15
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 24.4,
+       "p90_ms": 24.7,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        14,
+        14,
+        14
+       ],
+       "not_tested": []
+      }
+     },
+     "seek": {
+      "vlc": {
+       "median_ms": 1545.6,
+       "p90_ms": 1547.1,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        36,
+        36,
+        36
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 24.4,
+       "p90_ms": 25.8,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        35,
+        35,
+        35
+       ],
+       "not_tested": []
+      }
+     },
+     "switch": {
+      "vlc": {
+       "median_ms": null,
+       "p90_ms": null,
+       "n": 0,
+       "failed": 0,
+       "landed": [
+        null,
+        null,
+        null
+       ],
+       "not_tested": [
+        "title 2 not found in VLC's list",
+        "title 2 not found in VLC's list",
+        "title 2 not found in VLC's list"
+       ]
+      },
+      "reelport": {
+       "median_ms": 73.9,
+       "p90_ms": 82.4,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        64,
+        64,
+        64
+       ],
+       "not_tested": []
+      }
+     }
+    }
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.8,
+      "cpu_pct_ticks_reference": 5.23,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 90.3,
+      "rss_mb": 172.4,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 482,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 64,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 546,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.72,
+      "cpu_pct_ticks_reference": 4.68,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 90.4,
+      "rss_mb": 172.5,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 486,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 60,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 546,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "reelport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.57,
+      "cpu_pct_ticks_reference": 2.73,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 60.0,
+      "rss_mb": 100.7,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.55,
+      "cpu_pct_ticks_reference": 1.8,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 60.1,
+      "rss_mb": 100.9,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "bd-h264",
+   "form": "image",
+   "path": "work/m14/discs/bd-h264.iso",
+   "lists": {
+    "vlc": {
+     "ok": true,
+     "count": 3,
+     "titles": [
+      {
+       "index": 0,
+       "chapters": 4,
+       "length_s": 60
+      },
+      {
+       "index": 1,
+       "chapters": 4,
+       "length_s": 60
+      },
+      {
+       "index": 2,
+       "chapters": 4,
+       "length_s": 60
+      }
+     ],
+     "compare": {
+      "status": "FAIL",
+      "titles_truth": 1,
+      "titles_vlc": 3,
+      "rows": [
+       {
+        "truth": 0,
+        "length": 60,
+        "vlc_index": 0,
+        "vlc_length": 60,
+        "chapters_truth": 4,
+        "chapters_vlc": 4,
+        "chapters_match": true
+       }
+      ],
+      "vlc_extra": [
+       {
+        "index": 1,
+        "chapters": 4,
+        "length_s": 60
+       },
+       {
+        "index": 2,
+        "chapters": 4,
+        "length_s": 60
+       }
+      ]
+     }
+    },
+    "reelport": {
+     "playlists": [
+      {
+       "n": 0,
+       "length": 60.018,
+       "chapters": 4
+      }
+     ],
+     "main": 0,
+     "list": [
+      0
+     ],
+     "navigation": "hdmv",
+     "menus": false
+    },
+    "playlists": 1,
+    "reelport_reached": 1,
+    "vlc_reached": 1
+   },
+   "first_picture": {
+    "vlc_index": 0,
+    "vlc_target": "its title",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 684.2,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 643.0,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 639.1,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 670.5,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 628.9,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 617.3,
+       "second": 1
+      }
+     ],
+     "median_ms": 639.1,
+     "p90_ms": 670.5,
+     "n": 5,
+     "failed": 0
+    },
+    "reelport": {
+     "warmup": {
+      "ok": true,
+      "ms": 539.0,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 506.5,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 504.0,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 527.5,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 483.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 514.7,
+       "second": 0
+      }
+     ],
+     "median_ms": 506.5,
+     "p90_ms": 527.5,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "reelport_bd-h264_image_first_wrong_target",
+     "status": "pass",
+     "detail": "seconds (90, 95): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "the same playlist 00000 as the folder (its navigation is timed there)"
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.84,
+      "cpu_pct_ticks_reference": 5.23,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 90.3,
+      "rss_mb": 172.4,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 478,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 64,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 542,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.94,
+      "cpu_pct_ticks_reference": 4.6,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 91.0,
+      "rss_mb": 173.1,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 478,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 66,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 544,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "reelport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.52,
+      "cpu_pct_ticks_reference": 0.39,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 50.8,
+      "rss_mb": 91.5,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.54,
+      "cpu_pct_ticks_reference": 0.55,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 57.3,
+      "rss_mb": 98.0,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "bd-h264",
+   "form": "whole image",
+   "path": "work/m14/discs/bd-h264-full.iso",
+   "lists": {
+    "vlc": {
+     "ok": false,
+     "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+     "dialog": "Errors",
+     "compare": {
+      "status": "not tested",
+      "why": "VLC shows a window: 'Errors' (not clicked; run stopped)"
+     }
+    },
+    "reelport": {
+     "playlists": [
+      {
+       "n": 0,
+       "length": 60.018,
+       "chapters": 4
+      },
+      {
+       "n": 1,
+       "length": 30.03,
+       "chapters": 2
+      },
+      {
+       "n": 2,
+       "length": 8.008,
+       "chapters": 1
+      },
+      {
+       "n": 3,
+       "length": 40.04,
+       "chapters": 2
+      }
+     ],
+     "main": 0,
+     "list": [
+      0,
+      3,
+      1
+     ],
+     "navigation": "hdmv",
+     "menus": false
+    },
+    "playlists": 4,
+    "reelport_reached": 4,
+    "vlc_reached": 0
+   },
+   "first_picture": {
+    "vlc_index": null,
+    "vlc_target": "the disc's own start",
+    "vlc": {
+     "warmup": {
+      "ok": false,
+      "kind": "player_error",
+      "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+      "dialog": "Errors"
+     },
+     "samples": [
+      {
+       "ok": false,
+       "kind": "player_error",
+       "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+       "dialog": "Errors"
+      },
+      {
+       "ok": false,
+       "kind": "player_error",
+       "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+       "dialog": "Errors"
+      },
+      {
+       "ok": false,
+       "kind": "player_error",
+       "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+       "dialog": "Errors"
+      },
+      {
+       "ok": false,
+       "kind": "player_error",
+       "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+       "dialog": "Errors"
+      },
+      {
+       "ok": false,
+       "kind": "player_error",
+       "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+       "dialog": "Errors"
+      }
+     ],
+     "median_ms": null,
+     "p90_ms": null,
+     "n": 0,
+     "failed": 5
+    },
+    "reelport": {
+     "warmup": {
+      "ok": true,
+      "ms": 538.8,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 494.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 523.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 511.7,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 562.6,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 493.7,
+       "second": 0
+      }
+     ],
+     "median_ms": 511.7,
+     "p90_ms": 562.6,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "reelport_bd-h264_whole image_first_wrong_target",
+     "status": "pass",
+     "detail": "seconds (90, 95): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "sessions": {
+     "vlc": [
+      {
+       "player": "vlc",
+       "lines": {},
+       "controls": [],
+       "status": "FAIL",
+       "why": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+       "dialog": "Errors"
+      },
+      {
+       "player": "vlc",
+       "lines": {},
+       "controls": [],
+       "status": "FAIL",
+       "why": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+       "dialog": "Errors"
+      },
+      {
+       "player": "vlc",
+       "lines": {},
+       "controls": [],
+       "status": "FAIL",
+       "why": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+       "dialog": "Errors"
+      }
+     ],
+     "reelport": [
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 37.4,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 30.8,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 35.8,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 56.0,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-h264_whole image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 38.6,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 23.7,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 23.8,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 71.7,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-h264_whole image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          14,
+          17
+         ],
+         "ok": true,
+         "ms": 40.5,
+         "landed_second": 14
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          16
+         ],
+         "ok": true,
+         "ms": 23.1,
+         "landed_second": 14,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 36",
+         "want_seconds": [
+          35,
+          38
+         ],
+         "ok": true,
+         "ms": 21.8,
+         "landed_second": 35,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          64,
+          67
+         ],
+         "ok": true,
+         "ms": 55.5,
+         "landed_second": 64
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-h264_whole image_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 45..47: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 19..21: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-h264_whole image_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..60: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ]
+    },
+    "lines": {
+     "chapter_next": {
+      "vlc": {
+       "median_ms": null,
+       "p90_ms": null,
+       "n": 0,
+       "failed": 0,
+       "landed": [
+        null,
+        null,
+        null
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 38.6,
+       "p90_ms": 40.5,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        14,
+        14,
+        14
+       ],
+       "not_tested": []
+      }
+     },
+     "chapter_prev": {
+      "vlc": {
+       "median_ms": null,
+       "p90_ms": null,
+       "n": 0,
+       "failed": 0,
+       "landed": [
+        null,
+        null,
+        null
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 23.7,
+       "p90_ms": 30.8,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        14,
+        14,
+        14
+       ],
+       "not_tested": []
+      }
+     },
+     "seek": {
+      "vlc": {
+       "median_ms": null,
+       "p90_ms": null,
+       "n": 0,
+       "failed": 0,
+       "landed": [
+        null,
+        null,
+        null
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 23.8,
+       "p90_ms": 35.8,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        35,
+        35,
+        35
+       ],
+       "not_tested": []
+      }
+     },
+     "switch": {
+      "vlc": {
+       "median_ms": null,
+       "p90_ms": null,
+       "n": 0,
+       "failed": 0,
+       "landed": [
+        null,
+        null,
+        null
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 56.0,
+       "p90_ms": 71.7,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        64,
+        64,
+        64
+       ],
+       "not_tested": []
+      }
+     }
+    }
+   },
+   "steady": {
+    "vlc": [
+     {
+      "ok": false,
+      "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+      "dialog": "Errors"
+     },
+     {
+      "ok": false,
+      "error": "VLC shows a window: 'Errors' (not clicked; run stopped)",
+      "dialog": "Errors"
+     }
+    ],
+    "reelport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.56,
+      "cpu_pct_ticks_reference": 1.25,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 60.0,
+      "rss_mb": 100.8,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.62,
+      "cpu_pct_ticks_reference": 0.78,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 57.1,
+      "rss_mb": 97.9,
+      "ok": true,
+      "title_length": 60,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "bd-hevc",
+   "form": "folder",
+   "path": "work/m14/discs/bd-hevc",
+   "lists": {
+    "vlc": {
+     "ok": true,
+     "count": 3,
+     "titles": [
+      {
+       "index": 0,
+       "chapters": 3,
+       "length_s": 30
+      },
+      {
+       "index": 1,
+       "chapters": 3,
+       "length_s": 30
+      },
+      {
+       "index": 2,
+       "chapters": 3,
+       "length_s": 30
+      }
+     ],
+     "compare": {
+      "status": "FAIL",
+      "titles_truth": 2,
+      "titles_vlc": 3,
+      "rows": [
+       {
+        "truth": 0,
+        "length": 30,
+        "vlc_index": 0,
+        "vlc_length": 30,
+        "chapters_truth": 3,
+        "chapters_vlc": 3,
+        "chapters_match": true
+       },
+       {
+        "truth": 1,
+        "length": 10,
+        "found": null
+       }
+      ],
+      "vlc_extra": [
+       {
+        "index": 1,
+        "chapters": 3,
+        "length_s": 30
+       },
+       {
+        "index": 2,
+        "chapters": 3,
+        "length_s": 30
+       }
+      ]
+     }
+    },
+    "reelport": {
+     "playlists": [
+      {
+       "n": 0,
+       "length": 30.03,
+       "chapters": 3
+      },
+      {
+       "n": 1,
+       "length": 10.01,
+       "chapters": 1
+      }
+     ],
+     "main": 0,
+     "list": [
+      0
+     ],
+     "navigation": "hdmv",
+     "menus": false
+    },
+    "playlists": 2,
+    "reelport_reached": 2,
+    "vlc_reached": 1
+   },
+   "first_picture": {
+    "vlc_index": 0,
+    "vlc_target": "its title",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 684.4,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 638.7,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 679.9,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 652.6,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 701.1,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 665.5,
+       "second": 1
+      }
+     ],
+     "median_ms": 665.5,
+     "p90_ms": 701.1,
+     "n": 5,
+     "failed": 0
+    },
+    "reelport": {
+     "warmup": {
+      "ok": true,
+      "ms": 545.3,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 510.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 537.7,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 505.3,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 511.3,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 559.0,
+       "second": 0
+      }
+     ],
+     "median_ms": 511.3,
+     "p90_ms": 559.0,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "reelport_bd-hevc_folder_first_wrong_target",
+     "status": "pass",
+     "detail": "seconds (60, 65): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "sessions": {
+     "vlc": [
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          9,
+          12
+         ],
+         "ok": true,
+         "ms": 526.7,
+         "landed_second": 10
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          11
+         ],
+         "ok": true,
+         "ms": 447.3,
+         "landed_second": 10,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 18",
+         "want_seconds": [
+          17,
+          20
+         ],
+         "ok": true,
+         "ms": 462.4,
+         "landed_second": 18,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-hevc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 50..52: not seen"
+        },
+        {
+         "name": "vlc_bd-hevc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 14..16: not seen"
+        },
+        {
+         "name": "vlc_bd-hevc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          9,
+          12
+         ],
+         "ok": true,
+         "ms": 1707.6,
+         "landed_second": 10
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          11
+         ],
+         "ok": true,
+         "ms": 1625.3,
+         "landed_second": 10,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 18",
+         "want_seconds": [
+          17,
+          20
+         ],
+         "ok": true,
+         "ms": 520.8,
+         "landed_second": 18,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-hevc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 50..52: not seen"
+        },
+        {
+         "name": "vlc_bd-hevc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 14..16: not seen"
+        },
+        {
+         "name": "vlc_bd-hevc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "vlc",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_n",
+         "want_seconds": [
+          9,
+          12
+         ],
+         "ok": true,
+         "ms": 1704.4,
+         "landed_second": 10
+        },
+        "chapter_prev": {
+         "command": "chapter_p",
+         "want_seconds": [
+          0,
+          11
+         ],
+         "ok": true,
+         "ms": 461.4,
+         "landed_second": 10,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 18",
+         "want_seconds": [
+          17,
+          20
+         ],
+         "ok": true,
+         "ms": 460.0,
+         "landed_second": 18,
+         "exact": true
+        },
+        "switch": {
+         "status": "not tested",
+         "why": "title 2 not found in VLC's list"
+        }
+       },
+       "controls": [
+        {
+         "name": "vlc_bd-hevc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 50..52: not seen"
+        },
+        {
+         "name": "vlc_bd-hevc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 14..16: not seen"
+        },
+        {
+         "name": "vlc_bd-hevc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ],
+     "reelport": [
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          9,
+          12
+         ],
+         "ok": true,
+         "ms": 33.8,
+         "landed_second": 9
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          11
+         ],
+         "ok": true,
+         "ms": 26.7,
+         "landed_second": 9,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 18",
+         "want_seconds": [
+          17,
+          20
+         ],
+         "ok": true,
+         "ms": 21.9,
+         "landed_second": 17,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          40,
+          43
+         ],
+         "ok": true,
+         "ms": 63.6,
+         "landed_second": 40
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-hevc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 50..52: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 14..16: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..30: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          9,
+          12
+         ],
+         "ok": true,
+         "ms": 43.7,
+         "landed_second": 10
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          11
+         ],
+         "ok": true,
+         "ms": 26.3,
+         "landed_second": 9,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 18",
+         "want_seconds": [
+          17,
+          20
+         ],
+         "ok": true,
+         "ms": 29.2,
+         "landed_second": 17,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          40,
+          43
+         ],
+         "ok": true,
+         "ms": 56.9,
+         "landed_second": 40
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-hevc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 50..52: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 14..16: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..30: not seen"
+        }
+       ],
+       "status": "done"
+      },
+      {
+       "player": "reelport",
+       "lines": {
+        "chapter_next": {
+         "command": "chapter_next",
+         "want_seconds": [
+          9,
+          12
+         ],
+         "ok": true,
+         "ms": 34.5,
+         "landed_second": 9
+        },
+        "chapter_prev": {
+         "command": "chapter_prev",
+         "want_seconds": [
+          0,
+          11
+         ],
+         "ok": true,
+         "ms": 29.3,
+         "landed_second": 9,
+         "went_to": "start of this chapter"
+        },
+        "seek": {
+         "command": "seek 18",
+         "want_seconds": [
+          17,
+          20
+         ],
+         "ok": true,
+         "ms": 23.2,
+         "landed_second": 17,
+         "exact": false
+        },
+        "switch": {
+         "command": "playlist 1",
+         "want_seconds": [
+          40,
+          43
+         ],
+         "ok": true,
+         "ms": 60.4,
+         "landed_second": 40
+        }
+       },
+       "controls": [
+        {
+         "name": "reelport_bd-hevc_folder_chapter_next_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 50..52: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_chapter_prev_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 14..16: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_seek_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 2..4: not seen"
+        },
+        {
+         "name": "reelport_bd-hevc_folder_switch_wrong_target",
+         "status": "pass",
+         "detail": "waited 2.5 s for seconds 0..30: not seen"
+        }
+       ],
+       "status": "done"
+      }
+     ]
+    },
+    "lines": {
+     "chapter_next": {
+      "vlc": {
+       "median_ms": 1704.4,
+       "p90_ms": 1707.6,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        10,
+        10,
+        10
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 34.5,
+       "p90_ms": 43.7,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        9,
+        10,
+        9
+       ],
+       "not_tested": []
+      }
+     },
+     "chapter_prev": {
+      "vlc": {
+       "median_ms": 461.4,
+       "p90_ms": 1625.3,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        10,
+        10,
+        10
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 26.7,
+       "p90_ms": 29.3,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        9,
+        9,
+        9
+       ],
+       "not_tested": []
+      }
+     },
+     "seek": {
+      "vlc": {
+       "median_ms": 462.4,
+       "p90_ms": 520.8,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        18,
+        18,
+        18
+       ],
+       "not_tested": []
+      },
+      "reelport": {
+       "median_ms": 23.2,
+       "p90_ms": 29.2,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        17,
+        17,
+        17
+       ],
+       "not_tested": []
+      }
+     },
+     "switch": {
+      "vlc": {
+       "median_ms": null,
+       "p90_ms": null,
+       "n": 0,
+       "failed": 0,
+       "landed": [
+        null,
+        null,
+        null
+       ],
+       "not_tested": [
+        "title 2 not found in VLC's list",
+        "title 2 not found in VLC's list",
+        "title 2 not found in VLC's list"
+       ]
+      },
+      "reelport": {
+       "median_ms": 60.4,
+       "p90_ms": 63.6,
+       "n": 3,
+       "failed": 0,
+       "landed": [
+        40,
+        40,
+        40
+       ],
+       "not_tested": []
+      }
+     }
+    }
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.7,
+      "cpu_pct_ticks_reference": 4.45,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 108.7,
+      "rss_mb": 190.8,
+      "ok": true,
+      "title_length": 30,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 66,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 546,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.61,
+      "cpu_pct_ticks_reference": 4.37,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 105.5,
+      "rss_mb": 187.6,
+      "ok": true,
+      "title_length": 30,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 478,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 66,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 544,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "reelport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.6,
+      "cpu_pct_ticks_reference": 2.34,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 41.7,
+      "rss_mb": 82.4,
+      "ok": true,
+      "title_length": 30,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.59,
+      "cpu_pct_ticks_reference": 0.94,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 41.5,
+      "rss_mb": 82.2,
+      "ok": true,
+      "title_length": 30,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "bd-hevc",
+   "form": "image",
+   "path": "work/m14/discs/bd-hevc.iso",
+   "lists": {
+    "vlc": {
+     "ok": true,
+     "count": 3,
+     "titles": [
+      {
+       "index": 0,
+       "chapters": 3,
+       "length_s": 30
+      },
+      {
+       "index": 1,
+       "chapters": 3,
+       "length_s": 30
+      },
+      {
+       "index": 2,
+       "chapters": 3,
+       "length_s": 30
+      }
+     ],
+     "compare": {
+      "status": "FAIL",
+      "titles_truth": 1,
+      "titles_vlc": 3,
+      "rows": [
+       {
+        "truth": 0,
+        "length": 30,
+        "vlc_index": 0,
+        "vlc_length": 30,
+        "chapters_truth": 3,
+        "chapters_vlc": 3,
+        "chapters_match": true
+       }
+      ],
+      "vlc_extra": [
+       {
+        "index": 1,
+        "chapters": 3,
+        "length_s": 30
+       },
+       {
+        "index": 2,
+        "chapters": 3,
+        "length_s": 30
+       }
+      ]
+     }
+    },
+    "reelport": {
+     "playlists": [
+      {
+       "n": 0,
+       "length": 30.03,
+       "chapters": 3
+      }
+     ],
+     "main": 0,
+     "list": [
+      0
+     ],
+     "navigation": "hdmv",
+     "menus": false
+    },
+    "playlists": 1,
+    "reelport_reached": 1,
+    "vlc_reached": 1
+   },
+   "first_picture": {
+    "vlc_index": 0,
+    "vlc_target": "its title",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 653.3,
+      "second": 1
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 665.1,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 714.7,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 655.7,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 693.5,
+       "second": 1
+      },
+      {
+       "ok": true,
+       "ms": 650.7,
+       "second": 1
+      }
+     ],
+     "median_ms": 665.1,
+     "p90_ms": 714.7,
+     "n": 5,
+     "failed": 0
+    },
+    "reelport": {
+     "warmup": {
+      "ok": true,
+      "ms": 521.1,
+      "second": 0
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 528.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 511.8,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 509.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 546.4,
+       "second": 0
+      },
+      {
+       "ok": true,
+       "ms": 615.0,
+       "second": 0
+      }
+     ],
+     "median_ms": 528.8,
+     "p90_ms": 615.0,
+     "n": 5,
+     "failed": 0
+    },
+    "control_wrong_target": {
+     "name": "reelport_bd-hevc_image_first_wrong_target",
+     "status": "pass",
+     "detail": "seconds (60, 65): {'ok': False, 'kind': 'timeout'}"
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "the same playlist 00000 as the folder (its navigation is timed there)"
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.59,
+      "cpu_pct_ticks_reference": 3.9,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 112.1,
+      "rss_mb": 194.1,
+      "ok": true,
+      "title_length": 30,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 482,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 62,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 544,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.59,
+      "cpu_pct_ticks_reference": 3.04,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 111.7,
+      "rss_mb": 193.8,
+      "ok": true,
+      "title_length": 30,
+      "fps": 23.976024,
+      "frames": {
+       "displayed": 482,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 64,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 546,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "reelport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.67,
+      "cpu_pct_ticks_reference": 1.41,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 41.6,
+      "rss_mb": 82.4,
+      "ok": true,
+      "title_length": 30,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 72,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.47,
+      "cpu_pct_ticks_reference": 0.39,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 41.6,
+      "rss_mb": 82.3,
+      "ok": true,
+      "title_length": 30,
+      "fps": 23.976023976023978,
+      "frames": {
+       "displayed": 479,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 73,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 552,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "ia-bbb-avchd",
+   "form": "image",
+   "path": "work/m14/downloads/ia-bbb-avchd/bigBuckBunny_avchd_720p.iso",
+   "lists": {
+    "vlc": {
+     "ok": true,
+     "count": 3,
+     "titles": [
+      {
+       "index": 0,
+       "chapters": 2,
+       "length_s": 596
+      },
+      {
+       "index": 1,
+       "chapters": 2,
+       "length_s": 596
+      },
+      {
+       "index": 2,
+       "chapters": 2,
+       "length_s": 596
+      }
+     ],
+     "compare": {
+      "status": "FAIL",
+      "titles_truth": 1,
+      "titles_vlc": 3,
+      "rows": [
+       {
+        "truth": 0,
+        "length": 596.448,
+        "vlc_index": 0,
+        "vlc_length": 596,
+        "chapters_truth": 2,
+        "chapters_vlc": 2,
+        "chapters_match": true
+       }
+      ],
+      "vlc_extra": [
+       {
+        "index": 1,
+        "chapters": 2,
+        "length_s": 596
+       },
+       {
+        "index": 2,
+        "chapters": 2,
+        "length_s": 596
+       }
+      ]
+     }
+    },
+    "reelport": {
+     "playlists": [
+      {
+       "n": 0,
+       "length": 596.448,
+       "chapters": 2
+      }
+     ],
+     "main": 0,
+     "list": [
+      0
+     ],
+     "navigation": "hdmv",
+     "menus": false
+    },
+    "playlists": 1,
+    "reelport_reached": 1,
+    "vlc_reached": 1
+   },
+   "first_picture": {
+    "vlc_index": 0,
+    "vlc_target": "its title",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 5490.6,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 5515.8,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 5492.6,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 5494.6,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 5536.5,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 5480.5,
+       "second": null
+      }
+     ],
+     "median_ms": 5494.6,
+     "p90_ms": 5536.5,
+     "n": 5,
+     "failed": 0
+    },
+    "reelport": {
+     "warmup": {
+      "ok": true,
+      "ms": 4931.5,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 4950.4,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 4931.9,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 4947.3,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 4912.3,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 4893.8,
+       "second": null
+      }
+     ],
+     "median_ms": 4931.9,
+     "p90_ms": 4950.4,
+     "n": 5,
+     "failed": 0
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "no seconds on the picture of a downloaded disc"
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 4.31,
+      "cpu_pct_ticks_reference": 6.4,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 72.4,
+      "rss_mb": 154.5,
+      "ok": true,
+      "title_length": null,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 483,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 182,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 665,
+        "lost": 0
+       },
+       "shown_at": null,
+       "control_count_matches_clock": "FAIL"
+      }
+     },
+     {
+      "seconds": 20.04,
+      "cpu_pct_of_one_core": 4.54,
+      "cpu_pct_ticks_reference": 3.59,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 74.7,
+      "rss_mb": 156.8,
+      "ok": true,
+      "title_length": null,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 484,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 182,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 666,
+        "lost": 0
+       },
+       "shown_at": null,
+       "control_count_matches_clock": "FAIL"
+      }
+     }
+    ],
+    "reelport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.71,
+      "cpu_pct_ticks_reference": 1.8,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 56.9,
+      "rss_mb": 97.5,
+      "ok": true,
+      "title_length": null,
+      "fps": 24,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 177,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 657,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 1.71,
+      "cpu_pct_ticks_reference": 0.78,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 56.9,
+      "rss_mb": 97.5,
+      "ok": true,
+      "title_length": null,
+      "fps": 24,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 177,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 657,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "disc": "ia-sita-bluray",
+   "form": "image",
+   "path": "work/m14/downloads/ia-sita-bluray/Sita Sings the Blues.iso",
+   "lists": {
+    "vlc": {
+     "ok": true,
+     "count": 4,
+     "titles": [
+      {
+       "index": 0,
+       "chapters": 2,
+       "length_s": 4909
+      },
+      {
+       "index": 1,
+       "chapters": 2,
+       "length_s": 4909
+      },
+      {
+       "index": 2,
+       "chapters": 2,
+       "length_s": 4909
+      },
+      {
+       "index": 3,
+       "chapters": 2,
+       "length_s": 4909
+      }
+     ],
+     "compare": {
+      "status": "FAIL",
+      "titles_truth": 1,
+      "titles_vlc": 4,
+      "rows": [
+       {
+        "truth": 0,
+        "length": 4909.917,
+        "vlc_index": 0,
+        "vlc_length": 4909,
+        "chapters_truth": 2,
+        "chapters_vlc": 2,
+        "chapters_match": true
+       }
+      ],
+      "vlc_extra": [
+       {
+        "index": 1,
+        "chapters": 2,
+        "length_s": 4909
+       },
+       {
+        "index": 2,
+        "chapters": 2,
+        "length_s": 4909
+       },
+       {
+        "index": 3,
+        "chapters": 2,
+        "length_s": 4909
+       }
+      ]
+     }
+    },
+    "reelport": {
+     "playlists": [
+      {
+       "n": 0,
+       "length": 4909.917,
+       "chapters": 2
+      }
+     ],
+     "main": 0,
+     "list": [
+      0
+     ],
+     "navigation": "hdmv",
+     "menus": false
+    },
+    "playlists": 1,
+    "reelport_reached": 1,
+    "vlc_reached": 1
+   },
+   "first_picture": {
+    "vlc_index": 0,
+    "vlc_target": "its title",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "ms": 9750.3,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 9701.5,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 9705.1,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 9691.3,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 9683.4,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 9697.1,
+       "second": null
+      }
+     ],
+     "median_ms": 9697.1,
+     "p90_ms": 9705.1,
+     "n": 5,
+     "failed": 0
+    },
+    "reelport": {
+     "warmup": {
+      "ok": true,
+      "ms": 8629.8,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "ms": 8591.3,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 8601.5,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 8613.5,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 8613.1,
+       "second": null
+      },
+      {
+       "ok": true,
+       "ms": 8605.0,
+       "second": null
+      }
+     ],
+     "median_ms": 8605.0,
+     "p90_ms": 8613.5,
+     "n": 5,
+     "failed": 0
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "no seconds on the picture of a downloaded disc"
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.02,
+      "cpu_pct_of_one_core": 5.75,
+      "cpu_pct_ticks_reference": 7.26,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 56.7,
+      "rss_mb": 138.6,
+      "ok": true,
+      "title_length": null,
+      "fps": 24.0,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 286,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 766,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 5.16,
+      "cpu_pct_ticks_reference": 5.77,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 55.9,
+      "rss_mb": 137.9,
+      "ok": true,
+      "title_length": null,
+      "fps": 24.0,
+      "frames": {
+       "displayed": 526,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 239,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 765,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "reelport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 2.22,
+      "cpu_pct_ticks_reference": 3.2,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 48.9,
+      "rss_mb": 89.6,
+      "ok": true,
+      "title_length": null,
+      "fps": 24,
+      "frames": {
+       "displayed": 481,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 266,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 747,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 2.21,
+      "cpu_pct_ticks_reference": 1.33,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 49.0,
+      "rss_mb": 89.7,
+      "ok": true,
+      "title_length": null,
+      "fps": 24,
+      "frames": {
+       "displayed": 480,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 267,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 747,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "refused": [
+  {
+   "disc": "bd-protected",
+   "why": "the protected-looking control is never opened"
+  }
+ ],
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "99.78% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.1 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "printwindow_detector_black_window",
+   "status": "pass",
+   "detail": "no picture on a black window, want none"
+  },
+  {
+   "name": "printwindow_detector_flat_grey_window",
+   "status": "pass",
+   "detail": "no picture on a flat_grey window, want none"
+  },
+  {
+   "name": "printwindow_detector_colour_bars_window",
+   "status": "pass",
+   "detail": "picture after 0.007 s on a colour_bars window, want a picture"
+  }
+ ],
+ "list_control": {
+  "name": "list_compare_finds_added_chapter_and_title",
+  "status": "pass",
+  "detail": "status FAIL, titles not found 4, chapter counts wrong 1"
+ },
+ "minutes": 22.4
+}

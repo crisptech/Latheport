@@ -4,17 +4,18 @@ whatever they started), nothing half-made is left, and the window closes cleanly
 import os
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import zipfile
 
 import pytest
-import trimesh
 from PIL import Image
 
 from latheport import cancel, engines, pipeline, registry
-from latheport.converters import documents
 from latheport.errors import ConversionError
+
+from . import meshkit
 
 
 def _alive(pid: int) -> bool:
@@ -127,23 +128,21 @@ def _fake_route(monkeypatch, func):
     monkeypatch.setattr(pipeline, "find_route", lambda *a, **k: route)
 
 
-def _temp_dirs() -> set[str]:
-    import tempfile
-    from pathlib import Path
-    return {p.name for p in Path(tempfile.gettempdir()).glob("latheport-*")}
-
-
 def test_cancelled_conversion_writes_nothing_and_cleans_up(tmp_path, monkeypatch):
     cmd, pids = _slow_engine(tmp_path)
 
     def slow(src, dst, a, b):
+        seen.extend(temp.glob("latheport-*"))
         engines.run(cmd)
         dst.write_text("done")
     _fake_route(monkeypatch, slow)
     src = tmp_path / "in.txt"
     src.write_text("x")
     out = tmp_path / "out"
-    before = _temp_dirs()
+    temp = tmp_path / "temp"  # its own: another program's folders come and go in the shared one
+    temp.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(temp))
+    seen = []
     token = cancel.Token()
     t = threading.Thread(target=lambda: (_wait_for(pids, time.monotonic() + 10), token.cancel()))
     t.start()
@@ -151,7 +150,7 @@ def test_cancelled_conversion_writes_nothing_and_cleans_up(tmp_path, monkeypatch
         pipeline.convert(src, "pdf", out_dir=out)
     t.join()
     assert not list(out.iterdir())
-    assert _temp_dirs() <= before
+    assert seen and not list(temp.glob("latheport-*"))
 
 
 def test_cancel_during_the_last_step_keeps_nothing(tmp_path, monkeypatch):
@@ -191,38 +190,6 @@ def test_cancelled_extraction_leaves_no_hidden_folder(tmp_path):
     with cancel.using(_StopAfter(4)), pytest.raises(cancel.Cancelled):
         pipeline.extract(arc, out_dir=out)
     assert not list(out.iterdir())  # no ".latheport-*" left in the user's folder
-
-
-def test_libreoffice_wait_stops_on_cancel_and_has_a_limit(tmp_path):
-    profile = tmp_path / "profile"
-    profile.mkdir()
-    with documents._one_at_a_time(profile):  # another conversion holds LibreOffice
-        result = {}
-
-        def wait(limit):
-            try:
-                with documents._one_at_a_time(profile, limit=limit):
-                    result["got"] = True
-            except Exception as exc:  # noqa: BLE001 - the test looks at what it was
-                result["exc"] = exc
-
-        token = cancel.Token()
-        started = time.monotonic()
-        t = threading.Thread(target=lambda: _in_token(token, lambda: wait(60)))
-        t.start()
-        time.sleep(0.3)
-        token.cancel()
-        t.join(5)
-        assert isinstance(result.get("exc"), cancel.Cancelled)
-        assert time.monotonic() - started < 2
-
-        result.clear()
-        started = time.monotonic()
-        wait(0.5)
-        assert isinstance(result.get("exc"), ConversionError) and "still busy" in str(result["exc"])
-        assert 0.4 < time.monotonic() - started < 3
-    with documents._one_at_a_time(profile, limit=1):  # free again once the other one is done
-        pass
 
 
 def _in_token(token, fn):
@@ -297,7 +264,7 @@ def show(self):
         self.start_update()
     elif what.startswith("install"):
         dialog = gui.EnginesDialog(self)
-        dialog._install("gmsh", gui.QPushButton())
+        dialog._install("ffmpeg", gui.QPushButton())
         if what == "install, dialog closed":
             dialog.deleteLater()
     close_when_started()
@@ -316,7 +283,8 @@ def test_closing_the_window_while_a_thread_is_busy_exits_cleanly(tmp_path, what,
     picture = tmp_path / "a.png"
     Image.new("RGB", (8, 8)).save(picture)
     model = tmp_path / "a.glb"
-    trimesh.creation.box().export(model)
+    import meshport
+    meshport.save(meshport.Scene([meshkit.node(meshkit.box())]), model)
     files = {"thumbnail": [str(picture)], "3D preview": ["--view", str(model)]}.get(what, [])
     flag, ini, script = tmp_path / "started", tmp_path / "settings.ini", tmp_path / "driver.py"
     script.write_text(CLOSE_DRIVER, encoding="utf-8")
