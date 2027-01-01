@@ -81,9 +81,8 @@ def _outputs(cell: dict, as_html: bool) -> list[str]:
         elif "text/markdown" in data:
             md_text = _text(data["text/markdown"])
             if as_html:
-                import markdown
-
-                parts.append(markdown.markdown(md_text, extensions=["extra", "sane_lists"]))
+                from bookport.fmt import gfm
+                parts.append(gfm.to_html(md_text, tagfilter=False))
             else:
                 parts.append(md_text)
         elif "text/plain" in data:
@@ -149,16 +148,17 @@ def ipynb_to_md(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
 
 @converter(inputs={"ipynb"}, outputs={"html"})
 def ipynb_to_html(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
-    import markdown
+    from bookport.fmt import gfm  # Jupyter's Markdown is GitHub's
     cells, lang = _load(src)
     body = []
     for cell in cells:
         source = _text(cell.get("source", cell.get("input", ""))).rstrip()
         kind = cell.get("cell_type")
         if kind == "markdown":
-            body.append(markdown.markdown(_with_attachments(cell, source), extensions=["extra", "sane_lists"]))
+            # GFM's filter is off: the cleaner below takes <script>, <iframe>... out whole, not as text
+            body.append(gfm.to_html(_with_attachments(cell, source), tagfilter=False))
         elif kind == "heading":  # nbformat 3
-            body.append(markdown.markdown(_heading(cell, source), extensions=["extra", "sane_lists"]))
+            body.append(gfm.to_html(_heading(cell, source), tagfilter=False))
         elif kind == "code":
             if source:
                 body.append(f'<pre><code class="language-{lang}">{html.escape(source)}</code></pre>')

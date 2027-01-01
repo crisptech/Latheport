@@ -7,12 +7,16 @@ from . import (  # noqa: F401
     comics,
     contacts,
     data,
-    writing,  # before documents: Markdown and HTML to Word go through bookport, not LibreOffice
-    documents,
+    writing,  # Markdown, HTML, plain text and Word among each other through bookport
+    sheets,  # spreadsheets into each other through officeport
+    wordpages,  # Word, OpenDocument text, RTF, Hangul, WordPerfect and plain text to PDF through officeport
+    packages,  # .pptm/.potx/.ppsx and .xlsm/.xltx rewritten by officeport
+    slides,  # PowerPoint, OpenDocument presentations and drawings, Visio to PDF through officeport
     ebooks,
     email,
     fonts,
     images,
+    iwork,  # Pages, Numbers and Keynote as Apple's stored preview
     maps,
     markup,
     media,

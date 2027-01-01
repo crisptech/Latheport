@@ -1,0 +1,501 @@
+{
+ "scorecard": "M13 13c: HLS on 127.0.0.1 against VLC 3.0.24",
+ "date": "2026-12-01T04:33:39-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.645,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "settings": {
+  "players": [
+   "vlc",
+   "vlc-sw",
+   "reelport",
+   "latheport"
+  ],
+  "runs": 3,
+  "seek_runs": 2,
+  "seconds": 10,
+  "stall_seconds": 22.0,
+  "live_seconds": 25.0,
+  "stall_s": 0.25,
+  "throttle_bps": 2000000,
+  "control_bps": 200000,
+  "streams": {
+   "ts/master.m3u8": "HLS on demand, MPEG-TS segments: 720p, 1080p, 360p and sound only (bandwidth picks), two sound languages, subtitles",
+   "fmp4/master.m3u8": "HLS on demand, fMP4 (CMAF) segments: the same",
+   "aes/index.m3u8": "HLS on demand, AES-128 encrypted MPEG-TS segments (720p)"
+  },
+  "seek": "ts/v720/index.m3u8",
+  "live": "live/live/vod/index.m3u8",
+  "references": {
+   "ts/master.m3u8": "ts/v720/index.m3u8",
+   "fmp4/master.m3u8": "fmp4/v720/index.m3u8",
+   "aes/index.m3u8": "clear/index.m3u8",
+   "live/live/vod/index.m3u8": "live/vod/index.m3u8"
+  },
+  "server": "work/m13/netserve.py on 127.0.0.1, this process; rate per connection",
+  "order": "players take turns, the order flipping each run and stream"
+ },
+ "streams": {
+  "ts/master.m3u8": {
+   "what": "HLS on demand, MPEG-TS segments: 720p, 1080p, 360p and sound only (bandwidth picks), two sound languages, subtitles"
+  },
+  "fmp4/master.m3u8": {
+   "what": "HLS on demand, fMP4 (CMAF) segments: the same"
+  },
+  "aes/index.m3u8": {
+   "what": "HLS on demand, AES-128 encrypted MPEG-TS segments (720p)"
+  }
+ },
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "99.87% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.1 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "hls_held_below_lowest_variant_stalls_vlc",
+   "status": "pass",
+   "detail": "2 stalls (17.188 s) at 200000 bit/s, want 1 or more",
+   "run": {
+    "ok": true,
+    "rate_bps": 200000,
+    "first_ms": 641.5,
+    "stalls": 2,
+    "stall_s": 17.188,
+    "longest_s": 16.143,
+    "captures": 1639,
+    "unrecognised": 0,
+    "switches": null,
+    "variant_label": null,
+    "stalls_counted": null,
+    "server": {
+     "requests": 0,
+     "connections": 0,
+     "ranges": 0,
+     "bytes_sent": 0,
+     "dropped": 0,
+     "agents": []
+    }
+   }
+  },
+  {
+   "name": "hls_held_below_lowest_variant_stalls_reelport",
+   "status": "pass",
+   "detail": "1 stalls (5.712 s) at 200000 bit/s, want 1 or more",
+   "run": {
+    "ok": true,
+    "rate_bps": 200000,
+    "first_ms": 414.7,
+    "stalls": 1,
+    "stall_s": 5.712,
+    "longest_s": 5.712,
+    "captures": 1629,
+    "unrecognised": 0,
+    "switches": 2,
+    "variant_label": "640x360, 1.05 Mbit/s",
+    "stalls_counted": 0,
+    "server": {
+     "requests": 0,
+     "connections": 0,
+     "ranges": 0,
+     "bytes_sent": 0,
+     "dropped": 0,
+     "agents": []
+    }
+   }
+  },
+  {
+   "name": "hls_live_server_pause_shows",
+   "status": "pass",
+   "detail": "freezes [(16.28, 1.765)] (latency 7.212 -> 8.979 s), want a freeze after the pause",
+   "run": {
+    "ok": true,
+    "first_ms": 406.3,
+    "latency_s": 8.145,
+    "latency_range_s": [
+     6.279,
+     10.045
+    ],
+    "stalls": 1,
+    "stall_s": 1.765,
+    "captures": 1642,
+    "unrecognised": 0,
+    "server": {
+     "requests": 0,
+     "connections": 0,
+     "ranges": 0,
+     "bytes_sent": 0,
+     "dropped": 0,
+     "agents": []
+    },
+    "own_latency_s": 8.148,
+    "latency_before_s": 7.212,
+    "latency_after_s": 8.979,
+    "freezes_after_pause": [
+     [
+      16.28,
+      1.765
+     ]
+    ]
+   }
+  }
+ ],
+ "live": {
+  "latheport": {
+   "ok": true,
+   "first_ms": 716.5,
+   "latency_s": 6.179,
+   "latency_range_s": [
+    5.179,
+    7.2
+   ],
+   "stalls": 0,
+   "stall_s": 0,
+   "captures": 1347,
+   "unrecognised": 134,
+   "server": {
+    "requests": 0,
+    "connections": 0,
+    "ranges": 0,
+    "bytes_sent": 0,
+    "dropped": 0,
+    "agents": []
+   },
+   "own_latency_s": 5.382
+  },
+  "reelport": {
+   "ok": true,
+   "first_ms": 416.9,
+   "latency_s": 6.1,
+   "latency_range_s": [
+    5.1,
+    7.1
+   ],
+   "stalls": 0,
+   "stall_s": 0,
+   "captures": 1359,
+   "unrecognised": 0,
+   "server": {
+    "requests": 0,
+    "connections": 0,
+    "ranges": 0,
+    "bytes_sent": 0,
+    "dropped": 0,
+    "agents": []
+   },
+   "own_latency_s": 5.379
+  },
+  "vlc-sw": {
+   "ok": true,
+   "first_ms": 1004.7,
+   "latency_s": 8.7,
+   "latency_range_s": [
+    7.667,
+    9.667
+   ],
+   "stalls": 0,
+   "stall_s": 0,
+   "captures": 1330,
+   "unrecognised": 0,
+   "server": {
+    "requests": 0,
+    "connections": 0,
+    "ranges": 0,
+    "bytes_sent": 0,
+    "dropped": 0,
+    "agents": []
+   }
+  },
+  "vlc": {
+   "ok": true,
+   "first_ms": 624.9,
+   "latency_s": 8.188,
+   "latency_range_s": [
+    7.155,
+    9.155
+   ],
+   "stalls": 0,
+   "stall_s": 0,
+   "captures": 1353,
+   "unrecognised": 0,
+   "server": {
+    "requests": 0,
+    "connections": 0,
+    "ranges": 0,
+    "bytes_sent": 0,
+    "dropped": 0,
+    "agents": []
+   }
+  }
+ },
+ "wall_seconds": 194,
+ "table": [
+  {
+   "stream": "ts/master.m3u8",
+   "vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport_vs_vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport_vs_vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport_vs_vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport_vs_vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   }
+  },
+  {
+   "stream": "fmp4/master.m3u8",
+   "vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport_vs_vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport_vs_vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport_vs_vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport_vs_vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   }
+  },
+  {
+   "stream": "aes/index.m3u8",
+   "vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport_vs_vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "reelport_vs_vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport_vs_vlc": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   },
+   "latheport_vs_vlc-sw": {
+    "first_ms": null,
+    "cpu": null,
+    "private_mb": null,
+    "dropped": null
+   }
+  },
+  {
+   "stream": "the rest",
+   "vlc": {
+    "seek_ms": null,
+    "throttle_stalls": null,
+    "throttle_stall_s": null,
+    "switches": null,
+    "live_latency_s": 8.188,
+    "live_stalls": 0,
+    "live_stall_s": 0
+   },
+   "vlc-sw": {
+    "seek_ms": null,
+    "throttle_stalls": null,
+    "throttle_stall_s": null,
+    "switches": null,
+    "live_latency_s": 8.7,
+    "live_stalls": 0,
+    "live_stall_s": 0
+   },
+   "reelport": {
+    "seek_ms": null,
+    "throttle_stalls": null,
+    "throttle_stall_s": null,
+    "switches": null,
+    "live_latency_s": 6.1,
+    "live_stalls": 0,
+    "live_stall_s": 0
+   },
+   "latheport": {
+    "seek_ms": null,
+    "throttle_stalls": null,
+    "throttle_stall_s": null,
+    "switches": null,
+    "live_latency_s": 6.179,
+    "live_stalls": 0,
+    "live_stall_s": 0
+   },
+   "reelport_vs_vlc": {
+    "seek_ms": null,
+    "throttle_stall_s": null,
+    "live_latency_s": "win",
+    "live_stall_s": "tie"
+   },
+   "reelport_vs_vlc-sw": {
+    "seek_ms": null,
+    "throttle_stall_s": null,
+    "live_latency_s": "win",
+    "live_stall_s": "tie"
+   },
+   "latheport_vs_vlc": {
+    "seek_ms": null,
+    "throttle_stall_s": null,
+    "live_latency_s": "win",
+    "live_stall_s": "tie"
+   },
+   "latheport_vs_vlc-sw": {
+    "seek_ms": null,
+    "throttle_stall_s": null,
+    "live_latency_s": "win",
+    "live_stall_s": "tie"
+   }
+  }
+ ],
+ "verdicts": {
+  "reelport_vs_vlc": {
+   "win": 1,
+   "tie": 1,
+   "loss": 0,
+   "not tested": 14
+  },
+  "reelport_vs_vlc-sw": {
+   "win": 1,
+   "tie": 1,
+   "loss": 0,
+   "not tested": 14
+  },
+  "latheport_vs_vlc": {
+   "win": 1,
+   "tie": 1,
+   "loss": 0,
+   "not tested": 14
+  },
+  "latheport_vs_vlc-sw": {
+   "win": 1,
+   "tie": 1,
+   "loss": 0,
+   "not tested": 14
+  }
+ }
+}

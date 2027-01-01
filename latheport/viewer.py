@@ -1,7 +1,8 @@
 """The 3D viewer: any model Latheport can turn into GLB, shown in a window you can turn around.
 
-Loading goes through meshport's scene model. Formats meshport reads are loaded directly;
-everything else (STL, OBJ, 3MF, STEP, ...) takes Latheport's own route to GLB first.
+Loading goes through meshport's scene model. Formats meshport reads (every 3D and CAD format
+Latheport has: STL, OBJ, 3MF, STEP, IGES, BREP, ...) are loaded directly; anything else would take
+Latheport's own route to GLB first.
 flatten() turns the scene into GPU-ready buffers, and ModelView draws them with Qt's RHI
 (Direct3D 11 on Windows), which needs nothing beyond the Qt libraries the window already uses.
 """
@@ -56,6 +57,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from . import resets
 from .chrome import CaptionButtons, Frameless
 from .errors import ConversionError
 
@@ -65,7 +67,8 @@ MAX_WIRE_TRIANGLES = 3_000_000  # above this, no wireframe (its edge list costs 
 SMOOTH_ANGLE = 40.0        # models without normals: faces closer than this share a smooth normal
 BOUND_SAMPLES = 24         # moments of an animation (and up to 4x as many keys) sampled for the bounds
 BOUND_BUDGET = 0.5         # seconds those may take on a heavy model, which then samples fewer
-UNITLESS = {"stl", "obj", "ply", "off", "3mf", "step", "iges", "brep"}  # sizes are in the file's own units
+MILLIMETRES = {"stl", "3mf", "step", "iges", "brep"}  # sizes shown in millimetres, as these files have them
+UNITLESS = {"obj", "ply", "off"}  # sizes shown as the file's numbers: it names no unit
 
 VERTEX = np.dtype([("pos", "<f4", 3), ("normal", "<f4", 3), ("uv", "<f4", 2), ("color", "u1", 4)])
 
@@ -298,7 +301,7 @@ class Model:
     lo: np.ndarray
     hi: np.ndarray
     parts: int
-    units: str = "m"              # "" when the file doesn't say
+    units: str = "m"              # "mm" for millimetre files (shown so), "" when the file doesn't say
     motion: Motion | None = None  # when the model is animated
 
     @property
@@ -306,7 +309,8 @@ class Model:
         return len(self.triangles) // 3
 
     def stats(self) -> str:
-        size = " × ".join(f"{v:.3g}" for v in self.hi - self.lo)
+        k = 1000.0 if self.units == "mm" else 1.0  # the scene is in metres
+        size = " × ".join(f"{v * k:,.0f}" if v * k >= 1000 else f"{v * k:.3g}" for v in self.hi - self.lo)
         parts = "1 part" if self.parts == 1 else f"{self.parts:,} parts"
         mats = "1 material" if len(self.surfaces) == 1 else f"{len(self.surfaces)} materials"
         moving = f" · {self.motion.duration:.3g} s animation" if self.motion is not None else ""
@@ -420,7 +424,7 @@ def flatten(scene, fmt: str = "") -> Model:
     elif motion is not None:
         motion = None  # its animations move nothing that shows
     return Model(vertices, np.concatenate(chunks), edges, batches, surfaces, lo, hi,
-                 parts, "" if fmt in UNITLESS else "m", motion)
+                 parts, "mm" if fmt in MILLIMETRES else "" if fmt in UNITLESS else "m", motion)
 
 
 def _outline(mesh, index: np.ndarray) -> np.ndarray:
@@ -1122,6 +1126,7 @@ class ViewerWindow(Frameless, QWidget):
         self.clock = QLabel("")
         self.clock.setObjectName("muted")
         self.take = QComboBox()
+        resets.on(self.take, 0)
         row.addWidget(self.play)
         row.addWidget(self.timeline, 1)
         row.addWidget(self.clock)

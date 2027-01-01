@@ -1,0 +1,26 @@
+{
+ "fixture.step": {
+  "volume_mm3": 6565.486677646163,
+  "uses": 3,
+  "names": [
+   "base",
+   "pin",
+   "pin"
+  ],
+  "colours": 2
+ },
+ "block.iges": {
+  "volume_mm3": 6000,
+  "names": [
+   "BLOCK"
+  ],
+  "colours": 1,
+  "open_edges": 0
+ },
+ "open.iges": {
+  "open_edges": 4
+ },
+ "block.brep": {
+  "volume_mm3": 6000
+ }
+}

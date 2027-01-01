@@ -5,10 +5,9 @@ from __future__ import annotations
 import json
 import os
 import struct
-import subprocess
 import sys
-import tempfile
 import time
+import weakref
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -26,7 +25,6 @@ from PySide6.QtCore import (
     Signal,
 )
 from PySide6.QtGui import (
-    QAction,
     QColor,
     QDesktopServices,
     QFont,
@@ -37,12 +35,11 @@ from PySide6.QtGui import (
     QKeySequence,
     QPainter,
     QPainterPath,
-    QPalette,
     QPen,
     QPixmap,
     QShortcut,
 )
-from PySide6.QtNetwork import QLocalServer, QLocalSocket
+from PySide6.QtNetwork import QLocalServer
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -66,7 +63,6 @@ from PySide6.QtWidgets import (
     QSlider,
     QStackedWidget,
     QStyledItemDelegate,
-    QSystemTrayIcon,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -74,16 +70,24 @@ from PySide6.QtWidgets import (
 
 from . import (
     __version__,
+    awake,
     cancel,
+    defaults,
+    discs,
     engines,
     options,
     pipeline,
+    recent,
     registry,
+    resets,
     selfupdate,
     smart,
+    startup,
+    textsize,
     updates,
     watch,
 )
+from .ask import Message, ask_item, ask_text
 from .assurance import Report, show
 from .chrome import CaptionButtons, Dialog, Frameless
 from .detect import detect
@@ -91,6 +95,7 @@ from .errors import ConversionError
 from .formats import (
     ALIASES,
     CATEGORIES,
+    DROPPED_IN,
     FORMATS,
     category,
     describe,
@@ -98,7 +103,20 @@ from .formats import (
     suggest,
     viewable,
 )
-from .instance import EXTRACT_MARKER, SERVER_NAME, VIEW_MARKER, parse_message
+from .instance import (
+    CONVERT_MARKER,
+    EXTRACT_MARKER,
+    SERVER_NAME,
+    VIEW_MARKER,
+    listen,
+    parse_message,
+)
+from .picker import Picker
+from .quickplay import VISUAL_KEY, VISUALS, playable
+from .reveal import reveal
+from .settings import KEEP_KEY, SettingsDialog
+from .theme import THEME, apply_theme, restyle
+from .tray import APP_ID, TrayIcon
 
 ASSETS = Path(__file__).resolve().parent / "assets"  # PyInstaller places them here too
 DISCORD = "https://discord.gg/dRMRGCG9Fk"  # help, ideas and chat
@@ -106,315 +124,14 @@ ENGINE_RECHECK_S = 10  # a drop looks for newly installed engines at most this o
 NOTES_SETTLE_MS = 120  # the format list's notes follow a setting once it's been still this long
 EXTRACT_SETTLE_MS = 1000  # right-click Extract on several archives: wait for all their processes
 
-LIGHT = {"bg": "#f7f7f8", "surface": "#ffffff", "text": "#18181b", "muted": "#71717a", "border": "#d4d4d8",
-         "accent": "#c2410c", "accent_text": "#ffffff", "accent_soft": "#fff1e8", "error": "#dc2626", "ok": "#16a34a",
-         "warn": "#b45309"}
-DARK = {"bg": "#18181b", "surface": "#232326", "text": "#f4f4f5", "muted": "#a1a1aa", "border": "#3f3f46",
-        "accent": "#f0915a", "accent_text": "#0b0b10", "accent_soft": "#3d2b23", "error": "#f87171", "ok": "#4ade80",
-        "warn": "#fbbf24"}
-
 CONTROL = 38  # height of the picker, Convert and other main-window buttons
 FIELD = 32    # height of a setting's box
-
-QSS = """
-QWidget {{ background: {bg}; color: {text}; font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; font-size: 10pt; }}
-QToolTip {{ background: {surface}; color: {text}; border: 1px solid {border}; border-radius: 6px; padding: 6px 8px; }}
-#title {{ font-size: 15pt; font-weight: 600; }}
-#dialogTitle, #dialogBody {{ background: transparent; }}
-#dialogName {{ font-size: 10.5pt; font-weight: 600; background: transparent; }}
-#message QLabel {{ background: transparent; }}
-#message QLabel#answer {{ font-weight: 600; }}
-#version {{ color: {muted}; font-size: 9pt; }}
-#header {{ background: transparent; }}
-#viewerName {{ font-size: 10.5pt; font-weight: 600; background: transparent; }}
-#drop {{ background: {surface}; border: 2px dashed {border}; border-radius: 16px; }}
-#drop[active="true"] {{ border-color: {accent}; background: {accent_soft}; }}
-#drop:focus {{ border-color: {accent}; }}
-#drop QLabel, #drop QWidget#badge {{ background: transparent; }}
-#dropMain {{ font-size: 12pt; font-weight: 600; }}
-#muted, #dropSub, #note {{ color: {muted}; }}
-#status {{ font-weight: 600; }}
-#status[state="error"] {{ color: {error}; }}
-#status[state="ok"] {{ color: {ok}; }}
-#status[state="warn"] {{ color: {warn}; }}
-#options {{ background: {surface}; border: 1px solid {border}; border-radius: 10px; }}
-#options QLabel, #options QWidget#optionsBody {{ background: transparent; }}
-#side {{ background: {surface}; border: 1px solid {border}; border-radius: 10px; }}
-#side QLabel, #side QWidget#optionsBody, #side QScrollArea {{ background: transparent; border: none; }}
-#side QLabel {{ color: {muted}; }}
-#side QLabel#sideTitle {{ color: {text}; font-size: 11pt; font-weight: 600; }}
-#side QLabel#section {{ padding-top: 6px; }}
-QCheckBox {{ spacing: 8px; background: transparent; }}
-QCheckBox::indicator {{ width: 16px; height: 16px; border: 1px solid {muted}; border-radius: 4px; background: {surface}; }}
-QCheckBox::indicator:hover {{ border-color: {accent}; }}
-QCheckBox::indicator:checked {{ background: {accent}; border-color: {accent}; image: url("{icon_tick}"); }}
-#banner {{ background: {accent_soft}; border-radius: 10px; }}
-#banner QLabel {{ background: transparent; font-weight: 600; }}
-#banner QWidget#bannerButtons {{ background: transparent; }}
-#banner QPushButton#link {{ font-weight: 600; }}
-#banner QPushButton#quiet {{ background: transparent; border: none; color: {muted}; padding: 1px 0; min-height: 0; }}
-#banner QPushButton#quiet:hover {{ color: {text}; }}
-#options QLabel {{ color: {muted}; }}
-#options QComboBox {{ background: {bg}; }}
-#options QLabel#value {{ color: {text}; font-weight: 600; }}
-#options QLabel#value[auto="true"] {{ color: {muted}; font-weight: 400; }}
-QPushButton#pill {{ background: {bg}; border: 1px solid {border}; border-radius: 13px; padding: 0 12px; min-height: 24px; max-height: 24px; font-size: 9pt; }}
-QPushButton#pill:hover {{ border-color: {accent}; }}
-QPushButton#pill:checked {{ background: {accent_soft}; border-color: {accent}; color: {accent}; }}
-QPushButton#pill[add="true"] {{ background: transparent; border-style: dashed; color: {muted}; }}
-QPushButton#pill[add="true"]:hover {{ color: {accent}; border-color: {accent}; }}
-QComboBox QLineEdit {{ background: transparent; border: none; padding: 0; }}
-#divider {{ background: {border}; border: none; }}
-#details QLabel, #details QWidget#card {{ background: transparent; }}
-#details QFrame#card {{ background: {surface}; border: 1px solid {border}; border-radius: 10px; }}
-#details QLabel#cardTitle {{ font-weight: 600; }}
-#details QLabel#cell {{ padding: 3px 0; }}
-#details QLabel#mark {{ border-radius: 9px; padding: 1px 8px; font-size: 8.5pt; font-weight: 600; }}
-#details QLabel#mark[state="same"] {{ color: {muted}; background: {bg}; }}
-#details QLabel#mark[state="changed"], #details QLabel#mark[state="expected"] {{ color: {accent}; background: {accent_soft}; }}
-#details QLabel#mark[state="bad"] {{ color: {bg}; background: {warn}; }}
-#checkBad {{ color: {warn}; }}
-#ok {{ color: {ok}; }}
-QPushButton {{ background: {surface}; border: 1px solid {border}; border-radius: 8px; padding: 0 16px; min-height: 30px; }}
-QPushButton#picker[open="true"] {{ border-color: {accent}; }}
-QLineEdit {{ background: {surface}; border: 1px solid {border}; border-radius: 8px; padding: 6px 10px; selection-background-color: {accent}; selection-color: {accent_text}; }}
-QLineEdit:focus {{ border-color: {accent}; }}
-QComboBox {{ background: {surface}; border: 1px solid {border}; border-radius: 8px; padding: 0 10px; min-height: 28px; }}
-QComboBox:editable {{ padding-left: 4px; }}
-QComboBox:hover, QComboBox:focus, QComboBox:on {{ border-color: {accent}; }}
-QComboBox:disabled {{ color: {muted}; }}
-QComboBox::drop-down {{ border: none; width: 30px; subcontrol-origin: padding; subcontrol-position: center right; }}
-QComboBox::down-arrow {{ image: url("{icon_chevron}"); width: 12px; height: 12px; }}
-QComboBox QAbstractItemView {{ background: {surface}; border: 1px solid {border}; padding: 4px; outline: none; }}
-QComboBox QAbstractItemView::item {{ min-height: 28px; padding: 0 8px; border-radius: 6px; color: {text}; }}
-QComboBox QAbstractItemView::item:selected, QComboBox QAbstractItemView::item:hover {{ background: {accent_soft}; color: {text}; }}
-QSlider::groove:horizontal {{ height: 4px; background: {border}; border-radius: 2px; }}
-QSlider::sub-page:horizontal {{ background: {accent}; border-radius: 2px; }}
-QSlider::handle:horizontal {{ background: {accent}; width: 14px; height: 14px; margin: -5px 0; border-radius: 7px; }}
-QMessageBox QPushButton, QDialogButtonBox QPushButton {{ min-width: 64px; }}
-#popup {{ background: {surface}; border: 1px solid {border}; border-radius: 12px; }}
-#popup QWidget {{ background: transparent; }}
-#popup QLineEdit {{ background: {bg}; border: 1px solid {border}; border-radius: 8px; padding: 7px 10px; }}
-#popup QLineEdit:focus {{ border-color: {accent}; }}
-#section {{ color: {muted}; font-size: 8pt; font-weight: 600; letter-spacing: 1px; }}
-#legend, #empty {{ color: {muted}; font-size: 8.5pt; }}
-QPushButton#chip {{ background: {bg}; border: 1px solid {border}; border-radius: 7px; padding: 0; min-height: 30px; max-height: 30px; font-size: 9pt; font-weight: 600; }}
-QPushButton#chip:hover, QPushButton#chip:focus {{ border-color: {accent}; outline: none; }}
-QPushButton#chip[needs="true"] {{ color: {muted}; border-style: dashed; }}
-QPushButton#chip[selected="true"] {{ background: {accent}; color: {accent_text}; border-color: {accent}; }}
-QScrollBar:vertical {{ background: transparent; width: 8px; margin: 2px; }}
-QScrollBar::handle:vertical {{ background: {border}; border-radius: 3px; min-height: 24px; }}
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical, QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {{ height: 0; background: none; }}
-QPushButton:hover {{ border-color: {accent}; }}
-QPushButton:checked {{ border-color: {accent}; color: {accent}; background: {accent_soft}; }}
-QPushButton:disabled {{ color: {muted}; }}
-QPushButton#primary {{ background: {accent}; color: {accent_text}; border: none; font-weight: 600; }}
-QPushButton#primary:disabled {{ background: {border}; color: {muted}; }}
-QPushButton#primary[cancel="true"] {{ background: {surface}; color: {text}; border: 1px solid {border}; }}
-QPushButton#primary[cancel="true"]:hover {{ border-color: {accent}; }}
-QPushButton#primary[cancel="true"]:disabled {{ color: {muted}; }}
-QPushButton#link {{ background: transparent; border: none; color: {accent}; padding: 1px 0; min-height: 0; }}
-QPushButton#link:hover {{ text-decoration: underline; }}
-QToolButton {{ background: transparent; border: none; font-size: 14pt; color: {muted}; padding: 0 6px; }}
-QToolButton::menu-indicator {{ image: none; }}
-QProgressBar {{ background: {border}; border: none; border-radius: 2px; max-height: 4px; }}
-QProgressBar::chunk {{ background: {accent}; border-radius: 2px; }}
-QMenu {{ background: {surface}; border: 1px solid {border}; padding: 4px; }}
-QMenu::item {{ padding: 7px 20px; border-radius: 6px; }}
-QMenu::item:selected {{ background: {accent_soft}; }}
-QMenu::separator {{ height: 1px; background: {border}; margin: 4px 8px; }}
-QListWidget#queue {{ background: {surface}; border: 1px solid {border}; border-radius: 8px; padding: 4px; }}
-QListWidget#queue::item {{ padding: 3px 6px; border-radius: 5px; }}
-QListWidget#queue::item:selected {{ background: {accent_soft}; color: {text}; }}
-"""
-
-
-THEME = dict(DARK)  # the palette in use, for widgets that paint themselves
-
-
-class Message(Dialog):
-    """A question or a note in the app's own window (its title bar and all), as QMessageBox would ask it:
-    the main line, a muted explanation, maybe a field to fill in, and the answers. exec() gives
-    QMessageBox.Yes for the main answer, QMessageBox.Cancel for the other or for closing it."""
-
-    def __init__(self, parent, title: str, text: str, info: str = "", answer: str = "OK", cancel: str = "",
-                 icon: QPixmap | None = None, rich: bool = False, field: QWidget | None = None):
-        super().__init__(parent, title, THEME)
-        self.setObjectName("message")
-        self.code = QMessageBox.Cancel
-        lay = QVBoxLayout(self.body)
-        lay.setContentsMargins(20, 6, 20, 16)
-        lay.setSpacing(16)
-        row = QHBoxLayout()
-        row.setSpacing(16)
-        if icon is not None:
-            pic = QLabel()
-            pic.setPixmap(icon)
-            row.addWidget(pic, 0, Qt.AlignTop)
-        words = QVBoxLayout()
-        words.setSpacing(6)
-        self.main = QLabel(text)
-        self.main.setWordWrap(True)
-        self.main.setTextFormat(Qt.RichText if rich else Qt.PlainText)
-        self.main.setOpenExternalLinks(True)
-        if not rich:
-            self.main.setObjectName("answer")
-        words.addWidget(self.main)
-        if info:
-            note = QLabel(info)
-            note.setObjectName("muted")
-            note.setWordWrap(True)
-            words.addWidget(note)
-        if field is not None:
-            words.addSpacing(4)
-            words.addWidget(field)
-        words.addStretch(1)  # spare height goes below the words, not between them
-        row.addLayout(words, 1)
-        lay.addLayout(row)
-        buttons = QHBoxLayout()
-        buttons.setSpacing(8)
-        buttons.addStretch(1)
-        self._buttons = {}
-        if cancel:
-            no = QPushButton(cancel)
-            no.clicked.connect(self.reject)
-            buttons.addWidget(no)
-            self._buttons[QMessageBox.Cancel] = no
-        yes = QPushButton(answer)
-        yes.setObjectName("primary")
-        yes.setDefault(True)
-        yes.clicked.connect(self._yes)
-        buttons.addWidget(yes)
-        self._buttons[QMessageBox.Yes] = yes
-        lay.addLayout(buttons)
-        self.setMinimumWidth(460)
-
-    def showEvent(self, e) -> None:
-        super().showEvent(e)
-        tall = self.layout().totalHeightForWidth(self.width())  # its height for the width it has
-        if tall > 0:
-            self.setFixedHeight(tall)
-
-    def _yes(self) -> None:
-        self.code = QMessageBox.Yes
-        self.accept()
-
-    def button(self, which) -> QPushButton | None:
-        return self._buttons.get(which)
-
-    def buttons(self) -> list[QPushButton]:
-        return list(self._buttons.values())
-
-    def text(self) -> str:
-        return self.main.text()
-
-    def exec(self):
-        self.code = QMessageBox.Cancel
-        super().exec()
-        return self.code
-
-
-def ask_text(parent, title: str, prompt: str, text: str = "", answer: str = "OK") -> tuple[str, bool]:
-    """A line of text from the user, in the app's own window: (what they typed, whether they said yes)."""
-    field = QLineEdit(text)
-    box = Message(parent, title, prompt, answer=answer, cancel="Cancel", field=field)
-    field.returnPressed.connect(box._yes)
-    ok = box.exec() == QMessageBox.Yes
-    return field.text(), ok
-
-
-def ask_item(parent, title: str, prompt: str, items: list[str], current: int = 0, answer: str = "OK") -> tuple[str, bool]:
-    """One of items, chosen in the app's own window: (the one chosen, whether they said yes)."""
-    field = QComboBox()
-    field.addItems(items)
-    field.setCurrentIndex(current)
-    box = Message(parent, title, prompt, answer=answer, cancel="Cancel", field=field)
-    ok = box.exec() == QMessageBox.Yes
-    return field.currentText(), ok
-
-
-def restyle(widget: QWidget, **properties) -> None:
-    """Set properties the stylesheet selects on, and apply it again."""
-    for name, value in properties.items():
-        widget.setProperty(name, value)
-    widget.style().unpolish(widget)
-    widget.style().polish(widget)
-
-
-def is_dark() -> bool:
-    return QGuiApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark
-
-
-# Small line icons the stylesheet uses (a dropdown's chevron), drawn in
-# the theme's colors. PNG, at 1x and 2x: the app ships without Qt's SVG reader.
-ICON_LINES = {
-    "chevron": [((4, 6), (8, 10), (12, 6))],
-    "check": [((3.5, 8.5), (6.5, 11.5), (12.5, 4.5))],
-}
-
-
-def _theme_icons(color: str) -> dict[str, str]:
-    folder = Path(tempfile.gettempdir()) / "Latheport-icons"
-    folder.mkdir(exist_ok=True)
-    paths = {}
-    for name, lines in ICON_LINES.items():
-        base = folder / f"{name}-{color.lstrip('#')}"
-        for scale, suffix in ((1, ""), (2, "@2x")):
-            target = base.with_name(base.name + suffix + ".png")
-            if target.exists():
-                continue
-            img = QImage(16 * scale, 16 * scale, QImage.Format_ARGB32_Premultiplied)
-            img.fill(Qt.transparent)
-            p = QPainter(img)
-            p.setRenderHint(QPainter.Antialiasing)
-            pen = QPen(QColor(color), 1.6 * scale)
-            pen.setCapStyle(Qt.RoundCap)
-            pen.setJoinStyle(Qt.RoundJoin)
-            p.setPen(pen)
-            for line in lines:
-                p.drawPolyline([QPointF(x * scale, y * scale) for x, y in line])
-            p.end()
-            img.save(str(target))
-        paths[f"icon_{name}"] = base.with_name(base.name + ".png").as_posix()
-    return paths
-
-
-def apply_theme(app: QApplication) -> None:
-    THEME.update(DARK if is_dark() else LIGHT)
-    pal = QPalette()
-    roles = {"bg": (QPalette.Window, QPalette.AlternateBase), "surface": (QPalette.Base, QPalette.Button, QPalette.ToolTipBase),
-             "text": (QPalette.WindowText, QPalette.Text, QPalette.ButtonText, QPalette.ToolTipText, QPalette.BrightText),
-             "accent": (QPalette.Highlight, QPalette.Link, QPalette.LinkVisited), "accent_text": (QPalette.HighlightedText,),
-             "muted": (QPalette.PlaceholderText,), "border": (QPalette.Mid, QPalette.Dark, QPalette.Shadow)}
-    for key, rs in roles.items():  # dialogs and anything the stylesheet doesn't reach use the same colors
-        for r in rs:
-            pal.setColor(r, QColor(THEME[key]))
-    for r in (QPalette.WindowText, QPalette.Text, QPalette.ButtonText):
-        pal.setColor(QPalette.Disabled, r, QColor(THEME["muted"]))
-    app.setPalette(pal)
-    icons = _theme_icons(THEME["muted"])
-    icons["icon_tick"] = _theme_icons(THEME["accent_text"])["icon_check"]  # on the accent of a ticked box
-    app.setStyleSheet(QSS.format(**THEME, **icons))
-    viewer = sys.modules.get("latheport.viewer")  # 3D views paint their own background
-    if viewer is not None:
-        for w in app.allWidgets():
-            if isinstance(w, viewer.ModelView):
-                w.update()
 
 
 def _set_open(button: QWidget, on: bool) -> None:
     """Keep a menu button highlighted while its menu is showing."""
     button.setProperty("open", on)
     button.update()
-
-
-def reveal(path: Path) -> None:
-    if sys.platform == "win32":
-        explorer = Path(os.environ.get("SystemRoot", r"C:\Windows"), "explorer.exe")
-        # one string, quoted by hand: Explorer splits its arguments at commas, so a name with one must be in quotes
-        subprocess.Popen(f'"{explorer}" /select,"{path}"')
-    else:
-        subprocess.Popen(["xdg-open", str(path.parent)])
 
 
 # ---------------------------------------------------------------- background jobs
@@ -443,7 +160,7 @@ class Job(QThread):
         return self.token.cancelled
 
     def run(self) -> None:
-        with cancel.using(self.token):
+        with cancel.using(self.token), awake.hold("Converting files"):
             self._run()
 
     def _run(self) -> None:
@@ -650,7 +367,7 @@ class ThumbJob(QThread):
 
 
 class Badge(QWidget):
-    """What's in the drop zone, drawn: an arrow into a tray (nothing yet), a page with the
+    """What's in the drop zone, drawn: a page becoming another (nothing yet), a page with the
     extension on it (one file), pages stacked (several), or a small picture of the file."""
     THUMB = (240, 120)
 
@@ -680,6 +397,16 @@ class Badge(QWidget):
     def sizeHint(self):
         return QSize(self.THUMB[0], self.maximumHeight())
 
+    @staticmethod
+    def _page(p: QPainter, x: float, y: float, w: float, h: float, fold: float, fill: QColor, pen: QPen,
+              corner: bool = True) -> None:
+        p.setBrush(fill)
+        p.setPen(pen)
+        p.drawPolygon([QPointF(x, y), QPointF(x + w - fold, y), QPointF(x + w, y + fold), QPointF(x + w, y + h), QPointF(x, y + h)])
+        if corner:
+            p.setBrush(Qt.NoBrush)
+            p.drawPolyline([QPointF(x + w - fold, y), QPointF(x + w - fold, y + fold), QPointF(x + w, y + fold)])
+
     def paintEvent(self, event) -> None:
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
@@ -700,38 +427,20 @@ class Badge(QWidget):
             p.setBrush(Qt.NoBrush)
             p.drawRoundedRect(r.adjusted(0.5, 0.5, -0.5, -0.5), 8, 8)
         elif self.kind == "empty":
-            p.setPen(Qt.NoPen)
-            p.setBrush(QColor(THEME["accent_soft"]))
-            p.drawEllipse(QPointF(cx, cy), 30, 30)
+            self._page(p, cx - 60, cy - 24, 38, 48, 10, surface, QPen(QColor(THEME["muted"]), 1.5))
+            self._page(p, cx + 22, cy - 24, 38, 48, 10, QColor(THEME["accent_soft"]), QPen(accent, 1.8))
             pen = QPen(accent, 2.2)
             pen.setCapStyle(Qt.RoundCap)
             pen.setJoinStyle(Qt.RoundJoin)
             p.setPen(pen)
-            p.drawLine(QPointF(cx, cy - 12), QPointF(cx, cy + 4))
-            p.drawPolyline([QPointF(cx - 6, cy - 6), QPointF(cx, cy - 12), QPointF(cx + 6, cy - 6)])
-            p.drawPolyline([QPointF(cx - 12, cy + 2), QPointF(cx - 12, cy + 11), QPointF(cx + 12, cy + 11),
-                            QPointF(cx + 12, cy + 2)])
+            p.drawLine(QPointF(cx - 10, cy), QPointF(cx + 10, cy))
+            p.drawPolyline([QPointF(cx + 4, cy - 6), QPointF(cx + 10, cy), QPointF(cx + 4, cy + 6)])
         else:
             w, h, fold = 50.0, 64.0, 13.0
-            pages = 3 if self.kind == "many" else 1
+            pages = (2 if self.text == "2" else 3) if self.kind == "many" else 1
+            cy += (pages - 1) * 2  # the whole stack in the middle, its last page's top too
             for i in reversed(range(pages)):  # the ones behind peek out to the upper right
-                x, y = cx - w / 2 + i * 6, cy - h / 2 - i * 5
-                page = QPainterPath()
-                page.moveTo(x, y)
-                page.lineTo(x + w - fold, y)
-                page.lineTo(x + w, y + fold)
-                page.lineTo(x + w, y + h)
-                page.lineTo(x, y + h)
-                page.closeSubpath()
-                p.setBrush(surface)
-                p.setPen(QPen(border, 1.5))
-                p.drawPath(page)
-                if i == 0:
-                    corner = QPainterPath()
-                    corner.moveTo(x + w - fold, y)
-                    corner.lineTo(x + w - fold, y + fold)
-                    corner.lineTo(x + w, y + fold)
-                    p.drawPath(corner)
+                self._page(p, cx - w / 2 + i * 6, cy - h / 2 - i * 4, w, h, fold, surface, QPen(border, 1.5), i == 0)
             font = QFont(self.font())
             font.setWeight(QFont.Bold)
             font.setPointSizeF(8.5 if len(self.text) <= 4 else 7)
@@ -1065,7 +774,7 @@ class FormatPopup(QWidget):
         col.setSpacing(6)
         self.chips = []
         for title, opts in sections:
-            head = QLabel(title.upper())
+            head = QLabel(title)
             head.setObjectName("section")
             col.addWidget(head)
             grid = QGridLayout()
@@ -1221,7 +930,6 @@ class EnginesDialog(Dialog):
                 btn.clicked.connect(lambda _=False, k=eng.key, b=btn: self._install(k, b))
                 grid.addWidget(btn, row, 1, Qt.AlignRight)
         close = QPushButton("Close")
-        close.setObjectName("primary")
         close.setFixedHeight(34)
         close.clicked.connect(self.accept)
         lay.addWidget(close, 0, Qt.AlignRight)
@@ -1397,6 +1105,7 @@ class SliderSetting(QWidget):
         lay.addWidget(self.label)
         self.setFixedHeight(FIELD)
         self.bar.valueChanged.connect(lambda _: (self._label(), self.changed.emit(self.value())))
+        self.back = resets.on(self.bar, None, also=(self,), now=self.value, put=self.setValue, words=self.short_auto)
 
     def value(self):
         v = self.bar.value()
@@ -1440,6 +1149,7 @@ class ChoiceSetting(QComboBox):
             self.setInsertPolicy(QComboBox.NoInsert)
             self.lineEdit().setPlaceholderText("like 1:30" if st.time else f"{st.low} to {st.high}{st.unit}")
             self.lineEdit().editingFinished.connect(self._typed)
+        self.back = resets.on(self, None, now=self.value, put=self.setValue, words=auto)
 
     def value(self):
         return self._value
@@ -1475,6 +1185,28 @@ class ChoiceSetting(QComboBox):
             self.show_value(value)
 
 
+class RackSetting(ChoiceSetting):
+    """Effects: one of the sound editor's racks, read again each time the list opens."""
+
+    def __init__(self, st: options.Setting, auto: str):
+        super().__init__(st, auto)
+        self.setEditable(False)
+        self._fill()
+
+    def _fill(self) -> None:
+        self.blockSignals(True)
+        while self.count() > 1:
+            self.removeItem(1)
+        for name in options.rack_names():
+            self.addItem(name, name)
+        self.blockSignals(False)
+        self.show_value(self._value)
+
+    def showPopup(self) -> None:
+        self._fill()
+        super().showPopup()
+
+
 class TextSetting(QLineEdit):
     """Any text (a watermark): empty is "not set"; checked when typing stops."""
     changed = Signal(object)
@@ -1485,6 +1217,7 @@ class TextSetting(QLineEdit):
         self.setFixedHeight(FIELD)
         self.setMaxLength(options.TEXT_MAX)
         self.setPlaceholderText(f"{auto}: type your own")
+        self.back = resets.on(self, None, now=self.value, put=self.setValue, words="nothing")
         self.editingFinished.connect(self._typed)
 
     def value(self):
@@ -1510,7 +1243,7 @@ class TextSetting(QLineEdit):
 
 SIDE = 380  # the Options panel's width, beside the window's column
 SECTIONS = [("Picture", ("quality", "max_size", "bit_depth", "dpi")), ("Video", ("video_quality", "video_size", "fps")),
-            ("Sound", ("bitrate", "loudness")), ("Cut and size", ("start", "end", "target_size")),
+            ("Sound", ("bitrate", "rack", "loudness")), ("Cut and size", ("start", "end", "target_size")),
             ("Speed", ("speed", "pitch", "reverse")),
             ("Smart tools", ("background", "upscale", "searchable", "subtitles_from", "speech_subs", "language")),
             ("3D", ("detail",)), ("Book", ("page_size", "text_size"))]
@@ -1538,7 +1271,7 @@ class OptionsPanel(QWidget):
         self.by_hand = ""  # what the editor did ("Cropped, 2 texts"), for the header
         self.values: dict = {}
         try:
-            self.values = options.clean(json.loads(self.store.value("options/values", "{}") or "{}"))
+            self.values = options.clean(options.readable(json.loads(self.store.value("options/values", "{}") or "{}")))
         except (ValueError, TypeError):
             self.values = {}
         self.keys: list[str] = []
@@ -1548,6 +1281,9 @@ class OptionsPanel(QWidget):
         self.save_pill: QPushButton | None = None
         self._pill_state = None
         self.grew = 0
+        self.set_aside = False  # open, but folded while the files take no options
+        self.empty = QTimer(self, singleShot=True, interval=300)  # not at once: files being changed have none for a moment
+        self.empty.timeout.connect(self._fold_empty)
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         card = QFrame()
@@ -1643,6 +1379,11 @@ class OptionsPanel(QWidget):
     def show_for(self, keys: list[str], target: str | None = None) -> None:
         keys = [k for k in keys if k in options.SETTINGS]
         self.setVisible(bool(keys))
+        if not keys:
+            self.empty.start()
+        elif self.set_aside:
+            self.set_aside = False
+            self.head.setChecked(True)
         if keys == self.keys and target == self.target and self.widgets:
             self._fill_presets()  # the same rows: keep them (one may be being typed in)
             self._refresh_head()
@@ -1665,7 +1406,7 @@ class OptionsPanel(QWidget):
             laid += [("setting", k) for k in keys]
         for row, (kind, key) in enumerate(laid):
             if kind == "section":
-                heading = QLabel(key.upper())
+                heading = QLabel(key)
                 heading.setObjectName("section")
                 self.grid.addWidget(heading, row, 0, 1, 2)
                 self.rows.append(heading)
@@ -1677,11 +1418,12 @@ class OptionsPanel(QWidget):
             name.setMinimumHeight(FIELD)
             self.grid.addWidget(name, row, 0)
             auto = auto_text(st, target)
-            w = SliderSetting(st, auto) if st.slider else TextSetting(st, auto) if st.text else ChoiceSetting(st, auto)
+            w = RackSetting(st, auto) if st.form == "rack" else SliderSetting(st, auto) if st.slider else TextSetting(st, auto) if st.text else ChoiceSetting(st, auto)
             w.show_value(self.values.get(key))
             w.changed.connect(lambda v, k=key: self._set(k, v))
             w.setToolTip(st.help if auto == st.auto else f"{st.help}. Left as {st.auto}")
             w.setAccessibleName(st.label)
+            w.back.share(name)
             self.grid.addWidget(w, row, 1)
             self.widgets[key] = w
             self.rows += [name, w]
@@ -1750,6 +1492,12 @@ class OptionsPanel(QWidget):
         said = self.summary()
         self.head.set_summary(said, said != self.DEFAULT)
         self.delete_btn.setVisible(self.current_preset() in options.user_presets())
+
+    def _fold_empty(self) -> None:
+        """Nothing to set for these files: the panel goes, and comes back with the next that have something."""
+        if not self.keys and self.head.isChecked():
+            self.set_aside = True
+            self.head.setChecked(False)
 
     def _toggle(self, on: bool) -> None:
         """Open or close the panel beside the window's column: the window widens for it (never taller; the
@@ -1881,7 +1629,6 @@ class DetailsDialog(Dialog):
         buttons.addWidget(self.copy_btn)
         buttons.addStretch()
         close = QPushButton("Close")
-        close.setObjectName("primary")
         close.setDefault(True)
         close.clicked.connect(self.accept)
         buttons.addWidget(close)
@@ -1945,7 +1692,7 @@ class DetailsDialog(Dialog):
 
     @staticmethod
     def _section(text: str) -> QLabel:
-        label_ = QLabel(text.upper())
+        label_ = QLabel(text)
         label_.setObjectName("section")
         return label_
 
@@ -2050,12 +1797,12 @@ class WatchDialog(Dialog):
         row.addWidget(self.remove_btn)
         row.addStretch()
         lay.addLayout(row)
+        # the same choice as Settings' "Keep Latheport in the notification area": watching goes on from there
         self.tray = QCheckBox("Keep watching from the notification area after closing the window")
-        self.tray.setChecked(self.win.settings.value("watch/tray", "false") == "true")
-        self.tray.toggled.connect(lambda on: self.win.settings.setValue("watch/tray", "true" if on else "false"))
+        self.tray.setChecked(self.win.settings.value(KEEP_KEY, "") == "true")
+        self.tray.toggled.connect(self.win.set_keep)
         lay.addWidget(self.tray)
         close = QPushButton("Close")
-        close.setObjectName("primary")
         close.clicked.connect(self.accept)
         lay.addWidget(close, 0, Qt.AlignRight)
         self.resize(500, 360)
@@ -2100,6 +1847,9 @@ class Window(Frameless, QWidget):
         self.resize(460, 500)
         self.setMinimumWidth(400)  # the height follows what's showing: nothing ever overlaps
         self.settings = QSettings("Latheport", "Latheport")
+        if self.settings.value("watch/tray", "") == "true" and self.settings.value(KEEP_KEY, "") == "":
+            self.settings.setValue(KEEP_KEY, "true")  # 1.x's "Keep watching from the notification area"
+        self.settings.remove("watch/tray")
         self.files: list[Path] = []
         self.by_hand: dict[Path, dict] = {}  # each file's settings from the editor
         self.join_pages: str | None = None  # the pages of PDFs joined, from the Pages window
@@ -2140,7 +1890,14 @@ class Window(Frameless, QWidget):
         self.queue_timer.setSingleShot(True)
         self.queue_timer.setInterval(200)
         self.queue_timer.timeout.connect(self.next_in_queue)
-        self.tray: QSystemTrayIcon | None = None
+        self.tray = TrayIcon(self)  # the notification-area icon (tray.py), shown when Latheport is kept there
+        me = weakref.ref(self)  # the picker lives as long as the window, and must not keep a closed one alive
+        # Pick a colour (picker/): its shortcut is taken by run(), never by a window made in the tests
+        self.colour_picker = Picker(self.settings, open_settings=lambda: me() is not None and me().show_settings(
+            raise_window=True))
+        self.ask_keep = False  # ask about the notification area on the first close (the real app: run())
+        self.run_key = startup.RUN_KEY  # where Start with Windows is written (tests use a key of their own)
+        self.settings_dialog: SettingsDialog | None = None
         self.quitting = False
         self.update_job: UpdateJob | None = None
 
@@ -2222,24 +1979,27 @@ class Window(Frameless, QWidget):
         menu_btn = IconButton("menu", "Menu")
         menu_btn.setPopupMode(QToolButton.InstantPopup)
         menu = QMenu(self)
-        menu.addAction("Engines…", self.show_engines)
-        self.ctx_action = QAction(self)
-        self.ctx_action.triggered.connect(self.toggle_context_menu)
-        menu.addAction(self.ctx_action)
-        self.start_action = QAction(self)
-        self.start_action.triggered.connect(self.toggle_start_menu)
-        if sys.platform == "win32":
-            menu.addAction(self.start_action)
+        # the switches that were here (right-click menu, Start menu, default player, visualizer, updates) are in
+        # Settings now, with the notification area and Start with Windows
+        # in groups: what to make things with, what to watch, tools, and Latheport itself
+        menu.addAction("Photo editor…", self.open_photo)
+        menu.addAction("Video editor…", self.open_video)
+        menu.addAction("Sound editor…", self.open_sound)
+        menu.addAction("Multitrack…", self.open_mix)
+        menu.addSeparator()
+        menu.addAction("Open disc…", self.open_disc)
+        menu.addAction("Open camera…", self.open_camera)
+        menu.addSeparator()
         menu.addAction("Watch folders…", self.show_watch)
-        self.update_action = QAction("Check for updates once a day", self)
-        self.update_action.setCheckable(True)
-        self.update_action.setChecked(self.settings.value("update/check", "true") != "false")
-        self.update_action.toggled.connect(self.toggle_updates)
-        menu.addAction(self.update_action)
+        if sys.platform == "win32":  # these read the disk and the screen through Windows' own calls
+            menu.addAction("Disk space…", self.open_space)
+            menu.addAction("Pick a colour…", self.show_colour_picker)
+        menu.addSeparator()
+        menu.addAction("Settings…", self.show_settings)
+        menu.addAction("Engines…", self.show_engines)
         menu.addSeparator()
         menu.addAction("Help and chat on Discord", lambda: QDesktopServices.openUrl(QUrl(DISCORD)))
         menu.addAction("About Latheport", self.about)
-        menu.aboutToShow.connect(self._refresh_ctx_label)
         menu.aboutToShow.connect(lambda: _set_open(menu_btn, True))
         menu.aboutToHide.connect(lambda: _set_open(menu_btn, False))
         menu_btn.setMenu(menu)
@@ -2296,6 +2056,7 @@ class Window(Frameless, QWidget):
                                  "the PDFs' pages one after another in one PDF")
         self.join_box.hide()
         self.join_box.toggled.connect(self._join_toggled)
+        resets.on(self.join_box, False)
         root.addWidget(self.join_box)
 
         self.extract_btn = QPushButton("Extract here")
@@ -2371,6 +2132,13 @@ class Window(Frameless, QWidget):
         self.raise_()
         self.activateWindow()
 
+    def edit_files(self, paths: list[Path]) -> None:
+        """The player's Edit button: the file in this window, then the editor on it (when the format picked
+        for it takes edits; otherwise the window shows the file to convert)."""
+        self.add_files_from_other_instance(paths)
+        if self.files:
+            self.open_editor()
+
     def open_viewers(self, paths: list[Path]) -> None:
         """Right-click "View with Latheport": a viewer window per model. Anything else that
         arrives this way opens in the main window, to be converted."""
@@ -2385,6 +2153,44 @@ class Window(Frameless, QWidget):
                 others.append(p)
         if others:
             self.add_files_from_other_instance(others)
+
+    def on_message(self, text: str) -> None:
+        """What another Latheport process handed over (instance.forward): files, and what to do with them."""
+        paths, how = parse_message(text)
+        if how == "view":
+            self.open_viewers(paths)
+        elif how == "markdown" and paths:
+            self.open_markdown(paths)
+        elif how == "edit" and paths:
+            self.edit_files(paths)
+        elif how == "tray":  # Start with Windows while Latheport was already open: nothing more to do
+            pass
+        elif how == "space":  # `Latheport.exe --space [folder]` while Latheport was open
+            self.open_space(str(paths[0]) if paths else None)
+        elif how == "sound":  # `Latheport.exe --sound [file]` while Latheport was open
+            self.open_sound(str(paths[0]) if paths else None)
+        elif how == "photo":  # `Latheport.exe --photo [picture]` while Latheport was open
+            self.open_photo(str(paths[0]) if paths else None)
+        elif how == "video":  # `Latheport.exe --video [file]` while Latheport was open
+            self.open_video(str(paths[0]) if paths else None)
+        elif how == "uninstall":  # Installed apps' Uninstall while Latheport was open
+            self.show_uninstall()
+        elif how == "quit":  # `latheport uninstall` from a terminal: everything closes first
+            self.quit_from_tray()
+        elif paths:
+            self.add_files_from_other_instance(paths, how == "extract")
+        else:
+            self.show()
+            self.raise_()
+            self.activateWindow()
+
+    def open_markdown(self, paths: list[Path]) -> list:
+        """Markdown files from a double-click, Open with, the command line or the notification area's menu: a
+        Markdown window each (mdwindow.py), one per file: a file already open there comes to the front instead.
+        Each goes on the Recent list. Returns the windows."""
+        shown = show_markdown(paths, lambda path: self.add_files_from_other_instance([Path(path)]))
+        recent.add(self.settings, *[w.path for w in shown])
+        return shown
 
     def open_viewer(self, path: Path, fmt: str, model=None):
         from .viewer import ViewerWindow
@@ -2428,12 +2234,21 @@ class Window(Frameless, QWidget):
         paths = [p for p in paths if p.exists()]
         if not paths:
             return
+        # a DVD or Blu-ray (its folder, an image of one, a drive) is the player's: converting discs isn't offered
+        declined = [p for p in paths if discs.holds_video(p)]
+        if declined:
+            paths = [p for p in paths if p not in declined]
+            if not paths:
+                self.set_status(discs.NOT_CONVERTED, "warn", f"{declined[0].name or declined[0]}: open it with "
+                                "Open disc… in ☰ to play it.")
+                return
         if self.job:
             self.enqueue_drop(paths)
             return
         if not any(e.state == "waiting" for e in self.queue):
             self.queue = []  # what's done stays listed only until the next drop
             self.show_queue()
+        recent.add(self.settings, *[p for p in paths if p.is_file()])  # the notification area's Recent menu
         self.files = paths
         self.fmts = [detect(p) for p in paths]
         self.set_by_hand({})
@@ -2448,7 +2263,9 @@ class Window(Frameless, QWidget):
         self.extract_btn.setVisible(all(pipeline.can_extract(f) for f in self.fmts))
         self.show_btn.hide()
         self.details_btn.hide()
-        self.set_status("")
+        # a format 2.0 does not build (formats.DROPPED_IN) is said at once
+        why = next((DROPPED_IN[f] for f in self.fmts if f in DROPPED_IN), "")
+        self.set_status(why, "warn" if why else "")
         self.bar.hide()
 
     def fill_picker(self, keep: str | None = None) -> None:
@@ -2540,12 +2357,20 @@ class Window(Frameless, QWidget):
                        answer="Stop and close", cancel="Keep converting")
 
     def closeEvent(self, event) -> None:
-        """Closing mid-job asks first, then stops the job and closes once it has: Qt would
-        otherwise tear the window down under a running thread and leave its engine running."""
-        if self._to_tray():
-            event.ignore()
-            return
-        self._leave_tray()
+        """Closing with Latheport kept in the notification area hides the window (a conversion goes on); the first
+        close asks whether to keep it there. Closing for real mid-job asks first, then stops the job and closes once
+        it has: Qt would otherwise tear the window down under a running thread and leave its engine running."""
+        if not self.quitting and tray_available():
+            keep = self.settings.value(KEEP_KEY, "")
+            if keep == "" and self.ask_keep:
+                self.ask_keep_question()
+                event.ignore()
+                return
+            if keep == "true":
+                self.to_tray()
+                event.ignore()
+                return
+        self.leave_tray()
         job = self.job
         if isinstance(job, Job) and job.isRunning():
             if not self.close_when_done and not self.confirm_stop():
@@ -2696,6 +2521,7 @@ class Window(Frameless, QWidget):
         self.bar.show()
         job.progress.connect(self.set_status)
         job.done.connect(self.job_done)
+        _keep_until_done(job)  # job_done lets go of it a moment before its thread has ended
         job.start()
 
     def job_done(self, outputs: list[Path], errors: list[str], notes: list[str] | None = None,
@@ -2741,9 +2567,8 @@ class Window(Frameless, QWidget):
             else:  # an engine that wouldn't install
                 self.set_status(errors[0], "error", more.strip())
             self.set_tip("\n".join(errors))
-            if self.tray is not None and self.tray.isVisible() and not self.isVisible():  # watching from the tray
-                self.tray.showMessage("Latheport", f"{self.status.text()}: {self.note.text()}".rstrip(": "),
-                                      QSystemTrayIcon.MessageIcon.Warning)
+            if self.tray.visible and not self.isVisible():  # watching from the notification area: a toast says so
+                self.tray.failure(self.status.text(), self.note.text(), files[0].parent if files else None)
         else:
             done = f"Saved {outputs[0].name}" if len(outputs) == 1 else f"Done · {len(outputs)} files"
             warned = [r for r in self.reports if r.warnings]
@@ -2820,7 +2645,7 @@ class Window(Frameless, QWidget):
             self.fill_picker()
             self.picker.set_current(entry.target)
         try:
-            routes = [registry.find_route(detect(f), entry.target) for f in entry.files]
+            routes = [registry.find_route(detect(f), entry.target) for f in entry.files]  # a dropped one: its sentence
         except Exception as exc:  # noqa: BLE001
             entry.state, entry.why = "failed", str(exc)
             self.show_queue()
@@ -2882,12 +2707,11 @@ class Window(Frameless, QWidget):
             self.watch_timer.start()
         else:
             self.watch_timer.stop()
-        if self.tray is not None:
-            self.tray.setToolTip(self._watching_text())
+        self.tray.set_tooltip(self._watching_text())
 
     def _watching_text(self) -> str:
         n = len(self.watchers)
-        return f"Latheport · watching {n} folder{'s' if n != 1 else ''}"
+        return f"Latheport · watching {n} folder{'s' if n != 1 else ''}" if n else "Latheport"
 
     def poll_watched(self) -> None:
         for w in self.watchers:
@@ -2899,42 +2723,240 @@ class Window(Frameless, QWidget):
         dialog.open()
         return dialog
 
-    def _to_tray(self) -> bool:
-        """Closing while folders are watched, with the notification-area choice on: hide instead."""
-        if self.quitting or not self.watchers or self.settings.value("watch/tray", "false") != "true" \
-                or not QSystemTrayIcon.isSystemTrayAvailable():
-            return False
-        if self.tray is None:
-            self.tray = QSystemTrayIcon(self.windowIcon(), self)
-            menu = QMenu(self)
-            menu.addAction("Open Latheport", self._from_tray)
-            menu.addAction("Stop watching and quit", self._quit_from_tray)
-            self.tray.setContextMenu(menu)
-            self.tray.activated.connect(lambda reason: self._from_tray()
-                                        if reason == QSystemTrayIcon.ActivationReason.Trigger else None)
-        self.tray.setToolTip(self._watching_text())
+    # ------------------------------------------------ the notification area (tray.py)
+
+    def show_tray(self) -> None:
+        """The icon, for as long as this process runs: closing the window only hides it then."""
+        self.tray.set_tooltip(self._watching_text())
         self.tray.show()
         QApplication.instance().setQuitOnLastWindowClosed(False)
-        self.hide()
-        return True
 
-    def _from_tray(self) -> None:
-        self.show()
+    def to_tray(self) -> None:
+        self.show_tray()
+        self.hide()
+
+    def from_tray(self) -> None:
+        self.showNormal() if self.isMinimized() else self.show()
         self.raise_()
         self.activateWindow()
 
-    def _leave_tray(self) -> None:
+    def leave_tray(self) -> None:
         """Closing for real: the icon goes, and the last window closed quits again."""
-        if self.tray is not None:
-            self.tray.hide()
+        self.tray.hide()
         QApplication.instance().setQuitOnLastWindowClosed(True)
 
-    def _quit_from_tray(self) -> None:
+    def quit_from_tray(self) -> None:
+        """Quit in the icon's menu: everything ends (a conversion asks first, as closing does)."""
         self.quitting = True
-        self._leave_tray()
+        if isinstance(self.job, Job) and self.job.isRunning():
+            self.from_tray()  # its question needs the window
         self.close()
         if not self.isVisible():
+            self.leave_tray()
             QApplication.instance().quit()
+        else:
+            self.quitting = False  # "Keep converting": nothing ends
+
+    def ask_keep_question(self) -> Message:
+        """The first close: keep Latheport in the notification area, or quit? The answer is kept (Settings
+        changes it); closing the question with its X closes nothing and asks again next time."""
+        box = Message(self, "Close Latheport", "Keep Latheport in the notification area?",
+                      "Closing the window then leaves its icon by the clock: watched folders go on converting and "
+                      "what's playing can be paused or skipped from its menu. Settings changes this later.",
+                      answer="Keep it there", cancel="Quit", icon=self.windowIcon().pixmap(48, 48))
+        said = []
+        quit_btn = box.button(QMessageBox.Cancel)
+        quit_btn.clicked.disconnect()  # Quit is an answer, the X isn't: told apart before the box closes
+        quit_btn.clicked.connect(lambda: (said.append("quit"), box.reject()))
+
+        me = weakref.ref(self)  # the question is the window's child: holding the window would keep it forever
+
+        def answered(_result) -> None:
+            win = me()
+            if win is None:
+                return
+            if box.code == QMessageBox.Yes:
+                win.set_keep(True)
+                win.to_tray()
+            elif said:
+                win.set_keep(False)
+                win.close()
+        box.finished.connect(answered)
+        box.open()
+        self.keep_box = box
+        return box
+
+    def set_keep(self, on: bool) -> None:
+        """Keep Latheport in the notification area (Settings, Watch folders, the first-close question). Off also
+        stops Start with Windows, which would start it there; a hidden window comes back, as nothing else would
+        show Latheport any more."""
+        self.settings.setValue(KEEP_KEY, "true" if on else "false")
+        if on:
+            if tray_available():
+                self.show_tray()
+            return
+        try:
+            startup.disable(self.run_key)
+        except OSError:
+            pass
+        hidden_there = self.tray.visible and not self.isVisible()
+        self.leave_tray()
+        if hidden_there:
+            self.from_tray()
+
+    def set_autostart(self, on: bool) -> None:
+        """Start with Windows (the HKCU Run value, startup.py), in the notification area: on also keeps Latheport
+        there."""
+        try:
+            startup.set_enabled(on, self.run_key)
+        except OSError as exc:
+            self.set_status("Couldn't change Start with Windows", "error", str(exc))
+            return
+        if on:
+            self.set_keep(True)
+
+    def show_settings(self, raise_window: bool = False) -> SettingsDialog:
+        dialog = self.settings_dialog
+        if dialog is None or not dialog.isVisible():
+            dialog = self.settings_dialog = SettingsDialog(self)
+            dialog.open()
+        dialog.raise_()
+        dialog.activateWindow()
+        return dialog
+
+    def show_uninstall(self, alone: bool = False):
+        """Uninstall Latheport... (Settings, or Windows' Installed apps: `Latheport.exe --uninstall`): its window
+        (uninstall_window.py). alone: the main window isn't showing (started for this), so cancelling quits."""
+        if sys.platform != "win32":
+            Message(self, "Uninstall Latheport", "Uninstalling from here is for Windows.",
+                    "Remove the program's folder and Latheport's data folder.").open()
+            return
+        from .uninstall_window import UninstallDialog, finish
+        dialog = getattr(self, "uninstall_dialog", None)
+        if dialog is None or not dialog.isVisible():
+            dialog = self.uninstall_dialog = UninstallDialog(None if alone else self, prepare=self.prepare_uninstall,
+                                                             done=finish)
+            if alone:
+                dialog.rejected.connect(QApplication.instance().quit)
+            dialog.show()
+        dialog.raise_()
+        dialog.activateWindow()
+        return dialog
+
+    def prepare_uninstall(self) -> list[str]:
+        """Before an uninstall: an open player closes (it keeps its place in the settings as it goes), then the
+        window's other windows, its timers, watched folders, the colour shortcut and the notification-area icon.
+        Returns what couldn't be closed, in words."""
+        if isinstance(self.job, Job) and self.job.isRunning():
+            return ["the conversion that's running (stop it, or let it finish)"]
+        if stuck := self.close_the_rest():
+            return stuck
+        for timer in (self.update_timer, self.watch_timer, self.queue_timer, self.notes_timer, self.extract_timer):
+            timer.stop()
+        self.watchers = []
+        self.colour_picker.release()
+        QApplication.instance().setQuitOnLastWindowClosed(False)
+        self.tray.hide()
+        self.hide()
+        self.settings.sync()  # nothing waiting to be written once the store is gone
+        lock = getattr(self, "instance_lock", None)
+        if lock is not None:  # the one-window lock's file goes with it (this process ends after the uninstall)
+            lock.unlock()
+        return []
+
+    def close_the_rest(self) -> list[str]:
+        """An open player and every other window close, each asking about work that isn't saved. Returns what stayed
+        open, in words."""
+        from . import uninstall
+        stuck = uninstall.close_others(window=False)
+        dialog = getattr(self, "uninstall_dialog", None)
+        for w in QApplication.topLevelWidgets():
+            if w.isVisible() and w is not self and w is not dialog and not isinstance(w, QMenu):
+                w.close()
+                if w.isVisible():
+                    stuck.append(w.windowTitle() or "a window")
+        return stuck
+
+    def show_colour_picker(self) -> None:
+        """☰ → Pick a colour: its window (a bound method, not a lambda: the menu must not keep a closed window)."""
+        self.colour_picker.show_window()
+
+    def open_from_tray(self) -> None:
+        """Open file... in the icon's menu: what's picked plays or opens as a double-click would (open_paths)."""
+        files, _ = QFileDialog.getOpenFileNames(None, "Open with Latheport")
+        if files:
+            self.open_paths([Path(f) for f in files])
+
+    def open_disc(self) -> None:
+        """☰ → Open disc…: a DVD or Blu-ray folder (or a drive) picked, played in the player."""
+        folder = QFileDialog.getExistingDirectory(self, "Open a disc (a DVD or Blu-ray folder, or a drive)")
+        if not folder:
+            return
+        if not discs.is_disc(folder):
+            self.set_status("That folder isn't a DVD or Blu-ray", "error", "A disc's folder holds VIDEO_TS or BDMV.")
+            return
+        self.open_paths([Path(folder)])
+
+    def open_space(self, folder: str | None = None):
+        """☰ → Disk space…, the tray's Disk space… or `Latheport.exe --space [folder]`: the Space window
+        (space/window.py), one for all; a folder is scanned there."""
+        from .space.window import open_space
+        return open_space(folder, convert=lambda files: self.add_files_from_other_instance([Path(f) for f in files]))
+
+    def open_sound(self, path: str | None = None):
+        """☰ → Sound editor…, the tray's Open editors → Sound editor or `Latheport.exe --sound [file]`: a sound
+        editor window (sound/window.py), with the file opened in it."""
+        from .sound.window import open_sound
+        return open_sound(path)
+
+    def open_mix(self, path: str | None = None):
+        """☰ → Multitrack… and the tray's Open editors → Multitrack: a multitrack window (sound/mixwindow.py)."""
+        from .sound.mixwindow import open_mix
+        return open_mix(path if isinstance(path, str) else None)
+
+    def open_photo(self, path: str | None = None):
+        """☰ → Photo editor…, the tray's Open editors → Photo editor or `Latheport.exe --photo [picture]`: a photo
+        editor window (photo/window.py), with the picture opened in it."""
+        from .photo.window import open_photo
+        return open_photo(path if isinstance(path, str) else None)
+
+    def open_video(self, path: str | None = None):
+        """☰ → Video editor…, the tray's Open editors → Video editor or `Latheport.exe --video [file]`: a video editor
+        window (video/window.py), with the project or file opened in it."""
+        from .video.window import open_video
+        return open_video(path if isinstance(path, str) else None)
+
+    def open_camera(self) -> None:
+        """☰ → Open camera…: the camera window (capture.py); a recording it finishes plays in the player."""
+        from . import capture
+        from .instance import open_in_player
+        w = getattr(self, "camera_window", None)
+        try:
+            if w is not None and w.isVisible():
+                w.raise_()
+                w.activateWindow()
+                return
+        except RuntimeError:  # closed and deleted by Qt
+            pass
+        self.camera_window = capture.open_window(None, self.settings, lambda p: open_in_player([str(p)]))
+
+    def open_paths(self, paths: list[Path]) -> None:
+        """Videos, songs, web addresses and discs go to the player (an open one takes them); anything else to this
+        window."""
+        from .quickplay import is_url
+        paths = [p for p in paths if p.exists()]
+        if not paths:
+            return
+        if all(is_url(p) or (p.is_file() and playable(str(p))) or discs.holds_video(p) for p in paths):
+            from .instance import open_in_player
+            if open_in_player([str(p) for p in paths]):
+                return
+        from .mdfile import is_markdown
+        if all(p.is_file() and is_markdown(p) for p in paths):  # Markdown: its own window, as a double-click
+            self.open_markdown(paths)
+            return
+        self.from_tray()
+        self.set_files(paths)
 
     # ------------------------------------------------ updates
 
@@ -3032,12 +3054,16 @@ class Window(Frameless, QWidget):
             Message(self, "Restart to update", "Something is still converting.",
                     "Restart when it's done: the update waits.", icon=self.windowIcon().pixmap(48, 48)).open()
             return
+        if stuck := self.close_the_rest():  # the launcher waits for them all, and unsaved work is asked about first
+            self._banner(f"Latheport {version} is ready. Still open: {', '.join(stuck)}", self.update_restart, self.update_later)
+            return
         try:
             selfupdate.restart(app, version)
         except (OSError, selfupdate.UpdateError) as e:
             self._banner(f"Latheport {version} couldn't start updating: {e}", self.update_link, self.update_later)
             return
         self.settings.sync()
+        self.quitting = True  # closed for real, also when Latheport is kept in the notification area
         QApplication.instance().quit()
 
     def after_update(self, flags: dict) -> None:
@@ -3067,6 +3093,30 @@ class Window(Frameless, QWidget):
         if not on:
             self.update_bar.hide()
 
+    def check_updates_now(self) -> None:
+        """Check for updates in the icon's menu: now, whatever the day's check said. A newer version shows the
+        window with its banner; otherwise the icon says the answer."""
+        if self.update_job is not None and self.update_job.isRunning():
+            return
+        self.update_asked = time.time()
+        job = self.update_job = UpdateJob(self)
+
+        def found(version: str, page: str) -> None:
+            self.settings.remove("update/skip")  # asked for: shown even after a "Not now"
+            self.show_update(version, page, getattr(job, "release", None))
+            self.from_tray()
+
+        def done() -> None:
+            self._update_checked()
+            got = getattr(job, "release", None)
+            if got is None:
+                self.tray.notify("Latheport couldn't check for updates", "GitHub didn't answer. Try again later.")
+            elif not updates.newer(got.version):
+                self.tray.notify("Latheport is up to date", f"{__version__} is the newest version.")
+        job.found.connect(found)
+        job.finished.connect(done)
+        job.start()
+
     def show_details(self) -> QDialog:
         dialog = DetailsDialog(self, self.reports)
         dialog.open()
@@ -3085,12 +3135,48 @@ class Window(Frameless, QWidget):
         self.status.setToolTip(text)
         self.note.setToolTip(text)
 
-    # ------------------------------------------------ menu actions
+    # ------------------------------------------------ what Settings changes (settings.py)
 
-    def _refresh_ctx_label(self) -> None:
-        self.ctx_action.setText("Remove from right-click menu" if context_menu_installed()
-                                else "Add to right-click menu")
-        self.start_action.setText("Remove from Start menu" if start_menu_installed() else "Add to Start menu")
+    @staticmethod
+    def context_menu_installed() -> bool:
+        return context_menu_installed()
+
+    @staticmethod
+    def start_menu_installed() -> bool:
+        return start_menu_installed()
+
+    def set_visualizer(self, name: str) -> None:
+        """What a song without a cover shows in the player: bars, levels or the note (a player opened later
+        starts with it; one that is open keeps its own until changed there)."""
+        if name in VISUALS:
+            self.settings.setValue(VISUAL_KEY, name)
+
+    def choose_default_player(self) -> None:
+        """Offers Latheport to Windows as a player (defaults.py) and opens Windows' Default apps page for it, where
+        the user picks it for the kinds of files they want. Windows keeps that choice; Latheport never sets it.
+        Turns on the Start menu shortcut too when it's off (the user's call, 2026-11-24, kept after the check below):
+        it lists Latheport in Start's Apps folder under its app id, which notifications with buttons need. On this
+        PC (Windows 11 26200) it did not get Latheport listed in Default apps, nor did a plain shortcut or an
+        Installed apps entry (work/m9/startcheck*.ps1). Removing Latheport from Default apps leaves the shortcut
+        to its own switch."""
+        try:
+            if not defaults.installed() or defaults.outdated() or defaults.problems():
+                defaults.install()
+            if not start_menu_installed():
+                install_start_menu()
+            defaults.open_settings()
+            self.set_status("Latheport is offered for videos, music and Markdown", "ok",
+                            "Pick it for a kind of file in Windows' Default apps page, or right-click a file: "
+                            "Open with, Choose another app, Latheport, Always")
+        except OSError as exc:
+            self.set_status("Couldn't offer Latheport as a default app", "error", str(exc))
+
+    def remove_default_player(self) -> None:
+        try:
+            defaults.remove()
+            self.set_status("Removed from Default apps and Open with", "ok")
+        except OSError as exc:
+            self.set_status("Couldn't remove Latheport from Default apps", "error", str(exc))
 
     def toggle_start_menu(self) -> None:
         try:
@@ -3120,11 +3206,11 @@ class Window(Frameless, QWidget):
     def about(self) -> Message:
         import packport
         archives = "packport (with packport-native)" if packport.accelerated() else "packport"
-        box = Message(self, "About Latheport", f"<b>Latheport {__version__}</b> by Pure Tech<br>"
-                    "Convert, compress, edit or extract any file. (Until 1.5 it was called ConvertAll.)<br><br>"
-                    "Uses Pillow, PDFium, py7zr, fontTools, trimesh, gmsh, ezdxf, pydicom, meshport, "
-                    f"{archives}, bookport, pixport, puretech-player, vtracer, pysubs2, pycdlib and, when needed, FFmpeg, "
-                    "LibreOffice and ONNX Runtime (for the smart tools).<br><br>"
+        box = Message(self, "About Latheport", f"<b>Latheport {__version__}</b> by Crisp Tech<br>"
+                    "Convert, compress, edit or extract any file.<br><br>"
+                    "Uses Pillow, PDFium, fontTools, ezdxf, pydicom, meshport, "
+                    f"{archives}, bookport, pixport, puretech-player, vtracer, officeport and, when needed, "
+                    "FFmpeg and ONNX Runtime (for the smart tools).<br><br>"
                     f'Questions, ideas or just chatting: <a href="{DISCORD}">Latheport on Discord</a>',
                       answer="Close", icon=self.windowIcon().pixmap(48, 48), rich=True)
         box.open()
@@ -3275,7 +3361,7 @@ def context_menu_outdated() -> bool:
     if not context_menu_installed():
         return False
     mine, theirs = _version_tuple(__version__), _version_tuple(registered_version())
-    return mine > theirs or (mine == theirs and registered_command() != _launch_command())
+    return mine > theirs or (mine == theirs and registered_command() != _launch_command(CONVERT_MARKER))
 
 
 def _set_verb(key: str, text: str, command: str, multi: str = "Player") -> None:
@@ -3292,7 +3378,7 @@ def install_context_menu() -> None:
     import winreg
     remove_context_menu()  # also drops extensions an older build registered
     for key in (_STAR_KEY, _DIR_KEY):
-        _set_verb(key, "Open with Latheport", _launch_command())
+        _set_verb(key, "Open with Latheport", _launch_command(CONVERT_MARKER))
     for ext in extract_extensions():
         _set_verb(rf"{_SFA}\.{ext}\{_VERB}", "Extract with Latheport", _launch_command(EXTRACT_MARKER))
     for ext in view_extensions():  # "Single": shown only when one file is selected
@@ -3319,7 +3405,7 @@ def remove_context_menu() -> None:
 
 
 def remove_menu(star: str, folder: str, verb: str, view_verb: str) -> None:
-    """Take a set of right-click entries out (these names, or ConvertAll's old ones: migrate.py)."""
+    """Take a set of right-click entries out."""
     import winreg
     for key in (star, folder):
         _delete(key + r"\command")
@@ -3350,26 +3436,25 @@ def start_menu_installed() -> bool:
 
 
 def install_start_menu() -> None:
-    """A Start menu shortcut to this copy of Latheport. Windows writes .lnk files through COM,
-    which PowerShell reaches in one line; the paths travel as variables, never quoted into it."""
+    """A Start menu shortcut to this copy of Latheport, written through COM in this process (puretech-tray's
+    shortcut writer). It carries Latheport's AppUserModelID (the one gui.run gives the process), which is how
+    Windows ties the app's notifications to it."""
+    from puretech_tray.shortcut import create_shortcut
     if getattr(sys, "frozen", False):
         target, args, workdir = sys.executable, "", str(Path(sys.executable).parent)
     else:
         pythonw = Path(sys.executable).with_name("pythonw.exe")
         target, args, workdir = str(pythonw if pythonw.exists() else sys.executable), "-m latheport --gui", ""
     lnk = start_menu_path()
-    lnk.parent.mkdir(parents=True, exist_ok=True)
-    script = ("$s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:CA_LNK); "
-              "$s.TargetPath = $env:CA_TARGET; $s.Arguments = $env:CA_ARGS; $s.WorkingDirectory = $env:CA_DIR; "
-              "$s.IconLocation = $env:CA_ICON; $s.Description = 'Convert, compress, edit or extract any file'; $s.Save()")
-    env = {**os.environ, "CA_LNK": str(lnk), "CA_TARGET": target, "CA_ARGS": args, "CA_DIR": workdir,
-           "CA_ICON": _icon_path()}
-    shell = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "WindowsPowerShell" / "v1.0" / "powershell.exe"
-    proc = subprocess.run([str(shell), "-NoProfile", "-NonInteractive", "-Command", script], env=env,
-                          capture_output=True, text=True, creationflags=engines.NO_WINDOW, check=False)
-    if proc.returncode or not lnk.exists():
-        lines = (proc.stderr or "").strip().splitlines() or ["PowerShell couldn't write the shortcut"]
-        raise OSError(lines[-1])
+    try:
+        create_shortcut(str(lnk), APP_ID, target, arguments=args, working_dir=workdir or None,
+                        description="Convert, compress, edit or extract any file", icon_path=_icon_path())
+    except OSError:
+        raise
+    except Exception as exc:  # a COM failure comes as another kind of error
+        raise OSError(str(exc).strip() or "Windows couldn't write the shortcut") from exc
+    if not lnk.exists():
+        raise OSError("Windows couldn't write the shortcut")
 
 
 def remove_start_menu() -> None:
@@ -3411,28 +3496,10 @@ def start_menu_outdated() -> bool:
 
 # ---------------------------------------------------------------- entry point
 
-def listen(server: QLocalServer, handle) -> None:
-    """Call handle(message) for each message another Latheport process sends. A long file list
-    can arrive in pieces, so each is handled once its sender hangs up."""
-    def on_connection():
-        conn = server.nextPendingConnection()
-        buf = bytearray()
-
-        def read():
-            buf.extend(bytes(conn.readAll()))
-
-        def done():
-            if conn.property("handled"):
-                return
-            conn.setProperty("handled", True)
-            read()
-            handle(buf.decode("utf-8", "replace"))
-            conn.deleteLater()
-        conn.readyRead.connect(read)
-        conn.disconnected.connect(done)
-        if conn.state() == QLocalSocket.UnconnectedState:  # it was over before we got here
-            done()
-    server.newConnection.connect(on_connection)
+def tray_available() -> bool:
+    """Whether Latheport can sit in the notification area here: Windows, on a real screen (not the tests' offscreen
+    one). Other systems get theirs with the Mac and Linux work."""
+    return sys.platform == "win32" and QGuiApplication.platformName() == "windows"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -3441,21 +3508,40 @@ def main(argv: list[str] | None = None) -> int:
     return start(argv)
 
 
+def show_markdown(paths: list[Path], convert) -> list:
+    """A Markdown window per file (mdwindow.py), brought to the front; a file already open in one brings that one
+    instead. `convert(path)` is the windows' Convert... (the main window takes the file)."""
+    from .mdwindow import MarkdownWindow, window_for
+    shown = []
+    for p in paths:
+        if not Path(p).is_file():
+            continue
+        md = window_for(p)
+        if md is None:
+            md = MarkdownWindow(p, convert=convert)
+            md.setWindowIcon(QIcon(str(ASSETS / "icon.png")))
+        md.show()
+        md.setWindowState(md.windowState() & ~Qt.WindowMinimized)
+        md.raise_()
+        md.activateWindow()
+        shown.append(md)
+    return shown
+
+
 def run(files: list[str], mode: str, lock, after_update: dict | None = None) -> int:
     """The window, for the process that holds the one-window lock."""
-    app = QApplication(sys.argv[:1])
+    textsize.follow()
+    app = QApplication.instance() or QApplication(sys.argv[:1])  # made already for a Markdown file
     app.setApplicationName("Latheport")
     app.setStyle("Fusion")
     if sys.platform == "win32":
         import ctypes
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Latheport.Latheport")
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_ID)
 
     # An update brings new right-click entries, and a moved app a new path: refresh a menu that
     # an older build or another folder registered, and a Start menu shortcut to another folder. Only the installed app does this, so running
     # from source never repoints the menu.
-    from . import migrate
     if getattr(sys, "frozen", False) and sys.platform == "win32":
-        migrate.carry_shell()  # ConvertAll's right-click entries and Start menu shortcut, renamed
         try:
             if context_menu_outdated():
                 install_context_menu()
@@ -3466,35 +3552,71 @@ def run(files: list[str], mode: str, lock, after_update: dict | None = None) -> 
                 install_start_menu()
         except OSError:
             pass
-    if migrate.installed():  # watch folders, last formats... into Latheport's empty settings
-        migrate.carry_settings(QSettings("Latheport", "Latheport"), QSettings("ConvertAll", "ConvertAll"))
+        try:  # and Default apps and Open with, when Latheport was offered there (defaults.py)
+            if defaults.outdated():
+                defaults.install()
+        except OSError:
+            pass
+        try:  # Start with Windows follows a moved copy too (only when the copy it starts is gone)
+            startup.follow()
+        except OSError:
+            pass
+        try:  # Windows' Installed apps entry, for this version and folder (uninstall.py)
+            from . import uninstall
+            uninstall.refresh_entry()
+        except OSError:
+            pass
 
     apply_theme(app)
     app.styleHints().colorSchemeChanged.connect(lambda _: apply_theme(app))
+    early = []
+    if mode == "markdown" and files:  # a double-clicked Markdown file: its page is on screen before the main window
+        # (which stays hidden) is built: opened by instance.main (mdwindow.open_first), else here
+        from .mdwindow import window_for
+        early = [md for md in (window_for(f) for f in files) if md is not None]
+        if not early:
+            early = show_markdown([Path(f) for f in files], None)
+            app.processEvents()  # painted now: building the main window takes a while
     win = Window()
+    for md in early:  # their Convert... goes to the main window, now it is there
+        md.convert = lambda path: win.add_files_from_other_instance([Path(path)])
+    if early:
+        recent.add(win.settings, *[md.path for md in early])
+    win.instance_lock = lock  # given back before an uninstall, which removes its file (prepare_uninstall)
+    win.ask_keep = True  # the first close asks about the notification area
 
     server = QLocalServer()
     server.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)  # only this user can hand us files
     QLocalServer.removeServer(SERVER_NAME)
     server.listen(SERVER_NAME)
 
-    def on_message(text: str):
-        paths, how = parse_message(text)
-        if how == "view":
-            win.open_viewers(paths)
-        elif paths:
-            win.add_files_from_other_instance(paths, how == "extract")
-        else:
-            win.show()
-            win.raise_()
-            win.activateWindow()
-    listen(server, on_message)
+    listen(server, win.on_message)
 
-    if mode == "view" and files:  # just the model, in a window of its own; the main one stays hidden
+    kept = win.settings.value(KEEP_KEY, "") == "true"
+    if (kept or mode == "tray") and tray_available():  # the icon from the start, for as long as Latheport runs
+        win.show_tray()
+    if mode == "tray":  # Start with Windows: the icon only; the window opens from it
+        pass
+    elif mode == "space":  # just the Space window; the main one stays hidden
+        QTimer.singleShot(0, lambda: win.open_space(files[0] if files else None))
+    elif mode == "sound":  # just the sound editor; the main one stays hidden
+        QTimer.singleShot(0, lambda: win.open_sound(files[0] if files else None))
+    elif mode == "photo":  # just the photo editor; the main one stays hidden
+        QTimer.singleShot(0, lambda: win.open_photo(files[0] if files else None))
+    elif mode == "video":  # just the video editor; the main one stays hidden
+        QTimer.singleShot(0, lambda: win.open_video(files[0] if files else None))
+    elif mode == "uninstall":  # Windows' Installed apps: just the uninstall window
+        QTimer.singleShot(0, lambda: win.show_uninstall(alone=True))
+    elif mode == "view" and files:  # just the model, in a window of its own; the main one stays hidden
         QTimer.singleShot(0, lambda: win.open_viewers([Path(f) for f in files]))
+    elif mode == "markdown" and files:  # the Markdown window, opened above; the main one stays hidden
+        if not early:  # none of the files was there to open: the main window, as for any other file
+            win.show()
     else:
         win.show()
-        if files:
+        if files and mode == "edit":
+            QTimer.singleShot(0, lambda: win.edit_files([Path(f) for f in files]))
+        elif files:
             QTimer.singleShot(0, lambda: win.add_files_from_other_instance([Path(f) for f in files],
                                                                            mode == "extract"))
         else:  # load the converters while the window waits for a file, not before it shows
@@ -3505,9 +3627,12 @@ def run(files: list[str], mode: str, lock, after_update: dict | None = None) -> 
     if here is not None:  # downloads and unpacked updates for this version or older, left from before
         QTimer.singleShot(3000, lambda: selfupdate.tidy(here, __version__))
     win.start_watching()
+    win.colour_picker.apply_shortcut()  # Pick a colour's shortcut anywhere (Win+Alt+C unless Settings says otherwise)
     QTimer.singleShot(4000, win.check_updates)  # after the window is up, never in its way
     win.update_timer.start()  # and again each day it stays open
     code = app.exec()
+    win.tray.hide()  # the icon goes with the process (left there, it would stay until the pointer passed over it)
+    win.colour_picker.release()  # the shortcut is Windows-wide: given back
     if isinstance(win.job, Job) and win.job.isRunning():  # quit some other way mid-job: stop it first
         win.job.cancel()
         win.job.wait()

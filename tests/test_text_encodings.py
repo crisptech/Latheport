@@ -6,7 +6,7 @@ import json
 import pytest
 
 from latheport import convert
-from latheport.converters import maps, models, notebooks, subtitles
+from latheport.converters import maps, notebooks, subtitles
 
 ENCODINGS = [("utf-16", "utf-16"), ("utf-16-be", "utf-16-be-bom"), ("utf-8-sig", "utf-8-bom"),
              ("utf-8", "utf-8"), ("cp1252", "cp1252")]
@@ -33,7 +33,7 @@ def test_subtitles_in_any_encoding(tmp_path, encoding, fmt):
     encoded = tmp_path / f"encoded.{fmt}"
     _write(encoded, text, encoding)
     subs = subtitles._load(encoded, fmt)
-    assert [e.plaintext for e in subs] == ["Café déjà vu", "Étè à Noël"]
+    assert [e.text for e in subs] == ["Café déjà vu", "Étè à Noël"]
 
 
 GEOJSON = {"type": "FeatureCollection", "features": [
@@ -60,10 +60,3 @@ def test_notebooks_in_any_encoding(tmp_path, encoding):
     cells, _ = notebooks._load(src)
     assert "".join(cells[0]["source"]) == "# Résumé\nGrüße"
 
-
-@pytest.mark.parametrize("encoding", ["utf-16", "utf-8-sig", "cp1252"])
-def test_gltf_rig_check_reads_any_encoding(tmp_path, encoding):
-    doc = {"asset": {"version": "2.0", "generator": "Ünïcode"}, "skins": [{"joints": [0]}], "nodes": [{}]}
-    src = tmp_path / "rig.gltf"
-    _write(src, json.dumps(doc, ensure_ascii=False), encoding)
-    assert models._deforms(src, "gltf")

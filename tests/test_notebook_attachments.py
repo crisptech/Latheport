@@ -56,7 +56,8 @@ def test_html_page_embeds_the_attachment(tmp_path):
     }, "source": ["![diagram](attachment:diagram.png)"]})
     dst = tmp_path / "out.html"
     notebooks.ipynb_to_html(src, dst, "ipynb", "html")
-    assert '<img alt="diagram" src="data:image/png;base64,' in dst.read_text(encoding="utf-8")
+    page = dst.read_text(encoding="utf-8")
+    assert '<img src="data:image/png;base64,' in page and 'alt="diagram"' in page
 
 
 def test_multiline_svg_and_prefix_collision(tmp_path):

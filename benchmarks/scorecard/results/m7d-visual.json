@@ -1,0 +1,329 @@
+{
+ "scorecard": "M7 stage 7d visualizer cost",
+ "date": "2026-11-24T02:20:45-05:00",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.637,
+  "python": "3.13.2"
+ },
+ "players": {
+  "latheport": "2.0 stage 7d (built)",
+  "vlc": "3.0.24"
+ },
+ "file": {
+  "name": "tune.mp3",
+  "bytes": 1441331,
+  "seconds": 60,
+  "cover": "none (no tags, no picture)"
+ },
+ "settings": {
+  "rounds": 3,
+  "seconds": 30,
+  "vlc_visual": "--audio-visual=visual --effect-list=spectrum",
+  "latheport_visual": "player/visualizer = bars (on) or off",
+  "moving_rule": ">= 0.2% of pixels changed by more than 24"
+ },
+ "controls": [
+  {
+   "name": "backdrop_hides_what_is_behind",
+   "status": "pass",
+   "detail": "colour bars in a window: 0.010409499998786487; with the backdrop raised over them: None; want a picture, then none"
+  },
+  {
+   "name": "gpu_counters_readable",
+   "status": "pass",
+   "detail": "GPU Engine counters: read"
+  }
+ ],
+ "runs": [
+  {
+   "player": "latheport",
+   "visual": true,
+   "ok": true,
+   "moving": 1.71,
+   "seconds": 30.0,
+   "cpu_pct_of_one_core": 3.45,
+   "cpu_pct_ticks_reference": 3.39,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 57.7,
+   "rss_mb": 148.9,
+   "gpu_3d_pct": 0.09,
+   "gpu_all_pct": 0.1,
+   "exit_code": 0,
+   "round": 1
+  },
+  {
+   "player": "vlc",
+   "visual": true,
+   "ok": true,
+   "moving": 0.62,
+   "seconds": 30.01,
+   "cpu_pct_of_one_core": 4.71,
+   "cpu_pct_ticks_reference": 4.53,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 52.5,
+   "rss_mb": 131.9,
+   "gpu_3d_pct": 3.3,
+   "gpu_all_pct": 3.3,
+   "exit_code": 0,
+   "round": 1
+  },
+  {
+   "player": "latheport",
+   "visual": false,
+   "ok": true,
+   "moving": 0.0,
+   "seconds": 30.0,
+   "cpu_pct_of_one_core": 0.99,
+   "cpu_pct_ticks_reference": 1.2,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 48.2,
+   "rss_mb": 121.6,
+   "gpu_3d_pct": 0.0,
+   "gpu_all_pct": 0.0,
+   "exit_code": 0,
+   "round": 1
+  },
+  {
+   "player": "vlc",
+   "visual": false,
+   "ok": true,
+   "moving": 0.0,
+   "seconds": 30.01,
+   "cpu_pct_of_one_core": 1.84,
+   "cpu_pct_ticks_reference": 2.5,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 19.6,
+   "rss_mb": 74.1,
+   "gpu_3d_pct": 0.0,
+   "gpu_all_pct": 0.0,
+   "exit_code": 0,
+   "round": 1
+  },
+  {
+   "player": "latheport",
+   "visual": false,
+   "ok": true,
+   "moving": 0.0,
+   "seconds": 30.0,
+   "cpu_pct_of_one_core": 0.98,
+   "cpu_pct_ticks_reference": 0.78,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 48.2,
+   "rss_mb": 122.5,
+   "gpu_3d_pct": 0.0,
+   "gpu_all_pct": 0.0,
+   "exit_code": 0,
+   "round": 2
+  },
+  {
+   "player": "vlc",
+   "visual": true,
+   "ok": true,
+   "moving": 0.62,
+   "seconds": 30.0,
+   "cpu_pct_of_one_core": 4.86,
+   "cpu_pct_ticks_reference": 6.25,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 52.7,
+   "rss_mb": 132.1,
+   "gpu_3d_pct": 3.22,
+   "gpu_all_pct": 3.23,
+   "exit_code": 0,
+   "round": 2
+  },
+  {
+   "player": "latheport",
+   "visual": true,
+   "ok": true,
+   "moving": 1.56,
+   "seconds": 30.0,
+   "cpu_pct_of_one_core": 3.51,
+   "cpu_pct_ticks_reference": 4.06,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 57.4,
+   "rss_mb": 148.8,
+   "gpu_3d_pct": 0.08,
+   "gpu_all_pct": 0.09,
+   "exit_code": 0,
+   "round": 2
+  },
+  {
+   "player": "vlc",
+   "visual": false,
+   "ok": true,
+   "moving": 0.0,
+   "seconds": 30.01,
+   "cpu_pct_of_one_core": 1.81,
+   "cpu_pct_ticks_reference": 1.82,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 19.9,
+   "rss_mb": 74.3,
+   "gpu_3d_pct": 0.0,
+   "gpu_all_pct": 0.0,
+   "exit_code": 0,
+   "round": 2
+  },
+  {
+   "player": "latheport",
+   "visual": false,
+   "ok": true,
+   "moving": 0.0,
+   "seconds": 30.0,
+   "cpu_pct_of_one_core": 1.0,
+   "cpu_pct_ticks_reference": 0.99,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 48.6,
+   "rss_mb": 123.1,
+   "gpu_3d_pct": 0.0,
+   "gpu_all_pct": 0.0,
+   "exit_code": 0,
+   "round": 3
+  },
+  {
+   "player": "vlc",
+   "visual": false,
+   "ok": true,
+   "moving": 0.0,
+   "seconds": 30.01,
+   "cpu_pct_of_one_core": 1.81,
+   "cpu_pct_ticks_reference": 1.82,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 19.9,
+   "rss_mb": 74.4,
+   "gpu_3d_pct": 0.0,
+   "gpu_all_pct": 0.0,
+   "exit_code": 0,
+   "round": 3
+  },
+  {
+   "player": "latheport",
+   "visual": true,
+   "ok": true,
+   "moving": 1.45,
+   "seconds": 30.0,
+   "cpu_pct_of_one_core": 3.49,
+   "cpu_pct_ticks_reference": 3.65,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 57.6,
+   "rss_mb": 148.4,
+   "gpu_3d_pct": 0.08,
+   "gpu_all_pct": 0.09,
+   "exit_code": 0,
+   "round": 3
+  },
+  {
+   "player": "vlc",
+   "visual": true,
+   "ok": true,
+   "moving": 0.57,
+   "seconds": 30.01,
+   "cpu_pct_of_one_core": 4.56,
+   "cpu_pct_ticks_reference": 4.79,
+   "processes_seen": 1,
+   "processes_at_end": 1,
+   "private_mb": 52.4,
+   "rss_mb": 131.9,
+   "gpu_3d_pct": 3.27,
+   "gpu_all_pct": 3.28,
+   "exit_code": 0,
+   "round": 3
+  }
+ ],
+ "table": {
+  "latheport visual on": {
+   "runs": 3,
+   "not_counted": 0,
+   "cpu_pct_of_one_core": 3.49,
+   "private_mb": 57.6,
+   "gpu_3d_pct": 0.08,
+   "gpu_all_pct": 0.09
+  },
+  "vlc visual on": {
+   "runs": 3,
+   "not_counted": 0,
+   "cpu_pct_of_one_core": 4.71,
+   "private_mb": 52.5,
+   "gpu_3d_pct": 3.27,
+   "gpu_all_pct": 3.28
+  },
+  "latheport visual off": {
+   "runs": 3,
+   "not_counted": 0,
+   "cpu_pct_of_one_core": 0.99,
+   "private_mb": 48.2,
+   "gpu_3d_pct": 0.0,
+   "gpu_all_pct": 0.0
+  },
+  "vlc visual off": {
+   "runs": 3,
+   "not_counted": 0,
+   "cpu_pct_of_one_core": 1.81,
+   "private_mb": 19.9,
+   "gpu_3d_pct": 0.0,
+   "gpu_all_pct": 0.0
+  }
+ },
+ "gate": {
+  "cpu_pct_of_one_core visual on": {
+   "latheport": 3.49,
+   "vlc": 4.71,
+   "status": "win or tie"
+  },
+  "private_mb visual on": {
+   "latheport": 57.6,
+   "vlc": 52.5,
+   "status": "LOSS"
+  },
+  "cpu_pct_of_one_core visual off": {
+   "latheport": 0.99,
+   "vlc": 1.81,
+   "status": "win or tie"
+  },
+  "private_mb visual off": {
+   "latheport": 48.2,
+   "vlc": 19.9,
+   "status": "LOSS"
+  }
+ },
+ "wall_s": 443,
+ "what_the_visualizer_adds": {
+  "latheport": {
+   "cpu_pct_of_one_core": 2.5,
+   "private_mb": 9.4,
+   "gpu_3d_pct": 0.08
+  },
+  "vlc": {
+   "cpu_pct_of_one_core": 2.9,
+   "private_mb": 32.6,
+   "gpu_3d_pct": 3.27
+  }
+ },
+ "losses": [
+  "private_mb, visualizer off: Latheport 48.2 MB against VLC 19.9 MB. Not the visualizer: it is Latheport's player window itself (Python and Qt for the control bar and the song panel), the same loss stage 7a measured for a song with a cover (48.5 against 21.0 MB, m7a-player.json).",
+  "private_mb, visualizer on: Latheport 57.6 MB against VLC 52.5 MB (5.1 MB more). The visualizer adds 9.4 MB (its own Direct3D 11 device and swap chain; the sound-only player has no graphics device otherwise) against VLC's 32.6 MB for its spectrum, so the loss is the 28.3 MB the window starts with, above."
+ ]
+}

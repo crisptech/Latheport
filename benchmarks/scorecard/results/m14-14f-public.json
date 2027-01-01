@@ -1,0 +1,278 @@
+{
+ "stage": "14f",
+ "date": "2026-12-04",
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12600K",
+  "logical_cpus": 16,
+  "ram_gb": 31.8,
+  "gpus": [
+   "Parsec Virtual Display Adapter",
+   "NVIDIA GeForce RTX 4060",
+   "Intel(R) UHD Graphics 770"
+  ],
+  "os": "Windows 11 10.0.26200",
+  "screen": [
+   1920,
+   1080
+  ],
+  "core_ghz_by_cycles": 3.637,
+  "python": "3.13.2"
+ },
+ "vlc": "3.0.24",
+ "players": [
+  "vlc",
+  "latheport"
+ ],
+ "runs": 5,
+ "nav_runs": 3,
+ "seconds": 20,
+ "capture": "PrintWindow (PW_RENDERFULLCONTENT) of VLC's video window and of reelport's window's client area inside Latheport's player",
+ "discs": [
+  {
+   "disc": "ia-chp-esc-training",
+   "form": "image",
+   "kind": "dvd",
+   "first": {
+    "what": "the first picture (any)",
+    "vlc_target": "the disc's own start",
+    "vlc": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 645.0,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 628.6,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 594.7,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 607.0,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 621.8,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 624.0,
+       "second": null
+      }
+     ],
+     "median_ms": 621.8,
+     "p90_ms": 628.6,
+     "n": 5,
+     "failed": 0
+    },
+    "latheport": {
+     "warmup": {
+      "ok": true,
+      "kind": null,
+      "ms": 798.9,
+      "second": null
+     },
+     "samples": [
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 753.9,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 672.0,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 673.4,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 712.5,
+       "second": null
+      },
+      {
+       "ok": true,
+       "kind": null,
+       "ms": 744.5,
+       "second": null
+      }
+     ],
+     "median_ms": 712.5,
+     "p90_ms": 753.9,
+     "n": 5,
+     "failed": 0
+    }
+   },
+   "nav": {
+    "status": "not tested",
+    "why": "no seconds on the picture of a downloaded disc"
+   },
+   "steady": {
+    "vlc": [
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 16.18,
+      "cpu_pct_ticks_reference": 17.71,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 51.8,
+      "rss_mb": 133.4,
+      "ok": true,
+      "title_length": null,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 601,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 189,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 790,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     },
+     {
+      "seconds": 20.03,
+      "cpu_pct_of_one_core": 14.46,
+      "cpu_pct_ticks_reference": 15.6,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 51.5,
+      "rss_mb": 133.1,
+      "ok": true,
+      "title_length": null,
+      "fps": 29.97003,
+      "frames": {
+       "displayed": 601,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 189,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 790,
+        "lost": 0
+       },
+       "shown_at": "the frame rate",
+       "control_count_matches_clock": "pass"
+      }
+     }
+    ],
+    "latheport": [
+     {
+      "seconds": 20.0,
+      "cpu_pct_of_one_core": 3.44,
+      "cpu_pct_ticks_reference": 4.22,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 81.3,
+      "rss_mb": 173.7,
+      "ok": true,
+      "title_length": null,
+      "fps": null,
+      "frames": {
+       "displayed": 600,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 172,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 772,
+        "lost": 0
+       }
+      }
+     },
+     {
+      "seconds": 20.01,
+      "cpu_pct_of_one_core": 3.48,
+      "cpu_pct_ticks_reference": 4.61,
+      "processes_seen": 1,
+      "processes_at_end": 1,
+      "private_mb": 81.8,
+      "rss_mb": 173.5,
+      "ok": true,
+      "title_length": null,
+      "fps": null,
+      "frames": {
+       "displayed": 599,
+       "dropped_or_late": 0,
+       "start": {
+        "displayed": 172,
+        "lost": 0
+       },
+       "end": {
+        "displayed": 771,
+        "lost": 0
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "refused": [
+  {
+   "disc": "dvd-protected, bd-protected",
+   "why": "the protected-looking controls are never opened by a player here (tests/test_player14f.py checks the sentence)"
+  }
+ ],
+ "controls": [
+  {
+   "name": "cycles_idle_process_near_0",
+   "status": "pass",
+   "detail": "0.0% of a core, want < 2"
+  },
+  {
+   "name": "cycles_busy_loop_near_100",
+   "status": "pass",
+   "detail": "99.75% of a core, want 90..110"
+  },
+  {
+   "name": "uss_reads_200_mb_allocation",
+   "status": "pass",
+   "detail": "200.3 MB above an idle process, want 190..215"
+  },
+  {
+   "name": "printwindow_detector_black_window",
+   "status": "pass",
+   "detail": "no picture on a black window, want none"
+  },
+  {
+   "name": "printwindow_detector_flat_grey_window",
+   "status": "pass",
+   "detail": "no picture on a flat_grey window, want none"
+  },
+  {
+   "name": "printwindow_detector_colour_bars_window",
+   "status": "pass",
+   "detail": "picture after 0.007 s on a colour_bars window, want a picture"
+  }
+ ],
+ "minutes": 2.5
+}

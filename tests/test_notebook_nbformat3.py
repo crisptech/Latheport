@@ -48,7 +48,7 @@ def test_a_heading_written_over_two_lines_stays_one_heading(tmp_path):
 def test_a_heading_cell_becomes_a_heading_in_html(tmp_path):
     src = _v3(tmp_path, [{"cell_type": "heading", "level": 2, "source": ["Section Title"]}])
 
-    assert "<h2>Section Title</h2>" in _html(src, tmp_path)
+    assert '<h2 id="section-title">Section Title</h2>' in _html(src, tmp_path)
 
 
 def test_a_result_and_a_display_are_kept(tmp_path):

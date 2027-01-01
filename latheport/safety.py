@@ -158,6 +158,19 @@ def read_capped(fin, label: str, limit: int | None = None) -> bytes:
     return data
 
 
+JUNCTION = 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT, what Windows marks a junction with
+
+
+def is_junction(path: str | os.PathLike | os.DirEntry) -> bool:
+    """Whether path is itself a junction (a folder that stands for another one). os.path.isjunction came with
+    Python 3.12, and Latheport runs on 3.11 too: the same look, at the link and never at what it points to."""
+    try:
+        st = path.stat(follow_symlinks=False) if isinstance(path, os.DirEntry) else os.lstat(path)
+    except (OSError, ValueError):
+        return False
+    return getattr(st, "st_reparse_tag", 0) == JUNCTION
+
+
 def _is_link(entry: os.DirEntry) -> bool:
     st = entry.stat(follow_symlinks=False)
     return (entry.is_symlink() or stat.S_ISLNK(st.st_mode)

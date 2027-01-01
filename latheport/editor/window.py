@@ -41,7 +41,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import engines, options, overlay
+from .. import engines, options, overlay, resets
 from ..chrome import CaptionButtons, Dialog, Frameless
 from ..errors import ConversionError
 from ..formats import category
@@ -49,7 +49,7 @@ from . import frames as framing
 from . import jobs, playback
 from .look import GAP, INK, RAIL, IconButton, RailButton, Segmented, stylesheet
 from .model import Edits, History, render
-from .stage import HIDE_STYLE, WATERMARK, Stage
+from .stage import HIDE_STYLE, MARK_STYLE, STYLE, WATERMARK, Stage
 from .timeline import Timeline, clock
 
 TOOLS = [("crop", "crop", "Crop", "C"), ("adjust", "adjust", "Adjust", "A"), ("text", "text", "Text", "T"),
@@ -60,6 +60,7 @@ SWATCHES = ["#ff3b30", "#ff9500", "#ffd60a", "#34c759", "#0a84ff", "#bf5af2", "#
 STICKER_NAMES = {"check": "Tick", "cross": "Cross", "star": "Star", "heart": "Heart", "number": "Numbers (1, 2, 3... in order)"}
 ADJUST_NAMES = {"brightness": "Brightness", "contrast": "Contrast", "saturation": "Saturation", "warmth": "Warmth",
                 "sharpness": "Sharpness"}
+STRIP_AFTER_MS = 1000  # a video reelport plays: its timeline's pictures after its first frame, or this long at most
 PICTURES = "Pictures (*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.avif *.heic)"
 SHAPES = [("Free", None), ("Original", "original"), ("1:1", (1, 1)), ("4:5", (4, 5)), ("16:9", (16, 9)),
           ("9:16", (9, 16))]
@@ -90,7 +91,7 @@ def _sep() -> QFrame:
 
 
 def _section(text: str) -> QLabel:
-    label = QLabel(text.upper())
+    label = QLabel(text)
     label.setObjectName("section")
     return label
 
@@ -183,6 +184,8 @@ class EditorWindow(Frameless, QWidget):
 
     def __init__(self, files: list[tuple[Path, str]], edits: Edits | None = None, watermark: dict | None = None):
         super().__init__()
+        if any(category(fmt) == "Video" for _, fmt in files):
+            playback.warm()  # the player's graphics device made while the window is (about 200 ms, once)
         self.setObjectName("editor")
         self.setAttribute(Qt.WA_DeleteOnClose)
         self.setAttribute(Qt.WA_StyledBackground)
@@ -203,7 +206,9 @@ class EditorWindow(Frameless, QWidget):
         self.playback: playback.Playback | None = None
         self.video: dict | None = None  # the video shown: its path, length and size
         self.video_time = 0.0
+        self.stage_time = 0.0  # where the picture on the stage is from
         self.strips: dict[Path, list] = {}  # each video's timeline pictures, once made
+        self.strip_wait = None  # (path, length, size) of the pictures to make once the first frame is in
         self.synced = False  # the player is at video_time (it starts at 0 until it's needed)
         self.still_token = 0
         self.still_timer = QTimer(self)  # paused, sought or changed: FFmpeg's own still once it rests
@@ -369,6 +374,10 @@ class EditorWindow(Frameless, QWidget):
         self.meme_btn = QPushButton("Meme")
         self.meme_btn.setToolTip("Big upper-case captions at the top and bottom: type to replace the top one")
         self.remove_btn = IconButton("delete", "Delete the text chosen (Delete)")
+        resets.on(self.font_box, resets.row_of(self.font_box, STYLE["font"]))
+        resets.on(self.size_bar, round(STYLE["size"] * 100), words="the usual size")
+        resets.on(self.edge_box, resets.row_of(self.edge_box, STYLE["edge"]))
+        resets.on(self.colour_btn, STYLE["colour"], now=self._text_colour, put=lambda c: self._style(colour=c), words="white")
         self.font_box.activated.connect(lambda _: self._style(font=self.font_box.currentData()))
         # dragged: shown as it goes, one Undo step when let go; a key: a step each, the keys staying on the slider
         self.size_bar.valueChanged.connect(lambda v: self._style(size=v / 100, commit=not self.size_bar.isSliderDown(),
@@ -451,6 +460,7 @@ class EditorWindow(Frameless, QWidget):
             self.speed_box.addItem(st.shown(value), value)
         self.speed_box.setToolTip(st.help)
         self.speed_box.activated.connect(lambda _: self._pace(speed=self.speed_box.currentData()))
+        resets.on(self.speed_box, 0)
         lay.addWidget(self.speed_box)
         self.pitch = Segmented([("Pitch kept", None), ("Pitch changes", "change")], options.SETTINGS["pitch"].help)
         self.pitch.changed.connect(lambda v: self._pace(pitch=v))
@@ -501,6 +511,7 @@ class EditorWindow(Frameless, QWidget):
         self.hide_strength.valueChanged.connect(lambda v: self.hide_strength_value.setText(str(v)))
         self.hide_strength.sliderReleased.connect(self._hide_strength)
         self.hide_strength.valueChanged.connect(lambda _: None if self.hide_strength.isSliderDown() else self._hide_strength())
+        resets.on(self.hide_strength, HIDE_STYLE["strength"], also=(label, self.hide_strength_value))
         self.hide_remove = IconButton("delete", "Take off the part chosen (Delete)")
         self.hide_remove.clicked.connect(lambda: self.stage.remove_chosen())
         return self._row(self.hide_how, _sep(), label, self.hide_strength, self.hide_strength_value, _sep(), self.hide_remove)
@@ -537,12 +548,14 @@ class EditorWindow(Frameless, QWidget):
             slider, value = self._slider_row(lay, label, -100, 100)
             slider.valueChanged.connect(lambda v, n=name: self._adjust_moved(n, v))
             slider.sliderReleased.connect(self._record)
+            resets.on(slider, 0, also=(slider.name, value))
             self.adjust_sliders[name] = (slider, value)
         lay.addSpacing(GAP)
         lay.addWidget(_section("Straighten"))
         self.straighten, self.straighten_value = self._slider_row(lay, "Angle", -150, 150)
         self.straighten.setToolTip("Turn it level a little at a time (a grid shows while you drag); the edges are cut in so no corner is empty")
         self.straighten.valueChanged.connect(self._straighten_moved)
+        resets.on(self.straighten, 0, also=(self.straighten.name, self.straighten_value), words="0°")
         self.straighten.sliderPressed.connect(lambda: self._straightening(True))
         self.straighten.sliderReleased.connect(lambda: self._straightening(False))
         lay.addSpacing(GAP)
@@ -567,6 +580,7 @@ class EditorWindow(Frameless, QWidget):
         self.background.setToolTip("A smart tool finds the subject: the background is taken out (see-through), made "
                                    "white or black, or blurred like portrait mode")
         self.background.currentIndexChanged.connect(lambda _: self._background(self.background.currentData()))
+        resets.on(self.background, 0)
         smart.addWidget(self.background)
         self.copy_text = QPushButton("Copy the text in it")
         self.copy_text.setToolTip("A smart tool reads the text in the picture (OCR) and copies it, to paste anywhere")
@@ -591,6 +605,7 @@ class EditorWindow(Frameless, QWidget):
         self.fry.valueChanged.connect(lambda v: self.fry_value.setText(f"{v}%" if v else "Off"))
         self.fry.sliderReleased.connect(lambda: self._look(deepfry=self.fry.value() or None))
         self.fry.valueChanged.connect(lambda v: None if self.fry.isSliderDown() else self._look(deepfry=v or None))
+        resets.on(self.fry, 0, also=(self.fry_value,), words="off")
         fry_row.addWidget(self.fry, 1)
         fry_row.addWidget(self.fry_value)
         lay.addLayout(fry_row)
@@ -626,6 +641,8 @@ class EditorWindow(Frameless, QWidget):
         self.mark_opacity_value.setText(f"{self.mark_opacity.value()}%")
         self.mark_opacity.setToolTip("How solid the watermark is: 100% is fully solid")
         self.mark_opacity.valueChanged.connect(lambda v: (self.mark_opacity_value.setText(f"{v}%"), self._mark()))
+        resets.on(self.mark_corner, resets.row_of(self.mark_corner, WATERMARK["at"]))
+        resets.on(self.mark_opacity, WATERMARK["opacity"], also=(self.mark_opacity.name, self.mark_opacity_value), words=f"{WATERMARK['opacity']}%")
         self.mark_note = QLabel("")
         self.mark_note.setObjectName("muted")
         self.mark_note.setWordWrap(True)
@@ -659,7 +676,7 @@ class EditorWindow(Frameless, QWidget):
         row.addWidget(value)
         if lay is not None:
             lay.addLayout(row)
-        slider.parent_row = row
+        slider.parent_row, slider.name = row, name
         return slider, value
 
     def _draw_panel(self) -> QWidget:
@@ -684,10 +701,12 @@ class EditorWindow(Frameless, QWidget):
         lay.addLayout(grid)
         other = QPushButton("Another colour…")
         other.clicked.connect(self._other_colour)
+        resets.on(other, MARK_STYLE["colour"], now=lambda: self.stage.mark_style["colour"], put=lambda c: self._draw_style(colour=c), words="red")
         lay.addWidget(other)
         lay.addSpacing(GAP)
         lay.addWidget(_section("Line"))
         self.draw_width, self.draw_width_value = self._slider_row(lay, "Width", 1, 40)
+        resets.on(self.draw_width, round(MARK_STYLE["width"] * 1000), also=(self.draw_width.name, self.draw_width_value))
         self.draw_width.setToolTip("How thick lines are (the highlighter is four times as thick)")
         self.draw_width.valueChanged.connect(lambda v: self.draw_width_value.setText(str(v)))
         self.draw_width.sliderReleased.connect(lambda: self._draw_style(width=self.draw_width.value() / 1000))
@@ -714,6 +733,7 @@ class EditorWindow(Frameless, QWidget):
         stickers.addStretch(1)
         lay.addLayout(stickers)
         self.sticker_size, self.sticker_size_value = self._slider_row(lay, "Size", 3, 30)
+        resets.on(self.sticker_size, round(MARK_STYLE["size"] * 100), also=(self.sticker_size.name, self.sticker_size_value))
         self.sticker_size.valueChanged.connect(lambda v: self.sticker_size_value.setText(str(v)))
         self.sticker_size.sliderReleased.connect(lambda: self._draw_style(size=self.sticker_size.value() / 100))
         self.sticker_size.valueChanged.connect(
@@ -921,9 +941,8 @@ class EditorWindow(Frameless, QWidget):
         self._close_video()
         info = None
         if frame is not None and category(fmt) == "Video" and playback.available():
-            from ..converters import media
             try:
-                info = media.probe(path)
+                info = playback.probe(path)  # reelport's facts (ffprobe's when reelport can't read it)
             except Exception:  # noqa: BLE001 - no length known: Trim stays off
                 info = None
         self.rail_buttons["trim"].setEnabled(info is not None)
@@ -934,25 +953,30 @@ class EditorWindow(Frameless, QWidget):
                 self.choose_tool("crop")
             return
         duration = float(info.get("duration") or 0)
-        self.video = {"path": path, "duration": duration, "size": (frame.width, frame.height)}
+        self.video = {"path": path, "duration": duration, "size": (frame.width, frame.height), "engine": info["engine"]}
         self.video_time = min(1.0, duration / 2)  # where the stage's first picture is from
+        self.stage_time = self.video_time
         self.timeline.set_video(duration)
         self.timeline.set_position(self.video_time)
+        self.strip_wait = None
         if path in self.strips:
             self.timeline.set_pictures(self.strips[path])
         else:
-            job = playback.StripJob(path, duration, (frame.width, frame.height))
-            job.got.connect(self._strip_got)
-            self._keep(job)
-            job.start()
+            self.strip_wait = (path, duration, (frame.width, frame.height))
         try:
-            self.playback = playback.Playback(path)
+            self.playback = playback.Playback(path, engine=info["engine"], start=self.video_time)
         except Exception:  # noqa: BLE001 - no playback: the still frame stays
             self.playback = None
         if self.playback is not None:
+            self.synced = self.playback.at_start  # reelport opens where the stage is: its first frame is that one
             self.playback.frame.connect(self._live_frame)
+            self.playback.preview.connect(self._preview_frame)
             self.playback.state.connect(self._play_state)
             self._size_playback()
+        if self.playback is None or self.playback.engine != "reelport":
+            self._start_strip()
+        else:  # once the first frame is in (the strip would take the warm graphics device), or soon anyway
+            QTimer.singleShot(STRIP_AFTER_MS, self._start_strip)
         self.play_btn.setEnabled(self.playback is not None)
         self._sync_trim()
         self._show_time()
@@ -963,6 +987,16 @@ class EditorWindow(Frameless, QWidget):
         self.playback, self.video, self.synced = None, None, False
         self.still_token += 1
         self._play_icon(False)
+
+    def _start_strip(self) -> None:
+        """The timeline's pictures for the video shown, if they're still to make."""
+        wait, self.strip_wait = self.strip_wait, None
+        if wait is None or self.video is None or self.video["path"] != wait[0] or wait[0] in self.strips:
+            return
+        job = playback.StripJob(*wait)
+        job.got.connect(self._strip_got)
+        self._keep(job)
+        job.start()
 
     def _strip_got(self, path: Path, pictures: list) -> None:
         self.strips[path] = pictures
@@ -1041,7 +1075,9 @@ class EditorWindow(Frameless, QWidget):
         follows once it's paused."""
         if self.video is None:
             return
-        self.video_time = seconds
+        if self.strip_wait is not None:
+            self._start_strip()
+        self.video_time = self.stage_time = seconds
         self.timeline.set_position(seconds)
         self._show_time()
         self.stage.set_live(self._live_look(image))
@@ -1054,6 +1090,16 @@ class EditorWindow(Frameless, QWidget):
                 self.still_timer.start()
         else:
             self.still_timer.start()
+
+    def _preview_frame(self, image, seconds: float) -> None:
+        """A seek's keyframe, shown while the player decodes on to the frame asked for: on the stage only when it is
+        nearer that time than the picture there (a drag across a long run of frames between keyframes would show
+        an earlier picture; on opening, FFmpeg's still of the start is up already), and the time, the playhead and
+        FFmpeg's still stay where they were put."""
+        if self.video is None or abs(seconds - self.video_time) >= abs(self.stage_time - self.video_time):
+            return
+        self.stage_time = seconds
+        self.stage.set_live(self._live_look(image))
 
     def _live_look(self, image):
         """A playing frame as quick to change as it has to be: turned or mirrored, the hidden parts roughly
@@ -1091,14 +1137,21 @@ class EditorWindow(Frameless, QWidget):
             return
         self.still_token += 1
         job = playback.StillJob(self.still_token, self.video["path"], self.video_time, self.edit().picture_settings(),
-                                self.video["size"])
+                                self.video["size"], self._engine())
         job.done.connect(self._still_done)
         self._keep(job)
         job.start()
 
+    def _engine(self) -> str:
+        """Who plays the video shown (FFmpeg's stills and saved frames take its colours)."""
+        if self.playback is not None:
+            return self.playback.engine
+        return self.video["engine"] if self.video is not None else "ffmpeg"
+
     def _still_done(self, token: int, seconds: float, picture) -> None:
         if token != self.still_token or picture is None or self.video is None:
             return
+        self.stage_time = seconds
         self.stage.set_picture(framing.qimage(picture), self.edit().turned(self.video["size"]))
         if self.stage.edit.lock:
             self.stage._fit_lock()
@@ -1160,7 +1213,7 @@ class EditorWindow(Frameless, QWidget):
                                          ("watermark_image", mark["image"]), ("watermark_opacity", mark["opacity"])) if v}}
         self.frame_btn.setEnabled(False)
         self.frame_note.setText("Saving the frame…")
-        job = playback.FrameJob(path, self.video_time, settings)
+        job = playback.FrameJob(path, self.video_time, settings, self._engine())
         job.done.connect(self._frame_saved)
         self._keep(job)
         job.start()
@@ -1420,10 +1473,13 @@ class EditorWindow(Frameless, QWidget):
             self.stage.setFocus()
         self._picked(self.stage.sel)
 
+    def _text_colour(self) -> str:
+        """Of the text chosen, or the next one."""
+        sel, texts = self.stage.sel, self.stage.edit.texts
+        return texts[sel]["colour"] if 0 <= sel < len(texts) else self.stage.style["colour"]
+
     def _colour(self) -> None:
-        sel = self.stage.sel
-        texts = self.stage.edit.texts
-        now = QColor(texts[sel]["colour"] if 0 <= sel < len(texts) else self.stage.style["colour"])
+        now = QColor(self._text_colour())
         chosen = pick_colour(self, now)
         if chosen is not None:
             self._style(colour=chosen.name())

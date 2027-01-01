@@ -1,0 +1,3284 @@
+{
+ "what": "M6 stage 8 (8b): playback speed with the pitch kept and the equalizer, reelport against VLC 3.0.24",
+ "date": "2026-11-23T06:03:13-05:00",
+ "vlc": "3.0.24",
+ "rate": 48000,
+ "speed": {
+  "pitch": [
+   {
+    "speed": 0.25,
+    "player": "reelport",
+    "judged": false,
+    "cents_440": -0.0,
+    "cents_1000": -0.0,
+    "pass": true
+   },
+   {
+    "speed": 0.25,
+    "player": "vlc",
+    "judged": false,
+    "cents_440": -0.0,
+    "cents_1000": 0.0,
+    "pass": true
+   },
+   {
+    "speed": 0.5,
+    "player": "reelport",
+    "judged": true,
+    "cents_440": -0.0,
+    "cents_1000": -0.0,
+    "pass": true
+   },
+   {
+    "speed": 0.5,
+    "player": "vlc",
+    "judged": true,
+    "cents_440": 0.0,
+    "cents_1000": 0.0,
+    "pass": true
+   },
+   {
+    "speed": 1.5,
+    "player": "reelport",
+    "judged": true,
+    "cents_440": -0.0,
+    "cents_1000": 0.0,
+    "pass": true
+   },
+   {
+    "speed": 1.5,
+    "player": "vlc",
+    "judged": true,
+    "cents_440": -0.049,
+    "cents_1000": 0.0,
+    "pass": true
+   },
+   {
+    "speed": 2.0,
+    "player": "reelport",
+    "judged": true,
+    "cents_440": 0.0,
+    "cents_1000": -0.0,
+    "pass": true
+   },
+   {
+    "speed": 2.0,
+    "player": "vlc",
+    "judged": true,
+    "cents_440": 0.0,
+    "cents_1000": 0.0,
+    "pass": true
+   },
+   {
+    "speed": 4.0,
+    "player": "reelport",
+    "judged": false,
+    "cents_440": -0.0,
+    "cents_1000": 0.0,
+    "pass": true
+   },
+   {
+    "speed": 4.0,
+    "player": "vlc",
+    "judged": false,
+    "cents_440": -0.0,
+    "cents_1000": 0.0,
+    "pass": true
+   }
+  ],
+  "mix_pitch": [
+   {
+    "speed": 0.25,
+    "mix": "220+1000+3000",
+    "tones_hz": [
+     220.0,
+     1000.0,
+     3000.0
+    ],
+    "judged": false,
+    "reelport": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "vlc": [
+     3.03,
+     -0.0,
+     0.0
+    ],
+    "resample_control": [
+     -2400.0,
+     -2400.0,
+     -2400.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 3.03,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 0.25,
+    "mix": "110+2000",
+    "tones_hz": [
+     110.0,
+     2000.0
+    ],
+    "judged": false,
+    "reelport": [
+     -0.0,
+     -0.0
+    ],
+    "vlc": [
+     -0.01,
+     -0.0
+    ],
+    "resample_control": [
+     -2400.0,
+     -2400.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 0.01,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 0.25,
+    "mix": "chord",
+    "tones_hz": [
+     131.0,
+     165.0,
+     196.0,
+     262.0,
+     330.0
+    ],
+    "judged": false,
+    "reelport": [
+     -0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "vlc": [
+     -12.53,
+     -16.61,
+     6.71,
+     9.19,
+     0.39
+    ],
+    "resample_control": [
+     -2400.02,
+     -2399.96,
+     -2400.03,
+     -2399.99,
+     -2400.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 16.61,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 0.5,
+    "mix": "220+1000+3000",
+    "tones_hz": [
+     220.0,
+     1000.0,
+     3000.0
+    ],
+    "judged": true,
+    "reelport": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "vlc": [
+     8.73,
+     -0.0,
+     0.0
+    ],
+    "resample_control": [
+     -1200.0,
+     -1200.0,
+     -1200.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 8.73,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 0.5,
+    "mix": "110+2000",
+    "tones_hz": [
+     110.0,
+     2000.0
+    ],
+    "judged": true,
+    "reelport": [
+     0.0,
+     0.0
+    ],
+    "vlc": [
+     5.21,
+     -0.0
+    ],
+    "resample_control": [
+     -1200.0,
+     -1200.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 5.21,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 0.5,
+    "mix": "chord",
+    "tones_hz": [
+     131.0,
+     165.0,
+     196.0,
+     262.0,
+     330.0
+    ],
+    "judged": true,
+    "reelport": [
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "vlc": [
+     11.06,
+     -19.76,
+     3.93,
+     7.29,
+     -1.13
+    ],
+    "resample_control": [
+     -1200.02,
+     -1199.96,
+     -1200.03,
+     -1199.99,
+     -1200.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 19.76,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 1.5,
+    "mix": "220+1000+3000",
+    "tones_hz": [
+     220.0,
+     1000.0,
+     3000.0
+    ],
+    "judged": true,
+    "reelport": [
+     -0.05,
+     -0.01,
+     0.0
+    ],
+    "vlc": [
+     -8.76,
+     -0.01,
+     0.0
+    ],
+    "resample_control": [
+     701.96,
+     701.96,
+     701.96
+    ],
+    "reelport_worst": 0.05,
+    "vlc_worst": 8.76,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 1.5,
+    "mix": "110+2000",
+    "tones_hz": [
+     110.0,
+     2000.0
+    ],
+    "judged": true,
+    "reelport": [
+     0.09,
+     0.01
+    ],
+    "vlc": [
+     -4.0,
+     -0.0
+    ],
+    "resample_control": [
+     701.96,
+     701.96
+    ],
+    "reelport_worst": 0.09,
+    "vlc_worst": 4.0,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 1.5,
+    "mix": "chord",
+    "tones_hz": [
+     131.0,
+     165.0,
+     196.0,
+     262.0,
+     330.0
+    ],
+    "judged": true,
+    "reelport": [
+     0.08,
+     -0.01,
+     -0.05,
+     -0.04,
+     -0.0
+    ],
+    "vlc": [
+     -19.53,
+     -20.36,
+     3.21,
+     6.96,
+     2.97
+    ],
+    "resample_control": [
+     701.93,
+     702.0,
+     701.92,
+     701.97,
+     701.96
+    ],
+    "reelport_worst": 0.08,
+    "vlc_worst": 20.36,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 2.0,
+    "mix": "220+1000+3000",
+    "tones_hz": [
+     220.0,
+     1000.0,
+     3000.0
+    ],
+    "judged": true,
+    "reelport": [
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "vlc": [
+     -0.04,
+     -0.01,
+     0.0
+    ],
+    "resample_control": [
+     1200.0,
+     1200.0,
+     1200.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 0.04,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 2.0,
+    "mix": "110+2000",
+    "tones_hz": [
+     110.0,
+     2000.0
+    ],
+    "judged": true,
+    "reelport": [
+     -0.0,
+     0.0
+    ],
+    "vlc": [
+     0.08,
+     -0.0
+    ],
+    "resample_control": [
+     1200.0,
+     1200.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 0.08,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 2.0,
+    "mix": "chord",
+    "tones_hz": [
+     131.0,
+     165.0,
+     196.0,
+     262.0,
+     330.0
+    ],
+    "judged": true,
+    "reelport": [
+     0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "vlc": [
+     -15.01,
+     -5.94,
+     -18.07,
+     -9.93,
+     -9.75
+    ],
+    "resample_control": [
+     1199.98,
+     1200.04,
+     1199.97,
+     1200.01,
+     1200.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 18.07,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 4.0,
+    "mix": "220+1000+3000",
+    "tones_hz": [
+     220.0,
+     1000.0,
+     3000.0
+    ],
+    "judged": false,
+    "reelport": [
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "vlc": [
+     5.71,
+     -0.02,
+     0.01
+    ],
+    "resample_control": [
+     2400.0,
+     2400.0,
+     2400.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 5.71,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 4.0,
+    "mix": "110+2000",
+    "tones_hz": [
+     110.0,
+     2000.0
+    ],
+    "judged": false,
+    "reelport": [
+     -0.0,
+     0.0
+    ],
+    "vlc": [
+     5.69,
+     -0.01
+    ],
+    "resample_control": [
+     2400.0,
+     2400.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 5.69,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   },
+   {
+    "speed": 4.0,
+    "mix": "chord",
+    "tones_hz": [
+     131.0,
+     165.0,
+     196.0,
+     262.0,
+     330.0
+    ],
+    "judged": false,
+    "reelport": [
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "vlc": [
+     -9.8,
+     9.34,
+     9.61,
+     6.88,
+     -0.02
+    ],
+    "resample_control": [
+     2399.98,
+     2400.04,
+     2399.97,
+     2400.01,
+     2400.0
+    ],
+    "reelport_worst": 0.0,
+    "vlc_worst": 9.8,
+    "pass": true,
+    "resample_fails": true,
+    "resample_reads_its_shift": true
+   }
+  ],
+  "end": [
+   {
+    "speed": 0.25,
+    "player": "reelport",
+    "judged": true,
+    "frames": 1536000,
+    "expected": 1536000,
+    "off": 0,
+    "pass": true
+   },
+   {
+    "speed": 0.25,
+    "player": "vlc",
+    "judged": false,
+    "frames": 1527820,
+    "expected": 1536000,
+    "off": -8180,
+    "pass": null
+   },
+   {
+    "speed": 0.5,
+    "player": "reelport",
+    "judged": true,
+    "frames": 768000,
+    "expected": 768000,
+    "off": 0,
+    "pass": true
+   },
+   {
+    "speed": 0.5,
+    "player": "vlc",
+    "judged": false,
+    "frames": 764620,
+    "expected": 768000,
+    "off": -3380,
+    "pass": null
+   },
+   {
+    "speed": 1.5,
+    "player": "reelport",
+    "judged": true,
+    "frames": 256000,
+    "expected": 256000,
+    "off": 0,
+    "pass": true
+   },
+   {
+    "speed": 1.5,
+    "player": "vlc",
+    "judged": false,
+    "frames": 254860,
+    "expected": 256000,
+    "off": -1140,
+    "pass": null
+   },
+   {
+    "speed": 2.0,
+    "player": "reelport",
+    "judged": true,
+    "frames": 192000,
+    "expected": 192000,
+    "off": 0,
+    "pass": true
+   },
+   {
+    "speed": 2.0,
+    "player": "vlc",
+    "judged": false,
+    "frames": 191500,
+    "expected": 192000,
+    "off": -500,
+    "pass": null
+   },
+   {
+    "speed": 4.0,
+    "player": "reelport",
+    "judged": true,
+    "frames": 96000,
+    "expected": 96000,
+    "off": 0,
+    "pass": true
+   },
+   {
+    "speed": 4.0,
+    "player": "vlc",
+    "judged": false,
+    "frames": 96460,
+    "expected": 96000,
+    "off": 460,
+    "pass": null
+   }
+  ],
+  "length": [
+   {
+    "speed": 0.25,
+    "player": "reelport",
+    "judged": false,
+    "ratio_x_speed": 1.000001,
+    "error_pct": 0.0001,
+    "pass": true
+   },
+   {
+    "speed": 0.25,
+    "player": "vlc",
+    "judged": false,
+    "ratio_x_speed": 1.000012,
+    "error_pct": 0.0012,
+    "pass": true
+   },
+   {
+    "speed": 0.5,
+    "player": "reelport",
+    "judged": true,
+    "ratio_x_speed": 1.000028,
+    "error_pct": 0.0028,
+    "pass": true
+   },
+   {
+    "speed": 0.5,
+    "player": "vlc",
+    "judged": true,
+    "ratio_x_speed": 0.99998,
+    "error_pct": -0.002,
+    "pass": true
+   },
+   {
+    "speed": 1.5,
+    "player": "reelport",
+    "judged": true,
+    "ratio_x_speed": 1.0001,
+    "error_pct": 0.01,
+    "pass": true
+   },
+   {
+    "speed": 1.5,
+    "player": "vlc",
+    "judged": true,
+    "ratio_x_speed": 0.998989,
+    "error_pct": -0.1011,
+    "pass": false
+   },
+   {
+    "speed": 2.0,
+    "player": "reelport",
+    "judged": true,
+    "ratio_x_speed": 0.999863,
+    "error_pct": -0.0137,
+    "pass": true
+   },
+   {
+    "speed": 2.0,
+    "player": "vlc",
+    "judged": true,
+    "ratio_x_speed": 0.996302,
+    "error_pct": -0.3698,
+    "pass": false
+   },
+   {
+    "speed": 4.0,
+    "player": "reelport",
+    "judged": false,
+    "ratio_x_speed": 0.999792,
+    "error_pct": -0.0208,
+    "pass": true
+   },
+   {
+    "speed": 4.0,
+    "player": "vlc",
+    "judged": false,
+    "ratio_x_speed": 0.904388,
+    "error_pct": -9.5612,
+    "pass": false
+   }
+  ],
+  "clicks": [
+   {
+    "speed": 0.25,
+    "player": "reelport",
+    "judged": false,
+    "expected": 22,
+    "found": 22,
+    "doubled": 0,
+    "missing": 0,
+    "offset_ms": 0.1,
+    "smear_ms_median": -0.0,
+    "smear_ms_p95": -0.0,
+    "sync_to_clock": {
+     "clicks": 22,
+     "median_ms": 0.1,
+     "worst_ms": -0.52,
+     "pass": true
+    },
+    "pass": true
+   },
+   {
+    "speed": 0.25,
+    "player": "vlc",
+    "judged": false,
+    "expected": 22,
+    "found": 22,
+    "doubled": 22,
+    "missing": 0,
+    "offset_ms": -16.84,
+    "smear_ms_median": 0.125,
+    "smear_ms_p95": 0.125
+   },
+   {
+    "speed": 0.5,
+    "player": "reelport",
+    "judged": true,
+    "expected": 22,
+    "found": 22,
+    "doubled": 0,
+    "missing": 0,
+    "offset_ms": -0.02,
+    "smear_ms_median": -0.0,
+    "smear_ms_p95": -0.0,
+    "sync_to_clock": {
+     "clicks": 22,
+     "median_ms": -0.02,
+     "worst_ms": -0.5,
+     "pass": true
+    },
+    "pass": true
+   },
+   {
+    "speed": 0.5,
+    "player": "vlc",
+    "judged": true,
+    "expected": 22,
+    "found": 22,
+    "doubled": 22,
+    "missing": 0,
+    "offset_ms": -17.31,
+    "smear_ms_median": 0.125,
+    "smear_ms_p95": 0.125
+   },
+   {
+    "speed": 1.5,
+    "player": "reelport",
+    "judged": true,
+    "expected": 22,
+    "found": 22,
+    "doubled": 0,
+    "missing": 0,
+    "offset_ms": -0.04,
+    "smear_ms_median": -0.0,
+    "smear_ms_p95": -0.0,
+    "sync_to_clock": {
+     "clicks": 22,
+     "median_ms": -0.04,
+     "worst_ms": -0.54,
+     "pass": true
+    },
+    "pass": true
+   },
+   {
+    "speed": 1.5,
+    "player": "vlc",
+    "judged": true,
+    "expected": 22,
+    "found": 21,
+    "doubled": 0,
+    "missing": 1,
+    "offset_ms": -1.93,
+    "smear_ms_median": 0.125,
+    "smear_ms_p95": 0.125
+   },
+   {
+    "speed": 2.0,
+    "player": "reelport",
+    "judged": true,
+    "expected": 22,
+    "found": 22,
+    "doubled": 0,
+    "missing": 0,
+    "offset_ms": 0.15,
+    "smear_ms_median": -0.0,
+    "smear_ms_p95": -0.0,
+    "sync_to_clock": {
+     "clicks": 22,
+     "median_ms": 0.15,
+     "worst_ms": 0.58,
+     "pass": true
+    },
+    "pass": true
+   },
+   {
+    "speed": 2.0,
+    "player": "vlc",
+    "judged": true,
+    "expected": 22,
+    "found": 13,
+    "doubled": 0,
+    "missing": 9,
+    "offset_ms": 6.41,
+    "smear_ms_median": 0.125,
+    "smear_ms_p95": 0.125
+   },
+   {
+    "speed": 4.0,
+    "player": "reelport",
+    "judged": false,
+    "expected": 22,
+    "found": 22,
+    "doubled": 0,
+    "missing": 0,
+    "offset_ms": -0.18,
+    "smear_ms_median": -0.0,
+    "smear_ms_p95": -0.0,
+    "sync_to_clock": {
+     "clicks": 22,
+     "median_ms": -0.18,
+     "worst_ms": 0.6,
+     "pass": true
+    },
+    "pass": true
+   },
+   {
+    "speed": 4.0,
+    "player": "vlc",
+    "judged": false,
+    "expected": 22,
+    "found": 4,
+    "doubled": 0,
+    "missing": 18,
+    "offset_ms": 43.36,
+    "smear_ms_median": 0.104,
+    "smear_ms_p95": 0.122
+   }
+  ],
+  "quality": [
+   {
+    "speed": 0.25,
+    "player": "reelport",
+    "judged": false,
+    "lsd_db": 1.489,
+    "pass": true
+   },
+   {
+    "speed": 0.25,
+    "player": "vlc",
+    "judged": false,
+    "lsd_db": 4.488,
+    "pass": false
+   },
+   {
+    "speed": 0.5,
+    "player": "reelport",
+    "judged": true,
+    "lsd_db": 1.501,
+    "pass": true
+   },
+   {
+    "speed": 0.5,
+    "player": "vlc",
+    "judged": true,
+    "lsd_db": 4.447,
+    "pass": false
+   },
+   {
+    "speed": 1.5,
+    "player": "reelport",
+    "judged": true,
+    "lsd_db": 1.608,
+    "pass": true
+   },
+   {
+    "speed": 1.5,
+    "player": "vlc",
+    "judged": true,
+    "lsd_db": 4.203,
+    "pass": false
+   },
+   {
+    "speed": 2.0,
+    "player": "reelport",
+    "judged": true,
+    "lsd_db": 1.755,
+    "pass": true
+   },
+   {
+    "speed": 2.0,
+    "player": "vlc",
+    "judged": true,
+    "lsd_db": 4.811,
+    "pass": false
+   },
+   {
+    "speed": 4.0,
+    "player": "reelport",
+    "judged": false,
+    "lsd_db": 1.885,
+    "pass": true
+   },
+   {
+    "speed": 4.0,
+    "player": "vlc",
+    "judged": false,
+    "lsd_db": 4.831,
+    "pass": false
+   }
+  ],
+  "changes": {
+   "reelport": {
+    "gaps": 0,
+    "hf_peak_db": -127.7,
+    "pass": true
+   },
+   "restart_control": {
+    "gaps": 0,
+    "hf_peak_db": -6.1,
+    "fails": true
+   },
+   "vlc": "not tested (VLC's command line sets one rate per run)"
+  },
+  "controls": {
+   "0.25": {
+    "old_clock_sync": {
+     "clicks": 22,
+     "median_ms": -14.08,
+     "worst_ms": -25.02,
+     "fails": true
+    },
+    "resample_cents_440": -2400.0,
+    "resample_fails_pitch": true,
+    "resample_lsd_db": 13.587,
+    "resample_scores_worse": true,
+    "wrong_ratio_error_pct": -0.9899,
+    "wrong_ratio_fails": true,
+    "no_transient_rule": {
+     "expected": 22,
+     "found": 22,
+     "doubled": 22,
+     "missing": 0,
+     "offset_ms": -2.35,
+     "smear_ms_median": 154.875,
+     "smear_ms_p95": 174.623
+    }
+   },
+   "0.5": {
+    "old_clock_sync": {
+     "clicks": 22,
+     "median_ms": -0.08,
+     "worst_ms": -3.71,
+     "fails": false
+    },
+    "resample_cents_440": -1200.0,
+    "resample_fails_pitch": true,
+    "resample_lsd_db": 10.473,
+    "resample_scores_worse": true,
+    "wrong_ratio_error_pct": -0.9899,
+    "wrong_ratio_fails": true,
+    "no_transient_rule": {
+     "expected": 22,
+     "found": 22,
+     "doubled": 20,
+     "missing": 0,
+     "offset_ms": -1.28,
+     "smear_ms_median": 86.573,
+     "smear_ms_p95": 96.08
+    }
+   },
+   "1.5": {
+    "old_clock_sync": {
+     "clicks": 22,
+     "median_ms": -0.04,
+     "worst_ms": -0.54,
+     "fails": false
+    },
+    "resample_cents_440": 701.96,
+    "resample_fails_pitch": true,
+    "resample_lsd_db": 12.046,
+    "resample_scores_worse": true,
+    "wrong_ratio_error_pct": -0.9814,
+    "wrong_ratio_fails": true,
+    "no_transient_rule": {
+     "expected": 22,
+     "found": 22,
+     "doubled": 4,
+     "missing": 0,
+     "offset_ms": -1.23,
+     "smear_ms_median": 32.156,
+     "smear_ms_p95": 37.698
+    }
+   },
+   "2.0": {
+    "old_clock_sync": {
+     "clicks": 22,
+     "median_ms": 0.15,
+     "worst_ms": 0.58,
+     "fails": false
+    },
+    "resample_cents_440": 1200.0,
+    "resample_fails_pitch": true,
+    "resample_lsd_db": 13.448,
+    "resample_scores_worse": true,
+    "wrong_ratio_error_pct": -0.9962,
+    "wrong_ratio_fails": true,
+    "no_transient_rule": {
+     "expected": 22,
+     "found": 22,
+     "doubled": 6,
+     "missing": 0,
+     "offset_ms": -0.26,
+     "smear_ms_median": 27.614,
+     "smear_ms_p95": 35.906
+    }
+   },
+   "4.0": {
+    "old_clock_sync": {
+     "clicks": 22,
+     "median_ms": -0.18,
+     "worst_ms": 0.6,
+     "fails": false
+    },
+    "resample_cents_440": 2400.0,
+    "resample_fails_pitch": true,
+    "resample_lsd_db": 19.493,
+    "resample_scores_worse": true,
+    "wrong_ratio_error_pct": 0.9951,
+    "wrong_ratio_fails": true,
+    "no_transient_rule": {
+     "expected": 22,
+     "found": 21,
+     "doubled": 6,
+     "missing": 1,
+     "offset_ms": 0.11,
+     "smear_ms_median": 22.958,
+     "smear_ms_p95": 27.896
+    }
+   }
+  },
+  "reelport_x_real_time": {
+   "0.25": 130.9,
+   "0.5": 113.5,
+   "1.5": 123.4,
+   "2.0": 118.1,
+   "4.0": 94.7
+  }
+ },
+ "eq": {
+  "response": [
+   {
+    "case": "preset flat",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 0.041,
+     "errors_db": [
+      -0.041,
+      -0.041,
+      -0.041,
+      -0.041,
+      -0.041,
+      -0.041,
+      -0.041,
+      -0.041,
+      -0.041,
+      -0.041
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset bass",
+    "target_db": [
+     3,
+     2,
+     0,
+     -2,
+     -4,
+     -4,
+     -4,
+     -4,
+     -4,
+     -4
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 1.794,
+     "errors_db": [
+      0.397,
+      0.955,
+      1.794,
+      1.603,
+      1.59,
+      0.126,
+      -0.003,
+      -0.035,
+      -0.037,
+      -0.039
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset treble",
+    "target_db": [
+     -4,
+     -4,
+     -4,
+     -4,
+     -4,
+     -2,
+     0,
+     2,
+     3,
+     3
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 5.798,
+     "errors_db": [
+      -0.038,
+      -0.019,
+      0.033,
+      0.236,
+      0.712,
+      2.535,
+      3.577,
+      5.798,
+      5.228,
+      4.641
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset bass and treble",
+    "target_db": [
+     2,
+     1,
+     -2,
+     -4,
+     -5,
+     -4,
+     -2,
+     1,
+     2,
+     2
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 5.332,
+     "errors_db": [
+      0.294,
+      0.613,
+      1.598,
+      0.766,
+      0.35,
+      1.928,
+      3.571,
+      5.332,
+      4.741,
+      4.164
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset vocal",
+    "target_db": [
+     -5,
+     -4,
+     -2,
+     0,
+     2,
+     2,
+     1,
+     -1,
+     -2,
+     -2
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 1.544,
+     "errors_db": [
+      -0.202,
+      0.323,
+      0.93,
+      1.544,
+      0.619,
+      0.614,
+      0.842,
+      0.657,
+      1.225,
+      0.712
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset speech",
+    "target_db": [
+     -9,
+     -6,
+     -3,
+     0,
+     2,
+     2,
+     1,
+     -1,
+     -3,
+     -5
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 3.002,
+     "errors_db": [
+      -0.458,
+      -0.918,
+      0.582,
+      1.114,
+      0.308,
+      0.328,
+      0.371,
+      -2.169,
+      -3.002,
+      -2.42
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset rock",
+    "target_db": [
+     2,
+     1,
+     -1,
+     -4,
+     -5,
+     -4,
+     -1,
+     1,
+     2,
+     2
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 4.827,
+     "errors_db": [
+      0.234,
+      0.571,
+      1.115,
+      0.599,
+      -0.092,
+      1.825,
+      2.749,
+      4.827,
+      4.23,
+      3.685
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset pop",
+    "target_db": [
+     -3,
+     -1,
+     1,
+     2,
+     1,
+     -2,
+     -3,
+     -3,
+     -3,
+     -3
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 2.038,
+     "errors_db": [
+      0.273,
+      1.221,
+      1.058,
+      1.049,
+      1.376,
+      0.456,
+      -0.165,
+      -1.736,
+      -2.038,
+      -1.416
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset dance",
+    "target_db": [
+     3,
+     1,
+     -2,
+     -4,
+     -4,
+     -6,
+     -6,
+     -4,
+     -2,
+     -1
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 3.331,
+     "errors_db": [
+      0.249,
+      0.736,
+      1.782,
+      1.183,
+      0.325,
+      -0.221,
+      0.857,
+      3.331,
+      2.078,
+      1.1
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset jazz",
+    "target_db": [
+     1,
+     0,
+     -1,
+     0,
+     -3,
+     -3,
+     -2,
+     -1,
+     0,
+     1
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 3.059,
+     "errors_db": [
+      0.12,
+      0.427,
+      0.82,
+      0.062,
+      0.899,
+      0.226,
+      0.976,
+      3.059,
+      2.595,
+      1.451
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset classical",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -2,
+     -4,
+     -4,
+     -5
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 19.945,
+     "errors_db": [
+      -0.041,
+      -0.042,
+      -0.043,
+      -0.05,
+      -0.065,
+      -0.329,
+      -0.587,
+      -6.707,
+      -19.945,
+      -3.358
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset soft",
+    "target_db": [
+     2,
+     1,
+     0,
+     -1,
+     -2,
+     -1,
+     1,
+     2,
+     3,
+     3
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 3.455,
+     "errors_db": [
+      0.017,
+      0.085,
+      0.078,
+      -0.536,
+      -0.365,
+      0.752,
+      1.429,
+      3.455,
+      2.848,
+      2.436
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset headphones",
+    "target_db": [
+     1,
+     0,
+     -2,
+     -3,
+     -4,
+     -2,
+     0,
+     1,
+     2,
+     2
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 4.846,
+     "errors_db": [
+      0.169,
+      0.401,
+      0.868,
+      0.177,
+      0.349,
+      1.659,
+      2.411,
+      4.846,
+      4.274,
+      3.746
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "preset loudness",
+    "target_db": [
+     3,
+     1,
+     -2,
+     -5,
+     -5,
+     -5,
+     -4,
+     -2,
+     -1,
+     -1
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 4.172,
+     "errors_db": [
+      0.31,
+      0.869,
+      1.974,
+      1.621,
+      0.482,
+      0.788,
+      2.128,
+      4.172,
+      3.596,
+      3.116
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "60 Hz +12 dB",
+    "target_db": [
+     12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 3.214,
+     "errors_db": [
+      -0.041,
+      3.214,
+      1.079,
+      0.274,
+      0.074,
+      -0.029,
+      -0.038,
+      -0.041,
+      -0.041,
+      -0.041
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "60 Hz -12 dB",
+    "target_db": [
+     -12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 0.358,
+     "errors_db": [
+      -0.043,
+      -0.358,
+      -0.123,
+      -0.062,
+      -0.049,
+      -0.042,
+      -0.041,
+      -0.041,
+      -0.041,
+      -0.041
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "170 Hz +12 dB",
+    "target_db": [
+     0,
+     12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 6.483,
+     "errors_db": [
+      3.213,
+      -0.041,
+      6.483,
+      2.191,
+      0.835,
+      0.059,
+      -0.018,
+      -0.037,
+      -0.039,
+      -0.04
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "170 Hz -12 dB",
+    "target_db": [
+     0,
+     -12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 1.122,
+     "errors_db": [
+      -0.358,
+      -0.041,
+      -1.122,
+      -0.229,
+      -0.103,
+      -0.048,
+      -0.043,
+      -0.041,
+      -0.041,
+      -0.042
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "310 Hz +12 dB",
+    "target_db": [
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 6.484,
+     "errors_db": [
+      1.079,
+      6.484,
+      -0.041,
+      5.927,
+      2.566,
+      0.287,
+      0.036,
+      -0.028,
+      -0.033,
+      -0.037
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "310 Hz -12 dB",
+    "target_db": [
+     0,
+     0,
+     -12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 1.122,
+     "errors_db": [
+      -0.123,
+      -1.122,
+      -0.041,
+      -0.936,
+      -0.273,
+      -0.063,
+      -0.046,
+      -0.042,
+      -0.042,
+      -0.042
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "600 Hz +12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 7.383,
+     "errors_db": [
+      0.274,
+      2.194,
+      5.93,
+      -0.041,
+      7.383,
+      1.124,
+      0.244,
+      0.009,
+      -0.012,
+      -0.025
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "600 Hz -12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     -12,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 1.502,
+     "errors_db": [
+      -0.062,
+      -0.23,
+      -0.937,
+      -0.041,
+      -1.502,
+      -0.126,
+      -0.06,
+      -0.044,
+      -0.043,
+      -0.042
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "1000 Hz +12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 7.39,
+     "errors_db": [
+      0.074,
+      0.838,
+      2.573,
+      7.39,
+      -0.041,
+      2.867,
+      0.728,
+      0.097,
+      0.04,
+      0.005
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "1000 Hz -12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     -12,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 1.505,
+     "errors_db": [
+      -0.049,
+      -0.103,
+      -0.274,
+      -1.505,
+      -0.041,
+      -0.311,
+      -0.095,
+      -0.05,
+      -0.046,
+      -0.044
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "3000 Hz +12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 5.4,
+     "errors_db": [
+      -0.028,
+      0.063,
+      0.299,
+      1.161,
+      2.936,
+      -0.041,
+      5.4,
+      1.177,
+      0.7,
+      0.387
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "3000 Hz -12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -12,
+     0,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 0.787,
+     "errors_db": [
+      -0.042,
+      -0.048,
+      -0.064,
+      -0.13,
+      -0.32,
+      -0.041,
+      -0.787,
+      -0.131,
+      -0.092,
+      -0.07
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "6000 Hz +12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 5.707,
+     "errors_db": [
+      -0.038,
+      -0.014,
+      0.049,
+      0.29,
+      0.842,
+      5.707,
+      -0.041,
+      4.576,
+      2.996,
+      1.83
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "6000 Hz -12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -12,
+     0,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 0.871,
+     "errors_db": [
+      -0.041,
+      -0.043,
+      -0.047,
+      -0.063,
+      -0.103,
+      -0.871,
+      -0.041,
+      -0.594,
+      -0.328,
+      -0.192
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "12000 Hz +12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 10.924,
+     "errors_db": [
+      -0.04,
+      -0.033,
+      -0.015,
+      0.056,
+      0.224,
+      2.001,
+      5.9,
+      -0.041,
+      10.924,
+      8.591
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "12000 Hz -12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -12,
+     0,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 5.647,
+     "errors_db": [
+      -0.041,
+      -0.042,
+      -0.043,
+      -0.047,
+      -0.058,
+      -0.209,
+      -0.928,
+      -0.041,
+      -5.647,
+      -2.241
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "14000 Hz +12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 11.153,
+     "errors_db": [
+      -0.04,
+      -0.035,
+      -0.021,
+      0.035,
+      0.166,
+      1.595,
+      4.841,
+      11.153,
+      -0.041,
+      11.04
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "14000 Hz -12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -12,
+     0
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 6.378,
+     "errors_db": [
+      -0.041,
+      -0.042,
+      -0.042,
+      -0.046,
+      -0.055,
+      -0.168,
+      -0.652,
+      -6.378,
+      -0.041,
+      -5.998
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "16000 Hz +12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 11.296,
+     "errors_db": [
+      -0.041,
+      -0.036,
+      -0.025,
+      0.02,
+      0.128,
+      1.316,
+      4.099,
+      9.812,
+      11.296,
+      -0.041
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "16000 Hz -12 dB",
+    "target_db": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -12
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 6.933,
+     "errors_db": [
+      -0.041,
+      -0.042,
+      -0.042,
+      -0.045,
+      -0.052,
+      -0.143,
+      -0.502,
+      -3.479,
+      -6.933,
+      -0.041
+     ]
+    },
+    "pass": true
+   },
+   {
+    "case": "alternating +-12",
+    "target_db": [
+     12,
+     -12,
+     12,
+     -12,
+     12,
+     -12,
+     12,
+     -12,
+     12,
+     -12
+    ],
+    "reelport": {
+     "max_error_db": 0.0,
+     "errors_db": [
+      0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "vlc": {
+     "max_error_db": 20.9,
+     "errors_db": [
+      -0.005,
+      14.849,
+      -0.223,
+      16.871,
+      -0.189,
+      13.391,
+      0.218,
+      20.394,
+      -2.337,
+      20.9
+     ]
+    },
+    "pass": true
+   }
+  ],
+  "vlc_centres": [
+   {
+    "band": 0,
+    "nominal_hz": 60,
+    "player": "vlc",
+    "peak_hz": 60.1,
+    "peak_gain_db": 11.93
+   },
+   {
+    "band": 0,
+    "nominal_hz": 60,
+    "player": "reelport",
+    "peak_hz": 59.2,
+    "peak_gain_db": 11.94
+   },
+   {
+    "band": 1,
+    "nominal_hz": 170,
+    "player": "vlc",
+    "peak_hz": 170.1,
+    "peak_gain_db": 11.95
+   },
+   {
+    "band": 1,
+    "nominal_hz": 170,
+    "player": "reelport",
+    "peak_hz": 167.0,
+    "peak_gain_db": 11.91
+   },
+   {
+    "band": 2,
+    "nominal_hz": 310,
+    "player": "vlc",
+    "peak_hz": 310.2,
+    "peak_gain_db": 11.91
+   },
+   {
+    "band": 2,
+    "nominal_hz": 310,
+    "player": "reelport",
+    "peak_hz": 313.1,
+    "peak_gain_db": 11.85
+   },
+   {
+    "band": 3,
+    "nominal_hz": 600,
+    "player": "vlc",
+    "peak_hz": 599.9,
+    "peak_gain_db": 11.96
+   },
+   {
+    "band": 3,
+    "nominal_hz": 600,
+    "player": "reelport",
+    "peak_hz": 593.8,
+    "peak_gain_db": 12.01
+   },
+   {
+    "band": 4,
+    "nominal_hz": 1000,
+    "player": "vlc",
+    "peak_hz": 1000.1,
+    "peak_gain_db": 11.96
+   },
+   {
+    "band": 4,
+    "nominal_hz": 1000,
+    "player": "reelport",
+    "peak_hz": 1030.7,
+    "peak_gain_db": 12.01
+   },
+   {
+    "band": 5,
+    "nominal_hz": 3000,
+    "player": "vlc",
+    "peak_hz": 3001.5,
+    "peak_gain_db": 11.91
+   },
+   {
+    "band": 5,
+    "nominal_hz": 3000,
+    "player": "reelport",
+    "peak_hz": 2939.6,
+    "peak_gain_db": 11.89
+   },
+   {
+    "band": 6,
+    "nominal_hz": 6000,
+    "player": "vlc",
+    "peak_hz": 5990.9,
+    "peak_gain_db": 11.92
+   },
+   {
+    "band": 6,
+    "nominal_hz": 6000,
+    "player": "reelport",
+    "peak_hz": 6048.5,
+    "peak_gain_db": 11.8
+   },
+   {
+    "band": 7,
+    "nominal_hz": 12000,
+    "player": "vlc",
+    "peak_hz": 11936.4,
+    "peak_gain_db": 11.96
+   },
+   {
+    "band": 7,
+    "nominal_hz": 12000,
+    "player": "reelport",
+    "peak_hz": 11561.0,
+    "peak_gain_db": 12.1
+   },
+   {
+    "band": 8,
+    "nominal_hz": 14000,
+    "player": "vlc",
+    "peak_hz": 13967.3,
+    "peak_gain_db": 11.85
+   },
+   {
+    "band": 8,
+    "nominal_hz": 14000,
+    "player": "reelport",
+    "peak_hz": 14111.9,
+    "peak_gain_db": 7.39
+   },
+   {
+    "band": 9,
+    "nominal_hz": 16000,
+    "player": "vlc",
+    "peak_hz": 15723.0,
+    "peak_gain_db": 11.94
+   },
+   {
+    "band": 9,
+    "nominal_hz": 16000,
+    "player": "reelport",
+    "peak_hz": 16271.4,
+    "peak_gain_db": 11.45
+   }
+  ],
+  "clipping": [
+   {
+    "preset": "bass",
+    "preamp_db": 0,
+    "reelport": {
+     "over_full_scale": 0,
+     "peak_dbfs": -0.01
+    },
+    "limiter_off": {
+     "over_full_scale": 89231,
+     "peak_dbfs": 7.06
+    },
+    "vlc": {
+     "over_full_scale": 108616,
+     "peak_dbfs": 7.43
+    },
+    "pass": true,
+    "control_fails": true
+   },
+   {
+    "preset": "rock",
+    "preamp_db": 0,
+    "reelport": {
+     "over_full_scale": 0,
+     "peak_dbfs": -0.01
+    },
+    "limiter_off": {
+     "over_full_scale": 93959,
+     "peak_dbfs": 5.07
+    },
+    "vlc": {
+     "over_full_scale": 118211,
+     "peak_dbfs": 9.23
+    },
+    "pass": true,
+    "control_fails": true
+   },
+   {
+    "preset": "loudness",
+    "preamp_db": 0,
+    "reelport": {
+     "over_full_scale": 0,
+     "peak_dbfs": -0.01
+    },
+    "limiter_off": {
+     "over_full_scale": 106217,
+     "peak_dbfs": 8.05
+    },
+    "vlc": {
+     "over_full_scale": 143610,
+     "peak_dbfs": 8.34
+    },
+    "pass": true,
+    "control_fails": true
+   }
+  ],
+  "changes": {
+   "reelport": {
+    "gaps": 0,
+    "hf_peak_db": -72.3,
+    "pass": true
+   },
+   "no_glide_control": {
+    "gaps": 0,
+    "hf_peak_db": -13.3,
+    "fails": true
+   },
+   "vlc": "not tested (VLC's command line sets one equalizer per run)"
+  },
+  "controls": {
+   "wrong_band": {
+    "max_error_db": 1.0,
+    "fails": true
+   }
+  }
+ },
+ "cpu_offline": {
+  "copy 1x": {
+   "x_real_time_median": 2619.7,
+   "runs": [
+    2619.7,
+    2749.3,
+    2535.7
+   ]
+  },
+  "stretch 2x": {
+   "x_real_time_median": 125.2,
+   "runs": [
+    123.8,
+    125.3,
+    125.2
+   ]
+  },
+  "stretch 0.5x": {
+   "x_real_time_median": 130.5,
+   "runs": [
+    130.5,
+    129.6,
+    133.0
+   ]
+  },
+  "eq rock": {
+   "x_real_time_median": 616.2,
+   "runs": [
+    604.1,
+    627.8,
+    616.2
+   ]
+  },
+  "stretch 2x + eq rock": {
+   "x_real_time_median": 108.8,
+   "runs": [
+    108.8,
+    110.2,
+    108.2
+   ]
+  }
+ },
+ "cpu_live": {
+  "order": "taking turns, the order flipping each turn",
+  "turns": 4,
+  "warm_s": 2.0,
+  "window_s": 8.0,
+  "rows": [
+   {
+    "file": "sound-flac.flac",
+    "speed": 1.0,
+    "eq": "off",
+    "reelport_cpu_pct": 0.435,
+    "vlc_cpu_pct": 6.779999999999999,
+    "runs": {
+     "reelport": [
+      0.43,
+      0.42,
+      0.44,
+      0.45
+     ],
+     "vlc": [
+      6.9,
+      6.77,
+      6.73,
+      6.79
+     ]
+    },
+    "reelport_frames": [
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 10.9535,
+      "speed": 1
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 10.5919,
+      "speed": 1
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 9.3727,
+      "speed": 1
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 10.6361,
+      "speed": 1
+     }
+    ],
+    "pass": true
+   },
+   {
+    "file": "sound-flac.flac",
+    "speed": 2.0,
+    "eq": "off",
+    "reelport_cpu_pct": 2.395,
+    "vlc_cpu_pct": 10.85,
+    "runs": {
+     "reelport": [
+      2.41,
+      2.41,
+      2.38,
+      2.16
+     ],
+     "vlc": [
+      11.1,
+      10.91,
+      10.53,
+      10.79
+     ]
+    },
+    "reelport_frames": [
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.49,
+      "speed": 2
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.7638,
+      "speed": 2
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.7467,
+      "speed": 2
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 16.4657,
+      "speed": 2
+     }
+    ],
+    "pass": true
+   },
+   {
+    "file": "sound-flac.flac",
+    "speed": 1.0,
+    "eq": "rock",
+    "reelport_cpu_pct": 0.785,
+    "vlc_cpu_pct": 6.865,
+    "runs": {
+     "reelport": [
+      0.8,
+      0.77,
+      0.76,
+      1.39
+     ],
+     "vlc": [
+      6.73,
+      7.06,
+      6.83,
+      6.9
+     ]
+    },
+    "reelport_frames": [
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 10.79,
+      "speed": 1
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 10.8153,
+      "speed": 1
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 10.912,
+      "speed": 1
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 10.791,
+      "speed": 1
+     }
+    ],
+    "pass": true
+   },
+   {
+    "file": "sound-flac.flac",
+    "speed": 2.0,
+    "eq": "rock",
+    "reelport_cpu_pct": 3.345,
+    "vlc_cpu_pct": 10.605,
+    "runs": {
+     "reelport": [
+      3.2,
+      3.49,
+      4.48,
+      2.77
+     ],
+     "vlc": [
+      10.09,
+      10.58,
+      12.26,
+      10.63
+     ]
+    },
+    "reelport_frames": [
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.8775,
+      "speed": 2
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.8696,
+      "speed": 2
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.8655,
+      "speed": 2
+     },
+     {
+      "shown": 0,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.873,
+      "speed": 2
+     }
+    ],
+    "pass": true
+   },
+   {
+    "file": "h264-1080p30.mp4",
+    "speed": 2.0,
+    "eq": "off",
+    "reelport_cpu_pct": 12.625,
+    "vlc_cpu_pct": 26.715,
+    "runs": {
+     "reelport": [
+      18.56,
+      12.44,
+      12.57,
+      12.68
+     ],
+     "vlc": [
+      26.91,
+      32.33,
+      25.42,
+      26.52
+     ]
+    },
+    "reelport_frames": [
+     {
+      "shown": 642,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.3845,
+      "speed": 2
+     },
+     {
+      "shown": 644,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.4362,
+      "speed": 2
+     },
+     {
+      "shown": 643,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.4201,
+      "speed": 2
+     },
+     {
+      "shown": 643,
+      "dropped": 0,
+      "late": 0,
+      "held": 0,
+      "skipped": 0,
+      "position": 21.3986,
+      "speed": 2
+     }
+    ],
+    "pass": true
+   }
+  ]
+ },
+ "minutes": 13.0
+}

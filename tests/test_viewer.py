@@ -50,11 +50,10 @@ def test_a_cube_without_normals_gets_sharp_edges():
 
 
 def test_a_sphere_without_normals_is_smooth():
-    import trimesh
-    ball = trimesh.creation.icosphere(2)
-    mesh = Mesh("ball", ball.vertices, np.full(len(ball.faces), 3), ball.faces.ravel())
+    from .meshkit import icosphere
+    mesh = icosphere(2)
     model = viewer.flatten(Scene([Node("ball", mesh=mesh)]))
-    assert len(model.vertices) == len(ball.vertices)  # shared corners merge back into one vertex each
+    assert len(model.vertices) == len(mesh.positions)  # shared corners merge back into one vertex each
     pos = model.vertices["pos"].astype(float)
     assert np.einsum("ij,ij->i", model.vertices["normal"], pos / np.linalg.norm(pos, axis=1, keepdims=True)).min() > 0.98
 
@@ -128,7 +127,11 @@ def test_an_empty_scene_is_an_error():
 def test_stats_line():
     model = viewer.flatten(Scene([Node("box", np.diag([2.0, 1, 0.5, 1]), cube())]), "glb")
     assert model.stats() == "1 part · 12 triangles · 1 material · 2 × 1 × 0.5 m"
-    assert viewer.flatten(Scene([Node("box", mesh=cube())]), "stl").stats().endswith("1 × 1 × 1")
+    # STL, 3MF and CAD parts are millimetres (the scene is in metres); OBJ, PLY and OFF name no unit
+    assert viewer.flatten(Scene([Node("box", mesh=cube())]), "stl").stats().endswith("1,000 × 1,000 × 1,000 mm")
+    small = Scene([Node("box", np.diag([0.02, 0.01, 0.005, 1]), cube())])
+    assert viewer.flatten(small, "step").stats().endswith("20 × 10 × 5 mm")
+    assert viewer.flatten(Scene([Node("box", mesh=cube())]), "ply").stats().endswith("1 × 1 × 1")
 
 
 # ---- every format the viewer can open
@@ -141,11 +144,11 @@ MODEL_FORMATS = ["glb", "gltf", "stl", "obj", "ply", "off", "3mf", "dae", "fbx",
 def test_opens_every_model_format(samples, fmt):
     model = viewer.flatten(viewer.load_scene(samples(fmt), fmt), fmt)
     size = model.hi - model.lo
-    if fmt in ("step", "iges", "brep"):  # a 40 x 30 x 5 plate, Z up in the file: flat on the ground here
-        assert np.allclose(size, (40, 5, 30), atol=0.01)
+    if fmt in ("step", "iges", "brep"):  # a 40 x 30 x 5 mm plate (pins 10 mm tall on the STEP one), Z up in the file:
+        assert np.allclose(size, (0.040, 0.015 if fmt == "step" else 0.005, 0.030), atol=1e-6)  # flat here, in metres
     else:  # a 2 m box and a 1 m-radius ball beside it
         assert np.allclose(size, (6, 2, 2), atol=0.05)
-    assert model.triangle_count > 12 and len(model.edges)
+    assert model.triangle_count >= 12 and len(model.edges)  # (a block is 12 triangles)
 
 
 def test_opens_blend_files(samples):

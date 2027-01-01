@@ -12,6 +12,7 @@ import contextlib
 import ctypes
 import io
 import math
+import re
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -99,6 +100,57 @@ def images_to_pdf(pages: list[tuple[bytes, tuple[int, int]]], dst: Path, dpi: in
             doc.save(str(dst))
         finally:
             doc.close()
+
+
+def _pdf_text(value: str) -> bytes:
+    """A PDF text string: a plain literal when every character is printable ASCII, else UTF-16BE
+    in hex (PDF 32000-1, 7.9.2.2)."""
+    if all(32 <= ord(c) < 127 for c in value):
+        escaped = value.replace("\\", r"\\").replace("(", r"\(").replace(")", r"\)")
+        return b"(" + escaped.encode("ascii") + b")"
+    return b"<FEFF" + value.encode("utf-16-be").hex().upper().encode("ascii") + b">"
+
+
+# the last of each, in the trailer a PDFium save writes: /Root, /Size, the previous startxref and /ID
+def _last(data: bytes, pattern: bytes) -> bytes | None:
+    found = re.findall(pattern, data)
+    return found[-1] if found else None
+
+
+def set_details(dst: Path, details: dict[str, str]) -> None:
+    """Add document details (Title, Author, Subject, ...) to a PDF this app has just written.
+
+    PDFium reads a PDF's /Info dictionary but has no call to write one, so the details go in as an
+    incremental update: a new /Info object, a cross-reference section for it, and a trailer that
+    points at that section. Readers see the same pages and the same catalog; only the details are
+    new. Details already in the file are kept."""
+    wanted = {key: value for key, value in details.items() if value}
+    if not wanted:
+        return
+    with LOCK, opened(dst) as doc:
+        entries = dict(doc.get_metadata_dict(skip_empty=True))
+    entries.update(wanted)
+    data = dst.read_bytes()
+    tail = data[-4096:]
+    root = _last(tail, rb"/Root\s+(\d+\s+\d+\s+R)")
+    size = _last(tail, rb"/Size\s+(\d+)")
+    previous = _last(tail, rb"startxref\s+(\d+)")
+    if root is None or size is None or previous is None:
+        raise ConversionError("Couldn't add the document's details to this PDF")
+    if not data.endswith(b"\n"):
+        data += b"\r\n"
+    number = int(size)
+    fields = b" ".join(b"/" + key.encode("ascii") + b" " + _pdf_text(value)
+                        for key, value in entries.items())
+    obj_at = len(data)
+    obj = b"%d 0 obj\r\n<<%s>>\r\nendobj\r\n" % (number, fields)
+    xref_at = obj_at + len(obj)
+    xref = b"xref\r\n%d 1\r\n%010d 00000 n\r\n" % (number, obj_at)
+    identifier = _last(tail, rb"/ID\s*(\[[^\]]*\])")
+    trailer = b"trailer\r\n<<\r\n/Root %s\r\n/Info %d 0 R\r\n/Size %d\r\n/Prev %s\r\n%s>>\r\n" % (
+        root, number, number + 1, previous, b"/ID " + identifier + b"\r\n" if identifier else b"")
+    start = b"startxref\r\n%d\r\n%%%%EOF\r\n" % xref_at
+    dst.write_bytes(data + obj + xref + trailer + start)
 
 
 def stored_picture(page) -> tuple[bytes, str] | None:

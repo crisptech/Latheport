@@ -1,9 +1,9 @@
 [package]
 name = "latheport-cli"
-version = "1.5.3"
+version = "2.0.0"
 edition = "2021"
 license = "MIT"
-authors = ["Pure Tech"]
+authors = ["Crisp Tech"]
 description = "latheport-cli.exe: runs Latheport.exe (next to it) in its terminal mode"
 publish = false
 
