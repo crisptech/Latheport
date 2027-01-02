@@ -23,6 +23,8 @@ Newest first. Each entry is dated by when it landed.
 - vCard contacts keep their role, anniversary and work or home e-mail types as columns, and a note names what has no column. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#75](https://github.com/crisptech/Latheport/pull/75).
 - Areas with holes keep them between KML and GeoJSON. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#73](https://github.com/crisptech/Latheport/pull/73).
 - An FFmpeg file that is damaged or no program can no longer close Latheport while it looks for the graphics card's video encoders.
+- Markdown to HTML takes the page's title and author from YAML front matter and leaves the front matter out of the text. Contributed by [@manojLuffy](https://github.com/manojLuffy) in [#99](https://github.com/crisptech/Latheport/pull/99).
+- PDF to TXT says how many pages are pictures without text and points to Make searchable, instead of writing an empty file without a word. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#72](https://github.com/crisptech/Latheport/pull/72).
 - YAML files with several documents convert to a list of all of them, instead of stopping with an error. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#70](https://github.com/crisptech/Latheport/pull/70).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
