@@ -24,6 +24,7 @@ Newest first. Each entry is dated by when it landed.
 - Areas with holes keep them between KML and GeoJSON. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#73](https://github.com/crisptech/Latheport/pull/73).
 - An FFmpeg file that is damaged or no program can no longer close Latheport while it looks for the graphics card's video encoders.
 - Markdown to HTML takes the page's title and author from YAML front matter and leaves the front matter out of the text. Contributed by [@manojLuffy](https://github.com/manojLuffy) in [#99](https://github.com/crisptech/Latheport/pull/99).
+- PDF to TXT says how many pages are pictures without text and points to Make searchable, instead of writing an empty file without a word. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#72](https://github.com/crisptech/Latheport/pull/72).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 
