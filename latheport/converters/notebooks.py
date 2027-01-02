@@ -18,6 +18,14 @@ def _text(value) -> str:
     return "".join(value) if isinstance(value, list) else str(value or "")
 
 
+def _stream_text(value) -> str:
+    """Printed output as visible text: no colour codes or overwritten progress lines."""
+    text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", _text(value))
+    # A CRLF is a line ending. A lone CR returns the cursor to the start of a line;
+    # a final CR without replacement text does not erase the last visible text.
+    return "\n".join(line.rstrip("\r").rsplit("\r", 1)[-1] for line in text.replace("\r\n", "\n").split("\n"))
+
+
 def _fence(text: str, info: str = "") -> str:
     """Wrap text in a backtick fence longer than any backtick run inside it."""
     runs = re.findall(r"`+", text)
@@ -59,7 +67,7 @@ def _outputs(cell: dict, as_html: bool) -> list[str]:
         if not isinstance(data, dict):
             data = {} if kind == "stream" else {mime: out[name] for name, mime in _V3_FORMS.items() if name in out}
         if kind == "stream":
-            text = _text(out.get("text"))
+            text = _stream_text(out.get("text"))
         elif kind == "error":
             text = f"{out.get('ename', 'Error')}: {out.get('evalue', '')}"
         else:
