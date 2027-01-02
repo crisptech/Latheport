@@ -318,7 +318,21 @@ def _dicom(path: Path, fmt: str) -> dict:
 
 def _map(path: Path, fmt: str) -> dict:
     from .converters import maps
-    m = maps.read_map(path, fmt)
+    try:
+        m = maps.read_map(path, fmt)
+    except ConversionError:
+        # An empty FeatureCollection is valid GeoJSON (e.g. after omitting empty routes),
+        # even though read_map correctly has nothing to convert to another format.
+        if fmt == "geojson":
+            from .textfile import read_text
+            try:
+                obj = json.loads(read_text(path))
+            except (ValueError, OSError):
+                pass
+            else:
+                if isinstance(obj, dict) and obj.get("type") == "FeatureCollection" and obj.get("features") == []:
+                    return {"places": 0, "tracks": 0}
+        raise
     return {"places": len(m.points), "tracks": len(m.lines)}
 
 
