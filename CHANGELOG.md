@@ -27,6 +27,7 @@ Newest first. Each entry is dated by when it landed.
 - PDF to TXT says how many pages are pictures without text and points to Make searchable, instead of writing an empty file without a word. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#72](https://github.com/crisptech/Latheport/pull/72).
 - YAML files with several documents convert to a list of all of them, instead of stopping with an error. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#70](https://github.com/crisptech/Latheport/pull/70).
 - A property list's binary data becomes base64 text in JSON, YAML and the other text formats, with a note that names the fields, and stays binary in SQLite. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#71](https://github.com/crisptech/Latheport/pull/71).
+- CSV to Excel shows numbers with the decimals the CSV had: `3.10` and `10.50` keep their last zero, and still add up. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#68](https://github.com/crisptech/Latheport/pull/68).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 
