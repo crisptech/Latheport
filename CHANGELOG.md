@@ -10,7 +10,6 @@ Newest first. Each entry is dated by when it landed.
 
 ### Fixed
 
-- JSON and JSON Lines write NaN and infinities as null, with a note naming the fields that changed.
 - Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
 - SRT to WebVTT places subtitles by their position codes instead of showing the codes. Contributed by [@nandu-p](https://github.com/nandu-p) in [#121](https://github.com/crisptech/Latheport/pull/121).
 - HTML to Markdown keeps table cells and rows apart when their closing tags are left out. Contributed by [@wddwdw212](https://github.com/wddwdw212) in [#122](https://github.com/crisptech/Latheport/pull/122).
@@ -29,6 +28,7 @@ Newest first. Each entry is dated by when it landed.
 - YAML files with several documents convert to a list of all of them, instead of stopping with an error. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#70](https://github.com/crisptech/Latheport/pull/70).
 - A property list's binary data becomes base64 text in JSON, YAML and the other text formats, with a note that names the fields, and stays binary in SQLite. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#71](https://github.com/crisptech/Latheport/pull/71).
 - CSV to Excel shows numbers with the decimals the CSV had: `3.10` and `10.50` keep their last zero, and still add up. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#68](https://github.com/crisptech/Latheport/pull/68).
+- JSON and JSON Lines write NaN and infinite numbers as null, with a note that names the fields, instead of text other programs can't read. Contributed by [@Dileepreddy93](https://github.com/Dileepreddy93) in [#124](https://github.com/crisptech/Latheport/pull/124).
 
 ## 2026-12-26: Latheport 2.0.0, a player, three editors, and Office files with nothing to install
 
