@@ -1,6 +1,8 @@
 """GeoJSON: a null name or description reads as absent, and properties the map model can't hold are noted (#41)."""
 import json
 
+import pytest
+
 from latheport.assurance import Report
 from latheport.converters.maps import read_geojson
 from latheport.pipeline import convert
@@ -46,3 +48,20 @@ def test_control_the_name_and_coordinates_still_come_through(tmp_path):
     out = convert(src, "csv", out_dir=tmp_path / "out")
     text = out.read_text(encoding="utf-8")
     assert "Cafe" in text and "2.0" in text
+
+
+@pytest.mark.parametrize(("count", "expected"), [
+    (0, []),
+    (1, ["1 feature without a place was left out"]),
+    (2, ["2 features without a place were left out"]),
+])
+def test_null_geometry_reports_the_number_of_features_left_out(tmp_path, count, expected):
+    collection = json.loads(_collection({"name": "Cafe"}))
+    for i in range(count):
+        collection["features"].append({"type": "Feature", "properties": {"name": f"N{i}"}, "geometry": None})
+    src = tmp_path / "places.geojson"
+    src.write_text(json.dumps(collection), encoding="utf-8")
+    report = Report()
+    out = convert(src, "kml", out_dir=tmp_path / "out", report=report)
+    assert "Cafe" in out.read_text(encoding="utf-8")
+    assert [n for n in report.notes if "without a place" in n] == expected

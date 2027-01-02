@@ -452,6 +452,7 @@ def _geojson_map(obj) -> Map:
     m = Map(_gj_text(obj.get("name")) if isinstance(obj, dict) else "")
     features = obj.get("features", []) if obj.get("type") == "FeatureCollection" else [obj]
     left_out: set[str] = set()
+    unplaced = 0
     for f in features:
         if not isinstance(f, dict):
             continue
@@ -459,6 +460,9 @@ def _geojson_map(obj) -> Map:
         geom = f.get("geometry") if f.get("type") == "Feature" else f
         name, desc = _gj_text(props.get("name")), _gj_text(props.get("desc")) or _gj_text(props.get("description"))
         left_out |= {k for k in props if k not in _GJ_HELD}
+        if geom is None:
+            unplaced += 1
+            continue
         times = props.get("coordTimes") or props.get("times")
         geoms = geom.get("geometries", []) if geom and geom.get("type") == "GeometryCollection" else [geom]
         line = None
@@ -485,6 +489,9 @@ def _geojson_map(obj) -> Map:
                         _add_ring(line, _gj_points(poly[0]),
                                   [_gj_points(h) for h in poly[1:] if h])
     m.lines = [line for line in m.lines if any(line.segments)]
+    if unplaced:
+        note("1 feature without a place was left out" if unplaced == 1
+             else f"{unplaced} features without a place were left out")
     if left_out:
         note(_gj_left_out_note(left_out))
     return m
