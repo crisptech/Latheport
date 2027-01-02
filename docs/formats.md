@@ -117,6 +117,7 @@ What Latheport reads and writes. Everything is built in except sound and video, 
 - Markdown is read as GitHub reads it: tables, task lists, alerts, footnotes, heading anchors and bare links.
 - Equations (TeX, Typst, MathML, Word's) and BibTeX citations come along.
 - Saved pages, notebooks and Markdown come out with nothing that runs or loads from the web when opened.
+- Notebook printed output drops terminal colour codes and keeps the final text of rewritten lines.
 - Markup that refers to pictures comes out as a folder with them.
 
 ## Ebooks and comics
