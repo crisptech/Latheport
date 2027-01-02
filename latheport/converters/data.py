@@ -1,5 +1,6 @@
 """Structured data: JSON, JSON Lines, YAML, TOML, XML, INI, plist, and tables (CSV, TSV, XLSX, SQLite)."""
 
+import base64
 import configparser
 import csv
 import datetime as dt
@@ -543,6 +544,20 @@ def _fields(names) -> str:
     return ", ".join(names[:5]) + (f" and {len(names) - 5} more" if len(names) > 5 else "")
 
 
+def _bytes_to_base64(v, key: str, found: list, blobs: bool = False):
+    """A property list's <data> value is bytes, and the other targets here are text, so bytes are written as
+    base64 text, which keeps them exactly; the note names the fields. ``blobs``: SQLite holds bytes as they
+    are in a cell of their own, so only those inside a list, which becomes one cell of JSON text, change."""
+    if isinstance(v, dict):
+        return {k: _bytes_to_base64(x, f"{key}.{k}" if key else str(k), found, blobs) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_bytes_to_base64(x, key, found, blobs and not key) for x in v]
+    if isinstance(v, (bytes, bytearray)) and not blobs:
+        found.append(key or "value")
+        return base64.b64encode(bytes(v)).decode("ascii")
+    return v
+
+
 def _plist_ints(v, key: str, found: list):
     """A property list holds whole numbers from -2**63 to 2**64 - 1: larger ones become text."""
     if isinstance(v, dict):
@@ -556,6 +571,11 @@ def _plist_ints(v, key: str, found: list):
 
 
 def dump(data, path: Path, fmt: str) -> None:
+    if fmt != "plist":  # a property list holds bytes in <data>
+        binary: list[str] = []
+        data = _bytes_to_base64(data, "", binary, blobs=fmt == "sqlite")
+        if binary:
+            note(f"Binary data was written as base64 text: {_fields(binary)}")
     if fmt == "json":
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     elif fmt == "jsonl":
@@ -804,6 +824,8 @@ def _sql_type(values) -> str:
             needs_integer = True
     if kinds and kinds <= {int, bool}:
         return "INTEGER"
+    if kinds == {bytes}:
+        return "BLOB"
     if kinds and kinds <= {int, float, bool}:
         return "NUMERIC" if needs_integer else "REAL"
     return "TEXT"
