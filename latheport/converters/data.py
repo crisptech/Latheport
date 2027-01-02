@@ -342,6 +342,14 @@ def _yaml12_dumper():
         class Dumper(yaml.SafeDumper):
             pass
 
+        # Keep the timestamp tag but use T instead of SafeDumper's space.
+        def timestamp(dumper, value):
+            return dumper.represent_scalar("tag:yaml.org,2002:timestamp", value.isoformat())
+
+        Dumper.add_representer(dt.datetime, timestamp)
+        # A time without a date and other unsupported scalars still travel as text.
+        Dumper.add_representer(None, lambda dumper, value: dumper.represent_str(str(value)))
+
         # the dumper's own 1.1 resolvers stay, so a string is quoted when either version reads it as a value
         Dumper.add_implicit_resolver(_YAML_BOOL, _YAML12_BOOL_RE, list("tTfF"))
         Dumper.add_implicit_resolver(_YAML_FLOAT, _YAML12_FLOAT_RE, list("-+0123456789."))
@@ -574,6 +582,17 @@ def _bytes_to_base64(v, key: str, found: list, blobs: bool = False):
     return v
 
 
+def _plist_utc(v):
+    """Plist dates are UTC, but plistlib returns them without a time zone."""
+    if isinstance(v, dict):
+        return {k: _plist_utc(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_plist_utc(x) for x in v]
+    if isinstance(v, dt.datetime):
+        return v.replace(tzinfo=dt.UTC)
+    return v
+
+
 def _plist_ints(v, key: str, found: list):
     """A property list holds whole numbers from -2**63 to 2**64 - 1: larger ones become text."""
     if isinstance(v, dict):
@@ -586,8 +605,8 @@ def _plist_ints(v, key: str, found: list):
     return v
 
 
-def _json_numbers(data):
-    """JSON cannot hold NaN or infinities: write null, with a note naming the fields that changed."""
+def _json_scalars(data):
+    """Write dates and times as ISO text, and NaN and infinities as null with a note naming the fields."""
     missing: list[str] = []
 
     def visit(v, key):
@@ -604,7 +623,7 @@ def _json_numbers(data):
         if isinstance(v, float) and not math.isfinite(v):
             missing.append(key or "value")
             return None
-        return v
+        return _plain(v)
 
     data = visit(data, "")
     if missing:
@@ -619,7 +638,7 @@ def dump(data, path: Path, fmt: str) -> None:
         if binary:
             note(f"Binary data was written as base64 text: {_fields(binary)}")
     if fmt == "json":
-        path.write_text(json.dumps(_json_numbers(data), indent=2, ensure_ascii=False, default=str, allow_nan=False)
+        path.write_text(json.dumps(_json_scalars(data), indent=2, ensure_ascii=False, default=str, allow_nan=False)
                         + "\n", encoding="utf-8")
     elif fmt == "jsonl":
         if isinstance(data, dict):  # one record a line: several tables give the first, as for CSV
@@ -627,7 +646,7 @@ def dump(data, path: Path, fmt: str) -> None:
             data = lists[0] if lists and len(lists) == len(data) else [data]
         items = data if isinstance(data, list) else [data]
         path.write_text("".join(json.dumps(i, ensure_ascii=False, default=str, allow_nan=False) + "\n"
-                                for i in _json_numbers(items)), encoding="utf-8")
+                                for i in _json_scalars(items)), encoding="utf-8")
     elif fmt == "plist":
         big: list[str] = []
         tree = _plist_ints(_drop_none(json.loads(json.dumps(data, default=str))), "", big)
@@ -638,7 +657,7 @@ def dump(data, path: Path, fmt: str) -> None:
     elif fmt == "yaml":
         import yaml
         # quoted by YAML 1.1's rules and 1.2's together, so what it writes reads back as it went in
-        path.write_text(yaml.dump(json.loads(json.dumps(data, default=str)), Dumper=_yaml12_dumper(),
+        path.write_text(yaml.dump(data, Dumper=_yaml12_dumper(),
                                   sort_keys=False, allow_unicode=True), encoding="utf-8")
     elif fmt == "toml":
         if not isinstance(data, dict):
@@ -915,6 +934,8 @@ def _notes(src: str, dst: str, opts: dict) -> list:
 @converter(inputs=TREE | TABLE, outputs=TREE | TABLE, notes=_notes)
 def data_convert(src: Path, dst: Path, src_fmt: str, dst_fmt: str) -> None:
     data = load(src, src_fmt)
+    if src_fmt == "plist" and dst_fmt in ("json", "jsonl", "yaml"):
+        data = _plist_utc(data)
     if src_fmt in ("csv", "tsv") and dst_fmt == "xlsx":
         data = _numbers(data)
     dump(data, dst, dst_fmt)
