@@ -350,36 +350,46 @@ def _yaml12_dumper():
 
 
 def _load_yaml(text: str):
-    """safe_load, but YAML 1.2's scalars, and an "alias bomb" is refused: a few hundred bytes whose aliases
-    nest (each naming the one before ten times) expand to gigabytes once written out, though they load as
-    shared objects."""
+    """safe_load, but YAML 1.2's scalars, and every document is read: one comes back as it is, several as a
+    list. An "alias bomb" is refused: a few hundred bytes whose aliases nest (each naming the one before ten
+    times) expand to gigabytes once written out, though they load as shared objects."""
+    import yaml
     loader = _yaml12_loader()(text)
+    docs, written, expanded = [], 0, 0
     try:
-        node = loader.get_single_node()
-        if node is None:
-            return None
-        own, done, expanded = set(), {}, 0
-        stack: list = [(node, False)]
-        while stack:  # each node's expanded size, children first, without recursion
-            n, ready = stack.pop()
-            if ready:
-                kids = _yaml_kids(n)
-                done[id(n)] = 1 + sum(done[id(k)] for k in kids)
-                continue
-            if id(n) in done:
-                continue
-            if id(n) in own:
-                raise ConversionError("This YAML file refers to itself (an alias inside its own anchor)")
-            own.add(id(n))
-            stack.append((n, True))
-            stack.extend((k, False) for k in _yaml_kids(n) if id(k) not in done)
-        expanded = done[id(node)]
-        if expanded > YAML_GROWTH * len(own) + YAML_FREE:
-            raise ConversionError(f"This YAML file's aliases expand to {expanded:,} values (from {len(own):,} "
-                                  "written): too many to convert")
-        return loader.construct_document(node)
+        while loader.check_node():
+            node = loader.get_node()
+            own, size = _yaml_size(node)
+            written, expanded = written + own, expanded + size  # all documents count together: many small bombs are one
+            if expanded > YAML_GROWTH * written + YAML_FREE:
+                raise ConversionError(f"This YAML file's aliases expand to {expanded:,} values (from {written:,} "
+                                      "written): too many to convert")
+            if isinstance(node, yaml.ScalarNode) and node.value == "" and node.style is None:
+                continue  # nothing between two separators, or after the last one
+            docs.append(loader.construct_document(node))
     finally:
         loader.dispose()
+    return docs if len(docs) > 1 else docs[0] if docs else None
+
+
+def _yaml_size(node) -> tuple[int, int]:
+    """(the nodes a document holds, the nodes it expands to once its aliases are written out)."""
+    own, done = set(), {}
+    stack: list = [(node, False)]
+    while stack:  # each node's expanded size, children first, without recursion
+        n, ready = stack.pop()
+        if ready:
+            kids = _yaml_kids(n)
+            done[id(n)] = 1 + sum(done[id(k)] for k in kids)
+            continue
+        if id(n) in done:
+            continue
+        if id(n) in own:
+            raise ConversionError("This YAML file refers to itself (an alias inside its own anchor)")
+        own.add(id(n))
+        stack.append((n, True))
+        stack.extend((k, False) for k in _yaml_kids(n) if id(k) not in done)
+    return len(own), done[id(node)]
 
 
 def _yaml_kids(node) -> list:
