@@ -189,6 +189,8 @@ RAR and CBR are written uncompressed in the RAR 4 format every reader opens, bec
 | Data | json jsonl yaml toml xml ini plist csv tsv xlsx sqlite | each other |
 | Fonts | ttf otf woff woff2 | each other; ttc collections to their fonts |
 
+When reading CSV as data, Latheport understands Excel's separator line: `sep=;` on the very first line means the columns are separated by semicolons. A single tab character after `sep=` works too. The declaration is skipped, so the next row supplies the column names.
+
 ## Not supported
 
 **Not read:**

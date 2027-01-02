@@ -88,6 +88,9 @@ def _outputs(cell: dict, as_html: bool) -> list[str]:
         elif "text/plain" in data:
             text = _text(data["text/plain"])
             parts.append(f"<pre>{html.escape(text)}</pre>" if as_html else _fence(text.rstrip()))
+        elif "application/json" in data:
+            text = json.dumps(data["application/json"], ensure_ascii=False, indent=2)
+            parts.append(f"<pre>{html.escape(text)}</pre>" if as_html else _fence(text))
     return parts
 
 
