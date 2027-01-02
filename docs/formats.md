@@ -191,6 +191,8 @@ RAR and CBR are written uncompressed in the RAR 4 format every reader opens, bec
 
 When reading CSV as data, Latheport understands Excel's separator line: `sep=;` on the very first line means the columns are separated by semicolons. A single tab character after `sep=` works too. The declaration is skipped, so the next row supplies the column names.
 
+When writing JSON or JSON Lines, NaN and infinite numbers become `null`, with a note naming the fields that changed.
+
 ## Not supported
 
 **Not read:**

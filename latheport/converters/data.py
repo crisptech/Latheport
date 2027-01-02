@@ -586,6 +586,32 @@ def _plist_ints(v, key: str, found: list):
     return v
 
 
+def _json_numbers(data):
+    """JSON cannot hold NaN or infinities: write null, with a note naming the fields that changed."""
+    missing: list[str] = []
+
+    def visit(v, key):
+        if isinstance(v, dict):
+            out = {}
+            for k, x in v.items():
+                # A YAML mapping can have a non-finite key. Keep its original JSON string name.
+                if isinstance(k, float) and not math.isfinite(k):
+                    k = json.dumps(k)
+                out[k] = visit(x, f"{key}.{k}" if key else str(k))
+            return out
+        if isinstance(v, (list, tuple)):
+            return [visit(x, key) for x in v]
+        if isinstance(v, float) and not math.isfinite(v):
+            missing.append(key or "value")
+            return None
+        return v
+
+    data = visit(data, "")
+    if missing:
+        note(f"NaN and infinities were written as null: {_fields(missing)}")
+    return data
+
+
 def dump(data, path: Path, fmt: str) -> None:
     if fmt != "plist":  # a property list holds bytes in <data>
         binary: list[str] = []
@@ -593,14 +619,15 @@ def dump(data, path: Path, fmt: str) -> None:
         if binary:
             note(f"Binary data was written as base64 text: {_fields(binary)}")
     if fmt == "json":
-        path.write_text(json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(_json_numbers(data), indent=2, ensure_ascii=False, default=str, allow_nan=False)
+                        + "\n", encoding="utf-8")
     elif fmt == "jsonl":
         if isinstance(data, dict):  # one record a line: several tables give the first, as for CSV
             lists = [v for v in data.values() if isinstance(v, list)]
             data = lists[0] if lists and len(lists) == len(data) else [data]
         items = data if isinstance(data, list) else [data]
-        path.write_text("".join(json.dumps(i, ensure_ascii=False, default=str) + "\n" for i in items),
-                        encoding="utf-8")
+        path.write_text("".join(json.dumps(i, ensure_ascii=False, default=str, allow_nan=False) + "\n"
+                                for i in _json_numbers(items)), encoding="utf-8")
     elif fmt == "plist":
         big: list[str] = []
         tree = _plist_ints(_drop_none(json.loads(json.dumps(data, default=str))), "", big)
