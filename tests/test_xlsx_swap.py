@@ -128,7 +128,7 @@ def test_a_formula_comes_out_as_its_stored_result(tmp_path):
     got = {r["what"]: r["value"] for r in data.load(book, "xlsx")}
     assert {k: (type(v).__name__, v) for k, v in got.items()} == {
         "sum": ("int", 3), "half": ("float", 1.5), "text": ("str", "ab"), "bool": ("bool", True),
-        "error": ("str", "#DIV/0!"), "none": ("NoneType", None), "date": ("str", "2026-01-02T12:00:00")}
+        "error": ("str", "#DIV/0!"), "none": ("str", "=NOW()"), "date": ("str", "2026-01-02T12:00:00")}
 
 
 def test_times_under_a_day_and_elapsed_times_keep_their_kind(tmp_path):

@@ -221,7 +221,16 @@ def load(path: Path, fmt: str):
         return {s: dict(cp[s]) for s in cp.sections()}
     if fmt in ("csv", "tsv"):
         body = text()  # Excel's "CSV" is often Windows-1252, its "Unicode text" UTF-16
-        delim = "\t" if fmt == "tsv" else _sniff_delim(body[:4096])
+        if fmt == "tsv":
+            delim = "\t"
+        else:
+            # Excel's optional separator directive is one physical line, not a CSV record.
+            directive = re.match(r"sep=([^\r\n])(?:\r\n|[\r\n]|$)", body)
+            if directive:
+                delim = directive[1]
+                body = body[directive.end():]
+            else:
+                delim = _sniff_delim(body[:4096])
         rows = csv.DictReader(io.StringIO(body, newline=""), delimiter=delim)
         header = rows.fieldnames = _unique(rows.fieldnames or [])
         records = list(rows)
@@ -640,14 +649,14 @@ def _from_serial(x: float, date1904: bool = False):
 
 def _xlsx_rows(path: Path) -> dict[str, list[tuple]]:
     """Each sheet's rows as tuples (empty cells None; numbers int or float; dates, times and durations as Python
-    values; a formula's last stored result), the way a spreadsheet reader gives them."""
+    values; a formula's last stored result, or its text where the file stored none), the way a spreadsheet reader gives them."""
     from officeport import OfficeportError, sheet
     from officeport.sheet.model import datetime_to_serial, timedelta_to_days
     try:
         wb = sheet.read(path, "xlsx")
     except OfficeportError as exc:
         raise ConversionError(str(exc)) from None
-    out = {}
+    out, unsaved, worked_out = {}, 0, None
     for sh in wb.sheets:
         nrows, ncols = sh.extent()
         rows = []
@@ -657,6 +666,11 @@ def _xlsx_rows(path: Path) -> dict[str, list[tuple]]:
             for c in range(ncols):
                 cell = cells.get(c)
                 v = None if cell is None else cell.value
+                if v is None and cell is not None and cell.formula:  # written by a program, never worked out
+                    if worked_out is None:
+                        worked_out = _empty_results(path)
+                    if (r, c) not in worked_out.get(sh.name, ()):
+                        v, unsaved = f"={cell.formula}", unsaved + 1
                 kind = None if cell is None else cell.kind
                 if kind == "d":
                     v = _from_serial(datetime_to_serial(v, wb.date1904), wb.date1904)
@@ -665,6 +679,54 @@ def _xlsx_rows(path: Path) -> dict[str, list[tuple]]:
                 row.append(v)
             rows.append(tuple(row))
         out[sh.name] = rows
+    if unsaved == 1:
+        note("1 formula had no saved result: its text is written instead")
+    elif unsaved:
+        note(f"{unsaved} formulas had no saved result: their text is written instead")
+    return out
+
+
+def _empty_results(path: Path) -> dict[str, set[tuple[int, int]]]:
+    """Each sheet's cells whose formula was worked out and came to an empty text, =IF(A2="","",A2): Excel marks
+    them as text (t="str") and saves nothing in them. A formula no spreadsheet worked out has no such mark."""
+    import posixpath
+    import zipfile
+    from xml.etree.ElementTree import iterparse
+    local = lambda name: name.rpartition("}")[2]
+    get = lambda el, name: next((v for k, v in el.attrib.items() if local(k) == name), None)
+    out = {}
+    with zipfile.ZipFile(path) as z:
+        names = {n.lower(): n for n in z.namelist()}
+
+        def elements(part):
+            with z.open(names[part.lower()]) as f:
+                for _event, el in iterparse(f):
+                    yield local(el.tag), el
+
+        def targets(part, kind=None):
+            folder, name = posixpath.split(part)
+            return {get(el, "Id"): posixpath.normpath(posixpath.join("/", folder, get(el, "Target"))).lstrip("/")
+                    for tag, el in elements(f"{folder}/_rels/{name}.rels".lstrip("/"))
+                    if tag == "Relationship" and get(el, "TargetMode") != "External"
+                    and (kind is None or get(el, "Type").endswith("/" + kind))}
+
+        book = next(iter(targets("", "officeDocument").values()))
+        sheets = targets(book)
+        for name, part in [(get(el, "name"), sheets.get(get(el, "id"))) for tag, el in elements(book) if tag == "sheet"]:
+            if part is None or part.lower() not in names:
+                continue
+            found = set()
+            for tag, el in elements(part):
+                if tag == "c" and get(el, "t") == "str" and (ref := re.fullmatch(r"([A-Z]+)(\d+)", get(el, "r") or "")):
+                    c = 0
+                    for letter in ref[1]:
+                        c = c * 26 + ord(letter) - 64
+                    r = int(ref[2])
+                    if not any(local(x.tag) == "v" and x.text for x in el):
+                        found.add((r - 1, c - 1))
+                elif tag == "row":
+                    el.clear()
+            out[name] = found
     return out
 
 
