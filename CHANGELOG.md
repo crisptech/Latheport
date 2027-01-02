@@ -10,6 +10,7 @@ Newest first. Each entry is dated by when it landed.
 
 ### Fixed
 
+- GeoJSON writes one-point routes and track parts as points, and reports empty parts left out.
 - Calendar to CSV and JSON keeps event links and reminders, and both go back into ICS. Contributed by [@BylerTeard](https://github.com/BylerTeard) in [#100](https://github.com/crisptech/Latheport/pull/100).
 - SRT to WebVTT places subtitles by their position codes instead of showing the codes. Contributed by [@nandu-p](https://github.com/nandu-p) in [#121](https://github.com/crisptech/Latheport/pull/121).
 - HTML to Markdown keeps table cells and rows apart when their closing tags are left out. Contributed by [@wddwdw212](https://github.com/wddwdw212) in [#122](https://github.com/crisptech/Latheport/pull/122).

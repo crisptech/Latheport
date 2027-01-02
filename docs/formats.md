@@ -189,6 +189,8 @@ RAR and CBR are written uncompressed in the RAR 4 format every reader opens, bec
 | Data | json jsonl yaml toml xml ini plist csv tsv xlsx sqlite | each other |
 | Fonts | ttf otf woff woff2 | each other; ttc collections to their fonts |
 
+GeoJSON writes one-point routes and track parts as points, with a note about any empty parts left out.
+
 When reading CSV as data, Latheport understands Excel's separator line: `sep=;` on the very first line means the columns are separated by semicolons. A single tab character after `sep=` works too. The declaration is skipped, so the next row supplies the column names.
 
 When writing JSON or JSON Lines, NaN and infinite numbers become `null`, with a note naming the fields that changed.

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..errors import ConversionError
 from ..losses import loss
-from ..registry import converter, note
+from ..registry import converter, expect, note
 from ..safety import read_capped
 from ..textfile import decode
 
@@ -56,6 +56,7 @@ class Map:
     name: str = ""
     points: list[Point] = field(default_factory=list)
     lines: list[Line] = field(default_factory=list)
+    empty_track_parts: bool = False  # GPX leaves these out of segments; GeoJSON says so
 
 
 def _local(tag: str) -> str:
@@ -182,6 +183,8 @@ def read_gpx(data: bytes) -> Map:
             seg_cad = _tpx_values(seg).get("cad", "")  # a point's own cadence wins over its segment's
             _gpx_left_out(skipped, seg)
             segs.append([p for p in (_gpx_point(el, skipped, seg_cad) for el in _children(seg, "trkpt")) if p])
+        if any(not s for s in segs):
+            m.empty_track_parts = True
         m.lines.append(Line(_text(trk, "name"), "track", [s for s in segs if s], _text(trk, "desc")))
     if skipped:
         note(_gpx_left_out_note(skipped))
@@ -498,11 +501,31 @@ def write_geojson(m: Map) -> bytes:
     for p in m.points:
         props = {k: v for k, v in (("name", p.name), ("desc", p.desc), ("time", p.time)) if v}
         features.append({"type": "Feature", "properties": props, "geometry": {"type": "Point", "coordinates": pos(p)}})
+    single_points = point_lines = empty_lines = 0
+    empty_parts = m.empty_track_parts
     for line in m.lines:
         polys = _polygons(line)
         props = {k: v for k, v in (("name", line.name), ("desc", line.desc)) if v}
         props["kind"] = line.kind
         segs = [seg for seg, _ in polys]
+        if line.kind != "area":
+            # GeoJSON requires at least two positions in each LineString, including a MultiLineString's parts.
+            empty_parts |= not line.segments or any(not seg for seg in line.segments)
+            singles = [seg[0] for seg in segs if len(seg) == 1]
+            segs = [seg for seg in segs if len(seg) >= 2]
+            for p in singles:
+                pp = {k: v for k, v in (("name", line.name or p.name), ("desc", line.desc or p.desc),
+                                        ("time", p.time)) if v}
+                pp["kind"] = line.kind
+                features.append({"type": "Feature", "properties": pp,
+                                 "geometry": {"type": "Point", "coordinates": pos(p)}})
+            single_points += len(singles)
+            if not segs:
+                if singles:
+                    point_lines += 1
+                else:
+                    empty_lines += 1
+                continue
         if line.kind == "area":
             coordinates = [[[pos(p) for p in _ring(seg)],
                             *([pos(p) for p in _ring(hole)] for hole in holes)]
@@ -518,6 +541,17 @@ def write_geojson(m: Map) -> bytes:
             if any(p.time for s in segs for p in s):
                 props["coordTimes"] = [[p.time for p in s] for s in segs]
         features.append({"type": "Feature", "properties": props, "geometry": geom})
+    if single_points:
+        why = "Routes or track parts with only one point were written as points."
+        note(why, affects=("places", "tracks") if point_lines else ("places",))
+        expect("places", len(m.points) + single_points, why)
+    if empty_parts:
+        note("Routes or track parts without points were left out.", affects=("tracks",) if empty_lines else ())
+    if point_lines or empty_lines:
+        why = ("One-point routes or tracks became points, and empty routes or tracks were left out."
+               if point_lines and empty_lines else "One-point routes or tracks became points."
+               if point_lines else "Empty routes or tracks were left out.")
+        expect("tracks", len(m.lines) - point_lines - empty_lines, why)
     fc: dict = {"type": "FeatureCollection"}
     if m.name:
         fc["name"] = m.name
