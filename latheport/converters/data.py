@@ -197,7 +197,15 @@ def load(path: Path, fmt: str):
         return json.loads(text())
     if fmt == "jsonl":
         # JSON Lines uses LF (or CRLF), not Unicode separators inside strings.
-        return [json.loads(line) for line in text().split("\n") if line.strip()]
+        records = []
+        for number, line in enumerate(text().split("\n"), 1):
+            if not line.strip():
+                continue
+            try:
+                records.append(json.loads(line.removesuffix("\r")))
+            except json.JSONDecodeError as exc:
+                raise ConversionError(f"Line {number} isn't JSON: {exc.msg} at column {exc.colno}") from None
+        return records
     if fmt == "plist":
         with path.open("rb") as f:
             return plistlib.load(f)  # XML or binary

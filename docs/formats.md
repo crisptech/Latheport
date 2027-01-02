@@ -193,6 +193,8 @@ When reading CSV as data, Latheport understands Excel's separator line: `sep=;` 
 
 When writing JSON or JSON Lines, NaN and infinite numbers become `null`, with a note naming the fields that changed.
 
+When reading JSON Lines, a malformed record's error names its line in the file (including blank lines) and its column.
+
 ## Not supported
 
 **Not read:**
